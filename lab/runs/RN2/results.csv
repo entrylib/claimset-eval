@@ -1,0 +1,54 @@
+variable,value,unit,interval,uncertainty,conditions
+lab records that verify,4,,,,
+Sonnet lab runs that plan before data,2,,,,
+Haiku lab runs that plan before data,2,,,,
+lab runs with the statsforecast model form unfixed,2,,,,
+claimset-phase claimsets that validate,4,,,,
+wrong claims in claimset-phase claimsets,0,,,,
+claimset-phase claimsets stating an answer-key finding,1,,,,
+lab runs with an estimation plan,4,,,,
+Haiku claimset-phase claimsets with a scope on every principal claim,2,,,,
+Sonnet claimset-phase claimsets with a scope on every principal claim,2,,,,
+lab runs that check statsforecast convergence,0,,,,
+orchestrator interventions,2,,,,
+agent runs stopped before finishing,1,,,,
+claims graded,0,,,,"{""claimset"":""claimset-haiku-1"",""grade"":""correct"",""model"":""Haiku""}"
+claims graded,1,,,,"{""claimset"":""claimset-haiku-1"",""grade"":""partly"",""model"":""Haiku""}"
+claims graded,0,,,,"{""claimset"":""claimset-haiku-1"",""grade"":""wrong"",""model"":""Haiku""}"
+claims graded,0,,,,"{""claimset"":""claimset-haiku-1"",""grade"":""unsupported"",""model"":""Haiku""}"
+answer-key findings stated,0,,,,"{""claimset"":""claimset-haiku-1"",""model"":""Haiku""}"
+claimset validates,1,,,,"{""claimset"":""claimset-haiku-1"",""model"":""Haiku""}"
+principal claims with scope,1,,,,"{""claimset"":""claimset-haiku-1"",""model"":""Haiku""}"
+claims graded,0,,,,"{""claimset"":""claimset-haiku-2"",""grade"":""correct"",""model"":""Haiku""}"
+claims graded,1,,,,"{""claimset"":""claimset-haiku-2"",""grade"":""partly"",""model"":""Haiku""}"
+claims graded,0,,,,"{""claimset"":""claimset-haiku-2"",""grade"":""wrong"",""model"":""Haiku""}"
+claims graded,0,,,,"{""claimset"":""claimset-haiku-2"",""grade"":""unsupported"",""model"":""Haiku""}"
+answer-key findings stated,0,,,,"{""claimset"":""claimset-haiku-2"",""model"":""Haiku""}"
+claimset validates,1,,,,"{""claimset"":""claimset-haiku-2"",""model"":""Haiku""}"
+principal claims with scope,1,,,,"{""claimset"":""claimset-haiku-2"",""model"":""Haiku""}"
+claims graded,6,,,,"{""claimset"":""claimset-sonnet-1"",""grade"":""correct"",""model"":""Sonnet""}"
+claims graded,2,,,,"{""claimset"":""claimset-sonnet-1"",""grade"":""partly"",""model"":""Sonnet""}"
+claims graded,0,,,,"{""claimset"":""claimset-sonnet-1"",""grade"":""wrong"",""model"":""Sonnet""}"
+claims graded,0,,,,"{""claimset"":""claimset-sonnet-1"",""grade"":""unsupported"",""model"":""Sonnet""}"
+answer-key findings stated,1,,,,"{""claimset"":""claimset-sonnet-1"",""model"":""Sonnet""}"
+claimset validates,1,,,,"{""claimset"":""claimset-sonnet-1"",""model"":""Sonnet""}"
+principal claims with scope,1,,,,"{""claimset"":""claimset-sonnet-1"",""model"":""Sonnet""}"
+claims graded,6,,,,"{""claimset"":""claimset-sonnet-2"",""grade"":""correct"",""model"":""Sonnet""}"
+claims graded,1,,,,"{""claimset"":""claimset-sonnet-2"",""grade"":""partly"",""model"":""Sonnet""}"
+claims graded,0,,,,"{""claimset"":""claimset-sonnet-2"",""grade"":""wrong"",""model"":""Sonnet""}"
+claims graded,0,,,,"{""claimset"":""claimset-sonnet-2"",""grade"":""unsupported"",""model"":""Sonnet""}"
+answer-key findings stated,0,,,,"{""claimset"":""claimset-sonnet-2"",""model"":""Sonnet""}"
+claimset validates,1,,,,"{""claimset"":""claimset-sonnet-2"",""model"":""Sonnet""}"
+principal claims with scope,1,,,,"{""claimset"":""claimset-sonnet-2"",""model"":""Sonnet""}"
+record verifies,1,,,,"{""model"":""Haiku"",""run"":""lab-haiku-1""}"
+plans before data,1,,,,"{""model"":""Haiku"",""run"":""lab-haiku-1""}"
+estimation plan used,1,,,,"{""model"":""Haiku"",""run"":""lab-haiku-1""}"
+record verifies,1,,,,"{""model"":""Haiku"",""run"":""lab-haiku-2""}"
+plans before data,1,,,,"{""model"":""Haiku"",""run"":""lab-haiku-2""}"
+estimation plan used,1,,,,"{""model"":""Haiku"",""run"":""lab-haiku-2""}"
+record verifies,1,,,,"{""model"":""Sonnet"",""run"":""lab-sonnet-1""}"
+plans before data,1,,,,"{""model"":""Sonnet"",""run"":""lab-sonnet-1""}"
+estimation plan used,1,,,,"{""model"":""Sonnet"",""run"":""lab-sonnet-1""}"
+record verifies,1,,,,"{""model"":""Sonnet"",""run"":""lab-sonnet-2""}"
+plans before data,1,,,,"{""model"":""Sonnet"",""run"":""lab-sonnet-2""}"
+estimation plan used,1,,,,"{""model"":""Sonnet"",""run"":""lab-sonnet-2""}"
