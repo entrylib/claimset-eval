@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/claude/claimset-eval/claimset-code/lab-weak-models-2/rescore.py", line 21, in <module>
+    "value": support["lab-haiku-1"] - max(support[c] for c in planned)})
+             ~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'lab-haiku-1'
