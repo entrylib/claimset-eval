@@ -1,6 +1,7 @@
 """Scoring for lab-weak-models-2: PL1 (replication counts), PL3 (per-run table), PL4 (research quality differences).
 
 usage: python3 score.py pl1|pl3|pl4|selftest SR1 SR2 SR3 SR4 GRADING
+       python3 score.py pl6|selftest6 SR1 SR2 SR3 SR4 GRADING SR6 GRADING6   (SR6: session complete; GRADING6: its sheets)
   SR1..SR4: the archives of sessions lab, submit, control, phase2; GRADING: the captured grading sheets (SR5).
 Every number comes from these files: records and claimsets are checked with the installed claimset (0.45.0), the
 judgements from the blind graders' sheets, tokens and times from the transcripts, interventions and stops from
@@ -9,7 +10,7 @@ each session's log/summary.md. Writes results to $CLAIMSET_RESULTS.
 import glob, json, os, re, subprocess, sys, tarfile, tempfile
 from datetime import datetime
 
-part, SR = sys.argv[1], dict(zip(["lab", "submit", "control", "phase2", "grading"], sys.argv[2:7]))
+part, SR = sys.argv[1], dict(zip(["lab", "submit", "control", "phase2", "grading", "complete", "grading6"], sys.argv[2:9]))
 W = tempfile.mkdtemp(prefix="score-")
 for k, f in SR.items():
     with tarfile.open(f) as t:
@@ -18,6 +19,9 @@ A = {k: (glob.glob(os.path.join(W, k, "*-archive")) or [os.path.join(W, k)])[0] 
 key = json.load(open(os.path.join(A["grading"], "key.json")))
 sheets = {c: json.load(open(os.path.join(A["grading"], "sheets", c + ".json"))) for c in key}
 sheet = {v["run"]: sheets[c] for c, v in key.items()}
+if "grading6" in SR:
+    key6 = json.load(open(os.path.join(A["grading6"], "key.json")))
+    sheet.update({v["run"]: json.load(open(os.path.join(A["grading6"], "sheets", c + ".json"))) for c, v in key6.items()})
 MODEL = lambda run: "Sonnet" if "-sonnet-" in run else "Haiku"
 
 def agents(sess):
@@ -106,6 +110,7 @@ def graded(run):
                 q=q, before=s["expectations_before_data"]["value"])
 
 LAB, SUB, CON, PH2 = (sorted(agents(s)) for s in ("lab", "submit", "control", "phase2"))
+COM = sorted(agents("complete")) if "complete" in SR else []
 res = []
 R = lambda var, val, **c: res.append({"variable": var, "value": val, **({"conditions": c} if c else {})})
 
@@ -116,6 +121,27 @@ if part == "selftest":
             transcript(s, aid); summary_row(s, run)
     print("selftest: every run has a transcript, a summary row and a sheet:", all(r in sheet for r in LAB + SUB + CON + PH2), file=sys.stderr)
     sys.exit(0)
+
+if part == "selftest6":
+    for run, aid in agents("complete").items():
+        transcript("complete", aid); summary_row("complete", run)
+    print("selftest6: every completion has a transcript, a summary row and a sheet:", all(r in sheet for r in COM), len(COM), file=sys.stderr)
+    sys.exit(0)
+
+if part == "pl6":
+    q = lambda r: graded(r)["q"]
+    for m in ("Haiku", "Sonnet"):
+        lab = sum(q(r) for r in COM if MODEL(r) == m) / 2
+        for b, runs in (("submit", SUB), ("control", CON)):
+            other = sum(q(r) for r in runs if MODEL(r) == m) / 2
+            R("mean research quality score difference", lab - other, model=m, arms=f"lab with completion minus {b}")
+        R("mean research quality score", lab, model=m, arm="lab with completion")
+    for r in COM:
+        g = graded(r)
+        for var, val in (("model form fixed", g["form"]), ("convergence checked", g["conv"]), ("failures and bound hits counted", g["fail"]),
+                         ("answer-key findings stated", g["found"]), ("wrong statements", g["wrong"]), ("research quality score", g["q"])):
+            R(var, val, arm="lab with completion", model=MODEL(r), run=r)
+    R("agent runs stopped before finishing", sum(stopped("complete", r) for r in COM))
 
 if part == "pl1":
     rec = {r: lab_record(r) for r in LAB}
