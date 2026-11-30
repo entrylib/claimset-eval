@@ -506,6 +506,7 @@
    },
    "assumptions": [
     "C27",
+    "C30",
     "C28"
    ],
    "about": {
@@ -712,6 +713,7 @@
    },
    "assumptions": [
     "C27",
+    "C30",
     "C28"
    ]
   },
@@ -814,6 +816,7 @@
    },
    "assumptions": [
     "C27",
+    "C30",
     "C28"
    ]
   },
@@ -914,6 +917,7 @@
    },
    "assumptions": [
     "C27",
+    "C30",
     "C28"
    ]
   },
@@ -1496,6 +1500,7 @@
    },
    "assumptions": [
     "C27",
+    "C30",
     "C28"
    ],
    "about": {
@@ -1884,6 +1889,7 @@
    },
    "assumptions": [
     "C27",
+    "C30",
     "C28"
    ],
    "about": {
@@ -1980,6 +1986,7 @@
    },
    "assumptions": [
     "C27",
+    "C30",
     "C28"
    ],
    "about": {
@@ -2083,6 +2090,7 @@
    },
    "assumptions": [
     "C27",
+    "C30",
     "C28"
    ],
    "about": {
@@ -2185,6 +2193,7 @@
    },
    "assumptions": [
     "C27",
+    "C30",
     "C28"
    ],
    "about": {
@@ -2287,6 +2296,7 @@
    },
    "assumptions": [
     "C27",
+    "C30",
     "C28"
    ],
    "about": {
@@ -2388,6 +2398,7 @@
    },
    "assumptions": [
     "C27",
+    "C30",
     "C28"
    ],
    "about": {
@@ -2490,6 +2501,7 @@
    },
    "assumptions": [
     "C27",
+    "C30",
     "C28"
    ],
    "about": {
@@ -2580,6 +2592,7 @@
    },
    "assumptions": [
     "C27",
+    "C30",
     "C28"
    ],
    "about": {
@@ -2670,6 +2683,7 @@
    },
    "assumptions": [
     "C27",
+    "C30",
     "C28"
    ],
    "about": {
@@ -2760,6 +2774,7 @@
    },
    "assumptions": [
     "C27",
+    "C30",
     "C28"
    ],
    "about": {
@@ -2866,6 +2881,7 @@
    },
    "assumptions": [
     "C27",
+    "C30",
     "C28"
    ],
    "about": {
@@ -2956,6 +2972,7 @@
    },
    "assumptions": [
     "C27",
+    "C30",
     "C28"
    ],
    "about": {
@@ -2978,8 +2995,8 @@
   },
   {
    "id": "C27",
-   "name": "The answer key is correct",
-   "statement": "The values and findings of [[D7:the answer key]] and the [[D30:reference simulation]] are correct for smooth 1.2.0 and statsforecast 2.1.1.",
+   "name": "The reference values are correct",
+   "statement": "The bias, RMSE and MAE of the [[D30:reference simulation]], and the sizes of the small-sample bias that [[D7:the answer key]] states from them, are correct for smooth 1.2.0 and statsforecast 2.1.1.",
    "type": "descriptive",
    "role": "supporting",
    "support": [
@@ -2989,7 +3006,8 @@
    ],
    "provenance": "author_stated",
    "assumption_category": "methodological",
-   "check": "unchecked"
+   "check": "tested",
+   "check_evidence": "E24"
   },
   {
    "id": "C28",
@@ -3020,6 +3038,22 @@
    "provenance": "author_stated",
    "assumption_category": "data",
    "check": "unchecked"
+  },
+  {
+   "id": "C30",
+   "name": "The answer key's statsforecast findings are correct",
+   "statement": "As [[D7:the answer key]] states, statsforecast 2.1.1's optimiser does not converge for ETS(A,N,A), and it keeps $\\beta$ at or below its starting value.",
+   "type": "descriptive",
+   "role": "supporting",
+   "support": [
+    {
+     "kind": "assumption"
+    }
+   ],
+   "provenance": "author_stated",
+   "assumption_category": "methodological",
+   "check": "tested",
+   "check_evidence": "E23"
   }
  ],
  "evidence": [
@@ -4168,16 +4202,6 @@
    "category": "sample_size",
    "statement": "Each arm has two runs per model on one task, so a difference of one point in a mean research quality score is the change of one item in one run.",
    "affects": [
-    "C13",
-    "C14",
-    "C12",
-    "C15",
-    "C10",
-    "C11",
-    "C16",
-    "C2",
-    "C7",
-    "C3",
     "C17",
     "C18",
     "C19",
@@ -4187,11 +4211,7 @@
     "C22",
     "C5",
     "C23",
-    "C24",
-    "C25",
-    "C6",
-    "C1",
-    "C26"
+    "C24"
    ],
    "impact": "could_reverse",
    "mitigation": "none"
@@ -4334,6 +4354,29 @@
    "statement": "The pilot claimset of run lab-sonnet-1 has no principal claim and so no Support score, which leaves five, not six, planned pilot claimsets in the comparison.",
    "affects": [
     "C8"
+   ],
+   "impact": "reduces_precision",
+   "mitigation": "none"
+  },
+  {
+   "id": "L10",
+   "category": "sample_size",
+   "statement": "Each arm has two runs per model on one task, so the counts these claims state (all, none, all but one) describe these runs: as rates over more runs or other tasks they are uncertain, though no single further run would turn an all-or-none count into its opposite.",
+   "affects": [
+    "C13",
+    "C14",
+    "C12",
+    "C15",
+    "C10",
+    "C11",
+    "C16",
+    "C2",
+    "C7",
+    "C3",
+    "C25",
+    "C6",
+    "C1",
+    "C26"
    ],
    "impact": "reduces_precision",
    "mitigation": "none"
