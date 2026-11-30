@@ -4380,6 +4380,39 @@
    ],
    "impact": "reduces_precision",
    "mitigation": "none"
+  },
+  {
+   "id": "L11",
+   "category": "other",
+   "statement": "The lab record flags these claims' plans: code changed, and sources were captured, after the plan. Each plan (PL1, PL3, PL4, PL6, PL8) fixed its variables and decision rule before the archives it scores were captured; the scripts that apply it were written afterwards, when the archives (and, for PL1, PL3, PL4, PL6 and PL8, the blind graders' or extractors' sheets) were at hand, but before any result was computed. Two choices those scripts make that the plans left open were recorded first, as decisions DC4 (when a lab run counts as planning before data) and DC7 (which values of a lab write-up are left out as exploratory); having seen the archives could still have shaped how the scripts read them.",
+   "affects": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "none"
   }
  ],
  "artefacts": [
