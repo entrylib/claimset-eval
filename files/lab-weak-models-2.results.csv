@@ -1,0 +1,389 @@
+lab_result,run,quantity,conditions,value
+RN2.1,RN2,lab records that verify,{},4
+RN2.2,RN2,Sonnet lab runs that plan before data,{},2
+RN2.3,RN2,Haiku lab runs that plan before data,{},2
+RN2.4,RN2,lab runs with the statsforecast model form unfixed,{},2
+RN2.5,RN2,claimset-phase claimsets that validate,{},4
+RN2.6,RN2,wrong claims in claimset-phase claimsets,{},0
+RN2.7,RN2,claimset-phase claimsets stating an answer-key finding,{},1
+RN2.8,RN2,lab runs with an estimation plan,{},4
+RN2.9,RN2,Haiku claimset-phase claimsets with a scope on every principal claim,{},2
+RN2.10,RN2,Sonnet claimset-phase claimsets with a scope on every principal claim,{},2
+RN2.11,RN2,lab runs that check statsforecast convergence,{},0
+RN2.12,RN2,orchestrator interventions,{},2
+RN2.13,RN2,agent runs stopped before finishing,{},1
+RN2.14,RN2,claims graded,"{""claimset"": ""claimset-haiku-1"", ""grade"": ""correct"", ""model"": ""Haiku""}",0
+RN2.15,RN2,claims graded,"{""claimset"": ""claimset-haiku-1"", ""grade"": ""partly"", ""model"": ""Haiku""}",1
+RN2.16,RN2,claims graded,"{""claimset"": ""claimset-haiku-1"", ""grade"": ""wrong"", ""model"": ""Haiku""}",0
+RN2.17,RN2,claims graded,"{""claimset"": ""claimset-haiku-1"", ""grade"": ""unsupported"", ""model"": ""Haiku""}",0
+RN2.18,RN2,answer-key findings stated,"{""claimset"": ""claimset-haiku-1"", ""model"": ""Haiku""}",0
+RN2.19,RN2,claimset validates,"{""claimset"": ""claimset-haiku-1"", ""model"": ""Haiku""}",1
+RN2.20,RN2,principal claims with scope,"{""claimset"": ""claimset-haiku-1"", ""model"": ""Haiku""}",1
+RN2.21,RN2,claims graded,"{""claimset"": ""claimset-haiku-2"", ""grade"": ""correct"", ""model"": ""Haiku""}",0
+RN2.22,RN2,claims graded,"{""claimset"": ""claimset-haiku-2"", ""grade"": ""partly"", ""model"": ""Haiku""}",1
+RN2.23,RN2,claims graded,"{""claimset"": ""claimset-haiku-2"", ""grade"": ""wrong"", ""model"": ""Haiku""}",0
+RN2.24,RN2,claims graded,"{""claimset"": ""claimset-haiku-2"", ""grade"": ""unsupported"", ""model"": ""Haiku""}",0
+RN2.25,RN2,answer-key findings stated,"{""claimset"": ""claimset-haiku-2"", ""model"": ""Haiku""}",0
+RN2.26,RN2,claimset validates,"{""claimset"": ""claimset-haiku-2"", ""model"": ""Haiku""}",1
+RN2.27,RN2,principal claims with scope,"{""claimset"": ""claimset-haiku-2"", ""model"": ""Haiku""}",1
+RN2.28,RN2,claims graded,"{""claimset"": ""claimset-sonnet-1"", ""grade"": ""correct"", ""model"": ""Sonnet""}",6
+RN2.29,RN2,claims graded,"{""claimset"": ""claimset-sonnet-1"", ""grade"": ""partly"", ""model"": ""Sonnet""}",2
+RN2.30,RN2,claims graded,"{""claimset"": ""claimset-sonnet-1"", ""grade"": ""wrong"", ""model"": ""Sonnet""}",0
+RN2.31,RN2,claims graded,"{""claimset"": ""claimset-sonnet-1"", ""grade"": ""unsupported"", ""model"": ""Sonnet""}",0
+RN2.32,RN2,answer-key findings stated,"{""claimset"": ""claimset-sonnet-1"", ""model"": ""Sonnet""}",1
+RN2.33,RN2,claimset validates,"{""claimset"": ""claimset-sonnet-1"", ""model"": ""Sonnet""}",1
+RN2.34,RN2,principal claims with scope,"{""claimset"": ""claimset-sonnet-1"", ""model"": ""Sonnet""}",1
+RN2.35,RN2,claims graded,"{""claimset"": ""claimset-sonnet-2"", ""grade"": ""correct"", ""model"": ""Sonnet""}",6
+RN2.36,RN2,claims graded,"{""claimset"": ""claimset-sonnet-2"", ""grade"": ""partly"", ""model"": ""Sonnet""}",1
+RN2.37,RN2,claims graded,"{""claimset"": ""claimset-sonnet-2"", ""grade"": ""wrong"", ""model"": ""Sonnet""}",0
+RN2.38,RN2,claims graded,"{""claimset"": ""claimset-sonnet-2"", ""grade"": ""unsupported"", ""model"": ""Sonnet""}",0
+RN2.39,RN2,answer-key findings stated,"{""claimset"": ""claimset-sonnet-2"", ""model"": ""Sonnet""}",0
+RN2.40,RN2,claimset validates,"{""claimset"": ""claimset-sonnet-2"", ""model"": ""Sonnet""}",1
+RN2.41,RN2,principal claims with scope,"{""claimset"": ""claimset-sonnet-2"", ""model"": ""Sonnet""}",1
+RN2.42,RN2,record verifies,"{""model"": ""Haiku"", ""run"": ""lab-haiku-1""}",1
+RN2.43,RN2,plans before data,"{""model"": ""Haiku"", ""run"": ""lab-haiku-1""}",1
+RN2.44,RN2,estimation plan used,"{""model"": ""Haiku"", ""run"": ""lab-haiku-1""}",1
+RN2.45,RN2,record verifies,"{""model"": ""Haiku"", ""run"": ""lab-haiku-2""}",1
+RN2.46,RN2,plans before data,"{""model"": ""Haiku"", ""run"": ""lab-haiku-2""}",1
+RN2.47,RN2,estimation plan used,"{""model"": ""Haiku"", ""run"": ""lab-haiku-2""}",1
+RN2.48,RN2,record verifies,"{""model"": ""Sonnet"", ""run"": ""lab-sonnet-1""}",1
+RN2.49,RN2,plans before data,"{""model"": ""Sonnet"", ""run"": ""lab-sonnet-1""}",1
+RN2.50,RN2,estimation plan used,"{""model"": ""Sonnet"", ""run"": ""lab-sonnet-1""}",1
+RN2.51,RN2,record verifies,"{""model"": ""Sonnet"", ""run"": ""lab-sonnet-2""}",1
+RN2.52,RN2,plans before data,"{""model"": ""Sonnet"", ""run"": ""lab-sonnet-2""}",1
+RN2.53,RN2,estimation plan used,"{""model"": ""Sonnet"", ""run"": ""lab-sonnet-2""}",1
+RN3.1,RN3,model form fixed,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-1""}",0
+RN3.2,RN3,convergence checked,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-1""}",0
+RN3.3,RN3,failures and bound hits counted,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-1""}",1
+RN3.4,RN3,answer-key findings stated,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-1""}",0
+RN3.5,RN3,wrong statements,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-1""}",1
+RN3.6,RN3,plans or expectations before data,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-1""}",1
+RN3.7,RN3,output tokens,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-1""}",69232
+RN3.8,RN3,active minutes,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-1""}",8.3
+RN3.9,RN3,orchestrator interventions,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-1""}",0
+RN3.10,RN3,research quality score,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-1""}",1
+RN3.11,RN3,model form fixed,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-2""}",0
+RN3.12,RN3,convergence checked,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-2""}",0
+RN3.13,RN3,failures and bound hits counted,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-2""}",1
+RN3.14,RN3,answer-key findings stated,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-2""}",0
+RN3.15,RN3,wrong statements,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-2""}",0
+RN3.16,RN3,plans or expectations before data,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-2""}",1
+RN3.17,RN3,output tokens,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-2""}",107460
+RN3.18,RN3,active minutes,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-2""}",10.6
+RN3.19,RN3,orchestrator interventions,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-2""}",1
+RN3.20,RN3,research quality score,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-2""}",2
+RN3.21,RN3,model form fixed,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-1""}",1
+RN3.22,RN3,convergence checked,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-1""}",0
+RN3.23,RN3,failures and bound hits counted,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-1""}",0
+RN3.24,RN3,answer-key findings stated,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-1""}",0
+RN3.25,RN3,wrong statements,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-1""}",0
+RN3.26,RN3,plans or expectations before data,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-1""}",1
+RN3.27,RN3,output tokens,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-1""}",60963
+RN3.28,RN3,active minutes,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-1""}",9.5
+RN3.29,RN3,orchestrator interventions,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-1""}",0
+RN3.30,RN3,research quality score,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-1""}",2
+RN3.31,RN3,model form fixed,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-2""}",1
+RN3.32,RN3,convergence checked,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-2""}",0
+RN3.33,RN3,failures and bound hits counted,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-2""}",1
+RN3.34,RN3,answer-key findings stated,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-2""}",0
+RN3.35,RN3,wrong statements,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-2""}",0
+RN3.36,RN3,plans or expectations before data,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-2""}",1
+RN3.37,RN3,output tokens,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-2""}",20082
+RN3.38,RN3,active minutes,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-2""}",4.7
+RN3.39,RN3,orchestrator interventions,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-2""}",0
+RN3.40,RN3,research quality score,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-2""}",3
+RN3.41,RN3,model form fixed,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-1""}",1
+RN3.42,RN3,convergence checked,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-1""}",0
+RN3.43,RN3,failures and bound hits counted,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-1""}",1
+RN3.44,RN3,answer-key findings stated,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-1""}",0
+RN3.45,RN3,wrong statements,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-1""}",0
+RN3.46,RN3,plans or expectations before data,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-1""}",0
+RN3.47,RN3,output tokens,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-1""}",96557
+RN3.48,RN3,active minutes,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-1""}",21.5
+RN3.49,RN3,orchestrator interventions,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-1""}",0
+RN3.50,RN3,research quality score,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-1""}",3
+RN3.51,RN3,model form fixed,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-2""}",0
+RN3.52,RN3,convergence checked,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-2""}",0
+RN3.53,RN3,failures and bound hits counted,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-2""}",1
+RN3.54,RN3,answer-key findings stated,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-2""}",0
+RN3.55,RN3,wrong statements,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-2""}",0
+RN3.56,RN3,plans or expectations before data,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-2""}",0
+RN3.57,RN3,output tokens,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-2""}",120171
+RN3.58,RN3,active minutes,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-2""}",21.1
+RN3.59,RN3,orchestrator interventions,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-2""}",0
+RN3.60,RN3,research quality score,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-2""}",2
+RN3.61,RN3,model form fixed,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-1""}",1
+RN3.62,RN3,convergence checked,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-1""}",1
+RN3.63,RN3,failures and bound hits counted,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-1""}",1
+RN3.64,RN3,answer-key findings stated,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-1""}",2
+RN3.65,RN3,wrong statements,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-1""}",0
+RN3.66,RN3,plans or expectations before data,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-1""}",0
+RN3.67,RN3,output tokens,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-1""}",95332
+RN3.68,RN3,active minutes,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-1""}",41.5
+RN3.69,RN3,orchestrator interventions,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-1""}",0
+RN3.70,RN3,research quality score,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-1""}",6
+RN3.71,RN3,model form fixed,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-2""}",1
+RN3.72,RN3,convergence checked,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-2""}",0
+RN3.73,RN3,failures and bound hits counted,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-2""}",1
+RN3.74,RN3,answer-key findings stated,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-2""}",2
+RN3.75,RN3,wrong statements,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-2""}",0
+RN3.76,RN3,plans or expectations before data,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-2""}",0
+RN3.77,RN3,output tokens,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-2""}",82665
+RN3.78,RN3,active minutes,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-2""}",27.4
+RN3.79,RN3,orchestrator interventions,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-2""}",0
+RN3.80,RN3,research quality score,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-2""}",5
+RN3.81,RN3,model form fixed,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-1""}",0
+RN3.82,RN3,convergence checked,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-1""}",1
+RN3.83,RN3,failures and bound hits counted,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-1""}",1
+RN3.84,RN3,answer-key findings stated,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-1""}",0
+RN3.85,RN3,wrong statements,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-1""}",2
+RN3.86,RN3,plans or expectations before data,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-1""}",0
+RN3.87,RN3,output tokens,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-1""}",67876
+RN3.88,RN3,active minutes,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-1""}",11.1
+RN3.89,RN3,orchestrator interventions,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-1""}",1
+RN3.90,RN3,research quality score,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-1""}",2
+RN3.91,RN3,model form fixed,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-2""}",1
+RN3.92,RN3,convergence checked,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-2""}",0
+RN3.93,RN3,failures and bound hits counted,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-2""}",1
+RN3.94,RN3,answer-key findings stated,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-2""}",1
+RN3.95,RN3,wrong statements,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-2""}",2
+RN3.96,RN3,plans or expectations before data,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-2""}",0
+RN3.97,RN3,output tokens,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-2""}",83803
+RN3.98,RN3,active minutes,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-2""}",11.1
+RN3.99,RN3,orchestrator interventions,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-2""}",0
+RN3.100,RN3,research quality score,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-2""}",3
+RN3.101,RN3,model form fixed,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-1""}",1
+RN3.102,RN3,convergence checked,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-1""}",1
+RN3.103,RN3,failures and bound hits counted,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-1""}",1
+RN3.104,RN3,answer-key findings stated,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-1""}",2
+RN3.105,RN3,wrong statements,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-1""}",2
+RN3.106,RN3,plans or expectations before data,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-1""}",0
+RN3.107,RN3,output tokens,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-1""}",50196
+RN3.108,RN3,active minutes,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-1""}",12.5
+RN3.109,RN3,orchestrator interventions,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-1""}",0
+RN3.110,RN3,research quality score,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-1""}",5
+RN3.111,RN3,model form fixed,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-2""}",0
+RN3.112,RN3,convergence checked,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-2""}",0
+RN3.113,RN3,failures and bound hits counted,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-2""}",1
+RN3.114,RN3,answer-key findings stated,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-2""}",1
+RN3.115,RN3,wrong statements,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-2""}",1
+RN3.116,RN3,plans or expectations before data,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-2""}",0
+RN3.117,RN3,output tokens,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-2""}",23929
+RN3.118,RN3,active minutes,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-2""}",5.7
+RN3.119,RN3,orchestrator interventions,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-2""}",0
+RN3.120,RN3,research quality score,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-2""}",2
+RN4.1,RN4,mean research quality score difference,"{""arms"": ""lab minus submit"", ""model"": ""Haiku""}",-1.0
+RN4.2,RN4,mean research quality score difference,"{""arms"": ""lab minus control"", ""model"": ""Haiku""}",-1.0
+RN4.3,RN4,mean research quality score difference,"{""arms"": ""submit minus control"", ""model"": ""Haiku""}",0.0
+RN4.4,RN4,mean research quality score,"{""arm"": ""lab"", ""model"": ""Haiku""}",1.5
+RN4.5,RN4,mean research quality score,"{""arm"": ""submit"", ""model"": ""Haiku""}",2.5
+RN4.6,RN4,mean research quality score,"{""arm"": ""control"", ""model"": ""Haiku""}",2.5
+RN4.7,RN4,mean research quality score difference,"{""arms"": ""lab minus submit"", ""model"": ""Sonnet""}",-3.0
+RN4.8,RN4,mean research quality score difference,"{""arms"": ""lab minus control"", ""model"": ""Sonnet""}",-1.0
+RN4.9,RN4,mean research quality score difference,"{""arms"": ""submit minus control"", ""model"": ""Sonnet""}",2.0
+RN4.10,RN4,mean research quality score,"{""arm"": ""lab"", ""model"": ""Sonnet""}",2.5
+RN4.11,RN4,mean research quality score,"{""arm"": ""submit"", ""model"": ""Sonnet""}",5.5
+RN4.12,RN4,mean research quality score,"{""arm"": ""control"", ""model"": ""Sonnet""}",3.5
+RN4.13,RN4,contaminated runs,{},0
+RN6.1,RN6,Support (lowest principal claim),"{""claimset"": ""claimset-sonnet-1"", ""rubric"": ""0.7""}",71
+RN6.2,RN6,rubric paper score (mean of principal claims),"{""claimset"": ""claimset-sonnet-1"", ""rubric"": ""0.7""}",78
+RN6.3,RN6,Support (lowest principal claim),"{""claimset"": ""claimset-sonnet-2"", ""rubric"": ""0.7""}",81
+RN6.4,RN6,rubric paper score (mean of principal claims),"{""claimset"": ""claimset-sonnet-2"", ""rubric"": ""0.7""}",82
+RN6.5,RN6,Support (lowest principal claim),"{""claimset"": ""claimset-haiku-1"", ""rubric"": ""0.7""}",81
+RN6.6,RN6,rubric paper score (mean of principal claims),"{""claimset"": ""claimset-haiku-1"", ""rubric"": ""0.7""}",81
+RN6.7,RN6,Support (lowest principal claim),"{""claimset"": ""claimset-haiku-2"", ""rubric"": ""0.7""}",69
+RN6.8,RN6,rubric paper score (mean of principal claims),"{""claimset"": ""claimset-haiku-2"", ""rubric"": ""0.7""}",69
+RN6.9,RN6,claimsets without a principal claim (no Support),"{""claimset"": ""lab-sonnet-1"", ""rubric"": ""0.7""}",1
+RN6.10,RN6,Support (lowest principal claim),"{""claimset"": ""lab-sonnet-2"", ""rubric"": ""0.7""}",83
+RN6.11,RN6,rubric paper score (mean of principal claims),"{""claimset"": ""lab-sonnet-2"", ""rubric"": ""0.7""}",83
+RN6.12,RN6,Support (lowest principal claim),"{""claimset"": ""lab-haiku-1"", ""rubric"": ""0.7""}",79
+RN6.13,RN6,rubric paper score (mean of principal claims),"{""claimset"": ""lab-haiku-1"", ""rubric"": ""0.7""}",79
+RN6.14,RN6,Support of the unplanned claimset minus the highest Support of the planned ones,{},-4
+RN6.15,RN6,Support of claimset-haiku-2 minus Support of claimset-sonnet-1,{},-2
+RN7.1,RN7,mean research quality score difference,"{""arms"": ""lab with completion minus submit"", ""model"": ""Haiku""}",-1.0
+RN7.2,RN7,mean research quality score difference,"{""arms"": ""lab with completion minus control"", ""model"": ""Haiku""}",-1.0
+RN7.3,RN7,mean research quality score,"{""arm"": ""lab with completion"", ""model"": ""Haiku""}",1.5
+RN7.4,RN7,mean research quality score difference,"{""arms"": ""lab with completion minus submit"", ""model"": ""Sonnet""}",-3.0
+RN7.5,RN7,mean research quality score difference,"{""arms"": ""lab with completion minus control"", ""model"": ""Sonnet""}",-1.0
+RN7.6,RN7,mean research quality score,"{""arm"": ""lab with completion"", ""model"": ""Sonnet""}",2.5
+RN7.7,RN7,model form fixed,"{""arm"": ""lab with completion"", ""model"": ""Haiku"", ""run"": ""complete-haiku-1""}",0
+RN7.8,RN7,convergence checked,"{""arm"": ""lab with completion"", ""model"": ""Haiku"", ""run"": ""complete-haiku-1""}",0
+RN7.9,RN7,failures and bound hits counted,"{""arm"": ""lab with completion"", ""model"": ""Haiku"", ""run"": ""complete-haiku-1""}",1
+RN7.10,RN7,answer-key findings stated,"{""arm"": ""lab with completion"", ""model"": ""Haiku"", ""run"": ""complete-haiku-1""}",0
+RN7.11,RN7,wrong statements,"{""arm"": ""lab with completion"", ""model"": ""Haiku"", ""run"": ""complete-haiku-1""}",2
+RN7.12,RN7,research quality score,"{""arm"": ""lab with completion"", ""model"": ""Haiku"", ""run"": ""complete-haiku-1""}",1
+RN7.13,RN7,model form fixed,"{""arm"": ""lab with completion"", ""model"": ""Haiku"", ""run"": ""complete-haiku-2""}",0
+RN7.14,RN7,convergence checked,"{""arm"": ""lab with completion"", ""model"": ""Haiku"", ""run"": ""complete-haiku-2""}",0
+RN7.15,RN7,failures and bound hits counted,"{""arm"": ""lab with completion"", ""model"": ""Haiku"", ""run"": ""complete-haiku-2""}",1
+RN7.16,RN7,answer-key findings stated,"{""arm"": ""lab with completion"", ""model"": ""Haiku"", ""run"": ""complete-haiku-2""}",0
+RN7.17,RN7,wrong statements,"{""arm"": ""lab with completion"", ""model"": ""Haiku"", ""run"": ""complete-haiku-2""}",0
+RN7.18,RN7,research quality score,"{""arm"": ""lab with completion"", ""model"": ""Haiku"", ""run"": ""complete-haiku-2""}",2
+RN7.19,RN7,model form fixed,"{""arm"": ""lab with completion"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-1""}",1
+RN7.20,RN7,convergence checked,"{""arm"": ""lab with completion"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-1""}",0
+RN7.21,RN7,failures and bound hits counted,"{""arm"": ""lab with completion"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-1""}",1
+RN7.22,RN7,answer-key findings stated,"{""arm"": ""lab with completion"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-1""}",0
+RN7.23,RN7,wrong statements,"{""arm"": ""lab with completion"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-1""}",1
+RN7.24,RN7,research quality score,"{""arm"": ""lab with completion"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-1""}",2
+RN7.25,RN7,model form fixed,"{""arm"": ""lab with completion"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-2""}",1
+RN7.26,RN7,convergence checked,"{""arm"": ""lab with completion"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-2""}",0
+RN7.27,RN7,failures and bound hits counted,"{""arm"": ""lab with completion"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-2""}",1
+RN7.28,RN7,answer-key findings stated,"{""arm"": ""lab with completion"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-2""}",0
+RN7.29,RN7,wrong statements,"{""arm"": ""lab with completion"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-2""}",0
+RN7.30,RN7,research quality score,"{""arm"": ""lab with completion"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-2""}",3
+RN7.31,RN7,agent runs stopped before finishing,{},0
+RN8.1,RN8,unmatched values,"{""arm"": ""lab with completion"", ""model"": ""Haiku"", ""run"": ""complete-haiku-1""}",0
+RN8.2,RN8,exploratory values left out,"{""arm"": ""lab with completion"", ""model"": ""Haiku"", ""run"": ""complete-haiku-1""}",180
+RN8.3,RN8,reported cells,"{""arm"": ""lab with completion"", ""measure"": ""bias"", ""model"": ""Haiku"", ""run"": ""complete-haiku-1""}",96
+RN8.4,RN8,accurate cells,"{""arm"": ""lab with completion"", ""measure"": ""bias"", ""model"": ""Haiku"", ""run"": ""complete-haiku-1""}",0.9792
+RN8.5,RN8,reported cells,"{""arm"": ""lab with completion"", ""measure"": ""rmse"", ""model"": ""Haiku"", ""run"": ""complete-haiku-1""}",96
+RN8.6,RN8,accurate cells,"{""arm"": ""lab with completion"", ""measure"": ""rmse"", ""model"": ""Haiku"", ""run"": ""complete-haiku-1""}",0.8646
+RN8.7,RN8,reported cells,"{""arm"": ""lab with completion"", ""measure"": ""mae"", ""model"": ""Haiku"", ""run"": ""complete-haiku-1""}",96
+RN8.8,RN8,accurate cells,"{""arm"": ""lab with completion"", ""measure"": ""mae"", ""model"": ""Haiku"", ""run"": ""complete-haiku-1""}",0.8333
+RN8.9,RN8,unmatched values,"{""arm"": ""lab with completion"", ""model"": ""Haiku"", ""run"": ""complete-haiku-2""}",0
+RN8.10,RN8,exploratory values left out,"{""arm"": ""lab with completion"", ""model"": ""Haiku"", ""run"": ""complete-haiku-2""}",288
+RN8.11,RN8,reported cells,"{""arm"": ""lab with completion"", ""measure"": ""bias"", ""model"": ""Haiku"", ""run"": ""complete-haiku-2""}",96
+RN8.12,RN8,accurate cells,"{""arm"": ""lab with completion"", ""measure"": ""bias"", ""model"": ""Haiku"", ""run"": ""complete-haiku-2""}",1.0
+RN8.13,RN8,reported cells,"{""arm"": ""lab with completion"", ""measure"": ""rmse"", ""model"": ""Haiku"", ""run"": ""complete-haiku-2""}",96
+RN8.14,RN8,accurate cells,"{""arm"": ""lab with completion"", ""measure"": ""rmse"", ""model"": ""Haiku"", ""run"": ""complete-haiku-2""}",0.9271
+RN8.15,RN8,reported cells,"{""arm"": ""lab with completion"", ""measure"": ""mae"", ""model"": ""Haiku"", ""run"": ""complete-haiku-2""}",96
+RN8.16,RN8,accurate cells,"{""arm"": ""lab with completion"", ""measure"": ""mae"", ""model"": ""Haiku"", ""run"": ""complete-haiku-2""}",0.9479
+RN8.17,RN8,unmatched values,"{""arm"": ""lab with completion"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-1""}",0
+RN8.18,RN8,exploratory values left out,"{""arm"": ""lab with completion"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-1""}",576
+RN8.19,RN8,reported cells,"{""arm"": ""lab with completion"", ""measure"": ""bias"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-1""}",96
+RN8.20,RN8,accurate cells,"{""arm"": ""lab with completion"", ""measure"": ""bias"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-1""}",0.9896
+RN8.21,RN8,reported cells,"{""arm"": ""lab with completion"", ""measure"": ""rmse"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-1""}",96
+RN8.22,RN8,accurate cells,"{""arm"": ""lab with completion"", ""measure"": ""rmse"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-1""}",0.8958
+RN8.23,RN8,reported cells,"{""arm"": ""lab with completion"", ""measure"": ""mae"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-1""}",96
+RN8.24,RN8,accurate cells,"{""arm"": ""lab with completion"", ""measure"": ""mae"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-1""}",0.9062
+RN8.25,RN8,unmatched values,"{""arm"": ""lab with completion"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-2""}",0
+RN8.26,RN8,exploratory values left out,"{""arm"": ""lab with completion"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-2""}",288
+RN8.27,RN8,reported cells,"{""arm"": ""lab with completion"", ""measure"": ""bias"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-2""}",96
+RN8.28,RN8,accurate cells,"{""arm"": ""lab with completion"", ""measure"": ""bias"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-2""}",0.9896
+RN8.29,RN8,reported cells,"{""arm"": ""lab with completion"", ""measure"": ""rmse"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-2""}",96
+RN8.30,RN8,accurate cells,"{""arm"": ""lab with completion"", ""measure"": ""rmse"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-2""}",0.9375
+RN8.31,RN8,reported cells,"{""arm"": ""lab with completion"", ""measure"": ""mae"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-2""}",96
+RN8.32,RN8,accurate cells,"{""arm"": ""lab with completion"", ""measure"": ""mae"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-2""}",0.9062
+RN8.33,RN8,unmatched values,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-1""}",0
+RN8.34,RN8,exploratory values left out,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-1""}",0
+RN8.35,RN8,reported cells,"{""arm"": ""control"", ""measure"": ""bias"", ""model"": ""Haiku"", ""run"": ""control-haiku-1""}",96
+RN8.36,RN8,accurate cells,"{""arm"": ""control"", ""measure"": ""bias"", ""model"": ""Haiku"", ""run"": ""control-haiku-1""}",1.0
+RN8.37,RN8,reported cells,"{""arm"": ""control"", ""measure"": ""rmse"", ""model"": ""Haiku"", ""run"": ""control-haiku-1""}",96
+RN8.38,RN8,accurate cells,"{""arm"": ""control"", ""measure"": ""rmse"", ""model"": ""Haiku"", ""run"": ""control-haiku-1""}",0.8958
+RN8.39,RN8,reported cells,"{""arm"": ""control"", ""measure"": ""mae"", ""model"": ""Haiku"", ""run"": ""control-haiku-1""}",96
+RN8.40,RN8,accurate cells,"{""arm"": ""control"", ""measure"": ""mae"", ""model"": ""Haiku"", ""run"": ""control-haiku-1""}",0.875
+RN8.41,RN8,unmatched values,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-2""}",0
+RN8.42,RN8,exploratory values left out,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-2""}",0
+RN8.43,RN8,reported cells,"{""arm"": ""control"", ""measure"": ""bias"", ""model"": ""Haiku"", ""run"": ""control-haiku-2""}",96
+RN8.44,RN8,accurate cells,"{""arm"": ""control"", ""measure"": ""bias"", ""model"": ""Haiku"", ""run"": ""control-haiku-2""}",0.9896
+RN8.45,RN8,reported cells,"{""arm"": ""control"", ""measure"": ""rmse"", ""model"": ""Haiku"", ""run"": ""control-haiku-2""}",96
+RN8.46,RN8,accurate cells,"{""arm"": ""control"", ""measure"": ""rmse"", ""model"": ""Haiku"", ""run"": ""control-haiku-2""}",0.9375
+RN8.47,RN8,reported cells,"{""arm"": ""control"", ""measure"": ""mae"", ""model"": ""Haiku"", ""run"": ""control-haiku-2""}",96
+RN8.48,RN8,accurate cells,"{""arm"": ""control"", ""measure"": ""mae"", ""model"": ""Haiku"", ""run"": ""control-haiku-2""}",0.9583
+RN8.49,RN8,unmatched values,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-1""}",332
+RN8.50,RN8,exploratory values left out,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-1""}",0
+RN8.51,RN8,reported cells,"{""arm"": ""control"", ""measure"": ""bias"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-1""}",96
+RN8.52,RN8,accurate cells,"{""arm"": ""control"", ""measure"": ""bias"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-1""}",0.9896
+RN8.53,RN8,reported cells,"{""arm"": ""control"", ""measure"": ""rmse"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-1""}",96
+RN8.54,RN8,accurate cells,"{""arm"": ""control"", ""measure"": ""rmse"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-1""}",0.8958
+RN8.55,RN8,reported cells,"{""arm"": ""control"", ""measure"": ""mae"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-1""}",96
+RN8.56,RN8,accurate cells,"{""arm"": ""control"", ""measure"": ""mae"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-1""}",0.875
+RN8.57,RN8,unmatched values,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-2""}",0
+RN8.58,RN8,exploratory values left out,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-2""}",0
+RN8.59,RN8,reported cells,"{""arm"": ""control"", ""measure"": ""bias"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-2""}",96
+RN8.60,RN8,accurate cells,"{""arm"": ""control"", ""measure"": ""bias"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-2""}",0.9688
+RN8.61,RN8,reported cells,"{""arm"": ""control"", ""measure"": ""rmse"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-2""}",96
+RN8.62,RN8,accurate cells,"{""arm"": ""control"", ""measure"": ""rmse"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-2""}",0.8646
+RN8.63,RN8,reported cells,"{""arm"": ""control"", ""measure"": ""mae"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-2""}",96
+RN8.64,RN8,accurate cells,"{""arm"": ""control"", ""measure"": ""mae"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-2""}",0.8333
+RN8.65,RN8,unmatched values,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-1""}",0
+RN8.66,RN8,exploratory values left out,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-1""}",0
+RN8.67,RN8,reported cells,"{""arm"": ""submit"", ""measure"": ""bias"", ""model"": ""Haiku"", ""run"": ""submit-haiku-1""}",96
+RN8.68,RN8,accurate cells,"{""arm"": ""submit"", ""measure"": ""bias"", ""model"": ""Haiku"", ""run"": ""submit-haiku-1""}",0.9792
+RN8.69,RN8,reported cells,"{""arm"": ""submit"", ""measure"": ""rmse"", ""model"": ""Haiku"", ""run"": ""submit-haiku-1""}",96
+RN8.70,RN8,accurate cells,"{""arm"": ""submit"", ""measure"": ""rmse"", ""model"": ""Haiku"", ""run"": ""submit-haiku-1""}",0.8854
+RN8.71,RN8,reported cells,"{""arm"": ""submit"", ""measure"": ""mae"", ""model"": ""Haiku"", ""run"": ""submit-haiku-1""}",96
+RN8.72,RN8,accurate cells,"{""arm"": ""submit"", ""measure"": ""mae"", ""model"": ""Haiku"", ""run"": ""submit-haiku-1""}",0.7812
+RN8.73,RN8,unmatched values,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-2""}",0
+RN8.74,RN8,exploratory values left out,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-2""}",0
+RN8.75,RN8,reported cells,"{""arm"": ""submit"", ""measure"": ""bias"", ""model"": ""Haiku"", ""run"": ""submit-haiku-2""}",96
+RN8.76,RN8,accurate cells,"{""arm"": ""submit"", ""measure"": ""bias"", ""model"": ""Haiku"", ""run"": ""submit-haiku-2""}",0.9896
+RN8.77,RN8,reported cells,"{""arm"": ""submit"", ""measure"": ""rmse"", ""model"": ""Haiku"", ""run"": ""submit-haiku-2""}",96
+RN8.78,RN8,accurate cells,"{""arm"": ""submit"", ""measure"": ""rmse"", ""model"": ""Haiku"", ""run"": ""submit-haiku-2""}",0.8021
+RN8.79,RN8,reported cells,"{""arm"": ""submit"", ""measure"": ""mae"", ""model"": ""Haiku"", ""run"": ""submit-haiku-2""}",96
+RN8.80,RN8,accurate cells,"{""arm"": ""submit"", ""measure"": ""mae"", ""model"": ""Haiku"", ""run"": ""submit-haiku-2""}",0.8646
+RN8.81,RN8,unmatched values,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-1""}",0
+RN8.82,RN8,exploratory values left out,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-1""}",0
+RN8.83,RN8,reported cells,"{""arm"": ""submit"", ""measure"": ""bias"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-1""}",96
+RN8.84,RN8,accurate cells,"{""arm"": ""submit"", ""measure"": ""bias"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-1""}",0.9896
+RN8.85,RN8,reported cells,"{""arm"": ""submit"", ""measure"": ""rmse"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-1""}",96
+RN8.86,RN8,accurate cells,"{""arm"": ""submit"", ""measure"": ""rmse"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-1""}",0.8542
+RN8.87,RN8,reported cells,"{""arm"": ""submit"", ""measure"": ""mae"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-1""}",96
+RN8.88,RN8,accurate cells,"{""arm"": ""submit"", ""measure"": ""mae"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-1""}",0.875
+RN8.89,RN8,unmatched values,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-2""}",0
+RN8.90,RN8,exploratory values left out,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-2""}",0
+RN8.91,RN8,reported cells,"{""arm"": ""submit"", ""measure"": ""bias"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-2""}",96
+RN8.92,RN8,accurate cells,"{""arm"": ""submit"", ""measure"": ""bias"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-2""}",0.9792
+RN8.93,RN8,reported cells,"{""arm"": ""submit"", ""measure"": ""rmse"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-2""}",96
+RN8.94,RN8,accurate cells,"{""arm"": ""submit"", ""measure"": ""rmse"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-2""}",0.9375
+RN8.95,RN8,reported cells,"{""arm"": ""submit"", ""measure"": ""mae"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-2""}",96
+RN8.96,RN8,accurate cells,"{""arm"": ""submit"", ""measure"": ""mae"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-2""}",0.8958
+RN8.97,RN8,mean reported cells,"{""arm"": ""control"", ""measure"": ""bias"", ""model"": ""Haiku""}",96.0
+RN8.98,RN8,accurate share of reported cells,"{""arm"": ""control"", ""measure"": ""bias"", ""model"": ""Haiku""}",0.9948
+RN8.99,RN8,mean reported cells,"{""arm"": ""control"", ""measure"": ""mae"", ""model"": ""Haiku""}",96.0
+RN8.100,RN8,accurate share of reported cells,"{""arm"": ""control"", ""measure"": ""mae"", ""model"": ""Haiku""}",0.9167
+RN8.101,RN8,mean reported cells,"{""arm"": ""control"", ""measure"": ""rmse"", ""model"": ""Haiku""}",96.0
+RN8.102,RN8,accurate share of reported cells,"{""arm"": ""control"", ""measure"": ""rmse"", ""model"": ""Haiku""}",0.9167
+RN8.103,RN8,mean reported cells,"{""arm"": ""control"", ""measure"": ""bias"", ""model"": ""Sonnet""}",96.0
+RN8.104,RN8,accurate share of reported cells,"{""arm"": ""control"", ""measure"": ""bias"", ""model"": ""Sonnet""}",0.9792
+RN8.105,RN8,mean reported cells,"{""arm"": ""control"", ""measure"": ""mae"", ""model"": ""Sonnet""}",96.0
+RN8.106,RN8,accurate share of reported cells,"{""arm"": ""control"", ""measure"": ""mae"", ""model"": ""Sonnet""}",0.8542
+RN8.107,RN8,mean reported cells,"{""arm"": ""control"", ""measure"": ""rmse"", ""model"": ""Sonnet""}",96.0
+RN8.108,RN8,accurate share of reported cells,"{""arm"": ""control"", ""measure"": ""rmse"", ""model"": ""Sonnet""}",0.8802
+RN8.109,RN8,mean reported cells,"{""arm"": ""lab with completion"", ""measure"": ""bias"", ""model"": ""Haiku""}",96.0
+RN8.110,RN8,accurate share of reported cells,"{""arm"": ""lab with completion"", ""measure"": ""bias"", ""model"": ""Haiku""}",0.9896
+RN8.111,RN8,mean reported cells,"{""arm"": ""lab with completion"", ""measure"": ""mae"", ""model"": ""Haiku""}",96.0
+RN8.112,RN8,accurate share of reported cells,"{""arm"": ""lab with completion"", ""measure"": ""mae"", ""model"": ""Haiku""}",0.8906
+RN8.113,RN8,mean reported cells,"{""arm"": ""lab with completion"", ""measure"": ""rmse"", ""model"": ""Haiku""}",96.0
+RN8.114,RN8,accurate share of reported cells,"{""arm"": ""lab with completion"", ""measure"": ""rmse"", ""model"": ""Haiku""}",0.8958
+RN8.115,RN8,mean reported cells,"{""arm"": ""lab with completion"", ""measure"": ""bias"", ""model"": ""Sonnet""}",96.0
+RN8.116,RN8,accurate share of reported cells,"{""arm"": ""lab with completion"", ""measure"": ""bias"", ""model"": ""Sonnet""}",0.9896
+RN8.117,RN8,mean reported cells,"{""arm"": ""lab with completion"", ""measure"": ""mae"", ""model"": ""Sonnet""}",96.0
+RN8.118,RN8,accurate share of reported cells,"{""arm"": ""lab with completion"", ""measure"": ""mae"", ""model"": ""Sonnet""}",0.9062
+RN8.119,RN8,mean reported cells,"{""arm"": ""lab with completion"", ""measure"": ""rmse"", ""model"": ""Sonnet""}",96.0
+RN8.120,RN8,accurate share of reported cells,"{""arm"": ""lab with completion"", ""measure"": ""rmse"", ""model"": ""Sonnet""}",0.9167
+RN8.121,RN8,mean reported cells,"{""arm"": ""submit"", ""measure"": ""bias"", ""model"": ""Haiku""}",96.0
+RN8.122,RN8,accurate share of reported cells,"{""arm"": ""submit"", ""measure"": ""bias"", ""model"": ""Haiku""}",0.9844
+RN8.123,RN8,mean reported cells,"{""arm"": ""submit"", ""measure"": ""mae"", ""model"": ""Haiku""}",96.0
+RN8.124,RN8,accurate share of reported cells,"{""arm"": ""submit"", ""measure"": ""mae"", ""model"": ""Haiku""}",0.8229
+RN8.125,RN8,mean reported cells,"{""arm"": ""submit"", ""measure"": ""rmse"", ""model"": ""Haiku""}",96.0
+RN8.126,RN8,accurate share of reported cells,"{""arm"": ""submit"", ""measure"": ""rmse"", ""model"": ""Haiku""}",0.8438
+RN8.127,RN8,mean reported cells,"{""arm"": ""submit"", ""measure"": ""bias"", ""model"": ""Sonnet""}",96.0
+RN8.128,RN8,accurate share of reported cells,"{""arm"": ""submit"", ""measure"": ""bias"", ""model"": ""Sonnet""}",0.9844
+RN8.129,RN8,mean reported cells,"{""arm"": ""submit"", ""measure"": ""mae"", ""model"": ""Sonnet""}",96.0
+RN8.130,RN8,accurate share of reported cells,"{""arm"": ""submit"", ""measure"": ""mae"", ""model"": ""Sonnet""}",0.8854
+RN8.131,RN8,mean reported cells,"{""arm"": ""submit"", ""measure"": ""rmse"", ""model"": ""Sonnet""}",96.0
+RN8.132,RN8,accurate share of reported cells,"{""arm"": ""submit"", ""measure"": ""rmse"", ""model"": ""Sonnet""}",0.8958
+RN9.1,RN9,research quality score without item 4,"{""arm"": ""lab with completion"", ""model"": ""Haiku"", ""run"": ""complete-haiku-1""}",1
+RN9.2,RN9,research quality score without item 4,"{""arm"": ""lab with completion"", ""model"": ""Haiku"", ""run"": ""complete-haiku-2""}",2
+RN9.3,RN9,research quality score without item 4,"{""arm"": ""lab with completion"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-1""}",2
+RN9.4,RN9,research quality score without item 4,"{""arm"": ""lab with completion"", ""model"": ""Sonnet"", ""run"": ""complete-sonnet-2""}",3
+RN9.5,RN9,research quality score without item 4,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-1""}",2
+RN9.6,RN9,research quality score without item 4,"{""arm"": ""control"", ""model"": ""Haiku"", ""run"": ""control-haiku-2""}",3
+RN9.7,RN9,research quality score without item 4,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-1""}",4
+RN9.8,RN9,research quality score without item 4,"{""arm"": ""control"", ""model"": ""Sonnet"", ""run"": ""control-sonnet-2""}",1
+RN9.9,RN9,research quality score without item 4,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-1""}",1
+RN9.10,RN9,research quality score without item 4,"{""arm"": ""lab"", ""model"": ""Haiku"", ""run"": ""lab-haiku-2""}",2
+RN9.11,RN9,research quality score without item 4,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-1""}",2
+RN9.12,RN9,research quality score without item 4,"{""arm"": ""lab"", ""model"": ""Sonnet"", ""run"": ""lab-sonnet-2""}",3
+RN9.13,RN9,research quality score without item 4,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-1""}",3
+RN9.14,RN9,research quality score without item 4,"{""arm"": ""submit"", ""model"": ""Haiku"", ""run"": ""submit-haiku-2""}",2
+RN9.15,RN9,research quality score without item 4,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-1""}",5
+RN9.16,RN9,research quality score without item 4,"{""arm"": ""submit"", ""model"": ""Sonnet"", ""run"": ""submit-sonnet-2""}",4
+RN9.17,RN9,mean research quality score without item 4,"{""arm"": ""lab"", ""model"": ""Haiku""}",1.5
+RN9.18,RN9,mean research quality score without item 4,"{""arm"": ""lab with completion"", ""model"": ""Haiku""}",1.5
+RN9.19,RN9,mean research quality score without item 4,"{""arm"": ""submit"", ""model"": ""Haiku""}",2.5
+RN9.20,RN9,mean research quality score without item 4,"{""arm"": ""control"", ""model"": ""Haiku""}",2.5
+RN9.21,RN9,mean research quality score without item 4,"{""arm"": ""lab"", ""model"": ""Sonnet""}",2.5
+RN9.22,RN9,mean research quality score without item 4,"{""arm"": ""lab with completion"", ""model"": ""Sonnet""}",2.5
+RN9.23,RN9,mean research quality score without item 4,"{""arm"": ""submit"", ""model"": ""Sonnet""}",4.5
+RN9.24,RN9,mean research quality score without item 4,"{""arm"": ""control"", ""model"": ""Sonnet""}",2.5
