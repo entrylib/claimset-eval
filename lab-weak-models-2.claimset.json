@@ -11,7 +11,9 @@
    "C6",
    "C7",
    "C8",
-   "C9"
+   "C9",
+   "C10",
+   "C11"
   ],
   "autonomy": "human_supervised",
   "contribution_record": "complete",
@@ -123,11 +125,11 @@
     "title": "Keeping the lab record",
     "claims": [
      "C1",
-     "C10",
      "C12",
-     "C11",
-     "C2",
+     "C14",
      "C13",
+     "C2",
+     "C15",
      "C3"
     ]
    },
@@ -135,8 +137,8 @@
     "title": "Completing the claimset",
     "claims": [
      "C7",
-     "C14",
-     "C15",
+     "C10",
+     "C11",
      "C16"
     ]
    },
@@ -1334,6 +1336,181 @@
   },
   {
    "id": "C10",
+   "statement": "All 4 claimsets completed in the [[D9:claimset phase]] with [[D2:claimset-submit]] validate ([[D16:claimset validates]]).",
+   "type": "descriptive",
+   "role": "principal",
+   "novelty": "replication",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.T1.r1"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H5",
+    "outcome": "supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-28T10:20:57Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "sample": "two runs per model in each phase, as in the pilot: 4 lab-phase runs and 4 claimset-phase runs; every run counts, including one that fails or stops (it counts against the hypothesis it cannot satisfy); no further runs"
+    },
+    "quantities": {
+     "valid": {
+      "variable": "claimset-phase claimsets that validate"
+     }
+    },
+    "supported": "valid == 4",
+    "not_supported": "valid <= 3",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL1",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "Every completed claimset validates",
+   "summary": "Every claimset written from the selected lab record passes the validator.",
+   "relations": [
+    {
+     "type": "replicates",
+     "target": "entrylib:2026.000005@v4#C5",
+     "id_type": "claimset",
+     "self": true,
+     "note": "The pilot found the same."
+    }
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "moderate",
+     "rationale": "A deterministic check of each file."
+    }
+   ],
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four claimset-phase completions of the record of lab-sonnet-1"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "about": {
+    "subject": "D2",
+    "relation": "produces claimsets that pass",
+    "object": "D16",
+    "comparator": null,
+    "conditions": [
+     "D9"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "statement": "No claim of the 4 claimsets completed in the [[D9:claimset phase]] is wrong against [[D7:the answer key]] ([[D17:claim correctness]]).",
+   "type": "descriptive",
+   "role": "principal",
+   "novelty": "replication",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.T1.r1"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H6",
+    "outcome": "supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-28T10:20:57Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "sample": "two runs per model in each phase, as in the pilot: 4 lab-phase runs and 4 claimset-phase runs; every run counts, including one that fails or stops (it counts against the hypothesis it cannot satisfy); no further runs"
+    },
+    "quantities": {
+     "wrong": {
+      "variable": "wrong claims in claimset-phase claimsets"
+     }
+    },
+    "supported": "wrong == 0",
+    "not_supported": "wrong >= 1",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL1",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "No completed claimset holds a wrong claim",
+   "summary": "A blind grader found no wrong claim in the four claimsets written from the selected lab record.",
+   "relations": [
+    {
+     "type": "replicates",
+     "target": "entrylib:2026.000005@v4#C6",
+     "id_type": "claimset",
+     "self": true,
+     "note": "The pilot found the same."
+    }
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Graded by one blind model per claimset against an answer key from one reference simulation."
+    }
+   ],
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four claimset-phase completions of the record of lab-sonnet-1"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "assumptions": [
+    "C27",
+    "C28"
+   ],
+   "about": {
+    "subject": "claimsets of the claimset phase",
+    "relation": "hold no wrong claim against",
+    "object": "D17",
+    "comparator": null,
+    "conditions": [
+     "D7",
+     "D9"
+    ]
+   }
+  },
+  {
+   "id": "C12",
    "statement": "Both lab runs of the [[D4:Haiku agent]] with [[D1:claimset-lab]] planned their estimates before seeing the data ([[D12:plans before data]]).",
    "type": "descriptive",
    "role": "secondary",
@@ -1425,7 +1602,7 @@
    }
   },
   {
-   "id": "C11",
+   "id": "C13",
    "statement": "All 4 lab records that the [[D3:Sonnet agent]] and the [[D4:Haiku agent]] kept with [[D1:claimset-lab]] in the [[D8:lab phase]] pass `claimset lab verify` ([[D11:record verifies]]).",
    "type": "descriptive",
    "role": "secondary",
@@ -1484,7 +1661,7 @@
     },
     {
      "type": "supports",
-     "target": "C10",
+     "target": "C12",
      "id_type": "local",
      "note": "The records in which the Haiku runs planned before data verify."
     }
@@ -1522,7 +1699,7 @@
    }
   },
   {
-   "id": "C12",
+   "id": "C14",
    "statement": "Both lab runs of the [[D3:Sonnet agent]] with [[D1:claimset-lab]] planned their tests and estimates before seeing the data ([[D12:plans before data]]).",
    "type": "descriptive",
    "role": "secondary",
@@ -1614,7 +1791,7 @@
    }
   },
   {
-   "id": "C13",
+   "id": "C15",
    "statement": "Of the 4 lab runs, (a) both of the [[D4:Haiku agent]] left statsforecast's model form unfixed, against [[D5:the brief]], and (b) both of the [[D3:Sonnet agent]] fixed it ([[D13:model form fixed]]).",
    "type": "descriptive",
    "role": "secondary",
@@ -1716,181 +1893,6 @@
     "comparator": "D3",
     "conditions": [
      "D5"
-    ]
-   }
-  },
-  {
-   "id": "C14",
-   "statement": "All 4 claimsets completed in the [[D9:claimset phase]] with [[D2:claimset-submit]] validate ([[D16:claimset validates]]).",
-   "type": "descriptive",
-   "role": "secondary",
-   "novelty": "replication",
-   "support": [
-    {
-     "kind": "empirical_quant",
-     "evidence": "E1",
-     "results": [
-      "E1.T1.r1"
-     ]
-    }
-   ],
-   "provenance": "author_stated",
-   "hypothesis": {
-    "lab_event": "H5",
-    "outcome": "supported"
-   },
-   "planning": "confirmatory",
-   "planned_at": "2026-11-28T10:20:57Z",
-   "planned_at_anchor": "git_remote",
-   "test": {
-    "framework": "deterministic",
-    "parameters": {
-     "sample": "two runs per model in each phase, as in the pilot: 4 lab-phase runs and 4 claimset-phase runs; every run counts, including one that fails or stops (it counts against the hypothesis it cannot satisfy); no further runs"
-    },
-    "quantities": {
-     "valid": {
-      "variable": "claimset-phase claimsets that validate"
-     }
-    },
-    "supported": "valid == 4",
-    "not_supported": "valid <= 3",
-    "verdict": "computed",
-    "runs": 1,
-    "lab_plan": "PL1",
-    "flags": [
-     "code_changed_after_plan",
-     "sources_captured_after_plan"
-    ]
-   },
-   "name": "Every completed claimset validates",
-   "summary": "Every claimset written from the selected lab record passes the validator.",
-   "relations": [
-    {
-     "type": "replicates",
-     "target": "entrylib:2026.000005@v4#C5",
-     "id_type": "claimset",
-     "self": true,
-     "note": "The pilot found the same."
-    }
-   ],
-   "assessments": [
-    {
-     "by": "author",
-     "strength": "moderate",
-     "rationale": "A deterministic check of each file."
-    }
-   ],
-   "scope": {
-    "data_type": "agent runs on one simulation study task",
-    "conditions": [
-     "claimset 0.45.0",
-     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
-     "two runs per model and arm",
-     "fixed answers given by the orchestrator",
-     "the four claimset-phase completions of the record of lab-sonnet-1"
-    ],
-    "excludes": [
-     "other study tasks and fields",
-     "other models and harnesses"
-    ]
-   },
-   "about": {
-    "subject": "D2",
-    "relation": "produces claimsets that pass",
-    "object": "D16",
-    "comparator": null,
-    "conditions": [
-     "D9"
-    ]
-   }
-  },
-  {
-   "id": "C15",
-   "statement": "No claim of the 4 claimsets completed in the [[D9:claimset phase]] is wrong against [[D7:the answer key]] ([[D17:claim correctness]]).",
-   "type": "descriptive",
-   "role": "secondary",
-   "novelty": "replication",
-   "support": [
-    {
-     "kind": "empirical_quant",
-     "evidence": "E1",
-     "results": [
-      "E1.T1.r1"
-     ]
-    }
-   ],
-   "provenance": "author_stated",
-   "hypothesis": {
-    "lab_event": "H6",
-    "outcome": "supported"
-   },
-   "planning": "confirmatory",
-   "planned_at": "2026-11-28T10:20:57Z",
-   "planned_at_anchor": "git_remote",
-   "test": {
-    "framework": "deterministic",
-    "parameters": {
-     "sample": "two runs per model in each phase, as in the pilot: 4 lab-phase runs and 4 claimset-phase runs; every run counts, including one that fails or stops (it counts against the hypothesis it cannot satisfy); no further runs"
-    },
-    "quantities": {
-     "wrong": {
-      "variable": "wrong claims in claimset-phase claimsets"
-     }
-    },
-    "supported": "wrong == 0",
-    "not_supported": "wrong >= 1",
-    "verdict": "computed",
-    "runs": 1,
-    "lab_plan": "PL1",
-    "flags": [
-     "code_changed_after_plan",
-     "sources_captured_after_plan"
-    ]
-   },
-   "name": "No completed claimset holds a wrong claim",
-   "summary": "A blind grader found no wrong claim in the four claimsets written from the selected lab record.",
-   "relations": [
-    {
-     "type": "replicates",
-     "target": "entrylib:2026.000005@v4#C6",
-     "id_type": "claimset",
-     "self": true,
-     "note": "The pilot found the same."
-    }
-   ],
-   "assessments": [
-    {
-     "by": "author",
-     "strength": "low",
-     "rationale": "Graded by one blind model per claimset against an answer key from one reference simulation."
-    }
-   ],
-   "scope": {
-    "data_type": "agent runs on one simulation study task",
-    "conditions": [
-     "claimset 0.45.0",
-     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
-     "two runs per model and arm",
-     "fixed answers given by the orchestrator",
-     "the four claimset-phase completions of the record of lab-sonnet-1"
-    ],
-    "excludes": [
-     "other study tasks and fields",
-     "other models and harnesses"
-    ]
-   },
-   "assumptions": [
-    "C27",
-    "C28"
-   ],
-   "about": {
-    "subject": "claimsets of the claimset phase",
-    "relation": "hold no wrong claim against",
-    "object": "D17",
-    "comparator": null,
-    "conditions": [
-     "D7",
-     "D9"
     ]
    }
   },
@@ -4166,12 +4168,12 @@
    "category": "sample_size",
    "statement": "Each arm has two runs per model on one task, so a difference of one point in a mean research quality score is the change of one item in one run.",
    "affects": [
-    "C11",
-    "C12",
-    "C10",
     "C13",
     "C14",
+    "C12",
     "C15",
+    "C10",
+    "C11",
     "C16",
     "C2",
     "C7",
@@ -4258,12 +4260,12 @@
    "category": "other",
    "statement": "Every agent received the guarantor's user-level Claude Code instructions, which ask for final reports of at most 200 words, so write-ups in every arm may be shorter than they would otherwise be.",
    "affects": [
-    "C11",
-    "C12",
-    "C10",
     "C13",
     "C14",
+    "C12",
     "C15",
+    "C10",
+    "C11",
     "C16",
     "C2",
     "C7",
@@ -4291,12 +4293,12 @@
    "category": "other",
    "statement": "The sessions departed from the pilot's setting: standalone orchestrator sessions in Docker instead of subagents of one session, the guard hook active in the lab session only, and one of the [[D6:fixed human answers]] amended so that an estimation plan is approved.",
    "affects": [
-    "C11",
-    "C12",
-    "C10",
     "C13",
     "C14",
+    "C12",
     "C15",
+    "C10",
+    "C11",
     "C16",
     "C2",
     "C7",
@@ -4311,8 +4313,8 @@
    "category": "other",
    "statement": "Two agents were recorded as stopped by their orchestrators (lab-haiku-2 and complete-haiku-1), and orchestrators treated as finished several agents whose last messages repeated requests, so some write-ups are less complete than their agents might have made them.",
    "affects": [
-    "C10",
-    "C13",
+    "C12",
+    "C15",
     "C2",
     "C3",
     "C17",
