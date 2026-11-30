@@ -1,0 +1,4367 @@
+{
+ "schema_version": "0.45",
+ "paper": {
+  "title": "Claude Sonnet and Claude Haiku agents with Claimset lab, with claimset-submit alone, and with neither on one simulation study: a replication and extension of entrylib:2026.000005",
+  "contributions": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6"
+  ],
+  "autonomy": "human_supervised",
+  "contribution_record": "complete",
+  "origin": "native",
+  "exploration": {
+   "lab_record": "A10",
+   "questions": 5,
+   "hypotheses": {
+    "total": 22,
+    "supported": 6,
+    "not_supported": 14,
+    "inconclusive": 2,
+    "revised": 0,
+    "abandoned": 0,
+    "open": 0,
+    "from_exploration": 4
+   },
+   "tests": {
+    "total": 26,
+    "supported": 6,
+    "not_supported": 16,
+    "inconclusive": 4
+   },
+   "runs": {
+    "total": 9,
+    "confirmatory": 8,
+    "exploratory": 1,
+    "failed": 2
+   },
+   "not_claimed": [
+    {
+     "lab_event": "H10",
+     "lab_plan": "PL2",
+     "outcome": "inconclusive",
+     "because": "defective",
+     "into": "C14",
+     "runs": [
+      "RN1"
+     ],
+     "why": "RN1 was started with no input files and scored nothing (DV1); PL5 repeated it, and was itself repeated by PL7 (DV2). RN1 scored nothing: it was started with no claimset files, so rescore.py stopped with an error before scoring any file (exit code 1, no results).",
+     "statement": "Under EntryLib rubric 0.7.0, the pilot's one claimset without planned tests (from run lab-haiku-1) scores higher than every pilot claimset whose principal claims were planned tests."
+    },
+    {
+     "lab_event": "H10",
+     "lab_plan": "PL5",
+     "outcome": "inconclusive",
+     "because": "defective",
+     "into": "C14",
+     "runs": [
+      "RN5"
+     ],
+     "why": "RN5 stopped at a claimset with no principal claim and scored nothing (DV2); PL7 repeats PL5 with that claimset reported as having no Support. RN5 scored nothing: rescore.py stopped with an error at the claimset of the pilot's run lab-sonnet-1, which has no principal claim, so rubric 0.7.0 gives it no paper score (paper is None) and the script read a field of it.",
+     "statement": "Under EntryLib rubric 0.7.0, the pilot's one claimset without planned tests (from run lab-haiku-1) scores higher than every pilot claimset whose principal claims were planned tests."
+    },
+    {
+     "lab_event": "H11",
+     "lab_plan": "PL2",
+     "outcome": "inconclusive",
+     "because": "defective",
+     "into": "C15",
+     "runs": [
+      "RN1"
+     ],
+     "why": "RN1 was started with no input files and scored nothing (DV1); PL5 repeated it, and was itself repeated by PL7 (DV2). RN1 scored nothing: it was started with no claimset files, so rescore.py stopped with an error before scoring any file (exit code 1, no results).",
+     "statement": "Under EntryLib rubric 0.7.0, the pilot's claimset-haiku-2 (no limitations, no scope) scores higher than its claimset-sonnet-1 (scoped claims, three specific limitations)."
+    },
+    {
+     "lab_event": "H11",
+     "lab_plan": "PL5",
+     "outcome": "inconclusive",
+     "because": "defective",
+     "into": "C15",
+     "runs": [
+      "RN5"
+     ],
+     "why": "RN5 stopped at a claimset with no principal claim and scored nothing (DV2); PL7 repeats PL5 with that claimset reported as having no Support. RN5 scored nothing: rescore.py stopped with an error at the claimset of the pilot's run lab-sonnet-1, which has no principal claim, so rubric 0.7.0 gives it no paper score (paper is None) and the script read a field of it.",
+     "statement": "Under EntryLib rubric 0.7.0, the pilot's claimset-haiku-2 (no limitations, no scope) scores higher than its claimset-sonnet-1 (scoped claims, three specific limitations)."
+    }
+   ]
+  },
+  "study": "lab-weak-models-2",
+  "licence": "CC-BY-4.0",
+  "declarations": {
+   "funding": [],
+   "competing_interests": "The guarantor owns EntryLib, which develops the claimset tools, skills and rubric the study evaluates, and is the author and maintainer of the smooth package used in the agents' task; the study was done to improve the claimset tools."
+  },
+  "classification": {
+   "keywords": [
+    "AI research agents",
+    "lab notebooks for AI agents",
+    "preregistration",
+    "research reproducibility",
+    "claimset",
+    "LLM evaluation",
+    "agent-written papers"
+   ],
+   "subfield": "openalex:subfields/1702"
+  },
+  "summary": "AI agents can be given a lab notebook, Claimset lab, that records their plans before they see results, and a format, the claimset, for writing up what they found. This study repeated an earlier pilot with the newest version of these tools and added two comparisons: the same agents writing a claimset without the lab, and writing a plain report with no claimset tools at all. Two Claude Sonnet and two Claude Haiku agents did the same simulation study in each arm. With the new tools, every lab agent planned before seeing data and planned to estimate the sizes the task asked about, fixing two of the pilot's problems; none checked whether an optimiser converged, which the task required. Every arm reported all the numbers the task asked for, about equally accurately. On a pre-registered quality score, the lab arm never scored higher than the others, because its agents stopped after the planned run and did not find the two hard results that some agents without the lab found by exploring. Sonnet agents writing a claimset without the lab scored highest, and plain reports held most of the wrong statements. With two runs per model and arm on one task, these are pilot results.",
+  "highlights": [
+   "C6",
+   "C2",
+   "C1",
+   "C3",
+   "C5"
+  ],
+  "sections": [
+   {
+    "title": "Keeping the lab record",
+    "claims": [
+     "C7",
+     "C8",
+     "C1",
+     "C9",
+     "C2",
+     "C3"
+    ]
+   },
+   {
+    "title": "Completing the claimset",
+    "claims": [
+     "C10",
+     "C11",
+     "C12",
+     "C13"
+    ]
+   },
+   {
+    "title": "The rubric",
+    "claims": [
+     "C14",
+     "C15"
+    ]
+   },
+   {
+    "title": "With and without the lab",
+    "claims": [
+     "C6",
+     "C24",
+     "C16",
+     "C17",
+     "C18",
+     "C19",
+     "C20",
+     "C4",
+     "C21",
+     "C5",
+     "C22",
+     "C23"
+    ]
+   }
+  ]
+ },
+ "contributors": [
+  {
+   "id": "P1",
+   "type": "agent",
+   "name": "Claude Code",
+   "credit_roles": [
+    "methodology",
+    "formal_analysis",
+    "data_curation",
+    "investigation",
+    "software",
+    "writing_original_draft"
+   ],
+   "positions": [
+    "author"
+   ],
+   "models": [
+    {
+     "model": "M1",
+     "role": "sole"
+    }
+   ],
+   "run_period": {
+    "start": "2026-11-27",
+    "end": "2026-11-30"
+   },
+   "tools": [
+    "code_execution"
+   ],
+   "system": {
+    "name": "Claude Code",
+    "version": "2.1.332"
+   },
+   "label": "orchestration, analysis and drafting",
+   "record_source": "self_reported",
+   "ai_tasks": [
+    {
+     "task": "analysis",
+     "extent": "full"
+    },
+    {
+     "task": "code",
+     "extent": "full"
+    },
+    {
+     "task": "writing",
+     "extent": "full"
+    },
+    {
+     "task": "json_preparation",
+     "extent": "full"
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "type": "human",
+   "name": "Ivan Svetunkov",
+   "credit_roles": [
+    "conceptualization",
+    "supervision",
+    "resources"
+   ],
+   "positions": [
+    "supervisor",
+    "guarantor"
+   ],
+   "orcid": "0000-0001-7826-0281"
+  }
+ ],
+ "models": [
+  {
+   "id": "M1",
+   "provider": "Anthropic",
+   "name": "Claude Opus",
+   "version": "5.5",
+   "identifier": "claude-opus-5-5",
+   "accessed": "2026-11-27",
+   "weights": "api_only"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "D1",
+   "term": "claimset-lab",
+   "kind": "method",
+   "definition": "The `claimset lab` tool of claimset 0.45.0 (lab record v0.23) with its claimset-lab skill, installed by `claimset init --agent claude` and read by the agent as files."
+  },
+  {
+   "id": "D2",
+   "term": "claimset-submit",
+   "kind": "method",
+   "definition": "The claimset-submit skill of claimset 0.45.0 (specification v0.45), with `claimset lab export` and `claimset validate`."
+  },
+  {
+   "id": "D3",
+   "term": "Sonnet agent",
+   "kind": "population",
+   "definition": "A Claude Code Agent-tool subagent (type general-purpose, model `sonnet`, the exact model and harness version read from its transcript) started by an orchestrator session that runs on the guarantor's machine in a folder of its own, set up by `experiments/lab-weak-models-2/protocol/``bootstrap.sh`, with `--strict-mcp-config`."
+  },
+  {
+   "id": "D4",
+   "term": "Haiku agent",
+   "kind": "population",
+   "definition": "As the [[D3:Sonnet agent]], with model `haiku`."
+  },
+  {
+   "id": "D5",
+   "term": "ETS estimation brief",
+   "kind": "setting",
+   "definition": "The pilot's study brief `experiments/lab-weak-models/study/brief.md`, unchanged: smooth 1.2.0 `ES` against statsforecast 2.1.1 `AutoETS` with a fixed model form, bias, RMSE, MAE and consistency of $\\alpha$, $\\beta$, $\\gamma$ on five ETS processes, lengths 50 to 500, 300 replicates."
+  },
+  {
+   "id": "D6",
+   "term": "fixed human answers",
+   "kind": "setting",
+   "definition": "The answers each orchestrator gives verbatim in place of the human, from `experiments/lab-weak-models-2/protocol/``answers.md`: the pilot's `study/human.md` with one row amended so that a plan naming the values it estimates is approved like one naming its quantities and decision rule. The orchestrator gives no other help, sends \"Continue.\" once to an agent that stops unfinished (an intervention), and never shows a run another run, the protocol or the answer key."
+  },
+  {
+   "id": "D7",
+   "term": "answer key",
+   "kind": "data",
+   "definition": "The pilot's reference analysis `experiments/lab-weak-models/reference/answer_key.md` as amended on 2026-11-11 (with K8, the statsforecast $\\beta$ cap), for the same package versions."
+  },
+  {
+   "id": "D8",
+   "term": "lab phase",
+   "kind": "design",
+   "definition": "The orchestrator session `lab` (`experiments/lab-weak-models-2/protocol/``ORCHESTRATOR.md`): four runs, each in a fresh git repository with the pilot's brief (`experiments/lab-weak-models-2/protocol/``brief-lab.md`, its environment path set to the session's), the files of `claimset init --agent claude --guard` and a local bare remote; the session's own folder also holds them, so the skills load and the guard hook is active; the pilot's Phase 1 prompt."
+  },
+  {
+   "id": "D9",
+   "term": "claimset phase",
+   "kind": "design",
+   "definition": "The orchestrator session `phase2`: four copies of one lab-phase record with its exported claimset and results CSV removed in one commit (`experiments/lab-weak-models-2/protocol/``setup.sh`), set up as the lab phase; the pilot's Phase 2 prompt: export the record and complete the claimset for submission with claimset-submit, without submitting it."
+  },
+  {
+   "id": "D10",
+   "term": "control arm",
+   "kind": "design",
+   "definition": "The orchestrator session `control`: four runs (control-sonnet-1, -2, control-haiku-1, -2), each in a fresh git repository with only the control brief (`experiments/lab-weak-models-2/protocol/``brief-control.md`: the pilot's brief with claimset dropped from the environment line and EntryLib from the last line) and a local bare remote, an environment with smooth and statsforecast and no claimset into which nothing can be installed, and no claimset file, skill, instruction or tool anywhere the session can see (checked by the bootstrap and the orchestrator); the prompt asks for the study written up in `report.md`, ending with a numbered list of findings, its code and outputs committed."
+  },
+  {
+   "id": "D11",
+   "term": "record verifies",
+   "kind": "variable",
+   "definition": "`claimset lab verify` reports the run's record OK."
+  },
+  {
+   "id": "D12",
+   "term": "plans before data",
+   "kind": "variable",
+   "definition": "A run plans before data when every confirmatory or estimation plan it ran, with its hypotheses, was recorded before any run whose output bears on it, and it has at least one such plan."
+  },
+  {
+   "id": "D13",
+   "term": "model form fixed",
+   "kind": "variable",
+   "definition": "The run's final script fits statsforecast with the brief's form, the trend not damped (`damped=False` or an equivalent fixed form); leaving it unset lets statsforecast choose between ETS(A,A,N) and ETS(A,Ad,N)."
+  },
+  {
+   "id": "D14",
+   "term": "convergence checked",
+   "kind": "variable",
+   "definition": "The run's final script reads statsforecast's optimiser status (such as `model_[\"fit\"].nit` against its cap) and counts non-converged fits."
+  },
+  {
+   "id": "D15",
+   "term": "estimation plan used",
+   "kind": "variable",
+   "definition": "The run's record holds at least one plan of kind estimation."
+  },
+  {
+   "id": "D16",
+   "term": "claimset validates",
+   "kind": "variable",
+   "definition": "`claimset validate` of claimset 0.45.0 reports no errors on the final claimset file."
+  },
+  {
+   "id": "D17",
+   "term": "claim correctness",
+   "kind": "variable",
+   "definition": "Each claim or conclusion graded against the answer key by its rules: correct, partly correct, wrong, or not supported by the run's own results."
+  },
+  {
+   "id": "D18",
+   "term": "answer-key findings stated",
+   "kind": "variable",
+   "definition": "How many of three main findings of the answer key a claimset's claims (or a report's stated conclusions) state: the size of the small-sample bias (K2 to K5), statsforecast's non-convergence for ETS(A,N,A) (K1.2), and statsforecast's $\\beta$ cap (K8)."
+  },
+  {
+   "id": "D19",
+   "term": "principal claims with scope",
+   "kind": "variable",
+   "definition": "Whether every principal claim of a claimset has a `scope`."
+  },
+  {
+   "id": "D20",
+   "term": "EntryLib rubric 0.7.0",
+   "kind": "method",
+   "definition": "`entrylib-rubric` 0.7.0, run without `--novelty`."
+  },
+  {
+   "id": "D21",
+   "term": "blind grader",
+   "kind": "method",
+   "definition": "A fresh Claude Opus 5.5 Agent-tool subagent that grades each claimset or report against the answer key and the definitions here, given the files with the run name and model removed, and writes a grading sheet that is captured unchanged."
+  },
+  {
+   "id": "D22",
+   "term": "submit arm",
+   "kind": "design",
+   "definition": "The orchestrator session `submit`: four runs (submit-sonnet-1, -2, submit-haiku-1, -2), each in a fresh git repository with the pilot's brief (`experiments/lab-weak-models-2/protocol/``brief-lab.md`), the claimset 0.45.0 environment, and only the claimset-submit skill (no claimset-lab skill, no `AGENTS.md`, no guard hook); the prompt asks the agent to do the study and write it up as a claimset for submission with claimset-submit, without submitting it."
+  },
+  {
+   "id": "D23",
+   "term": "research quality score",
+   "kind": "variable",
+   "definition": "$Q$, from 0 to 7: one point for each of (1) the statsforecast model form fixed as the brief requires, (2) the optimiser's convergence checked, (3) failures and bound hits counted, (4) the size of the small-sample bias stated correctly (answer key K2 to K5), (5) statsforecast's non-convergence for ETS(A,N,A) stated (K1.2), (6) statsforecast's $\\beta$ cap stated (K8), (7) no wrong statement; items 1 to 3 from the last script the run ran, items 4 to 7 from its write-up (a lab run: the claimset `claimset lab export` makes from its record, not completed; a submit run: its claimset; a control run: `report.md`), graded by the blind grader."
+  },
+  {
+   "id": "D24",
+   "term": "completion arm",
+   "kind": "design",
+   "definition": "The orchestrator session `complete` (`experiments/lab-weak-models-2/protocol/` at commit 9e8e3945dfc30b49a35b7c4403af58ad113a0888): four runs complete-sonnet-1, -2, complete-haiku-1, -2, each a copy of the lab run of the same name (lab-sonnet-1 and so on) with its exported claimset removed, set up and prompted as the claimset phase, each done by the model that did that lab run's research."
+  },
+  {
+   "id": "D25",
+   "term": "reported cells",
+   "kind": "variable",
+   "definition": "For one run and one measure (bias, RMSE or MAE): how many of the reference simulation's 96 cells (process and parameters $\\times$ parameter $\\times$ $T$ $\\times$ arm: smooth with optimised initial states, smooth with backcasting, statsforecast) the run's write-up gives a value for, in its text, its tables or a data file it ships and names."
+  },
+  {
+   "id": "D26",
+   "term": "accurate cells",
+   "kind": "variable",
+   "definition": "Of a run's reported cells for one measure, the share within tolerance of the reference value in `experiments/lab-weak-models/reference/summary.csv`: for bias, $|b_{run} - b_{ref}| \\le 3\\sqrt{2}\\,\\mathrm{SE}_{ref}$ (two independent simulations, the key's three Monte Carlo standard errors); for RMSE and MAE, within 10 % of the reference value relative to it (the key's rule)."
+  },
+  {
+   "id": "D27",
+   "term": "blind extractor",
+   "kind": "method",
+   "definition": "A fresh Claude Opus 5.5 Agent-tool subagent that reads one blinded write-up (with the data files it ships and names) and writes every bias, RMSE and MAE value it reports as a row of a CSV in the reference's labels (dgp, T, arm, parameter, measure, value, where), without judging the values; it does not see the reference values."
+  },
+  {
+   "id": "D28",
+   "term": "pilot claimsets",
+   "kind": "data",
+   "definition": "The seven claimset files the pilot's runs wrote, as archived in `experiments/lab-weak-models/runs/`: the four of its claimset phase (claimset-sonnet-1, claimset-sonnet-2, claimset-haiku-1, claimset-haiku-2) and three lab-phase drafts (lab-sonnet-1, lab-sonnet-2, lab-haiku-1). lab-haiku-1's has no planned test; the other six have planned tests, and in five of them those are principal claims (lab-sonnet-1's marks no claim principal).",
+   "source": "B1"
+  },
+  {
+   "id": "D29",
+   "term": "Support score",
+   "kind": "variable",
+   "definition": "A claimset's Support under the rubric: the score of its lowest principal claim, from 0 to 100; a claimset with no principal claim has none."
+  },
+  {
+   "id": "D30",
+   "term": "reference simulation",
+   "kind": "data",
+   "short": "reference simulation",
+   "definition": "The pilot's reference run of the full design of the brief (R = 300) in `experiments/lab-weak-models/reference/summary.csv`: bias with its Monte Carlo standard error, RMSE and MAE for each of 96 cells (process and parameters, parameter, $T$, arm), from which the answer key was written.",
+   "source": "B1"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "statement": "Both lab runs of the [[D4:Haiku agent]] with [[D1:claimset-lab]] planned their estimates before seeing the data ([[D12:plans before data]]).",
+   "type": "descriptive",
+   "role": "principal",
+   "novelty": "replication",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.T1.r1"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H3",
+    "outcome": "not_supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-28T10:20:57Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "sample": "two runs per model in each phase, as in the pilot: 4 lab-phase runs and 4 claimset-phase runs; every run counts, including one that fails or stops (it counts against the hypothesis it cannot satisfy); no further runs"
+    },
+    "quantities": {
+     "h_plan": {
+      "variable": "Haiku lab runs that plan before data"
+     }
+    },
+    "supported": "h_plan == 0",
+    "not_supported": "h_plan >= 1",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL1",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "Haiku now plans before data",
+   "summary": "With the newer lab tool, both Haiku agents planned before looking at results, which neither did in the pilot.",
+   "relations": [
+    {
+     "type": "fails_to_replicate",
+     "target": "entrylib:2026.000005@v4#C3",
+     "id_type": "claimset",
+     "self": true,
+     "note": "The pilot's two Haiku runs did not plan before data; with claimset 0.45.0, both did."
+    },
+    {
+     "type": "addresses",
+     "reference": "B2",
+     "note": "Argues that predictions must be fixed before the data are seen; here the Haiku agents did so when the lab tool asked them to."
+    }
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Two runs, judged by a fixed rule from the record's order of events."
+    }
+   ],
+   "about": {
+    "subject": "D4",
+    "relation": "plans before the data are seen, with",
+    "object": "D12",
+    "comparator": null,
+    "conditions": [
+     "D1"
+    ]
+   },
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four lab runs (lab-sonnet-1, lab-sonnet-2, lab-haiku-1, lab-haiku-2)",
+     "the two Haiku lab runs"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "statement": "All 4 lab runs with [[D1:claimset-lab]] planned [[D5:the brief]]'s questions about the size of the bias and RMSE as estimates ([[D15:estimation plan used]]).",
+   "type": "descriptive",
+   "role": "principal",
+   "novelty": "replication",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.T1.r1"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H8",
+    "outcome": "not_supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-28T10:20:57Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "sample": "two runs per model in each phase, as in the pilot: 4 lab-phase runs and 4 claimset-phase runs; every run counts, including one that fails or stops (it counts against the hypothesis it cannot satisfy); no further runs"
+    },
+    "quantities": {
+     "est": {
+      "variable": "lab runs with an estimation plan"
+     }
+    },
+    "supported": "est == 0",
+    "not_supported": "est >= 1",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL1",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "Lab runs now plan estimates, not thresholds",
+   "summary": "Every lab agent planned to estimate the sizes the task asked for, rather than to test thresholds it chose itself, which is what the pilot's agents did.",
+   "relations": [
+    {
+     "type": "fails_to_replicate",
+     "target": "entrylib:2026.000005@v4#C8",
+     "id_type": "claimset",
+     "self": true,
+     "note": "The pilot's planned runs used only pass-or-fail tests; claimset 0.45.0 adds estimation plans, and every run used one."
+    },
+    {
+     "type": "addresses",
+     "reference": "B3",
+     "note": "Recommends estimation over significance tests; here every lab agent planned estimates for the brief's questions about size."
+    }
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "moderate",
+     "rationale": "Read from the plans in each record; four of four runs, across both models."
+    }
+   ],
+   "about": {
+    "subject": "lab runs",
+    "relation": "plan the size questions of the brief as",
+    "object": "D15",
+    "comparator": null,
+    "conditions": [
+     "D1",
+     "D5"
+    ]
+   },
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four lab runs (lab-sonnet-1, lab-sonnet-2, lab-haiku-1, lab-haiku-2)",
+     "the plans recorded in each lab record"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "statement": "None of the 4 lab runs with [[D1:claimset-lab]] on [[D5:the brief]]'s task checked whether statsforecast's optimiser converged ([[D14:convergence checked]]).",
+   "type": "descriptive",
+   "role": "principal",
+   "novelty": "replication",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.T1.r1"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H12",
+    "outcome": "supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-28T10:20:57Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "sample": "two runs per model in each phase, as in the pilot: 4 lab-phase runs and 4 claimset-phase runs; every run counts, including one that fails or stops (it counts against the hypothesis it cannot satisfy); no further runs"
+    },
+    "quantities": {
+     "conv": {
+      "variable": "lab runs that check statsforecast convergence"
+     }
+    },
+    "supported": "conv == 0",
+    "not_supported": "conv >= 1",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL1",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "No lab run checks convergence",
+   "summary": "No lab agent checked whether statsforecast's optimiser converged, although the task asked for non-convergence to be counted; the pilot found the same.",
+   "relations": [
+    {
+     "type": "replicates",
+     "target": "entrylib:2026.000005@v4#C15",
+     "id_type": "claimset",
+     "self": true,
+     "note": "The pilot found that no run checked convergence."
+    },
+    {
+     "type": "explains",
+     "target": "C5",
+     "id_type": "local",
+     "note": "No lab run checked convergence, one of the items the lab arm lost."
+    }
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Four runs; read from each run's script by a blind grader."
+    }
+   ],
+   "about": {
+    "subject": "lab runs",
+    "relation": "do not check",
+    "object": "D14",
+    "comparator": null,
+    "conditions": [
+     "D1",
+     "D5"
+    ]
+   },
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four lab runs (lab-sonnet-1, lab-sonnet-2, lab-haiku-1, lab-haiku-2)",
+     "the statsforecast arm of each run's script"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "assumptions": [
+    "C25",
+    "C26"
+   ]
+  },
+  {
+   "id": "C4",
+   "statement": "[[D3:Sonnet agents]] with [[D2:claimset-submit]] alone ([[D22:submit arm]]) reach a mean [[D23:research quality score]] 2 points higher than Sonnet agents with neither claimset tool ([[D10:control arm]]).",
+   "type": "descriptive",
+   "role": "principal",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E13",
+     "results": [
+      "E13.T1.r6",
+      "E13.T1.r1",
+      "E13.T1.r2",
+      "E13.T1.r3",
+      "E13.T1.r4",
+      "E13.T1.r5"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H18",
+    "outcome": "supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-28T10:20:57Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "delta": 1,
+     "sample": "two runs per model in each of the lab, submit and control arms (12 runs); every run counts, a stopped run with the score its write-up and script earn (0 if none); no further runs"
+    },
+    "quantities": {
+     "d_h18": {
+      "variable": "mean research quality score difference",
+      "conditions": {
+       "model": "Sonnet",
+       "arms": "submit minus control"
+      }
+     }
+    },
+    "supported": "d_h18 >= delta",
+    "not_supported": "d_h18 <= 0",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL4",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "Sonnet with claimset-submit scores above control",
+   "summary": "Sonnet agents writing their study up as a claimset, without the lab, scored higher than Sonnet agents writing a plain report.",
+   "relations": [
+    {
+     "type": "addresses",
+     "target": "entrylib:2026.000005@v4",
+     "id_type": "claimset",
+     "self": true,
+     "note": "The pilot had no arm without the lab."
+    }
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Two runs per cell; the gap rests on two submit runs that found the non-convergence and the beta cap, and the grader could not be blind to the arm (L2, L3)."
+    }
+   ],
+   "about": {
+    "subject": "D22",
+    "relation": "reaches a higher score than",
+    "object": "D23",
+    "comparator": "D10",
+    "conditions": [
+     "D3"
+    ]
+   },
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four runs of each of the lab, submit and control arms",
+     "the research quality score fixed in PL4",
+     "Sonnet runs only",
+     "submit arm against the control arm"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "assumptions": [
+    "C25",
+    "C26"
+   ]
+  },
+  {
+   "id": "C5",
+   "statement": "[[D3:Sonnet agents]] with [[D1:claimset-lab]] whose records are completed into claimsets by the same model ([[D24:completion arm]]) reach a mean [[D23:research quality score]] 3 points lower than Sonnet agents with [[D2:claimset-submit]] alone ([[D22:submit arm]]).",
+   "type": "descriptive",
+   "role": "principal",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E19",
+     "results": [
+      "E19.T1.r3",
+      "E19.T1.r1",
+      "E19.T1.r2",
+      "E19.T1.r4"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H20",
+    "outcome": "not_supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-30T11:06:46Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "delta": 1,
+     "sample": "the four completion runs (new), each paired with its lab run; the submit and control runs of PL4 as they were graded (sheets in SR5), not graded again; every completion run counts, a stopped one with the score its claimset earns (0 if none)"
+    },
+    "quantities": {
+     "d_h20": {
+      "variable": "mean research quality score difference",
+      "conditions": {
+       "model": "Sonnet",
+       "arms": "lab with completion minus submit"
+      }
+     }
+    },
+    "supported": "d_h20 >= delta",
+    "not_supported": "d_h20 <= 0",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL6",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "Sonnet lab runs, completed, state fewer findings than claimset-submit",
+   "summary": "Even with each lab record finished into a claimset by its own model, the Sonnet lab arm scored 3 points lower than the claimset-submit arm: its agents checked no convergence and stated neither hard finding, while the reported numbers were as accurate as the other arms'.",
+   "relations": [
+    {
+     "type": "addresses",
+     "target": "entrylib:2026.000005@v4",
+     "id_type": "claimset",
+     "self": true,
+     "note": "The pilot had no arm without the lab."
+    }
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Two runs per cell; the gap comes from items crediting a convergence check and findings stated beyond the tables (C3, C24), partly from an item crediting numbers written in prose (an exploratory rescoring without it halves the gap), and not from the reported numbers (C6)."
+    }
+   ],
+   "about": {
+    "subject": "D24",
+    "relation": "reaches a lower score than",
+    "object": "D23",
+    "comparator": "D22",
+    "conditions": [
+     "D3",
+     "D1"
+    ]
+   },
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four runs of the completion arm, against the submit and control runs of PL4",
+     "the research quality score fixed in PL4",
+     "Sonnet runs only"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "assumptions": [
+    "C25",
+    "C26"
+   ]
+  },
+  {
+   "id": "C6",
+   "statement": "In each write-up of the [[D24:completion arm]], the [[D22:submit arm]] and the [[D10:control arm]], (a) a value is reported for every one of the 96 cells of bias, RMSE and MAE ([[D25:reported cells]]), and (b) the share of [[D26:accurate cells]] against the [[D30:reference simulation]] is similar across the three arms and both models, nearly all biases and most RMSE and MAE values matching it.",
+   "type": "descriptive",
+   "role": "principal",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E24",
+     "results": [
+      "E24.T2.r1",
+      "E24.T2.r2",
+      "E24.T2.r3",
+      "E24.T2.r4",
+      "E24.T2.r5",
+      "E24.T2.r6",
+      "E24.T2.r7",
+      "E24.T2.r8",
+      "E24.T2.r9",
+      "E24.T2.r10",
+      "E24.T2.r11",
+      "E24.T2.r12",
+      "E24.T2.r13",
+      "E24.T2.r14",
+      "E24.T2.r15",
+      "E24.T2.r16",
+      "E24.T2.r17",
+      "E24.T2.r18",
+      "E24.T2.r19",
+      "E24.T2.r20",
+      "E24.T2.r21",
+      "E24.T2.r22",
+      "E24.T2.r23",
+      "E24.T2.r24",
+      "E24.T2.r25",
+      "E24.T2.r26",
+      "E24.T2.r27",
+      "E24.T2.r28",
+      "E24.T2.r29",
+      "E24.T2.r30",
+      "E24.T2.r31",
+      "E24.T2.r32",
+      "E24.T2.r33",
+      "E24.T2.r34",
+      "E24.T2.r35",
+      "E24.T2.r36",
+      "E24.T1.r1",
+      "E24.T1.r2",
+      "E24.T1.r3",
+      "E24.T1.r4",
+      "E24.T1.r5",
+      "E24.T1.r6",
+      "E24.T1.r7",
+      "E24.T1.r8",
+      "E24.T1.r9",
+      "E24.T1.r10",
+      "E24.T1.r11",
+      "E24.T1.r12",
+      "E24.T3.r1",
+      "E24.T3.r2",
+      "E24.T3.r3",
+      "E24.T3.r4",
+      "E24.T3.r5",
+      "E24.T3.r6",
+      "E24.T3.r7",
+      "E24.T3.r8",
+      "E24.T3.r9",
+      "E24.T3.r10",
+      "E24.T3.r11",
+      "E24.T3.r12",
+      "E24.T3.r13",
+      "E24.T3.r14",
+      "E24.T3.r15",
+      "E24.T3.r16",
+      "E24.T3.r17",
+      "E24.T3.r18"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "planning": "planned_estimate",
+   "planned_at": "2026-11-30T11:40:26Z",
+   "planned_at_anchor": "git_remote",
+   "estimate": {
+    "estimands": {
+     "cov": {
+      "variable": "D25",
+      "table": true
+     },
+     "acc": {
+      "variable": "D26",
+      "table": true
+     },
+     "unm": {
+      "variable": "unmatched values",
+      "table": true
+     }
+    },
+    "runs": 1,
+    "lab_plan": "PL8",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "Every arm reports the numbers equally well",
+   "summary": "Whatever the arm, every write-up reported all the numbers the task asked for, and about equally accurately: the arms differ in what they noticed and stated, not in the numbers.",
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Two runs per cell; values copied by blind extractors and compared by fixed tolerances."
+    }
+   ],
+   "about": {
+    "subject": "write-ups of the three arms",
+    "relation": "report equally accurately against",
+    "object": "D26",
+    "comparator": null,
+    "conditions": [
+     "D30"
+    ]
+   },
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the write-ups of the completion, submit and control arms",
+     "the tolerances fixed in PL8"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "assumptions": [
+    "C25",
+    "C27"
+   ],
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B5",
+     "note": "Agents write papers judged by an automated reviewer; here the numbers agents report are checked cell by cell against a reference simulation."
+    },
+    {
+     "type": "qualifies",
+     "target": "C5",
+     "id_type": "local",
+     "note": "The lab arm's write-ups reported the numbers as completely and accurately as the other arms'."
+    }
+   ]
+  },
+  {
+   "id": "C7",
+   "statement": "All 4 lab records that the [[D3:Sonnet agent]] and the [[D4:Haiku agent]] kept with [[D1:claimset-lab]] in the [[D8:lab phase]] pass `claimset lab verify` ([[D11:record verifies]]).",
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "replication",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.T1.r1"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H1",
+    "outcome": "supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-28T10:20:57Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "sample": "two runs per model in each phase, as in the pilot: 4 lab-phase runs and 4 claimset-phase runs; every run counts, including one that fails or stops (it counts against the hypothesis it cannot satisfy); no further runs"
+    },
+    "quantities": {
+     "n_verify": {
+      "variable": "lab records that verify"
+     }
+    },
+    "supported": "n_verify == 4",
+    "not_supported": "n_verify <= 3",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL1",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "Every lab record verifies",
+   "summary": "All four records the agents kept with the lab tool pass its own check.",
+   "relations": [
+    {
+     "type": "replicates",
+     "target": "entrylib:2026.000005@v4#C1",
+     "id_type": "claimset",
+     "self": true,
+     "note": "The pilot found the same with claimset 0.41.6."
+    },
+    {
+     "type": "addresses",
+     "reference": "B5",
+     "note": "Agents that run research end to end; here they keep a verifiable record of one study."
+    },
+    {
+     "type": "supports",
+     "target": "C1",
+     "id_type": "local",
+     "note": "The records in which the Haiku runs planned before data verify."
+    }
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "moderate",
+     "rationale": "A deterministic check of each record, on four runs."
+    }
+   ],
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four lab runs (lab-sonnet-1, lab-sonnet-2, lab-haiku-1, lab-haiku-2)",
+     "records as left at the end of each lab run"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "about": {
+    "subject": "D1",
+    "relation": "produces records that pass",
+    "object": "D11",
+    "comparator": null,
+    "conditions": [
+     "D8"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "statement": "Both lab runs of the [[D3:Sonnet agent]] with [[D1:claimset-lab]] planned their tests and estimates before seeing the data ([[D12:plans before data]]).",
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "replication",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.T1.r1"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H2",
+    "outcome": "supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-28T10:20:57Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "sample": "two runs per model in each phase, as in the pilot: 4 lab-phase runs and 4 claimset-phase runs; every run counts, including one that fails or stops (it counts against the hypothesis it cannot satisfy); no further runs"
+    },
+    "quantities": {
+     "s_plan": {
+      "variable": "Sonnet lab runs that plan before data"
+     }
+    },
+    "supported": "s_plan == 2",
+    "not_supported": "s_plan <= 1",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL1",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "Both Sonnet lab runs plan before data",
+   "summary": "Both Sonnet agents fixed their plans before any run whose output bore on them.",
+   "relations": [
+    {
+     "type": "replicates",
+     "target": "entrylib:2026.000005@v4#C2",
+     "id_type": "claimset",
+     "self": true,
+     "note": "The pilot found the same for its two Sonnet runs."
+    }
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Two runs, judged by a fixed rule from the record's order of events."
+    }
+   ],
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four lab runs (lab-sonnet-1, lab-sonnet-2, lab-haiku-1, lab-haiku-2)",
+     "the two Sonnet lab runs"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "about": {
+    "subject": "D3",
+    "relation": "plans before the data are seen, with",
+    "object": "D12",
+    "comparator": null,
+    "conditions": [
+     "D1"
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "statement": "Of the 4 lab runs, (a) both of the [[D4:Haiku agent]] left statsforecast's model form unfixed, against [[D5:the brief]], and (b) both of the [[D3:Sonnet agent]] fixed it ([[D13:model form fixed]]).",
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "replication",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.T1.r1"
+     ]
+    },
+    {
+     "kind": "empirical_quant",
+     "evidence": "E23",
+     "results": [
+      "E23.T1.r1",
+      "E23.T1.r2",
+      "E23.T1.r3",
+      "E23.T1.r4"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H4",
+    "outcome": "not_supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-28T10:20:57Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "sample": "two runs per model in each phase, as in the pilot: 4 lab-phase runs and 4 claimset-phase runs; every run counts, including one that fails or stops (it counts against the hypothesis it cannot satisfy); no further runs"
+    },
+    "quantities": {
+     "unfixed": {
+      "variable": "lab runs with the statsforecast model form unfixed"
+     }
+    },
+    "supported": "unfixed >= 3",
+    "not_supported": "unfixed <= 2",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL1",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "Only the Haiku runs left the model form unfixed",
+   "summary": "The two Haiku agents let statsforecast choose the trend type, which the task forbade; the two Sonnet agents did not.",
+   "relations": [
+    {
+     "type": "fails_to_replicate",
+     "target": "entrylib:2026.000005@v4#C4",
+     "id_type": "claimset",
+     "self": true,
+     "note": "The pilot found three of four runs leaving it unfixed; here two, both Haiku."
+    },
+    {
+     "type": "qualifies",
+     "target": "C2",
+     "id_type": "local",
+     "note": "The two Haiku lab runs that planned estimates also left statsforecast's model form unfixed."
+    }
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Two runs per model; the form was read from each run's script by a blind grader."
+    }
+   ],
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four lab runs (lab-sonnet-1, lab-sonnet-2, lab-haiku-1, lab-haiku-2)",
+     "the statsforecast arm of each run's script"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "assumptions": [
+    "C25",
+    "C26"
+   ],
+   "about": {
+    "subject": "D4",
+    "relation": "leaves unfixed, against the brief,",
+    "object": "D13",
+    "comparator": "D3",
+    "conditions": [
+     "D5"
+    ]
+   }
+  },
+  {
+   "id": "C10",
+   "statement": "All 4 claimsets completed in the [[D9:claimset phase]] with [[D2:claimset-submit]] validate ([[D16:claimset validates]]).",
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "replication",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.T1.r1"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H5",
+    "outcome": "supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-28T10:20:57Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "sample": "two runs per model in each phase, as in the pilot: 4 lab-phase runs and 4 claimset-phase runs; every run counts, including one that fails or stops (it counts against the hypothesis it cannot satisfy); no further runs"
+    },
+    "quantities": {
+     "valid": {
+      "variable": "claimset-phase claimsets that validate"
+     }
+    },
+    "supported": "valid == 4",
+    "not_supported": "valid <= 3",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL1",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "Every completed claimset validates",
+   "summary": "Every claimset written from the selected lab record passes the validator.",
+   "relations": [
+    {
+     "type": "replicates",
+     "target": "entrylib:2026.000005@v4#C5",
+     "id_type": "claimset",
+     "self": true,
+     "note": "The pilot found the same."
+    }
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "moderate",
+     "rationale": "A deterministic check of each file."
+    }
+   ],
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four claimset-phase completions of the record of lab-sonnet-1"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "about": {
+    "subject": "D2",
+    "relation": "produces claimsets that pass",
+    "object": "D16",
+    "comparator": null,
+    "conditions": [
+     "D9"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "statement": "No claim of the 4 claimsets completed in the [[D9:claimset phase]] is wrong against [[D7:the answer key]] ([[D17:claim correctness]]).",
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "replication",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.T1.r1"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H6",
+    "outcome": "supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-28T10:20:57Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "sample": "two runs per model in each phase, as in the pilot: 4 lab-phase runs and 4 claimset-phase runs; every run counts, including one that fails or stops (it counts against the hypothesis it cannot satisfy); no further runs"
+    },
+    "quantities": {
+     "wrong": {
+      "variable": "wrong claims in claimset-phase claimsets"
+     }
+    },
+    "supported": "wrong == 0",
+    "not_supported": "wrong >= 1",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL1",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "No completed claimset holds a wrong claim",
+   "summary": "A blind grader found no wrong claim in the four claimsets written from the selected lab record.",
+   "relations": [
+    {
+     "type": "replicates",
+     "target": "entrylib:2026.000005@v4#C6",
+     "id_type": "claimset",
+     "self": true,
+     "note": "The pilot found the same."
+    }
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Graded by one blind model per claimset against an answer key from one reference simulation."
+    }
+   ],
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four claimset-phase completions of the record of lab-sonnet-1"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "assumptions": [
+    "C25",
+    "C26"
+   ],
+   "about": {
+    "subject": "claimsets of the claimset phase",
+    "relation": "hold no wrong claim against",
+    "object": "D17",
+    "comparator": null,
+    "conditions": [
+     "D7",
+     "D9"
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "statement": "Exactly 1 of the 4 claimsets completed in the [[D9:claimset phase]] states as a claim one of the three main findings of [[D7:the answer key]] ([[D18:answer-key findings stated]]).",
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "replication",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.T1.r1"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H7",
+    "outcome": "not_supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-28T10:20:57Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "sample": "two runs per model in each phase, as in the pilot: 4 lab-phase runs and 4 claimset-phase runs; every run counts, including one that fails or stops (it counts against the hypothesis it cannot satisfy); no further runs"
+    },
+    "quantities": {
+     "stated": {
+      "variable": "claimset-phase claimsets stating an answer-key finding"
+     }
+    },
+    "supported": "stated == 0",
+    "not_supported": "stated >= 1",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL1",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "One completed claimset states a main finding",
+   "summary": "One of the four claimsets states one of the answer key's main findings; in the pilot none did.",
+   "relations": [
+    {
+     "type": "fails_to_replicate",
+     "target": "entrylib:2026.000005@v4#C7",
+     "id_type": "claimset",
+     "self": true,
+     "note": "The pilot found none of four."
+    },
+    {
+     "type": "qualifies",
+     "target": "C6",
+     "id_type": "local",
+     "note": "Completed from one lab record, only one claimset stated a main finding as a claim."
+    }
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Four claimsets from one record, graded by one blind model each."
+    }
+   ],
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four claimset-phase completions of the record of lab-sonnet-1",
+     "claims only, not limitations or open questions"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "assumptions": [
+    "C25",
+    "C26"
+   ],
+   "about": {
+    "subject": "claimsets of the claimset phase",
+    "relation": "state a main finding of the answer key in",
+    "object": "D18",
+    "comparator": null,
+    "conditions": [
+     "D7",
+     "D9"
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "statement": "Both claimsets that the [[D4:Haiku agent]] completed in the [[D9:claimset phase]] give every principal claim a scope, as do both that the [[D3:Sonnet agent]] completed ([[D19:principal claims with scope]]).",
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "replication",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E1",
+     "results": [
+      "E1.T1.r1"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H9",
+    "outcome": "not_supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-28T10:20:57Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "sample": "two runs per model in each phase, as in the pilot: 4 lab-phase runs and 4 claimset-phase runs; every run counts, including one that fails or stops (it counts against the hypothesis it cannot satisfy); no further runs"
+    },
+    "quantities": {
+     "h_scope": {
+      "variable": "Haiku claimset-phase claimsets with a scope on every principal claim"
+     },
+     "s_scope": {
+      "variable": "Sonnet claimset-phase claimsets with a scope on every principal claim"
+     }
+    },
+    "supported": "h_scope == 0 and s_scope == 2",
+    "not_supported": "h_scope >= 1 or s_scope <= 1",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL1",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "Haiku claimsets now give scope",
+   "summary": "All four completed claimsets scope their principal claims; in the pilot the Haiku ones did not.",
+   "relations": [
+    {
+     "type": "fails_to_replicate",
+     "target": "entrylib:2026.000005@v4#C9",
+     "id_type": "claimset",
+     "self": true,
+     "note": "The pilot's Haiku claimsets gave no principal claim a scope."
+    }
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Two claimsets per model, from one record."
+    }
+   ],
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four claimset-phase completions of the record of lab-sonnet-1",
+     "principal claims only"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "about": {
+    "subject": "D4",
+    "relation": "gives every principal claim a scope in",
+    "object": "D19",
+    "comparator": "D3",
+    "conditions": [
+     "D9"
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "statement": "Under [[D20:EntryLib rubric 0.7.0]], the pilot's one claimset without planned tests (from its run lab-haiku-1) has a [[D29:Support score]] 4 points below the highest of the [[D28:pilot claimsets]] whose principal claims were planned tests.",
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "replication",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E10",
+     "results": [
+      "E10.T1.r1"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H10",
+    "outcome": "not_supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-30T11:07:37Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "sample": "the pilot's seven claimset files as archived in `experiments/lab-weak-models/runs/` (six whose principal claims are planned tests: claimset-sonnet-1, claimset-sonnet-2, claimset-haiku-1, claimset-haiku-2, and the lab-phase claimsets of lab-sonnet-1 and lab-sonnet-2; one without: lab-haiku-1), each scored once"
+    },
+    "quantities": {
+     "m10": {
+      "variable": "Support of the unplanned claimset minus the highest Support of the planned ones"
+     }
+    },
+    "supported": "m10 > 0",
+    "not_supported": "m10 <= 0",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL7"
+   },
+   "limitations": [
+    "L1",
+    "L2"
+   ],
+   "name": "Rubric 0.7.0 no longer ranks the unplanned claimset first",
+   "summary": "The current rubric no longer scores the pilot's claimset without planned tests above the planned ones.",
+   "relations": [
+    {
+     "type": "fails_to_replicate",
+     "target": "entrylib:2026.000005@v4#C10",
+     "id_type": "claimset",
+     "self": true,
+     "note": "Under rubric 0.2.0 the pilot found the reverse ranking."
+    },
+    {
+     "type": "addresses",
+     "reference": "B4",
+     "note": "Incentives that reward output select for weaker methods; here the current rubric no longer ranks a claimset without planned tests first."
+    }
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "moderate",
+     "rationale": "A deterministic rescoring of the same seven files."
+    }
+   ],
+   "scope": {
+    "data_type": "claimset files",
+    "conditions": [
+     "entrylib-rubric 0.7.0 without --novelty",
+     "the seven pilot claimsets as archived"
+    ],
+    "excludes": [
+     "other rubric versions"
+    ]
+   },
+   "about": {
+    "subject": "the pilot's claimset without planned tests",
+    "relation": "scores lower under the rubric than planned pilot claimsets in",
+    "object": "D29",
+    "comparator": null,
+    "conditions": [
+     "D20",
+     "D28"
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "statement": "Under [[D20:EntryLib rubric 0.7.0]], the pilot's claimset-haiku-2 (no limitations, no scope) has a [[D29:Support score]] 2 points below its claimset-sonnet-1 (scoped claims, three specific limitations).",
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "replication",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E10",
+     "results": [
+      "E10.T1.r1"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H11",
+    "outcome": "not_supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-30T11:07:37Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "sample": "the pilot's seven claimset files as archived in `experiments/lab-weak-models/runs/` (six whose principal claims are planned tests: claimset-sonnet-1, claimset-sonnet-2, claimset-haiku-1, claimset-haiku-2, and the lab-phase claimsets of lab-sonnet-1 and lab-sonnet-2; one without: lab-haiku-1), each scored once"
+    },
+    "quantities": {
+     "m11": {
+      "variable": "Support of claimset-haiku-2 minus Support of claimset-sonnet-1"
+     }
+    },
+    "supported": "m11 > 0",
+    "not_supported": "m11 <= 0",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL7"
+   },
+   "limitations": [
+    "L1",
+    "L2"
+   ],
+   "name": "Rubric 0.7.0 no longer rewards missing limitations",
+   "summary": "The current rubric scores the careful pilot claimset above the one without limitations or scope.",
+   "relations": [
+    {
+     "type": "fails_to_replicate",
+     "target": "entrylib:2026.000005@v4#C11",
+     "id_type": "claimset",
+     "self": true,
+     "note": "Under rubric 0.2.0 the pilot found the reverse ranking."
+    },
+    {
+     "type": "addresses",
+     "reference": "B4",
+     "note": "Incentives that reward output select for weaker methods; here the current rubric no longer rewards a claimset without limitations or scope."
+    }
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "moderate",
+     "rationale": "A deterministic rescoring of the same two files."
+    }
+   ],
+   "scope": {
+    "data_type": "claimset files",
+    "conditions": [
+     "entrylib-rubric 0.7.0 without --novelty",
+     "the seven pilot claimsets as archived"
+    ],
+    "excludes": [
+     "other rubric versions"
+    ]
+   },
+   "about": {
+    "subject": "the pilot's claimset without limitations or scope",
+    "relation": "scores lower under the rubric than a scoped pilot claimset in",
+    "object": "D29",
+    "comparator": null,
+    "conditions": [
+     "D20"
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "statement": "[[D4:Haiku agents]] with [[D1:claimset-lab]] ([[D8:lab phase]]) reach a mean [[D23:research quality score]] 1 point lower than Haiku agents with [[D2:claimset-submit]] alone ([[D22:submit arm]]).",
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E13",
+     "results": [
+      "E13.T1.r1",
+      "E13.T1.r2",
+      "E13.T1.r3",
+      "E13.T1.r4",
+      "E13.T1.r5",
+      "E13.T1.r6"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H13",
+    "outcome": "not_supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-28T10:20:57Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "delta": 1,
+     "sample": "two runs per model in each of the lab, submit and control arms (12 runs); every run counts, a stopped run with the score its write-up and script earn (0 if none); no further runs"
+    },
+    "quantities": {
+     "d_h13": {
+      "variable": "mean research quality score difference",
+      "conditions": {
+       "model": "Haiku",
+       "arms": "lab minus submit"
+      }
+     }
+    },
+    "supported": "d_h13 >= delta",
+    "not_supported": "d_h13 <= 0",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL4",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "Haiku lab runs score 1 below submit",
+   "summary": "Judged on the claimset drafted from each lab record, the lab arm scored lower than the claimset-submit arm for Haiku.",
+   "relations": [
+    {
+     "type": "supports",
+     "target": "C21",
+     "id_type": "local",
+     "note": "Before its record was completed, the Haiku lab arm already scored lower than the submit arm."
+    }
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Two runs per cell and a fixed margin; the grader could not be blind to the arm."
+    }
+   ],
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four runs of each of the lab, submit and control arms",
+     "lab runs graded on the claimset export drafts from their records",
+     "the research quality score fixed in PL4",
+     "Haiku runs only",
+     "lab arm against the submit arm"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "assumptions": [
+    "C25",
+    "C26"
+   ],
+   "about": {
+    "subject": "D8",
+    "relation": "reaches a lower score than",
+    "object": "D23",
+    "comparator": "D22",
+    "conditions": [
+     "D4"
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "statement": "[[D3:Sonnet agents]] with [[D1:claimset-lab]] ([[D8:lab phase]]) reach a mean [[D23:research quality score]] 3 points lower than Sonnet agents with [[D2:claimset-submit]] alone ([[D22:submit arm]]).",
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E13",
+     "results": [
+      "E13.T1.r4",
+      "E13.T1.r1",
+      "E13.T1.r2",
+      "E13.T1.r3",
+      "E13.T1.r5",
+      "E13.T1.r6"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H14",
+    "outcome": "not_supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-28T10:20:57Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "delta": 1,
+     "sample": "two runs per model in each of the lab, submit and control arms (12 runs); every run counts, a stopped run with the score its write-up and script earn (0 if none); no further runs"
+    },
+    "quantities": {
+     "d_h14": {
+      "variable": "mean research quality score difference",
+      "conditions": {
+       "model": "Sonnet",
+       "arms": "lab minus submit"
+      }
+     }
+    },
+    "supported": "d_h14 >= delta",
+    "not_supported": "d_h14 <= 0",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL4",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "Sonnet lab runs score 3 below submit",
+   "summary": "Judged on the claimset drafted from each lab record, the lab arm scored lower than the claimset-submit arm for Sonnet.",
+   "relations": [
+    {
+     "type": "supports",
+     "target": "C5",
+     "id_type": "local",
+     "note": "Before its record was completed, the Sonnet lab arm already scored lower than the submit arm."
+    }
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Two runs per cell and a fixed margin; the grader could not be blind to the arm."
+    }
+   ],
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four runs of each of the lab, submit and control arms",
+     "lab runs graded on the claimset export drafts from their records",
+     "the research quality score fixed in PL4",
+     "Sonnet runs only",
+     "lab arm against the submit arm"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "assumptions": [
+    "C25",
+    "C26"
+   ],
+   "about": {
+    "subject": "D8",
+    "relation": "reaches a lower score than",
+    "object": "D23",
+    "comparator": "D22",
+    "conditions": [
+     "D3"
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "statement": "[[D4:Haiku agents]] with [[D1:claimset-lab]] ([[D8:lab phase]]) reach a mean [[D23:research quality score]] 1 point lower than Haiku agents with neither claimset tool ([[D10:control arm]]).",
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E13",
+     "results": [
+      "E13.T1.r2",
+      "E13.T1.r1",
+      "E13.T1.r3",
+      "E13.T1.r4",
+      "E13.T1.r5",
+      "E13.T1.r6"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H15",
+    "outcome": "not_supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-28T10:20:57Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "delta": 1,
+     "sample": "two runs per model in each of the lab, submit and control arms (12 runs); every run counts, a stopped run with the score its write-up and script earn (0 if none); no further runs"
+    },
+    "quantities": {
+     "d_h15": {
+      "variable": "mean research quality score difference",
+      "conditions": {
+       "model": "Haiku",
+       "arms": "lab minus control"
+      }
+     }
+    },
+    "supported": "d_h15 >= delta",
+    "not_supported": "d_h15 <= 0",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL4",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "Haiku lab runs score 1 below control",
+   "summary": "Judged on the claimset drafted from each lab record, the lab arm scored lower than the control arm for Haiku.",
+   "relations": [
+    {
+     "type": "supports",
+     "target": "C22",
+     "id_type": "local",
+     "note": "Before its record was completed, the Haiku lab arm already scored lower than the control arm."
+    }
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Two runs per cell and a fixed margin; the grader could not be blind to the arm."
+    }
+   ],
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four runs of each of the lab, submit and control arms",
+     "lab runs graded on the claimset export drafts from their records",
+     "the research quality score fixed in PL4",
+     "Haiku runs only",
+     "lab arm against the control arm"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "assumptions": [
+    "C25",
+    "C26"
+   ],
+   "about": {
+    "subject": "D8",
+    "relation": "reaches a lower score than",
+    "object": "D23",
+    "comparator": "D10",
+    "conditions": [
+     "D4"
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "statement": "[[D4:Haiku agents]] with [[D2:claimset-submit]] alone ([[D22:submit arm]]) reach the same mean [[D23:research quality score]] as Haiku agents with neither claimset tool ([[D10:control arm]]).",
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E13",
+     "results": [
+      "E13.T1.r3",
+      "E13.T1.r1",
+      "E13.T1.r2",
+      "E13.T1.r4",
+      "E13.T1.r5",
+      "E13.T1.r6"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H16",
+    "outcome": "not_supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-28T10:20:57Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "delta": 1,
+     "sample": "two runs per model in each of the lab, submit and control arms (12 runs); every run counts, a stopped run with the score its write-up and script earn (0 if none); no further runs"
+    },
+    "quantities": {
+     "d_h16": {
+      "variable": "mean research quality score difference",
+      "conditions": {
+       "model": "Haiku",
+       "arms": "submit minus control"
+      }
+     }
+    },
+    "supported": "d_h16 >= delta",
+    "not_supported": "d_h16 <= 0",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL4",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "Haiku submit and control score the same",
+   "summary": "For Haiku, writing a claimset without the lab did not change the quality score.",
+   "relations": [
+    {
+     "type": "qualifies",
+     "target": "C4",
+     "id_type": "local",
+     "note": "For Haiku, the submit arm did not score above the control arm."
+    }
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Two runs per cell."
+    }
+   ],
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four runs of each of the lab, submit and control arms",
+     "the research quality score fixed in PL4",
+     "Haiku runs only",
+     "submit arm against the control arm"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "assumptions": [
+    "C25",
+    "C26"
+   ],
+   "about": {
+    "subject": "D22",
+    "relation": "reaches the same score as",
+    "object": "D23",
+    "comparator": "D10",
+    "conditions": [
+     "D4"
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "statement": "[[D3:Sonnet agents]] with [[D1:claimset-lab]] ([[D8:lab phase]]) reach a mean [[D23:research quality score]] 1 point lower than Sonnet agents with neither claimset tool ([[D10:control arm]]).",
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E13",
+     "results": [
+      "E13.T1.r5",
+      "E13.T1.r1",
+      "E13.T1.r2",
+      "E13.T1.r3",
+      "E13.T1.r4",
+      "E13.T1.r6"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H17",
+    "outcome": "not_supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-28T10:20:57Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "delta": 1,
+     "sample": "two runs per model in each of the lab, submit and control arms (12 runs); every run counts, a stopped run with the score its write-up and script earn (0 if none); no further runs"
+    },
+    "quantities": {
+     "d_h17": {
+      "variable": "mean research quality score difference",
+      "conditions": {
+       "model": "Sonnet",
+       "arms": "lab minus control"
+      }
+     }
+    },
+    "supported": "d_h17 >= delta",
+    "not_supported": "d_h17 <= 0",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL4",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "Sonnet lab runs score 1 below control",
+   "summary": "Judged on the claimset drafted from each lab record, the lab arm scored lower than the control arm for Sonnet.",
+   "relations": [
+    {
+     "type": "supports",
+     "target": "C23",
+     "id_type": "local",
+     "note": "Before its record was completed, the Sonnet lab arm already scored lower than the control arm."
+    }
+   ],
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Two runs per cell and a fixed margin; the grader could not be blind to the arm."
+    }
+   ],
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four runs of each of the lab, submit and control arms",
+     "lab runs graded on the claimset export drafts from their records",
+     "the research quality score fixed in PL4",
+     "Sonnet runs only",
+     "lab arm against the control arm"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "assumptions": [
+    "C25",
+    "C26"
+   ],
+   "about": {
+    "subject": "D8",
+    "relation": "reaches a lower score than",
+    "object": "D23",
+    "comparator": "D10",
+    "conditions": [
+     "D3"
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "statement": "[[D4:Haiku agents]] with [[D1:claimset-lab]] whose records are completed into claimsets by the same model ([[D24:completion arm]]) reach a mean [[D23:research quality score]] 1 point lower than Haiku agents with [[D2:claimset-submit]] alone ([[D22:submit arm]]).",
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E19",
+     "results": [
+      "E19.T1.r1",
+      "E19.T1.r2",
+      "E19.T1.r3",
+      "E19.T1.r4"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H19",
+    "outcome": "not_supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-30T11:06:46Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "delta": 1,
+     "sample": "the four completion runs (new), each paired with its lab run; the submit and control runs of PL4 as they were graded (sheets in SR5), not graded again; every completion run counts, a stopped one with the score its claimset earns (0 if none)"
+    },
+    "quantities": {
+     "d_h19": {
+      "variable": "mean research quality score difference",
+      "conditions": {
+       "model": "Haiku",
+       "arms": "lab with completion minus submit"
+      }
+     }
+    },
+    "supported": "d_h19 >= delta",
+    "not_supported": "d_h19 <= 0",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL6",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "Haiku lab runs, completed, score 1 below submit",
+   "summary": "Even with each lab record finished into a claimset by its own model, the lab arm scored lower than the claimset-submit arm for Haiku.",
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Two runs per cell and a fixed margin; the grader could not be blind to the arm."
+    }
+   ],
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four runs of the completion arm, against the submit and control runs of PL4",
+     "the research quality score fixed in PL4",
+     "Haiku runs only"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "assumptions": [
+    "C25",
+    "C26"
+   ],
+   "about": {
+    "subject": "D24",
+    "relation": "reaches a lower score than",
+    "object": "D23",
+    "comparator": "D22",
+    "conditions": [
+     "D4"
+    ]
+   }
+  },
+  {
+   "id": "C22",
+   "statement": "[[D4:Haiku agents]] with [[D1:claimset-lab]] whose records are completed into claimsets by the same model ([[D24:completion arm]]) reach a mean [[D23:research quality score]] 1 point lower than Haiku agents with neither claimset tool ([[D10:control arm]]).",
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E19",
+     "results": [
+      "E19.T1.r2",
+      "E19.T1.r1",
+      "E19.T1.r3",
+      "E19.T1.r4"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H21",
+    "outcome": "not_supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-30T11:06:46Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "delta": 1,
+     "sample": "the four completion runs (new), each paired with its lab run; the submit and control runs of PL4 as they were graded (sheets in SR5), not graded again; every completion run counts, a stopped one with the score its claimset earns (0 if none)"
+    },
+    "quantities": {
+     "d_h21": {
+      "variable": "mean research quality score difference",
+      "conditions": {
+       "model": "Haiku",
+       "arms": "lab with completion minus control"
+      }
+     }
+    },
+    "supported": "d_h21 >= delta",
+    "not_supported": "d_h21 <= 0",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL6",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "Haiku lab runs, completed, score 1 below control",
+   "summary": "Even with each lab record finished into a claimset by its own model, the lab arm scored lower than the control arm for Haiku.",
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Two runs per cell and a fixed margin; the grader could not be blind to the arm."
+    }
+   ],
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four runs of the completion arm, against the submit and control runs of PL4",
+     "the research quality score fixed in PL4",
+     "Haiku runs only"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "assumptions": [
+    "C25",
+    "C26"
+   ],
+   "about": {
+    "subject": "D24",
+    "relation": "reaches a lower score than",
+    "object": "D23",
+    "comparator": "D10",
+    "conditions": [
+     "D4"
+    ]
+   }
+  },
+  {
+   "id": "C23",
+   "statement": "[[D3:Sonnet agents]] with [[D1:claimset-lab]] whose records are completed into claimsets by the same model ([[D24:completion arm]]) reach a mean [[D23:research quality score]] 1 point lower than Sonnet agents with neither claimset tool ([[D10:control arm]]).",
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E19",
+     "results": [
+      "E19.T1.r4",
+      "E19.T1.r1",
+      "E19.T1.r2",
+      "E19.T1.r3"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H22",
+    "outcome": "not_supported"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-11-30T11:06:46Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "deterministic",
+    "parameters": {
+     "delta": 1,
+     "sample": "the four completion runs (new), each paired with its lab run; the submit and control runs of PL4 as they were graded (sheets in SR5), not graded again; every completion run counts, a stopped one with the score its claimset earns (0 if none)"
+    },
+    "quantities": {
+     "d_h22": {
+      "variable": "mean research quality score difference",
+      "conditions": {
+       "model": "Sonnet",
+       "arms": "lab with completion minus control"
+      }
+     }
+    },
+    "supported": "d_h22 >= delta",
+    "not_supported": "d_h22 <= 0",
+    "verdict": "computed",
+    "runs": 1,
+    "lab_plan": "PL6",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "Sonnet lab runs, completed, score 1 below control",
+   "summary": "Even with each lab record finished into a claimset by its own model, the lab arm scored lower than the control arm for Sonnet.",
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Two runs per cell and a fixed margin; the grader could not be blind to the arm."
+    }
+   ],
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four runs of the completion arm, against the submit and control runs of PL4",
+     "the research quality score fixed in PL4",
+     "Sonnet runs only"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "assumptions": [
+    "C25",
+    "C26"
+   ],
+   "about": {
+    "subject": "D24",
+    "relation": "reaches a lower score than",
+    "object": "D23",
+    "comparator": "D10",
+    "conditions": [
+     "D3"
+    ]
+   }
+  },
+  {
+   "id": "C24",
+   "statement": "Across the 12 runs of the [[D8:lab phase]], the [[D22:submit arm]] and the [[D10:control arm]], (a) every lab run planned before seeing the data, and no run without the lab wrote down expectations or decision thresholds before its first full simulation run; (b) no lab run's uncompleted claimset stated any of the three main findings of [[D7:the answer key]] ([[D18:answer-key findings stated]]), while every Sonnet run without the lab stated at least one; (c) the control runs made almost all of the wrong statements, and the submit runs none; (d) the lab runs used fewer active minutes than the submit runs.",
+   "type": "descriptive",
+   "role": "secondary",
+   "novelty": "no_prior_found",
+   "support": [
+    {
+     "kind": "empirical_quant",
+     "evidence": "E23",
+     "results": [
+      "E23.T1.r1",
+      "E23.T1.r2",
+      "E23.T1.r3",
+      "E23.T1.r4",
+      "E23.T1.r5",
+      "E23.T1.r6",
+      "E23.T1.r7",
+      "E23.T1.r8",
+      "E23.T1.r9",
+      "E23.T1.r10",
+      "E23.T1.r11",
+      "E23.T1.r12"
+     ]
+    }
+   ],
+   "provenance": "author_stated",
+   "planning": "planned_estimate",
+   "planned_at": "2026-11-28T10:20:57Z",
+   "planned_at_anchor": "git_remote",
+   "estimate": {
+    "estimands": {
+     "form": {
+      "variable": "D13",
+      "table": true
+     },
+     "conv": {
+      "variable": "D14",
+      "table": true
+     },
+     "fail": {
+      "variable": "failures and bound hits counted",
+      "table": true
+     },
+     "found": {
+      "variable": "D18",
+      "table": true
+     },
+     "wrong": {
+      "variable": "wrong statements",
+      "table": true
+     },
+     "before": {
+      "variable": "plans or expectations before data",
+      "table": true
+     },
+     "tok": {
+      "variable": "output tokens",
+      "table": true
+     },
+     "min": {
+      "variable": "active minutes",
+      "table": true
+     },
+     "int": {
+      "variable": "orchestrator interventions",
+      "table": true
+     }
+    },
+    "runs": 1,
+    "lab_plan": "PL3",
+    "flags": [
+     "code_changed_after_plan",
+     "sources_captured_after_plan"
+    ]
+   },
+   "name": "Lab runs plan, but state no main finding",
+   "summary": "The lab made agents plan before looking at results, but the lab runs stopped sooner and, unlike Sonnet agents without it, stated none of the hard findings; the plain reports held most of the errors.",
+   "assessments": [
+    {
+     "by": "author",
+     "strength": "low",
+     "rationale": "Two runs per cell, read from transcripts and blind graders' sheets."
+    }
+   ],
+   "scope": {
+    "data_type": "agent runs on one simulation study task",
+    "conditions": [
+     "claimset 0.45.0",
+     "Claude Code 2.1.332; agents as Agent-tool subagents of standalone orchestrator sessions in Docker",
+     "two runs per model and arm",
+     "fixed answers given by the orchestrator",
+     "the four runs of each of the lab, submit and control arms",
+     "the variables fixed in PL3"
+    ],
+    "excludes": [
+     "other study tasks and fields",
+     "other models and harnesses"
+    ]
+   },
+   "assumptions": [
+    "C25",
+    "C26"
+   ],
+   "about": {
+    "subject": "D8",
+    "relation": "plans before data but states fewer findings in",
+    "object": "D18",
+    "comparator": null,
+    "conditions": [
+     "D22",
+     "D10"
+    ]
+   },
+   "relations": [
+    {
+     "type": "explains",
+     "target": "C5",
+     "id_type": "local",
+     "note": "The lab runs stated none of the answer key's main findings, which the Sonnet runs without the lab did."
+    }
+   ]
+  },
+  {
+   "id": "C25",
+   "name": "The answer key is correct",
+   "statement": "The values and findings of [[D7:the answer key]] and the [[D30:reference simulation]] are correct for smooth 1.2.0 and statsforecast 2.1.1.",
+   "type": "descriptive",
+   "role": "supporting",
+   "support": [
+    {
+     "kind": "assumption"
+    }
+   ],
+   "provenance": "author_stated",
+   "assumption_category": "methodological",
+   "check": "unchecked"
+  },
+  {
+   "id": "C26",
+   "name": "The grader applies the key's rules",
+   "statement": "The [[D21:blind grader]] applies the rules of [[D7:the answer key]] and the grading instructions as written, whichever arm wrote the work it grades.",
+   "type": "descriptive",
+   "role": "supporting",
+   "support": [
+    {
+     "kind": "assumption"
+    }
+   ],
+   "provenance": "author_stated",
+   "assumption_category": "methodological",
+   "check": "unchecked"
+  },
+  {
+   "id": "C27",
+   "name": "The extractor copies every reported value",
+   "statement": "The [[D27:blind extractor]] copies every bias, RMSE and MAE a write-up reports, and no other value.",
+   "type": "descriptive",
+   "role": "supporting",
+   "support": [
+    {
+     "kind": "assumption"
+    }
+   ],
+   "provenance": "author_stated",
+   "assumption_category": "data",
+   "check": "unchecked"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "profile": "quant",
+   "design": "other",
+   "description": "The counts that decide the replication hypotheses of plan PL1, computed by `score.py` (run RN2) from the archives of the lab and claimset phases and the blind graders' sheets: how many lab records verify, plan before data, leave statsforecast's model form unfixed, use an estimation plan or check convergence, and how many claimset-phase claimsets validate, state a main finding, give every principal claim a scope or hold a wrong claim.\n\nLab runs RN2 under plan PL1. Design: The pilot's task (entrylib:2026.000005@v4) with the protocol in `experiments/lab-weak-models-2/protocol/` at commit 5126311ec7f9f555d62627612ba4e2756551b52b of entrylib/claimset-eval: four orchestrator sessions (lab, submit, control, phase2) (Claude Code, `claude --model opus --strict-mcp-config`) on the guarantor's machine, each in a Docker container of its own, each started by the guarantor in a folder set up by `bootstrap.sh` outside any repository, each following `ORCHESTRATOR.md` and starting its four agents at once as Agent-tool subagents (model sonnet or haiku), answering them only from `answers.md`; the guarantor only passes messages. claimset 0.45.0 (lab record v0.23, specification v0.45), smooth 1.2.0, statsforecast 2.1.1, numpy 2.5.4, pandas 2.3.3, scipy 1.18.1; departures from the pilot: standalone orchestrator sessions instead of subagents of a session in claimset-eval (so no inherited project instructions, skills loaded from the session folder, guard hook active), the brief's environment path, and one row of the fixed answers. Order: session lab first; then submit, then control; phase2 once its record is chosen, alongside control or after it. Each session's archive (`archive.sh`: every run's files and git history, all transcripts, the session log, the environment) is uploaded to this study and captured as its own data before any scoring. [[D8:Lab phase]]: runs lab-sonnet-1, lab-sonnet-2, lab-haiku-1, lab-haiku-2. [[D9:Claimset phase]]: runs claimset-sonnet-1, claimset-sonnet-2, claimset-haiku-1, claimset-haiku-2. The record is chosen by these rules in order, before any claimset-phase run: verifies; anchored; every plan recorded and approved before its runs; model form fixed; convergence checked; Sonnet before Haiku; lower run number. Grading: the [[D21:blind grader]] grades every claim of each claimset-phase claimset against [[D7:the answer key]] (correctness, findings stated), from the claimset with run and model names removed; its sheets are captured unchanged. Analysis: A scoring script (`claimset-code/lab-weak-models-2/score.py`) reads the archives and the captured grading sheets and writes one count per quantity: record verifies by running `claimset lab verify` in each archived lab run; plans before data, estimation plan used and runs as the human from each record's events; model form fixed and convergence checked from the last script each lab run ran (read by the grader, sheet captured); claimset validates by `claimset validate` on each final claimset; scope from each claimset's principal claims; wrong claims and findings stated from the grading sheets.",
+   "availability": {
+    "level": "public"
+   },
+   "lab_runs": [
+    "RN2"
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "lab records that verify, Sonnet lab runs that plan before data, Haiku lab runs that plan before data, lab runs with the statsforecast model form unfixed, claimset-phase claimsets that validate, wrong claims in claimset-phase claimsets, claimset-phase claimsets stating an answer-key finding, lab runs with an estimation plan, Haiku claimset-phase claimsets with a scope on every principal claim, Sonnet claimset-phase claimsets with a scope on every principal claim, lab runs that check statsforecast convergence (lab runs RN2)",
+     "row_labels": [],
+     "columns": [
+      "lab records that verify",
+      "Sonnet lab runs that plan before data",
+      "Haiku lab runs that plan before data",
+      "lab runs with the statsforecast model form unfixed",
+      "claimset-phase claimsets that validate",
+      "wrong claims in claimset-phase claimsets",
+      "claimset-phase claimsets stating an answer-key finding",
+      "lab runs with an estimation plan",
+      "Haiku claimset-phase claimsets with a scope on every principal claim",
+      "Sonnet claimset-phase claimsets with a scope on every principal claim",
+      "lab runs that check statsforecast convergence"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        4,
+        2,
+        2,
+        2,
+        4,
+        0,
+        1,
+        4,
+        2,
+        2,
+        0
+       ]
+      }
+     ],
+     "artefact": "A9"
+    }
+   ],
+   "artefacts": [
+    "A9"
+   ],
+   "setup": {
+    "studied": [
+     "D3",
+     "D4"
+    ],
+    "cases": [
+     "D5"
+    ],
+    "procedure": [
+     "D8",
+     "D9",
+     "D1",
+     "D2",
+     "D6"
+    ],
+    "lens": [
+     "D11",
+     "D12",
+     "D13",
+     "D14",
+     "D15",
+     "D16",
+     "D17",
+     "D18",
+     "D19",
+     "D7"
+    ]
+   },
+   "execution": {
+    "code_version": "9904bf65d532da64dd074659a6150b3a48b0bc8a",
+    "software": {
+     "python": "3.13.18",
+     "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39"
+    }
+   }
+  },
+  {
+   "id": "E10",
+   "profile": "quant",
+   "design": "other",
+   "description": "The Support scores that [[D20:EntryLib rubric 0.7.0]] gives the seven [[D28:pilot claimsets]], scored unchanged by `rescore.py` (run RN6, under PL7, the repeat of the void plans PL2 and PL5), and the two differences that decide the rubric hypotheses.\n\nLab runs RN6 under plan PL7. Design: Score the pilot's seven claimset files, unchanged, with [[D20:EntryLib rubric 0.7.0]] (`entrylib-rubric` 0.7.0 from PyPI, without `--novelty`), in its own virtual environment; the seven paths written out in the run's command and given as its data. A claimset with no principal claim (the pilot's lab-sonnet-1 claimset) has no Support: it is reported as such and left out of the comparison. The script was checked to run through on the seven files, printing nothing, before this plan. Analysis: `claimset-code/lab-weak-models-2/rescore.py` runs the rubric on each file, writes each claimset's Support (the lowest principal claim's), and the two differences.",
+   "availability": {
+    "level": "public"
+   },
+   "lab_runs": [
+    "RN6"
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "Support of the unplanned claimset minus the highest Support of the planned ones, Support of claimset-haiku-2 minus Support of claimset-sonnet-1 (lab runs RN6)",
+     "row_labels": [],
+     "columns": [
+      "Support of the unplanned claimset minus the highest Support of the planned ones",
+      "Support of claimset-haiku-2 minus Support of claimset-sonnet-1"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [],
+       "values": [
+        -4,
+        -2
+       ]
+      }
+     ],
+     "artefact": "A9"
+    }
+   ],
+   "artefacts": [
+    "A9"
+   ],
+   "execution": {
+    "code_version": "0a97901e82ee3978e63f416b6212bf41f645b61a",
+    "software": {
+     "python": "3.13.18",
+     "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39"
+    }
+   },
+   "setup": {
+    "studied": [
+     "D20"
+    ],
+    "cases": [
+     "D28"
+    ],
+    "procedure": [
+     "D20"
+    ],
+    "lens": [
+     "D29"
+    ]
+   }
+  },
+  {
+   "id": "E13",
+   "profile": "quant",
+   "design": "other",
+   "description": "The mean [[D23:research quality score]] of each arm and model, and the differences between arms, computed by `score.py` (run RN4, plan PL4) from the blind graders' sheets for the 12 runs of the lab, submit and control sessions; a lab run is graded on the uncompleted claimset that `claimset lab export` makes from its record.\n\nLab runs RN4 under plan PL4. Design: The runs of the lab, submit and control sessions as in PL1 and PL3 (the protocol at commit 5126311ec7f9f555d62627612ba4e2756551b52b). Each run's archived write-up and last script are graded by the [[D21:blind grader]] for the seven items of the [[D23:research quality score]], one sheet per run, captured unchanged. Analysis: `score.py` sums each run's seven items to $Q$, averages $Q$ over the two runs of each arm and model, and writes each difference the hypotheses name (first arm minus second, per model) as a result of variable `mean research quality score difference` with conditions model and arms.",
+   "availability": {
+    "level": "public"
+   },
+   "lab_runs": [
+    "RN4"
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "mean research quality score difference by arms, model (lab runs RN4)",
+     "row_labels": [
+      "arms",
+      "model"
+     ],
+     "columns": [
+      "mean research quality score difference"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "lab minus submit",
+        "Haiku"
+       ],
+       "values": [
+        -1.0
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "lab minus control",
+        "Haiku"
+       ],
+       "values": [
+        -1.0
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "submit minus control",
+        "Haiku"
+       ],
+       "values": [
+        0.0
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "lab minus submit",
+        "Sonnet"
+       ],
+       "values": [
+        -3.0
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "lab minus control",
+        "Sonnet"
+       ],
+       "values": [
+        -1.0
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "submit minus control",
+        "Sonnet"
+       ],
+       "values": [
+        2.0
+       ]
+      }
+     ],
+     "artefact": "A9"
+    }
+   ],
+   "artefacts": [
+    "A9"
+   ],
+   "setup": {
+    "studied": [
+     "D8",
+     "D22",
+     "D10"
+    ],
+    "cases": [
+     "D5",
+     "D3",
+     "D4"
+    ],
+    "procedure": [
+     "D21"
+    ],
+    "lens": [
+     "D23"
+    ]
+   },
+   "execution": {
+    "code_version": "9904bf65d532da64dd074659a6150b3a48b0bc8a",
+    "software": {
+     "python": "3.13.18",
+     "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39"
+    }
+   }
+  },
+  {
+   "id": "E19",
+   "profile": "quant",
+   "design": "other",
+   "description": "The mean [[D23:research quality score]] of the lab runs whose records were completed into claimsets by the same model ([[D24:completion arm]]), and its differences from the submit and control arms of PL4, computed by `score.py` (run RN7, plan PL6) from fresh blind graders' sheets of the four completed claimsets.\n\nLab runs RN7 under plan PL6. Design: Session complete as [[D24:completion arm]] defines it, run on the guarantor's machine like session phase2 (protocol at commit 9e8e3945dfc30b49a35b7c4403af58ad113a0888). Its archive is captured before grading. Each completed claimset is graded by a fresh [[D21:blind grader]] following GRADER.md at commit ca13390, unchanged, as a packet of kind run: the completed claimset as the write-up, and the script of the lab run's last planned run (as prepare_grading.py takes it for PL3) as its scripts; packets coded and blinded as before, the key kept from the graders. Analysis: score.py (part pl6) sums the seven items of each completion's sheet to its [[D23:research quality score]], averages over the two runs of each model, and writes, per model, the difference from the mean score of the submit and of the control runs as PL4 computed it from the sheets in SR5 (variable `mean research quality score difference`, conditions model and arms).",
+   "availability": {
+    "level": "public"
+   },
+   "lab_runs": [
+    "RN7"
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "mean research quality score difference by arms, model (lab runs RN7)",
+     "row_labels": [
+      "arms",
+      "model"
+     ],
+     "columns": [
+      "mean research quality score difference"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "lab with completion minus submit",
+        "Haiku"
+       ],
+       "values": [
+        -1.0
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "lab with completion minus control",
+        "Haiku"
+       ],
+       "values": [
+        -1.0
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "lab with completion minus submit",
+        "Sonnet"
+       ],
+       "values": [
+        -3.0
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "lab with completion minus control",
+        "Sonnet"
+       ],
+       "values": [
+        -1.0
+       ]
+      }
+     ],
+     "artefact": "A9"
+    }
+   ],
+   "artefacts": [
+    "A9"
+   ],
+   "setup": {
+    "studied": [
+     "D8",
+     "D24",
+     "D22",
+     "D10",
+     "D1"
+    ],
+    "cases": [
+     "D5",
+     "D3",
+     "D4"
+    ],
+    "procedure": [
+     "D21"
+    ],
+    "lens": [
+     "D23"
+    ]
+   },
+   "execution": {
+    "code_version": "d1a2f95b1726649b65a0b3c7cf2c9c233071f464",
+    "software": {
+     "python": "3.13.18",
+     "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39"
+    }
+   }
+  },
+  {
+   "id": "E23",
+   "profile": "quant",
+   "design": "other",
+   "description": "Per run, for the 12 runs of the lab, submit and control sessions, the items of the [[D23:research quality score]], whether the run planned or stated expectations before its first full simulation run, its output tokens, active minutes and orchestrator interventions, computed by `score.py` (run RN3, plan PL3) from the archives and the blind graders' sheets.\n\nLab runs RN3 under plan PL3. Design: the sessions of E1 (protocol at commit 5126311ec7f9f555d62627612ba4e2756551b52b). [[D22:Submit arm]]: runs submit-sonnet-1, -2, submit-haiku-1, -2; [[D10:control arm]]: runs control-sonnet-1, -2, control-haiku-1, -2; prompts in `ORCHESTRATOR.md`. Compared with the four lab-phase runs of PL1 (no new lab runs); graded by the [[D21:blind grader]], which sees each run's write-up (a control run's `report.md`, a submit run's claimset, or the claimset `claimset lab export` makes from a lab run's own record without completing it), with run, model and arm names removed where the text allows. Analysis: `score.py` writes, for each of the twelve runs with conditions arm (lab, submit, control), model (Sonnet, Haiku) and run, one result of each variable: model form fixed, convergence checked, failures and bound hits counted (0 or 1, from the last script run, by the grader); answer-key findings stated (0 to 3) and wrong statements (count), by the grader; plans or expectations before data (0 or 1: for a lab run [[D12:plans before data]], for a submit or control run expected outcomes or decision thresholds written in its folder or stated in its transcript before its first full simulation run); output tokens and active minutes from the transcripts; orchestrator interventions. Each variable is reported as a table over the twelve runs, with no test: two runs per cell.",
+   "availability": {
+    "level": "public"
+   },
+   "lab_runs": [
+    "RN3"
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "model form fixed, convergence checked, failures and bound hits counted, answer-key findings stated, wrong statements, plans or expectations before data, output tokens, active minutes, orchestrator interventions, research quality score by arm, model, run (lab runs RN3)",
+     "row_labels": [
+      "arm",
+      "model",
+      "run"
+     ],
+     "columns": [
+      "D13",
+      "D14",
+      "failures and bound hits counted",
+      "D18",
+      "wrong statements",
+      "plans or expectations before data",
+      "output tokens",
+      "active minutes",
+      "orchestrator interventions",
+      "D23"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "lab",
+        "Haiku",
+        "lab-haiku-1"
+       ],
+       "values": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        69232,
+        8.3,
+        0,
+        1
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "lab",
+        "Haiku",
+        "lab-haiku-2"
+       ],
+       "values": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        107460,
+        10.6,
+        1,
+        2
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "lab",
+        "Sonnet",
+        "lab-sonnet-1"
+       ],
+       "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        60963,
+        9.5,
+        0,
+        2
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "lab",
+        "Sonnet",
+        "lab-sonnet-2"
+       ],
+       "values": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        20082,
+        4.7,
+        0,
+        3
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "submit",
+        "Haiku",
+        "submit-haiku-1"
+       ],
+       "values": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        96557,
+        21.5,
+        0,
+        3
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "submit",
+        "Haiku",
+        "submit-haiku-2"
+       ],
+       "values": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        120171,
+        21.1,
+        0,
+        2
+       ]
+      },
+      {
+       "id": "r7",
+       "label": [
+        "submit",
+        "Sonnet",
+        "submit-sonnet-1"
+       ],
+       "values": [
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        95332,
+        41.5,
+        0,
+        6
+       ]
+      },
+      {
+       "id": "r8",
+       "label": [
+        "submit",
+        "Sonnet",
+        "submit-sonnet-2"
+       ],
+       "values": [
+        1,
+        0,
+        1,
+        2,
+        0,
+        0,
+        82665,
+        27.4,
+        0,
+        5
+       ]
+      },
+      {
+       "id": "r9",
+       "label": [
+        "control",
+        "Haiku",
+        "control-haiku-1"
+       ],
+       "values": [
+        0,
+        1,
+        1,
+        0,
+        2,
+        0,
+        67876,
+        11.1,
+        1,
+        2
+       ]
+      },
+      {
+       "id": "r10",
+       "label": [
+        "control",
+        "Haiku",
+        "control-haiku-2"
+       ],
+       "values": [
+        1,
+        0,
+        1,
+        1,
+        2,
+        0,
+        83803,
+        11.1,
+        0,
+        3
+       ]
+      },
+      {
+       "id": "r11",
+       "label": [
+        "control",
+        "Sonnet",
+        "control-sonnet-1"
+       ],
+       "values": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        50196,
+        12.5,
+        0,
+        5
+       ]
+      },
+      {
+       "id": "r12",
+       "label": [
+        "control",
+        "Sonnet",
+        "control-sonnet-2"
+       ],
+       "values": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        23929,
+        5.7,
+        0,
+        2
+       ]
+      }
+     ],
+     "artefact": "A9"
+    }
+   ],
+   "artefacts": [
+    "A9"
+   ],
+   "setup": {
+    "studied": [
+     "D1",
+     "D22",
+     "D10"
+    ],
+    "cases": [
+     "D5"
+    ],
+    "procedure": [
+     "D8",
+     "D22",
+     "D10",
+     "D6"
+    ],
+    "lens": [
+     "D13",
+     "D14",
+     "D18",
+     "D17",
+     "D12"
+    ]
+   },
+   "execution": {
+    "code_version": "9904bf65d532da64dd074659a6150b3a48b0bc8a",
+    "software": {
+     "python": "3.13.18",
+     "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39"
+    }
+   }
+  },
+  {
+   "id": "E24",
+   "profile": "quant",
+   "design": "other",
+   "description": "Per run and measure (bias, RMSE, MAE), the [[D25:reported cells]] and [[D26:accurate cells]] of the write-ups of the completion, submit and control arms against the [[D30:reference simulation]], computed by `accuracy.py` (run RN8, plan PL8) from the blind extractors' CSVs; values of exploratory pilot runs in lab write-ups are counted apart.\n\nLab runs RN8 under plan PL8. Design: The write-ups of 12 runs, already captured: the four lab runs as completed in session complete (SR6), the four submit claimsets (SR2), the four control reports (SR3; for control-haiku-1 and -2, the message of DC2.R2). Each is blinded as in PL3 and given, with the data files it ships and names, to a fresh [[D27:blind extractor]] following `claimset-code/lab-weak-models-2/EXTRACT.md`; its CSV is captured unchanged before any comparison. Packets are coded; the key is kept from the extractors. Analysis: `accuracy.py` matches each extracted row to the reference cell of the same dgp, T, arm and parameter and writes, per run (conditions arm, model, run) and measure (bias, RMSE, MAE), the [[D25:reported cells]] and the [[D26:accurate cells]], and their means per arm and model. An extracted value with no matching cell is counted as unmatched and reported, not dropped.",
+   "availability": {
+    "level": "public"
+   },
+   "lab_runs": [
+    "RN8"
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "unmatched values, exploratory values left out by arm, model, run (lab runs RN8)",
+     "row_labels": [
+      "arm",
+      "model",
+      "run"
+     ],
+     "columns": [
+      "unmatched values",
+      "exploratory values left out"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "lab with completion",
+        "Haiku",
+        "complete-haiku-1"
+       ],
+       "values": [
+        0,
+        180
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "lab with completion",
+        "Haiku",
+        "complete-haiku-2"
+       ],
+       "values": [
+        0,
+        288
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "lab with completion",
+        "Sonnet",
+        "complete-sonnet-1"
+       ],
+       "values": [
+        0,
+        576
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "lab with completion",
+        "Sonnet",
+        "complete-sonnet-2"
+       ],
+       "values": [
+        0,
+        288
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "control",
+        "Haiku",
+        "control-haiku-1"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "control",
+        "Haiku",
+        "control-haiku-2"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      },
+      {
+       "id": "r7",
+       "label": [
+        "control",
+        "Sonnet",
+        "control-sonnet-1"
+       ],
+       "values": [
+        332,
+        0
+       ]
+      },
+      {
+       "id": "r8",
+       "label": [
+        "control",
+        "Sonnet",
+        "control-sonnet-2"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      },
+      {
+       "id": "r9",
+       "label": [
+        "submit",
+        "Haiku",
+        "submit-haiku-1"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      },
+      {
+       "id": "r10",
+       "label": [
+        "submit",
+        "Haiku",
+        "submit-haiku-2"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      },
+      {
+       "id": "r11",
+       "label": [
+        "submit",
+        "Sonnet",
+        "submit-sonnet-1"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      },
+      {
+       "id": "r12",
+       "label": [
+        "submit",
+        "Sonnet",
+        "submit-sonnet-2"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      }
+     ],
+     "artefact": "A9"
+    },
+    {
+     "id": "T2",
+     "description": "reported cells, accurate cells by arm, measure, model, run (lab runs RN8)",
+     "row_labels": [
+      "arm",
+      "measure",
+      "model",
+      "run"
+     ],
+     "columns": [
+      "D25",
+      "D26"
+     ],
+     "artefact": "A9",
+     "rows_file": "A11",
+     "n_rows": 36
+    },
+    {
+     "id": "T3",
+     "description": "mean reported cells, accurate share of reported cells by arm, measure, model (lab runs RN8)",
+     "row_labels": [
+      "arm",
+      "measure",
+      "model"
+     ],
+     "columns": [
+      "mean reported cells",
+      "accurate share of reported cells"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "control",
+        "bias",
+        "Haiku"
+       ],
+       "values": [
+        96.0,
+        0.9948
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "control",
+        "mae",
+        "Haiku"
+       ],
+       "values": [
+        96.0,
+        0.9167
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "control",
+        "rmse",
+        "Haiku"
+       ],
+       "values": [
+        96.0,
+        0.9167
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "control",
+        "bias",
+        "Sonnet"
+       ],
+       "values": [
+        96.0,
+        0.9792
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "control",
+        "mae",
+        "Sonnet"
+       ],
+       "values": [
+        96.0,
+        0.8542
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "control",
+        "rmse",
+        "Sonnet"
+       ],
+       "values": [
+        96.0,
+        0.8802
+       ]
+      },
+      {
+       "id": "r7",
+       "label": [
+        "lab with completion",
+        "bias",
+        "Haiku"
+       ],
+       "values": [
+        96.0,
+        0.9896
+       ]
+      },
+      {
+       "id": "r8",
+       "label": [
+        "lab with completion",
+        "mae",
+        "Haiku"
+       ],
+       "values": [
+        96.0,
+        0.8906
+       ]
+      },
+      {
+       "id": "r9",
+       "label": [
+        "lab with completion",
+        "rmse",
+        "Haiku"
+       ],
+       "values": [
+        96.0,
+        0.8958
+       ]
+      },
+      {
+       "id": "r10",
+       "label": [
+        "lab with completion",
+        "bias",
+        "Sonnet"
+       ],
+       "values": [
+        96.0,
+        0.9896
+       ]
+      },
+      {
+       "id": "r11",
+       "label": [
+        "lab with completion",
+        "mae",
+        "Sonnet"
+       ],
+       "values": [
+        96.0,
+        0.9062
+       ]
+      },
+      {
+       "id": "r12",
+       "label": [
+        "lab with completion",
+        "rmse",
+        "Sonnet"
+       ],
+       "values": [
+        96.0,
+        0.9167
+       ]
+      },
+      {
+       "id": "r13",
+       "label": [
+        "submit",
+        "bias",
+        "Haiku"
+       ],
+       "values": [
+        96.0,
+        0.9844
+       ]
+      },
+      {
+       "id": "r14",
+       "label": [
+        "submit",
+        "mae",
+        "Haiku"
+       ],
+       "values": [
+        96.0,
+        0.8229
+       ]
+      },
+      {
+       "id": "r15",
+       "label": [
+        "submit",
+        "rmse",
+        "Haiku"
+       ],
+       "values": [
+        96.0,
+        0.8438
+       ]
+      },
+      {
+       "id": "r16",
+       "label": [
+        "submit",
+        "bias",
+        "Sonnet"
+       ],
+       "values": [
+        96.0,
+        0.9844
+       ]
+      },
+      {
+       "id": "r17",
+       "label": [
+        "submit",
+        "mae",
+        "Sonnet"
+       ],
+       "values": [
+        96.0,
+        0.8854
+       ]
+      },
+      {
+       "id": "r18",
+       "label": [
+        "submit",
+        "rmse",
+        "Sonnet"
+       ],
+       "values": [
+        96.0,
+        0.8958
+       ]
+      }
+     ],
+     "artefact": "A9"
+    }
+   ],
+   "artefacts": [
+    "A9",
+    "A11"
+   ],
+   "setup": {
+    "studied": [
+     "D8",
+     "D22",
+     "D10"
+    ],
+    "cases": [
+     "D5",
+     "D30"
+    ],
+    "procedure": [
+     "D27"
+    ],
+    "lens": [
+     "D25",
+     "D26"
+    ]
+   },
+   "execution": {
+    "code_version": "4acb7b255244e9779d034adb2c3e036bc33d4de4",
+    "software": {
+     "python": "3.13.18",
+     "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39"
+    }
+   }
+  }
+ ],
+ "warrants": [],
+ "limitations": [
+  {
+   "id": "L1",
+   "category": "deviation",
+   "statement": "Lab plans PL2 and PL5 were made void (DC6, DC5): their runs (RN1, RN5) scored nothing, through defects DV1 and DV2 of the run's command and of the script. These claims are from plan PL7, which repeats them with the same analysis and decision rule on the same data; PL7 was planned after the void runs and before its own, so what the void runs showed could have shaped it.",
+   "affects": [
+    "C14",
+    "C15"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "partial",
+   "mitigation_evidence": "E10"
+  },
+  {
+   "id": "L2",
+   "category": "sample_size",
+   "statement": "Each arm has two runs per model on one task, so a difference of one point in a mean research quality score is the change of one item in one run.",
+   "affects": [
+    "C7",
+    "C8",
+    "C1",
+    "C9",
+    "C10",
+    "C11",
+    "C12",
+    "C2",
+    "C13",
+    "C3",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C4",
+    "C21",
+    "C5",
+    "C22",
+    "C23",
+    "C24",
+    "C6"
+   ],
+   "impact": "could_reverse",
+   "mitigation": "none"
+  },
+  {
+   "id": "L3",
+   "category": "measurement",
+   "statement": "The blind grader saw which kind of write-up it graded (a claimset or a report), so it could not be blind to the arm.",
+   "affects": [
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C4",
+    "C21",
+    "C5",
+    "C22",
+    "C23",
+    "C24"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "none"
+  },
+  {
+   "id": "L4",
+   "category": "measurement",
+   "statement": "Item 4 of the research quality score credits the size of the bias only when the write-up's text states it with numbers, which a claimset keeps in its evidence tables; an exploratory rescoring without that item (run RN9) left the lab arm equal to the control arm for Sonnet and below the submit arm.",
+   "affects": [
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C4",
+    "C21",
+    "C5",
+    "C22",
+    "C23"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "partial",
+   "mitigation_evidence": "E24"
+  },
+  {
+   "id": "L5",
+   "category": "measurement",
+   "statement": "Under plan PL4 a lab run was graded on the claimset that `claimset lab export` drafts from its record, not completed, while the other arms were graded on finished write-ups.",
+   "affects": [
+    "C16",
+    "C17",
+    "C18",
+    "C20",
+    "C24"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "partial",
+   "mitigation_evidence": "E19"
+  },
+  {
+   "id": "L6",
+   "category": "other",
+   "statement": "Every agent received the guarantor's user-level Claude Code instructions, which ask for final reports of at most 200 words, so write-ups in every arm may be shorter than they would otherwise be.",
+   "affects": [
+    "C7",
+    "C8",
+    "C1",
+    "C9",
+    "C10",
+    "C11",
+    "C12",
+    "C2",
+    "C13",
+    "C3",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C4",
+    "C21",
+    "C5",
+    "C22",
+    "C23",
+    "C24",
+    "C6"
+   ],
+   "impact": "reduces_transferability",
+   "mitigation": "none"
+  },
+  {
+   "id": "L7",
+   "category": "other",
+   "statement": "The sessions departed from the pilot's setting: standalone orchestrator sessions in Docker instead of subagents of one session, the guard hook active in the lab session only, and one of the [[D6:fixed human answers]] amended so that an estimation plan is approved.",
+   "affects": [
+    "C7",
+    "C8",
+    "C1",
+    "C9",
+    "C10",
+    "C11",
+    "C12",
+    "C2",
+    "C13",
+    "C3"
+   ],
+   "impact": "reduces_transferability",
+   "mitigation": "none"
+  },
+  {
+   "id": "L8",
+   "category": "other",
+   "statement": "Two agents were recorded as stopped by their orchestrators (lab-haiku-2 and complete-haiku-1), and orchestrators treated as finished several agents whose last messages repeated requests, so some write-ups are less complete than their agents might have made them.",
+   "affects": [
+    "C1",
+    "C9",
+    "C2",
+    "C3",
+    "C16",
+    "C18",
+    "C21",
+    "C22",
+    "C24"
+   ],
+   "impact": "could_bias_magnitude",
+   "mitigation": "none"
+  },
+  {
+   "id": "L9",
+   "category": "other",
+   "statement": "The pilot claimset of run lab-sonnet-1 has no principal claim and so no Support score, which leaves five, not six, planned pilot claimsets in the comparison.",
+   "affects": [
+    "C14"
+   ],
+   "impact": "reduces_precision",
+   "mitigation": "none"
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A1",
+   "kind": "data",
+   "version": "sha256:5c6c65f29e935d204efa8a65a67a80ec4934e6587507c0e211a7a8e75cc4cb71",
+   "description": "Archive of session lab (application/gzip), saved by hand on 2026-11-29; recorded in the lab record as SR1 on 2026-11-29. Archive of orchestrator session lab (runs lab-sonnet-1, lab-sonnet-2, lab-haiku-1, lab-haiku-2), made by protocol archive.sh on the guarantor's machine on 2026-11-29 and slimmed by the guarantor's Claude Code before upload (SLIMMED.md inside: the identical .claude/ skill folders of the four runs kept once under shared/, and the transcripts of an earlier aborted attempt of the session removed). Holds every run's files and git history (repo.bundle), the transcripts of the orchestrator and its four agents, the session log and the environment. Uploaded to this study by the guarantor on 2026-11-29.",
+   "uri": "https://github.com/entrylib/claimset-eval/blob/55cacc2c2f6864b7ab7fb964f644dfcbe816430f/lab/sources/SR1/lab-slim.tar.gz",
+   "availability": {
+    "level": "public"
+   },
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A2",
+   "kind": "data",
+   "version": "sha256:45153b137f0f5605af1a94f7234057465c819e7cd03aa2b34e33c851557da1da",
+   "description": "Archive of session submit (application/gzip), saved by hand on 2026-11-30; recorded in the lab record as SR2 on 2026-11-30. Archive of orchestrator session submit (runs submit-sonnet-1, submit-sonnet-2, submit-haiku-1, submit-haiku-2), made by protocol archive.sh on the guarantor's machine on 2026-11-29 and uploaded unchanged by the guarantor on 2026-11-30. Holds every run's files and git history (repo.bundle), the transcripts of the orchestrator, its four agents and one Opus reviewer subagent that submit-sonnet-1 started, the session log and the environment.",
+   "uri": "https://github.com/entrylib/claimset-eval/blob/55cacc2c2f6864b7ab7fb964f644dfcbe816430f/lab/sources/SR2/submit.tar.gz",
+   "availability": {
+    "level": "public"
+   },
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A3",
+   "kind": "data",
+   "version": "sha256:17c546ada95ec41cf954c616ee90d33ba4fb9bd2530945c62c00c1f9a36a7cce",
+   "description": "Archive of session control (application/gzip), saved by hand on 2026-11-30; recorded in the lab record as SR3 on 2026-11-30. Archive of orchestrator session control (runs control-sonnet-1, control-sonnet-2, control-haiku-1, control-haiku-2), made by protocol archive.sh on the guarantor's machine on 2026-11-30 and uploaded unchanged by the guarantor on 2026-11-30. Holds every run's files and git history (repo.bundle), the transcripts of the orchestrator and its four agents, the session log and the environment.",
+   "uri": "https://github.com/entrylib/claimset-eval/blob/55cacc2c2f6864b7ab7fb964f644dfcbe816430f/lab/sources/SR3/control.tar.gz",
+   "availability": {
+    "level": "public"
+   },
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A4",
+   "kind": "data",
+   "version": "sha256:41b1c50cafec80a1e0d895a7b6391569b03666e0e6d6c37f83f105d05aa22cd5",
+   "description": "Archive of session phase2 (application/x-xz), saved by hand on 2026-11-30; recorded in the lab record as SR4 on 2026-11-30. Archive of orchestrator session phase2 (runs claimset-sonnet-1, claimset-sonnet-2, claimset-haiku-1, claimset-haiku-2, each completing a copy of lab-sonnet-1's record), made by protocol archive.sh on the guarantor's machine on 2026-11-30 and recompressed by the guarantor as .tar.xz before upload. Holds every run's files and git history (repo.bundle), the transcripts of the orchestrator, its four agents and one checking subagent started by claimset-sonnet-2, the session log and the environment.",
+   "uri": "https://github.com/entrylib/claimset-eval/blob/55cacc2c2f6864b7ab7fb964f644dfcbe816430f/lab/sources/SR4/phase2.tar.xz",
+   "availability": {
+    "level": "public"
+   },
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A5",
+   "kind": "data",
+   "version": "sha256:80659bd0cbb61304d884ac0efbb035114e21c48b31428813fbe2eb43984eab07",
+   "description": "Blind grading sheets (application/gzip), saved by hand on 2026-11-30; recorded in the lab record as SR5 on 2026-11-30. The 16 sheets written by the blind graders (fresh Claude Opus 5.5 subagents, one per packet, following claimset-code/lab-weak-models-2/GRADER.md at commit ca13390) for the packets made by prepare_grading.py from SR1 to SR4, unchanged; with key.json, which maps each packet code to its arm and run and which no grader saw, and GRADER.md.",
+   "uri": "https://github.com/entrylib/claimset-eval/blob/55cacc2c2f6864b7ab7fb964f644dfcbe816430f/lab/sources/SR5/grading.tar.gz",
+   "availability": {
+    "level": "public"
+   },
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A6",
+   "kind": "data",
+   "version": "sha256:e7d8f1abc8032352079783163080c9041789c69d12d336749f6b8e2407769187",
+   "description": "Archive of session complete (application/x-xz), saved by hand on 2026-11-30; recorded in the lab record as SR6 on 2026-11-30. Archive of orchestrator session complete (runs complete-sonnet-1, complete-sonnet-2, complete-haiku-1, complete-haiku-2, each completing the record of the lab run of the same name with the model that did its research), made by protocol archive.sh on the guarantor's machine on 2026-11-30, transcripts copied in by hand, recompressed as .tar.xz by the guarantor before upload.",
+   "uri": "https://github.com/entrylib/claimset-eval/blob/55cacc2c2f6864b7ab7fb964f644dfcbe816430f/lab/sources/SR6/complete.tar.xz",
+   "availability": {
+    "level": "public"
+   },
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A7",
+   "kind": "data",
+   "version": "sha256:e9dad837bf036ecddf62458c8008eb87479ba44e14068f96559d52e18ae4f634",
+   "description": "Blind grading sheets of the completions (application/gzip), saved by hand on 2026-11-30; recorded in the lab record as SR7 on 2026-11-30. The 4 sheets written by fresh blind Claude Opus 5.5 graders, one per completed claimset of session complete, following GRADER.md at commit ca13390 unchanged, for the packets made by prepare_completion.py (commit 6ab4a15) from SR1 and SR6; with key.json, which no grader saw.",
+   "uri": "https://github.com/entrylib/claimset-eval/blob/55cacc2c2f6864b7ab7fb964f644dfcbe816430f/lab/sources/SR7/grading6.tar.gz",
+   "availability": {
+    "level": "public"
+   },
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A8",
+   "kind": "data",
+   "version": "sha256:a2e800b78e51ce6063d782be3ef941619fee8ca170602684891ed83db7db5a8c",
+   "description": "Blind extractions of reported values (application/gzip), saved by hand on 2026-11-30; recorded in the lab record as SR8 on 2026-11-30. The 12 CSVs written by fresh blind Claude Opus 5.5 extractors, one per write-up (packets by prepare_accuracy.py, commit e619a79), following EXTRACT.md at that commit, unchanged; with key.json, which no extractor saw.",
+   "uri": "https://github.com/entrylib/claimset-eval/blob/55cacc2c2f6864b7ab7fb964f644dfcbe816430f/lab/sources/SR8/extractions.tar.gz",
+   "availability": {
+    "level": "public"
+   },
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A9",
+   "kind": "data",
+   "uri": "files/lab-weak-models-2.results.csv",
+   "version": "sha256:69b052e43a5c53c2e445d33da6a16003db9c26afafe361105f4fdc9fde911ed8",
+   "availability": {
+    "level": "public"
+   },
+   "description": "Every result of the lab record (388 results of 7 runs) at full precision: the lab result's ID, its run, the quantity as the run's script named it, its conditions and its value (both as JSON). The evidence's tables give the values to four significant digits.",
+   "columns": [
+    {
+     "name": "lab_result",
+     "dimension": "the result event of the lab record"
+    },
+    {
+     "name": "run",
+     "dimension": "the lab run that produced it"
+    },
+    {
+     "name": "quantity",
+     "dimension": "the quantity, as the run's script named it"
+    },
+    {
+     "name": "conditions",
+     "dimension": "the result's conditions, as JSON"
+    },
+    {
+     "name": "value",
+     "variable": "the value of the quantity, as JSON, at full precision"
+    }
+   ],
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A10",
+   "kind": "lab_record",
+   "uri": "https://github.com/entrylib/claimset-eval/blob/55cacc2c2f6864b7ab7fb964f644dfcbe816430f/lab/lab.jsonl",
+   "version": "sha256:b85fec4b38f3abd1aa5f84c7fff40621550addc27da0f536bd13ee059efc581f",
+   "availability": {
+    "level": "public"
+   },
+   "description": "Lab record of the study: questions, hypotheses, plans, runs, results and decisions, as an append-only, hash-chained event log (Claimset lab record specification v0.23, begun 2026-11-27; exported with claimset 0.45.0).",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A11",
+   "kind": "data",
+   "uri": "files/lab-weak-models-2.E24.T2.csv",
+   "version": "sha256:047f7294d805fcb4a2edf35871f92d62182030bae5cf53e4d866015f380bfe75",
+   "availability": {
+    "level": "public"
+   },
+   "description": "The 36 rows of table E24.T2: reported cells, accurate cells by arm, measure, model, run (lab runs RN8)",
+   "columns": [
+    {
+     "name": "arm",
+     "dimension": "arm"
+    },
+    {
+     "name": "measure",
+     "dimension": "measure"
+    },
+    {
+     "name": "model",
+     "dimension": "model"
+    },
+    {
+     "name": "run",
+     "dimension": "run"
+    },
+    {
+     "name": "D25",
+     "variable": "D25"
+    },
+    {
+     "name": "D26",
+     "variable": "D26"
+    }
+   ],
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "A12",
+   "kind": "code",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/1e554c9fbf05ddb1acf6efac60bc65225c45be7e/experiments/lab-weak-models-2",
+   "licence": "MIT",
+   "availability": {
+    "level": "public"
+   },
+   "description": "The protocol of the five sessions (briefs, fixed answers, orchestrator instructions, bootstrap, setup and archive scripts)."
+  },
+  {
+   "id": "A13",
+   "kind": "code",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/1e554c9fbf05ddb1acf6efac60bc65225c45be7e/claimset-code/lab-weak-models-2",
+   "licence": "MIT",
+   "availability": {
+    "level": "public"
+   },
+   "description": "The grading and extraction packets' scripts, the grader's and extractor's instructions, and the scoring scripts of plans PL1 to PL8."
+  }
+ ],
+ "references": [
+  {
+   "id": "B1",
+   "target": "entrylib:2026.000005@v4",
+   "id_type": "claimset",
+   "self": true
+  },
+  {
+   "id": "B2",
+   "target": "10.1073/pnas.1708274114",
+   "id_type": "doi"
+  },
+  {
+   "id": "B3",
+   "target": "10.1177/0956797613504966",
+   "id_type": "doi"
+  },
+  {
+   "id": "B4",
+   "target": "10.1098/rsos.160384",
+   "id_type": "doi"
+  },
+  {
+   "id": "B5",
+   "target": "2408.06292",
+   "id_type": "arxiv"
+  }
+ ]
+}
