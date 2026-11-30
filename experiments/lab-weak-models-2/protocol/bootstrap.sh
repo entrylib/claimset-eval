@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run by the person, in an empty folder BASE outside any git repository, before starting an orchestrator session.
-# Usage: bash bootstrap.sh PROTO lab|submit|control|phase2 [SOURCE_BARE_REPO]
+# Usage: bash bootstrap.sh PROTO lab|submit|control|phase2|complete [SOURCE_BARE_REPO]
 # Fetches the protocol into BASE/protocol-<session>/, checks that nothing will leak, and sets up BASE/<session>/.
 set -euo pipefail
 PROTO=$1; S=$2; SRC=${3:-}; BASE=$(pwd)

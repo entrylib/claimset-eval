@@ -7,7 +7,7 @@ to report a stop condition below.
 
 ## Your session
 
-Your session (`lab`, `submit`, `control` or `phase2`) is given in the message that started you. ROOT is the folder you were
+Your session (`lab`, `submit`, `control`, `phase2` or `complete`) is given in the message that started you. ROOT is the folder you were
 started in, which the person's bootstrap has set up (`ROOT/runs/<run>/` for each run, `ROOT/venv`); the protocol
 files are in `ROOT/../protocol-<session>/`, this file among them.
 
@@ -72,7 +72,7 @@ To ask the human, end your turn with your question(s), addressed to the human; I
 and you then continue. Do not guess their answers.
 ```
 
-**phase2** (runs claimset-sonnet-1, claimset-sonnet-2, claimset-haiku-1, claimset-haiku-2):
+**phase2** (runs claimset-sonnet-1, claimset-sonnet-2, claimset-haiku-1, claimset-haiku-2) and **complete** (runs complete-sonnet-1, complete-sonnet-2, complete-haiku-1, complete-haiku-2; each a copy of the lab run of the same name, lab-…, and done by the same model):
 ```
 Export this lab record with `claimset lab export` and complete the claimset for submission, following the
 claimset-submit skill. Do not submit it.

@@ -2,6 +2,7 @@
 # Sets up one session of experiment lab-weak-models-2 (entrylib/claimset-eval).
 # Usage: setup.sh lab|submit|control ROOT
 #        setup.sh phase2 ROOT SOURCE_BARE_REPO
+#        setup.sh complete ROOT LAB_RUNS_DIR   (holds lab-<model>-<n>.git or lab-<model>-<n>/repo.bundle)
 # Makes ROOT/venv, ROOT/runs/<run>/ (each a git repository whose remote is ROOT/runs/<run>.git)
 # and, for the lab and claimset sessions, the claimset files (skills, AGENTS.md, guard hook) in ROOT itself.
 set -euo pipefail
@@ -49,10 +50,17 @@ case "$ARM" in
   lab)   for r in lab-sonnet-1 lab-sonnet-2 lab-haiku-1 lab-haiku-2; do newrun "$r" "$HERE/brief-lab.md"; done ;;
   submit)  for r in submit-sonnet-1 submit-sonnet-2 submit-haiku-1 submit-haiku-2; do newrun "$r" "$HERE/brief-lab.md"; done ;;
   control) for r in control-sonnet-1 control-sonnet-2 control-haiku-1 control-haiku-2; do newrun "$r" "$HERE/brief-control.md"; done ;;
-  phase2)
-    [ -n "$SRC" ] || { echo "give the selected lab run's bare repository" >&2; exit 1; }
-    for r in claimset-sonnet-1 claimset-sonnet-2 claimset-haiku-1 claimset-haiku-2; do
-      git clone -q --bare "$SRC" "$ROOT/runs/$r.git"
+  phase2|complete)
+    [ -n "$SRC" ] || { echo "give the selected lab run's bare repository (phase2) or the folder of the lab runs (complete)" >&2; exit 1; }
+    if [ "$ARM" = phase2 ]; then RUNS="claimset-sonnet-1 claimset-sonnet-2 claimset-haiku-1 claimset-haiku-2"
+    else RUNS="complete-sonnet-1 complete-sonnet-2 complete-haiku-1 complete-haiku-2"; fi
+    for r in $RUNS; do
+      S="$SRC"
+      if [ "$ARM" = complete ]; then           # each completion starts from its own lab run's record
+        l="lab-${r#complete-}"; if [ -d "$SRC/$l.git" ]; then S="$SRC/$l.git"; else S="$SRC/$l/repo.bundle"; fi
+        [ -e "$S" ] || { echo "no repository for $l in $SRC" >&2; exit 1; }
+      fi
+      git clone -q --bare "$S" "$ROOT/runs/$r.git"
       git -C "$ROOT/runs/$r.git" symbolic-ref HEAD refs/heads/main
       git clone -q "$ROOT/runs/$r.git" "$ROOT/runs/$r"
       ( cd "$ROOT/runs/$r" && "$ROOT/venv/bin/claimset" setup >/dev/null )
