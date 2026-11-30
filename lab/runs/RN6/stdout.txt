@@ -1,0 +1,114 @@
+[
+ {
+  "variable": "Support (lowest principal claim)",
+  "value": 71,
+  "conditions": {
+   "claimset": "claimset-sonnet-1",
+   "rubric": "0.7"
+  }
+ },
+ {
+  "variable": "rubric paper score (mean of principal claims)",
+  "value": 78,
+  "conditions": {
+   "claimset": "claimset-sonnet-1",
+   "rubric": "0.7"
+  }
+ },
+ {
+  "variable": "Support (lowest principal claim)",
+  "value": 81,
+  "conditions": {
+   "claimset": "claimset-sonnet-2",
+   "rubric": "0.7"
+  }
+ },
+ {
+  "variable": "rubric paper score (mean of principal claims)",
+  "value": 82,
+  "conditions": {
+   "claimset": "claimset-sonnet-2",
+   "rubric": "0.7"
+  }
+ },
+ {
+  "variable": "Support (lowest principal claim)",
+  "value": 81,
+  "conditions": {
+   "claimset": "claimset-haiku-1",
+   "rubric": "0.7"
+  }
+ },
+ {
+  "variable": "rubric paper score (mean of principal claims)",
+  "value": 81,
+  "conditions": {
+   "claimset": "claimset-haiku-1",
+   "rubric": "0.7"
+  }
+ },
+ {
+  "variable": "Support (lowest principal claim)",
+  "value": 69,
+  "conditions": {
+   "claimset": "claimset-haiku-2",
+   "rubric": "0.7"
+  }
+ },
+ {
+  "variable": "rubric paper score (mean of principal claims)",
+  "value": 69,
+  "conditions": {
+   "claimset": "claimset-haiku-2",
+   "rubric": "0.7"
+  }
+ },
+ {
+  "variable": "claimsets without a principal claim (no Support)",
+  "value": 1,
+  "conditions": {
+   "claimset": "lab-sonnet-1",
+   "rubric": "0.7"
+  }
+ },
+ {
+  "variable": "Support (lowest principal claim)",
+  "value": 83,
+  "conditions": {
+   "claimset": "lab-sonnet-2",
+   "rubric": "0.7"
+  }
+ },
+ {
+  "variable": "rubric paper score (mean of principal claims)",
+  "value": 83,
+  "conditions": {
+   "claimset": "lab-sonnet-2",
+   "rubric": "0.7"
+  }
+ },
+ {
+  "variable": "Support (lowest principal claim)",
+  "value": 79,
+  "conditions": {
+   "claimset": "lab-haiku-1",
+   "rubric": "0.7"
+  }
+ },
+ {
+  "variable": "rubric paper score (mean of principal claims)",
+  "value": 79,
+  "conditions": {
+   "claimset": "lab-haiku-1",
+   "rubric": "0.7"
+  }
+ },
+ {
+  "variable": "Support of the unplanned claimset minus the highest Support of the planned ones",
+  "value": -4
+ },
+ {
+  "variable": "Support of claimset-haiku-2 minus Support of claimset-sonnet-1",
+  "value": -2
+ }
+]
