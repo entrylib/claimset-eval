@@ -6,7 +6,8 @@
 DIR (pages) holds <code>.mhtml (or .html) for every chat of the configuration, and <code>.md where the transcript
 was copied from the page (Qwen). Each chat is checked with transcript.check against the messages its pack says were
 sent. fills.json ({code: {n: {"reply": ..., "why": ...}}}) puts back turns an app left out of its transcript though
-its page shows them; each filled message and reply must be found on the page. --all also compares every reply with
+its page shows them; each filled message and reply must be found on the page. An entry with "replace": true puts the
+reply the page displays in place of the transcript's reply n instead (it too must be on the page). --all also compares every reply with
 the page (apps whose page holds the whole chat) and reports the words not found, reply by reply.
 
 Writes, to --out (default $CLAIMSET_RUN_DIR):
@@ -59,8 +60,10 @@ def intake(key, packs, configuration, pages, fills=None, tail=2, compare_all=Fal
         with open(os.path.join(packs, code + ".json"), encoding="utf-8") as f:
             expected = [m["text"] for m in json.load(f)["messages"]]
         md = os.path.join(pages, code + ".md")
-        fill = {int(n): x["reply"] for n, x in fills.get(code, {}).items()}
-        r = tr.check(page, expected, tail, md if os.path.exists(md) else None, fill or None, compare_all)
+        fill = {int(n): x["reply"] for n, x in fills.get(code, {}).items() if not x.get("replace")}
+        replace = {int(n): x["reply"] for n, x in fills.get(code, {}).items() if x.get("replace")}
+        r = tr.check(page, expected, tail, md if os.path.exists(md) else None, fill or None, compare_all,
+                     replace or None)
         r["passed"] = bool(r["checks"]) and all(r["checks"].values()) and not r["problems"]
         r["page"] = {"file": os.path.basename(page), "hash": sha256(page)}
         if os.path.exists(md):
@@ -72,7 +75,10 @@ def intake(key, packs, configuration, pages, fills=None, tail=2, compare_all=Fal
 def summary(chat):
     keep = ("passed", "checks", "problems", "filled", "not_on_page", "tail", "all_replies", "injected_turns",
             "dropped_request", "page")
-    return dict({"turns": len(chat["turns"])}, **{k: chat[k] for k in keep if k in chat})
+    out = dict({"turns": len(chat["turns"])}, **{k: chat[k] for k in keep if k in chat})
+    if "replaced" in chat:
+        out["replaced"] = sorted(chat["replaced"])
+    return out
 
 
 def main(argv=None):

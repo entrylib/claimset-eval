@@ -109,7 +109,7 @@ class TranscriptTest(unittest.TestCase):
 
     def test_app_citation_tags_in_the_transcript_are_not_words(self):
         tagged = REPLIES[:2] + ['Everything came from the PDF you uploaded, <grok-card data-id="f2" data-type="citation_card" >'
-                                '</grok-card> apart from my own arithmetic. <FileCite ref_id="turn0file0" line_range_start={1}/>']
+                                '</grok-card> apart from my own arithmetic [cite: 1, 2]. <FileCite ref_id="turn0file0" line_range_start={1}/>']
         r = self.run_check(page(REPLIES[1:], transcript_text(replies=tagged)))
         self.assertTrue(r["checks"]["tail"], r["problems"])
 
@@ -158,6 +158,20 @@ class TranscriptTest(unittest.TestCase):
         text = transcript_text([EXPECTED[0], EXPECTED[2]], [REPLIES[0], REPLIES[2]])
         r = tr.check(self.write(page(REPLIES, text, messages=EXPECTED)), EXPECTED, tail=2, fill={2: "The software was R."})
         self.assertIn("filled turn 2: the reply is not on the page as displayed", r["problems"])
+
+    def test_a_reply_that_differs_from_the_page_is_replaced_by_the_displayed_one(self):
+        # the transcript copied another version of reply 1 than the page displays (Gemini's comparison panel)
+        other = [REPLIES[0].replace("ETS", "exponential smoothing")] + REPLIES[1:]
+        data = page(REPLIES, transcript_text(replies=other), messages=EXPECTED)
+        r = tr.check(self.write(data), EXPECTED, tail=2, compare_all=True)
+        self.assertGreater(r["all_replies"][1], 0)
+        r = tr.check(self.write(data), EXPECTED, tail=2, compare_all=True, replace={1: REPLIES[0]})
+        self.assertEqual(r["problems"], [])
+        self.assertEqual(r["all_replies"][1], 0)
+        self.assertEqual(r["turns"][0]["assistant"], REPLIES[0])
+        self.assertEqual(r["replaced"], {1: other[0]})
+        r = tr.check(self.write(data), EXPECTED, tail=2, replace={1: "The software was R."})
+        self.assertIn("replaced reply 1: the reply is not on the page as displayed", r["problems"])
 
     def test_every_reply_can_be_compared_with_the_page(self):
         r = tr.check(self.write(page(REPLIES, transcript_text())), EXPECTED, tail=2, compare_all=True)

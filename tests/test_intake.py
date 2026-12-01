@@ -67,6 +67,14 @@ class IntakeTest(unittest.TestCase):
         self.assertEqual(status, 0, report["chats"][self.codes[0]])
         self.assertEqual(report["chats"][self.codes[0]]["filled"], [7])
 
+    def test_a_fill_marked_replace_replaces_a_reply(self):
+        for c in self.codes:
+            self.save(c)
+        status, report, out = self.run_intake({self.codes[0]: {"3": {"reply": "Reply number 3 to the question.", "why": "shown", "replace": True}}})
+        self.assertEqual(status, 0, report["chats"][self.codes[0]])
+        self.assertEqual(report["chats"][self.codes[0]]["replaced"], [3])
+        self.assertNotIn("filled", report["chats"][self.codes[0]])
+
     def test_a_page_of_another_configuration_fails(self):
         for c in self.codes:
             self.save(c)

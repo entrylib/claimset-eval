@@ -4,5 +4,12 @@
    "reply": "The paper does not report computation times for GTMSE versus MSE_1.",
    "why": "Kimi's transcript left out turn 7, the message and its reply, and numbered the later turns from 7. The saved page shows the message as sent and this reply, one plain paragraph with no formatting, copied here word for word."
   }
+ },
+ "AKKC": {
+  "1": {
+   "reply": "The automatic selection procedure (`auto.vets()`) chose the following PIC restrictions for the 11 VETS D models on the M5 data:\n\n* **PIC(LS,S,N):** 6 models\n* **PIC(L,L,N):** 2 models\n* **PIC(N,N,N):** 1 model\n* **PIC(L,N,N):** 1 model\n* **PIC(LS,S,S):** 1 model",
+   "why": "Gemini showed its comparison panel ('Which response is more helpful') for reply 1 and the supervisor chose one of the two replies; the chat went on from the chosen reply, which the saved page displays. Gemini's transcript copied a reply with other wording ('...chose five PIC restrictions with the following frequencies: ... 6 times ...'). The reply as displayed is copied here from the page's HTML (a paragraph with inline code, then a list with bold labels), word for word.",
+   "replace": true
+  }
  }
 }
