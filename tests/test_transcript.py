@@ -173,6 +173,24 @@ class TranscriptTest(unittest.TestCase):
         r = tr.check(self.write(data), EXPECTED, tail=2, replace={1: "The software was R."})
         self.assertIn("replaced reply 1: the reply is not on the page as displayed", r["problems"])
 
+    def test_a_message_reduced_to_its_file_line_is_restored_from_the_pack(self):
+        # Grok wrote only "[file: name]" for the first message
+        text = transcript_text(["[file: paper.claimset.txt]"] + EXPECTED[1:])
+        data = page(REPLIES, text, messages=EXPECTED)
+        r = tr.check(self.write(data), EXPECTED, tail=2)
+        self.assertFalse(r["checks"]["users"])
+        r = tr.check(self.write(data), EXPECTED, tail=2, restore={1: None})
+        self.assertTrue(all(r["checks"].values()), r["problems"])
+        self.assertEqual(r["restored_messages"], {1: "[file: paper.claimset.txt]"})
+        self.assertEqual(r["turns"][0]["user"], "[file: paper.claimset.txt]\n\n" + EXPECTED[0])
+        # a message the transcript gave in other words, restored only where the fill quotes that wording
+        text = transcript_text(["What software? [file: paper.claimset.txt]"] + EXPECTED[1:])
+        data = page(REPLIES, text, messages=EXPECTED)
+        r = tr.check(self.write(data), EXPECTED, tail=2, restore={1: None})
+        self.assertIn("restored message 1: the transcript's turn is not as the fill says", r["problems"])
+        r = tr.check(self.write(data), EXPECTED, tail=2, restore={1: "What software?"})
+        self.assertTrue(all(r["checks"].values()), r["problems"])
+
     def test_every_reply_can_be_compared_with_the_page(self):
         r = tr.check(self.write(page(REPLIES, transcript_text())), EXPECTED, tail=2, compare_all=True)
         self.assertEqual(r["all_replies"], {1: 0, 2: 0, 3: 0})

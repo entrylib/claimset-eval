@@ -226,11 +226,32 @@ def replace_replies(turns, replace, page_words, result):
     return turns
 
 
-def check(page, expected, tail=2, transcript=None, fill=None, compare_all=False, replace=None):
+def restore_messages(turns, expected, restore, result):
+    """Put the message as sent (expected[n-1]) in place of user turn n where the transcript did not copy it: for
+    each n in `restore`, either the transcript's turn holds nothing but file references (restore[n] is None; Grok
+    wrote only "[file: name]" for RA3C's first message), or its text, file references aside, is exactly
+    restore[n], the wording the transcript gave instead (KPFJ: "You are reading..." for "I'm reading..."). The
+    transcript's turn is kept in result["restored_messages"]."""
+    result["restored_messages"] = {}
+    for k, (role, n, body) in enumerate(turns):
+        if role == "user" and n in restore:
+            text = FILE_REF.sub("", body).strip()
+            want = restore[n]
+            if (want is None and text) or (want is not None and norm(text) != norm(want)):
+                result["problems"].append(f"restored message {n}: the transcript's turn is not as the fill says")
+                continue
+            result["restored_messages"][n] = body
+            refs = "\n".join(FILE_REF.findall(body))
+            turns[k] = (role, n, (refs + "\n\n" if refs else "") + expected[n - 1])
+    return turns
+
+
+def check(page, expected, tail=2, transcript=None, fill=None, compare_all=False, replace=None, restore=None):
     """Check a chat's transcript: from the downloaded file `transcript` if given, else from the code block in the
     page; the page is always the source of the displayed replies for the tail check. `fill` ({n: reply}) puts back
     turns the transcript left out (fill_turns); `replace` ({n: reply}) puts the displayed reply in place of the
-    transcript's (replace_replies). With `compare_all`, every reply is also compared with the page, for
+    transcript's (replace_replies); `restore` ({n: None or the transcript's wording}) puts the message as sent in
+    place of a user turn the transcript did not copy (restore_messages). With `compare_all`, every reply is also compared with the page, for
     apps whose page holds the whole chat; the counts of words not found are reported (`all_replies`), not checked:
     formulas are displayed with other symbols than their LaTeX."""
     codes, shown = parse_page(page)
@@ -261,6 +282,8 @@ def check(page, expected, tail=2, transcript=None, fill=None, compare_all=False,
         turns = fill_turns(turns, expected, fill, page_words, result)
     if replace:
         turns = replace_replies(turns, replace, page_words, result)
+    if restore:
+        turns = restore_messages(turns, expected, restore, result)
     users = [(n, b) for r, n, b in turns if r == "user"]
     replies = {n: b for r, n, b in turns if r == "assistant"}
     order = [(r, n) for r, n, _ in turns]
