@@ -2,6 +2,8 @@
 
 Hand-made claimsets of five forecasting papers, made with the paper's author, as reference conversions for developing and testing the Claimset converter.
 
+Here "paper" always means a source publication. A claimset is a file in the open Claimset format (`entrylib/claimset`); submitted to EntryLib, a claimset becomes an entry once it passes validation and its guarantor confirms. The files here are working claimsets, edited by hand, not entries.
+
 - `papers/pilot/`: the papers (PDF); `papers/papers.csv` lists them with their licences.
 - `papers/text/`: the papers' extracted text. Its `[pN.M]` markers (page N, paragraph M) are what the claimsets' `source_spans` point to.
 - `claimset/pilot/`: one claimset per paper (`<name>.claimset.json`) and its reading view (`<name>.claimset.txt`, made by `claimset render`). `<name>` is made from the paper's DOI (claimset spec v0.34 §2.4) and is the same as its text's in `papers/text/`: `doi-10-1002-nav-22074` for 10.1002/nav.22074.
