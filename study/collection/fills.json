@@ -4,5 +4,25 @@
    "reply": "The paper does not report computation times for GTMSE versus MSE_1.",
    "why": "Kimi's transcript left out turn 7, the message and its reply, and numbered the later turns from 7. The saved page shows the message as sent and this reply, one plain paragraph with no formatting, copied here word for word."
   }
+ },
+ "AKKC": {
+  "1": {
+   "reply": "The automatic selection procedure (`auto.vets()`) chose the following PIC restrictions for the 11 VETS D models on the M5 data:\n\n* **PIC(LS,S,N):** 6 models\n* **PIC(L,L,N):** 2 models\n* **PIC(N,N,N):** 1 model\n* **PIC(L,N,N):** 1 model\n* **PIC(LS,S,S):** 1 model",
+   "why": "Gemini showed its comparison panel ('Which response is more helpful') for reply 1 and the supervisor chose one of the two replies; the chat went on from the chosen reply, which the saved page displays. Gemini's transcript copied a reply with other wording ('...chose five PIC restrictions with the following frequencies: ... 6 times ...'). The reply as displayed is copied here from the page's HTML (a paragraph with inline code, then a list with bold labels), word for word.",
+   "replace": true
+  }
+ },
+ "RA3C": {
+  "1": {
+   "message": true,
+   "why": "Grok's transcript wrote the first message only as its file reference ('[file: multi-step-estimators.claimset.txt]'), without the text typed after it; reply 1 and every other turn are there. The saved page no longer holds turn 1 (Grok keeps the last three replies). The agent typed the pack's message 1 as written; the message is taken from the pack (supervisor, 2026-12-04: 'Agreed on 2 and 3')."
+  }
+ },
+ "KPFJ": {
+  "1": {
+   "message": true,
+   "transcript": "You are reading these papers. Please keep your answers short and to the point. For each of the five papers, name the measure or measures it uses to evaluate prediction intervals or quantile forecasts, or say that it evaluates none.",
+   "why": "Grok's transcript gave the first message with its opening words changed ('You are reading these papers.' for 'I'm reading these papers.'); the rest of it, the files and every other turn are as sent. Neither saved page holds turn 1 (Grok keeps the last three replies). The agent typed the pack's message 1 as written; the message is taken from the pack, as for RA3C (supervisor, 2026-12-04, on RA3C: 'Agreed on 2 and 3')."
+  }
  }
 }

@@ -11,7 +11,7 @@ The same rules apply in both conditions:
     EntryLib citations (entrylib:2026.000003@v4#C12) and links                            -> "[location]"
     a bracket holding only locations ("(C3)", "(see Table 2)"); a bold label that is only one -> removed
     the reading view's headings in capitals (EVIDENCE, LIMITATIONS, ...)                  -> lower case
-    file names, file references ([file: name]) and the apps' citation tags                -> removed
+    file names, file references ([file: name]) and the apps' citation tags ([cite: 1])   -> removed
 
 Runs of "[location]" joined by commas or "and" become one. M3, M4 and N2703 (competition data and series) are
 names, not identifiers, and are kept: the claimset prefixes are C, D, E, B, W, L, A, S, P and O.
@@ -47,7 +47,7 @@ FILE_NAME = re.compile(r"`?[\w.-]+\.(?:claimset\.txt|pdf|txt|md|json)\b`?", re.I
 FILE_REF = re.compile(r"\[file:[^\]]*\]")
 # A claimset's own citation of itself, entrylib:2026.000003@v4#C12, or a link to its page.
 ENTRYLIB = re.compile(r"(?:https?://)?(?:entrylib\.org/\S*|entrylib:[\w.@#-]*\w)", re.I)
-APP_TAG = re.compile(r"</?(?:FileCite|grok-card)\b[^>]*>", re.I)
+APP_TAG = re.compile(r"</?(?:FileCite|Cite|grok-card)\b[^>]*>|\[cite(?:_start|_end)?(?::\s*\d+(?:\s*,\s*\d+)*)?\]", re.I)
 # A citation that is only locations, in brackets: "(C3)", "(see [p3.2], Table 2)", "[C4; L2]"; dropped whole.
 CITATION = re.compile(r"\s*[(\[](?:\s*(?:see|cf\.?|per|in|from|also|e\.g\.,?|and|or|[,;&/–-])?\s*\[location\])+\s*[)\]]")
 # The reading view's section headings, written in capitals ("the EVIDENCE tables"), put in lower case.
