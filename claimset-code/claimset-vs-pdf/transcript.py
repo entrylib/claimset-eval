@@ -49,8 +49,8 @@ TRANSCRIPT_REQUEST = (
 HEADING = re.compile(r"^#{2,4} (User|Assistant) (\d+)\s*$", re.M)
 FILE_REF = re.compile(r"\[file:[^\]]*\]")
 # The apps' own citation markup, kept in transcripts but not displayed as text: ChatGPT's <FileCite .../>,
-# Grok's <grok-card ...>...</grok-card>, Gemini's [cite: 1, 2]. Not words of the reply; masking removes it too.
-APP_TAG = re.compile(r"</?(?:FileCite|grok-card)\b[^>]*>|\[cite(?:_start|_end)?(?::\s*\d+(?:\s*,\s*\d+)*)?\]", re.I)
+# its <Cite ref="..."/> for a web source, Grok's <grok-card ...>...</grok-card>, Gemini's [cite: 1, 2]. Not words of the reply; masking removes it too.
+APP_TAG = re.compile(r"</?(?:FileCite|Cite|grok-card)\b[^>]*>|\[cite(?:_start|_end)?(?::\s*\d+(?:\s*,\s*\d+)*)?\]", re.I)
 
 
 def page_html(path):
