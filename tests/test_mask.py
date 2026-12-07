@@ -30,6 +30,7 @@ CASES = [
     ('It says so. <FileCite ref_id="turn0file0" line_range_start={1}/>', "It says so."),
     ("It says so [cite: 3, 12]. And more [cite: 1].", "It says so. And more."),
     ('Unknown. <Cite ref="turn842098search0"/>', "Unknown."),
+    ('Not significant.<REF>cite✦tools://web_search:17#6:~:text=CES ranks best</REF> Next.', "Not significant. Next."),
 ]
 KEPT = ["the figures 0.812 and 0.9", "the M3 and M4 competitions, series N2703", "ETS(A,N,N) and AR(1), MA(2)",
         "the text of the paper", "Page's CUSUM", "Theorem-like results"]

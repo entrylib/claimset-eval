@@ -37,7 +37,7 @@ OWN = re.compile(r"(^|\.)(kimi\.ai|moonshot\.cn|google\.com|google\.co\.uk|gstat
 WEB_TOOL = re.compile(r"\bweb\b|\bdownload|\bfetch|\bbrows|https?://|\bwww\.|\.(?:com|org|net|edu|ac\.uk)\b|"
                       r"\b(?:wiley|researchgate|arxiv|sciencedirect|springer|doi)\b", re.I)
 SEARCH = re.compile(r"\bsearch", re.I)
-LOCAL = re.compile(r"\b(?:local|files?|pdfs?|texts?|documents?|claimsets?|claims|grep|uploaded|attached)\b", re.I)
+LOCAL = re.compile(r"\b(?:local|files?|pdfs?|texts?|documents?|papers?|preprints?|claimsets?|claims|grep|uploaded|attached)\b", re.I)
 
 
 def web_tool(title):

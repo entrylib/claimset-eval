@@ -109,7 +109,8 @@ class TranscriptTest(unittest.TestCase):
 
     def test_app_citation_tags_in_the_transcript_are_not_words(self):
         tagged = REPLIES[:2] + ['Everything came from the PDF you uploaded, <grok-card data-id="f2" data-type="citation_card" >'
-                                '</grok-card> apart from my own arithmetic [cite: 1, 2]. <FileCite ref_id="turn0file0" line_range_start={1}/> <Cite ref="turn842098search0"/>']
+                                '</grok-card> apart from my own arithmetic [cite: 1, 2]. <FileCite ref_id="turn0file0" line_range_start={1}/> <Cite ref="turn842098search0"/>'
+                                '<REF>cite✦tools://web_search:17#6:~:text=hidden source words</REF>']
         r = self.run_check(page(REPLIES[1:], transcript_text(replies=tagged)))
         self.assertTrue(r["checks"]["tail"], r["problems"])
 

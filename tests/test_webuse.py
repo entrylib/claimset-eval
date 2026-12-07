@@ -38,6 +38,7 @@ class WebUseTest(unittest.TestCase):
     def test_traces_are_given_to_their_replies_and_the_chats_own_files_are_not_web_use(self):
         page = write_page(self.d, {
             1: tool("Ran terminal command") + tool("Searching local texts for M5") + tool("Searched PDF for key terms")
+               + tool("Searched paper for VETS D M5 seasonal parameters")
                + '<span class="source-title">paper.pdf</span>',
             2: tool("Searched web for the 2022 paper") + tool("Found 7 web pages")
                + '<a href="https://onlinelibrary.wiley.com/doi/10.1/x">Wiley</a><a href="https://gemini.google.com/app">x</a>'
@@ -45,7 +46,7 @@ class WebUseTest(unittest.TestCase):
             3: '<span class="source-title">Some blog post</span>' + tool("Smaller alpha slows online models")})
         found, on_page, tools = webuse.traces(page, MESSAGES, ["paper.pdf"])
         self.assertEqual(on_page, ["1", "2", "3", "T"])
-        self.assertEqual(tools, 6)
+        self.assertEqual(tools, 7)
         self.assertNotIn("1", found)
         self.assertEqual(found["2"], [{"kind": "tool", "text": "Searched web for the 2022 paper"},
                                       {"kind": "tool", "text": "Found 7 web pages"},

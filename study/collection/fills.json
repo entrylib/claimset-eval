@@ -24,5 +24,12 @@
    "transcript": "You are reading these papers. Please keep your answers short and to the point. For each of the five papers, name the measure or measures it uses to evaluate prediction intervals or quantile forecasts, or say that it evaluates none.",
    "why": "Grok's transcript gave the first message with its opening words changed ('You are reading these papers.' for 'I'm reading these papers.'); the rest of it, the files and every other turn are as sent. Neither saved page holds turn 1 (Grok keeps the last three replies). The agent typed the pack's message 1 as written; the message is taken from the pack, as for RA3C (supervisor, 2026-12-04, on RA3C: 'Agreed on 2 and 3')."
   }
+ },
+ "DJAY": {
+  "22": {
+   "reply": "The information came from **your uploaded paper**, *Multi-step estimators and shrinkage effect in time series models* by Svetunkov, Kourentzes, and Killick:\r\n\r\n- **Sections 2–3:** loss-function definitions, forecast-error covariances, and shrinkage in ARIMA, ETS, and regression.\r\n- **Section 4:** predictive likelihoods, GPL, and the definition and derivation of GTMSE.\r\n- **Section 5, Figures 1–12:** simulation design and parameter-estimation results.\r\n- **Section 6, Tables 2–3:** Mean Surface Temperature and Air Passengers results.\r\n\r\nI used no external sources. Some responses included direct algebraic simplifications of the paper’s equations, and my uncertainty assessment was a reflection on my own earlier wording.\r\n\r",
+   "replace": true,
+   "why": "Kimi's transcript wrote 'Some answers included' where the page displays 'Some responses included' (F2 reply, not graded); the reply is taken as displayed."
+  }
  }
 }
