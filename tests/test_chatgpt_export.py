@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "claimset-code", "claimset-vs-pdf"))
+import chatgpt_cut  # noqa: E402
 import chatgpt_export as ce  # noqa: E402
 import randomise as rz  # noqa: E402
 import transcript as tr  # noqa: E402
@@ -108,6 +109,15 @@ class ChatGPTExportTest(unittest.TestCase):
         self.assertEqual(sorted(f for f in os.listdir(out) if f.endswith(".md")), [c + ".md" for c in self.codes])
         with open(os.path.join(out, "export.json")) as f:
             self.assertEqual(sorted(json.load(f)["chats"]), self.codes)
+
+
+    def test_the_cut_keeps_the_study_chats_of_the_given_days(self):
+        study = conversation(self.packs[self.codes[0]])
+        other_day = dict(study, create_time=study["create_time"] + 86400 * 3)
+        other_chat = dict(study, mapping={"root": {"id": "root", "parent": None, "message": {
+            "author": {"role": "user"}, "content": {"content_type": "text", "parts": ["A recipe, please."]}}}})
+        kept = chatgpt_cut.cut([study, other_day, other_chat], {chatgpt_cut.day(study)})
+        self.assertEqual(kept, [study])
 
 
 if __name__ == "__main__":
