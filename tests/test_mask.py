@@ -6,6 +6,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "claimset-code"
 import mask  # noqa: E402
 
 CASES = [
+    ("It came from `multi-step-estimators.claimset(1).txt`, covering x.", "It came from, covering x."),
+    ("It came from multi-step-estimators (1).pdf, covering x.", "It came from, covering x."),
     ("No. Limitation L2 states that x.", "No. [location] states that x."),
     ("claims C3, C5 and C7 hold", "[location] hold"),
     ("the evidence (E1, E2) shows x (see Table 2).", "the evidence shows x."),
@@ -28,6 +30,9 @@ CASES = [
     ("the formula (entrylib:2026.000003@v4#C12) holds", "the formula holds"),
     ("From `multi-step-estimators.pdf` [file: multi-step-estimators.pdf], x", "From, x"),
     ('It says so. <FileCite ref_id="turn0file0" line_range_start={1}/>', "It says so."),
+    ("It says so [cite: 3, 12]. And more [cite: 1].", "It says so. And more."),
+    ('Unknown. <Cite ref="turn842098search0"/>', "Unknown."),
+    ('Not significant.<REF>cite✦tools://web_search:17#6:~:text=CES ranks best</REF> Next.', "Not significant. Next."),
 ]
 KEPT = ["the figures 0.812 and 0.9", "the M3 and M4 competitions, series N2703", "ETS(A,N,N) and AR(1), MA(2)",
         "the text of the paper", "Page's CUSUM", "Theorem-like results"]

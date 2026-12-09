@@ -6,12 +6,17 @@
 # 2 binomial points (or a flag as 1); the two judges' points are pooled: n = 4 (score) or 2 (flag).
 # Models: glmer, logit, y ~ condition x model + (1 + condition | question), without and with (1 | answer); the
 # tested quantity is the mean of the model effects, by t on (questions - 1) degrees of freedom, one-sided at 0.05/3.
-#     Rscript sim_two_judges.R [null reps 500] [power reps 200] [providers 5] [answer SD 1.5]
+#     Rscript sim_two_judges.R [null reps 500] [power reps 200] [providers 5] [answer SD 1.5] [dropped 0]
+# "dropped": the number of providers whose reasoning configuration is missing (9 models: 5 providers, 1 dropped).
 suppressMessages({library(lme4); library(parallel); library(jsonlite)})
 args <- commandArgs(TRUE); reps0 <- if (length(args) > 0) as.integer(args[1]) else 500
 reps1 <- if (length(args) > 1) as.integer(args[2]) else 200
-P <- if (length(args) > 2) as.integer(args[3]) else 5; M <- 2 * P
+P <- if (length(args) > 2) as.integer(args[3]) else 5
 sa <- if (length(args) > 3) as.numeric(args[4]) else 1.5
+ndrop <- if (length(args) > 4) as.integer(args[5]) else 0  # providers whose reasoning configuration is missing
+mods0 <- data.frame(provider = rep(1:P, each = 2), type = rep(0:1, P))
+mods0 <- mods0[!(mods0$type == 1 & mods0$provider > P - ndrop), ]
+M <- nrow(mods0)
 
 delta_of <- function(f) {
   b <- fixef(f); V <- as.matrix(vcov(f)); L <- setNames(rep(0, length(b)), names(b))
@@ -22,7 +27,7 @@ fit <- function(form, d) tryCatch(suppressWarnings(suppressMessages(glmer(form, 
 
 one <- function(s, nq, size, delta) {
   set.seed(s)
-  mods <- data.frame(model = factor(1:M), provider = factor(rep(1:P, each = 2)), type = rep(0:1, P))
+  mods <- data.frame(model = factor(1:M), provider = factor(mods0$provider), type = mods0$type)
   d <- merge(merge(mods, data.frame(question = factor(1:nq))), data.frame(x = 0:1))
   d$answer <- factor(seq_len(nrow(d)))
   sm_ <- rnorm(P, 0, 0.4)[as.integer(mods$provider)] + rnorm(M, 0, 0.3); sm_ <- sm_ - mean(sm_) + delta
