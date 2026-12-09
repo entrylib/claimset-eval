@@ -6,6 +6,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "claimset-code"
 import mask  # noqa: E402
 
 CASES = [
+    ("It came from `multi-step-estimators.claimset(1).txt`, covering x.", "It came from, covering x."),
+    ("It came from multi-step-estimators (1).pdf, covering x.", "It came from, covering x."),
     ("No. Limitation L2 states that x.", "No. [location] states that x."),
     ("claims C3, C5 and C7 hold", "[location] hold"),
     ("the evidence (E1, E2) shows x (see Table 2).", "the evidence shows x."),

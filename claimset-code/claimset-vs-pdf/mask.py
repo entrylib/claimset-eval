@@ -43,7 +43,9 @@ FORM = re.compile(r"(?:(?<!\w)\.txt|\b(?:claim[- ]?set|reading[- ]view|PDF|pdf|t
                   r"version|view|format|record))?\b|(?<=\bthis )record\b|(?<=\bthe )record\b(?= (?:says|"
                   r"states|does|gives|lists|reports|notes|records))", re.I)
 FORM_STRICT = re.compile(r"\b(?:claim[- ]?sets?|reading[- ]views?|PDFs?|\.?txt)\b", re.I)
-FILE_NAME = re.compile(r"`?[\w.-]+\.(?:claimset\.txt|pdf|txt|md|json)\b`?", re.I)
+# An app may add a copy number to an uploaded file's name: "x (1).pdf", "x.claimset(1).txt".
+COPY = r"(?: ?\(\d+\))?"
+FILE_NAME = re.compile(rf"`?[\w.-]+{COPY}\.(?:claimset{COPY}\.txt|pdf|txt|md|json)\b`?", re.I)
 FILE_REF = re.compile(r"\[file:[^\]]*\]")
 # A claimset's own citation of itself, entrylib:2026.000003@v4#C12, or a link to its page.
 ENTRYLIB = re.compile(r"(?:https?://)?(?:entrylib\.org/\S*|entrylib:[\w.@#-]*\w)", re.I)
