@@ -1,0 +1,67 @@
+{
+ "attempts": [
+  {
+   "models": [
+    "mistral-large-4-0"
+   ],
+   "usage": {
+    "prompt_tokens": 22735,
+    "total_tokens": 48881,
+    "completion_tokens": 26146,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 13417
+    },
+    "service_tier": "standard"
+   },
+   "finish": "stop",
+   "problem": "7N34AW: question doi-10-1002-nav-22074#Q19 is not doi-10-1007-s00180-023-01377-x#Q19; CKPDTD: question doi-10-1002-nav-22074#Q19 is not doi-10-1007-s00180-023-01377-x#Q19; DNAWEP: question doi-10-1002",
+   "seconds": 258.2
+  },
+  {
+   "models": [
+    "mistral-large-4-0"
+   ],
+   "usage": {
+    "prompt_tokens": 22735,
+    "total_tokens": 53329,
+    "completion_tokens": 30594,
+    "prompt_tokens_details": {
+     "cached_tokens": 22528
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 17257
+    },
+    "service_tier": "standard"
+   },
+   "finish": "stop",
+   "problem": "77NHXF: question doi-10-1002-nav-22074#Q7 is not doi-10-1007-s00180-023-01377-x#Q17; no grade for KRK4HQ",
+   "seconds": 313.6
+  },
+  {
+   "models": [
+    "mistral-large-4-0"
+   ],
+   "usage": {
+    "prompt_tokens": 22735,
+    "total_tokens": 49561,
+    "completion_tokens": 26826,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 13733
+    },
+    "service_tier": "standard"
+   },
+   "finish": "stop",
+   "seconds": 264.9
+  }
+ ],
+ "request": {
+  "model": "mistral-large-4-0",
+  "reasoning_effort": "high"
+ }
+}

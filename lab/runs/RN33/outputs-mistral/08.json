@@ -1,0 +1,67 @@
+{
+ "attempts": [
+  {
+   "models": [
+    "mistral-large-4-0"
+   ],
+   "usage": {
+    "prompt_tokens": 27295,
+    "total_tokens": 60833,
+    "completion_tokens": 33538,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 20232
+    },
+    "service_tier": "standard"
+   },
+   "finish": "stop",
+   "problem": "grade for an answer not in the batch: none",
+   "seconds": 289.1
+  },
+  {
+   "models": [
+    "mistral-large-4-0"
+   ],
+   "usage": {
+    "prompt_tokens": 27295,
+    "total_tokens": 64412,
+    "completion_tokens": 37117,
+    "prompt_tokens_details": {
+     "cached_tokens": 27136
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 24414
+    },
+    "service_tier": "standard"
+   },
+   "finish": "stop",
+   "problem": "grade for an answer not in the batch: TXWM3T; no grade for TXWM3M",
+   "seconds": 330.8
+  },
+  {
+   "models": [
+    "mistral-large-4-0"
+   ],
+   "usage": {
+    "prompt_tokens": 27295,
+    "total_tokens": 60917,
+    "completion_tokens": 33622,
+    "prompt_tokens_details": {
+     "cached_tokens": 27136
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 21105
+    },
+    "service_tier": "standard"
+   },
+   "finish": "stop",
+   "seconds": 304.4
+  }
+ ],
+ "request": {
+  "model": "mistral-large-4-0",
+  "reasoning_effort": "high"
+ }
+}
