@@ -176,6 +176,36 @@ class GradingTest(unittest.TestCase):
         self.assertEqual(body["reasoning_effort"], "high")
         self.assertEqual(body["messages"], [{"role": "user", "content": "PROMPT"}])
         self.assertNotIn("Authorization", json.dumps(meta))
+        self.assertTrue(body["stream"])
+
+    def test_mistral_judge_asks_again_when_the_grades_do_not_match_the_batch(self):
+        replies = iter(['{"grades": [{"answer": "CCCFW"}]}', '{"grades": [{"answer": "CCCCFW"}]}'])
+
+        def post(url, body):
+            return {"choices": [{"message": {"content": next(replies)}, "finish_reason": "stop"}]}
+
+        def check(output):
+            return [] if output["grades"][0]["answer"] == "CCCCFW" else ["no grade for CCCCFW"]
+
+        out, meta = grading.ask_mistral("PROMPT", "m", post=post, check=check)
+        self.assertIn("CCCCFW", out)
+        self.assertEqual(meta["attempts"][0]["problem"], "no grade for CCCCFW")
+
+    def test_stream_joined_into_one_reply_without_the_thinking(self):
+        def event(d):
+            return ("data: " + json.dumps(d) + "\n").encode()
+
+        lines = [b": keep-alive\n",
+                 event({"model": "m", "choices": [{"delta": {"content": [
+                     {"type": "thinking", "thinking": [{"type": "text", "text": "hmm"}]}]}}]}),
+                 event({"model": "m", "choices": [{"delta": {"content": '{"grades"'}}]}),
+                 event({"model": "m", "choices": [{"delta": {"content": [{"type": "text", "text": ": []}"}]},
+                                                   "finish_reason": "stop"}], "usage": {"total_tokens": 5}}),
+                 b"data: [DONE]\n"]
+        d = grading.join_stream(lines)
+        self.assertEqual(d["choices"][0]["message"]["content"], '{"grades": []}')
+        self.assertEqual((d["model"], d["usage"], d["choices"][0]["finish_reason"]), ("m", {"total_tokens": 5}, "stop"))
+
 
 if __name__ == "__main__":
     unittest.main()
