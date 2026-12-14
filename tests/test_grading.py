@@ -1,5 +1,6 @@
 import json
 import os
+import random
 import shutil
 import sys
 import tempfile
@@ -132,6 +133,35 @@ class GradingTest(unittest.TestCase):
             self.assertTrue(all(sources[n]["output"] == first for n in names[1:]))
             grades = grading.load(os.path.join(out, "grades-j.json"))
             self.assertEqual({g["score"] for g in grades.values()}, {0.5, 1})
+
+    def test_judge_check_draws_two_blind_samples_on_different_questions(self):
+        items = [item for b in self.batches for item in b]
+        rng = random.Random(3)
+        grades = {"fable": {}, "mistral": {}}
+        for item in items:
+            for a in item["answers"]:
+                for j in grades:
+                    grades[j][a["answer"]] = {"score": rng.choice((0, 0.5, 1)), "invented": 0, "overreach": 0,
+                                              "reason": "Reason given."}
+        n = len(items) // 2 - 1
+        marking, moderation = grading.draw(self.batches, grades, "s", n=n, per_judge=n // 2)
+        qm = [i["question"] for i, _, _ in marking]
+        qd = [i["question"] for i, _, _ in moderation]
+        self.assertEqual(len(set(qm)), n)
+        self.assertEqual(len(set(qd)), len(qd))
+        self.assertFalse(set(qm) & set(qd))
+        counts = {st: sum(grading.stratum([g[a["answer"]]["score"] for g in grades.values()]) == st
+                          for _, a, _ in marking) for st in grading.STRATA}
+        self.assertLessEqual(max(counts.values()) - min(counts.values()), 1)
+        self.assertEqual(sorted(j for _, _, j in moderation)[0], "fable")
+        mh, mk, dh, dk = grading.sheets(marking, moderation, grades, "s")
+        for code in [a["answer"] for _, a, _ in marking + moderation]:
+            self.assertNotIn(code, mh + dh)
+        for word in ("kimi", "claimset", "pdf\"", "fable", "mistral", "reason given"):
+            self.assertNotIn(word, mh.lower())
+        self.assertNotIn("mistral", dh.lower())
+        self.assertEqual({v["answer"] for v in mk.values()}, {a["answer"] for _, a, _ in marking})
+        self.assertEqual(grading.draw(self.batches, grades, "s", n=n, per_judge=n // 2)[0], marking)
 
     def test_sheet_uses_fresh_codes_and_the_look_reads_only_the_pdf(self):
         grades = {}

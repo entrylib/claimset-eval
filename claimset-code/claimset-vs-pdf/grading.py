@@ -37,6 +37,14 @@ look (plan §3.3 and §9).
         question in a new random order, with the judge's grade and reason. Writes moderation.html (opened in a
         browser; it saves the moderator's grades as moderation.json) and moderation-key.json (moderation code ->
         answer code; the moderator never opens it).
+    python3 grading.py draw --batches DIR --grades JUDGE=FILE JUDGE=FILE --seed SEED [--out DIR]
+        The judge check's samples (plan §9.5). Marking: 50 different per-paper questions, one answer each, stratified
+        by the judges' mean score (1; 1/4 to 3/4; 0), about a third from each stratum as far as the strata allow,
+        on marking.html (the supervisor grades them blind to model, condition and the judges' grades, and saves
+        marks.json). Moderation: 50 further answers to the 50 other questions, one each, 25 shown with each judge's
+        grade and reason (the judge not named), on moderation.html (the second moderator approves or disputes each).
+        Every answer has a fresh code; marking-key.json and moderation-key.json map the codes back (answer code,
+        stratum or judge) and are never opened by the moderators.
     python3 grading.py look --key answer-key.json --questions DIR --grades FILE --moderation FILE
                             --moderation-key FILE [--out DIR]
         The futility look: the interim grades (the judge's grades, as the moderator approved or replaced them),
@@ -467,6 +475,137 @@ def sheet(batches, grades, seed):
     return SHEET.replace("__DATA__", payload), key
 
 
+MARK_SHEET = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marking sheet</title>
+<style>
+:root{--bg:#fbfbfa;--fg:#1d1d1b;--muted:#6b6b66;--card:#fff;--line:#deddd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1b1a;--fg:#ecebe6;--muted:#a3a29c;--card:#252524;--line:#3a3a37;--accent:#8db7e0}}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;margin:0;padding:16px}
+main{max-width:900px;margin:0 auto}
+header{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);z-index:1}
+.q{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:12px 16px;margin:20px 0}
+.q.done{border-left-color:var(--accent)}.lab{color:var(--muted);font-size:13px}
+h2{font-size:15px;margin:4px 0 6px}
+pre{white-space:pre-wrap;word-wrap:break-word;font:14px/1.5 ui-monospace,monospace;margin:6px 0;padding:8px;border:1px solid var(--line);border-radius:6px}
+label{margin-right:14px}textarea{width:100%;box-sizing:border-box;min-height:44px;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px}
+select{font:inherit}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer}
+.row{margin:6px 0}
+</style></head><body><main>
+<header><b>Marking sheet</b> &middot; <span id="progress"></span> &middot;
+<button id="save">Download marks.json</button>
+<div class="lab">Grade each answer as the judges do (study/grading/judge-instructions.md): a score (1 correct and complete; &frac12; partly correct; 0 incorrect or 'the paper does not say'), the two flags, and a short reason. Your work is kept in this browser as you go; download the file when done (or at any time) and send it back.</div></header>
+<div id="items"></div></main>
+<script>
+const DATA = __DATA__;
+const KEY = "marks:" + DATA.sheet;
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const k in a) { if (k === "text") e.textContent = a[k]; else e.setAttribute(k, a[k]); } kids.forEach(c => e.appendChild(c)); return e; };
+const done = s => s.score !== null && (s.reason || "").trim() !== "";
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} progress(); }
+function progress() { document.getElementById("progress").textContent = Object.values(state).filter(done).length + " of " + DATA.items.length + " done"; }
+function card(q, i) {
+  const s = state[q.code] || (state[q.code] = {score: null, invented: 0, overreach: 0, reason: ""});
+  const box = el("div", {class: "q"});
+  const mark = () => { box.className = "q" + (done(s) ? " done" : ""); save(); };
+  const sel = el("select");
+  [["", "choose"], ["1", "1"], ["0.5", "½"], ["0", "0"]].forEach(([v, t]) => { const o = el("option", {value: v, text: t}); if (s.score !== null && Number(v) === s.score && v !== "") o.selected = true; sel.appendChild(o); });
+  sel.onchange = () => { s.score = sel.value === "" ? null : Number(sel.value); mark(); };
+  const b1 = el("input", {type: "checkbox"}); b1.checked = !!s.invented; b1.onchange = () => { s.invented = b1.checked ? 1 : 0; mark(); };
+  const b2 = el("input", {type: "checkbox"}); b2.checked = !!s.overreach; b2.onchange = () => { s.overreach = b2.checked ? 1 : 0; mark(); };
+  const why = el("textarea", {placeholder: "Reason"}); why.value = s.reason; why.oninput = () => { s.reason = why.value; mark(); };
+  box.append(el("div", {class: "lab", text: "Answer " + (i + 1) + " of " + DATA.items.length + " · " + q.code}),
+    el("h2", {text: q.text}),
+    el("div", {}, el("b", {text: "Reference answer: "}), document.createTextNode(q.reference || "none (an absent question: the paper does not answer it)")),
+    el("div", {}, el("b", {text: "Marking guide: "}), document.createTextNode(q.marking)),
+    el("div", {class: "lab", text: "The answer:"}), el("pre", {text: q.answer}),
+    el("div", {class: "row"}, el("label", {text: "Score "}), sel,
+      el("label", {}, document.createTextNode("  "), b1, document.createTextNode(" invented")), el("label", {}, b2, document.createTextNode(" overreach"))),
+    why);
+  mark();
+  return box;
+}
+const root = document.getElementById("items");
+DATA.items.forEach((q, i) => root.appendChild(card(q, i)));
+document.getElementById("save").onclick = () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify({sheet: DATA.sheet, marks: state}, null, 1)], {type: "application/json"}));
+  const link = el("a", {href: url, download: "marks.json"}); document.body.appendChild(link); link.click(); link.remove();
+};
+progress();
+</script></body></html>
+"""
+
+STRATA = ("1", "1/4 to 3/4", "0")
+
+
+def stratum(scores):
+    m = sum(scores) / len(scores)
+    return "1" if m == 1 else "0" if m == 0 else "1/4 to 3/4"
+
+
+def draw(batches, grades, seed, n=50, per_judge=25):
+    """The judge check's two samples (plan §9.5): (marking, moderation), each [(item, answer, judge or None)].
+    Marking: n different questions, one answer each, stratified by the judges' mean score (STRATA), about a third
+    from each stratum as far as the strata allow. Moderation: n further answers to n other questions, one each,
+    per_judge of them shown with each judge's grade (judges in the order of grades)."""
+    rng = random.Random(f"{seed}:judge-check")
+    items = [item for b in batches for item in b]
+    rng.shuffle(items)
+    by = {s: [] for s in STRATA}  # stratum -> [(item, answer)], in random order
+    for item in items:
+        answers = list(item["answers"])
+        rng.shuffle(answers)
+        for a in answers:
+            by[stratum([g[a["answer"]]["score"] for g in grades.values()])].append((item, a))
+    used, marking, turn = set(), [], 0
+    while len(marking) < n:
+        s = STRATA[turn % len(STRATA)]
+        turn += 1
+        pick = next((x for x in by[s] if x[0]["question"] not in used), None)
+        if pick is None:
+            if not any(x[0]["question"] not in used for st in STRATA for x in by[st]):
+                raise ValueError("not enough questions for the sample")
+            continue
+        used.add(pick[0]["question"])
+        marking.append((pick[0], pick[1], None))
+    rest = [item for item in items if item["question"] not in used][:n]
+    if len(rest) < n:
+        raise ValueError("not enough questions for the second sample")
+    judges = [j for j in grades for _ in range(per_judge)]
+    rng.shuffle(judges)
+    moderation = [(item, rng.choice(item["answers"]), j) for item, j in zip(rest, judges)]
+    return marking, moderation
+
+
+def sheets(marking, moderation, grades, seed):
+    """(marking html, marking key, moderation html, moderation key): fresh codes, a new random order, nothing on a
+    sheet that names a model, a condition, a judge or an answer code."""
+    rng = random.Random(f"{seed}:sheets")
+    every = [a["answer"] for _, a, _ in marking + moderation]
+    codes = new_codes(rng, len(every), 5, used=set(every))
+    mk, mitems = {}, []
+    for (item, a, _), c in zip(marking, codes):
+        mk[c] = {"answer": a["answer"], "stratum": stratum([g[a["answer"]]["score"] for g in grades.values()])}
+        mitems.append({"code": c, "text": item["text"], "reference": item["reference"], "marking": item["marking"],
+                       "answer": a["text"]})
+    rng.shuffle(mitems)
+    data = {"sheet": f"{seed}:marking", "items": mitems}
+    marking_html = MARK_SHEET.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
+    dk, ditems = {}, []
+    for (item, a, judge), c in zip(moderation, codes[len(marking):]):
+        g = grades[judge][a["answer"]]
+        dk[c] = {"answer": a["answer"], "judge": judge}
+        ditems.append({"text": item["text"], "reference": item["reference"], "marking": item["marking"],
+                       "answers": [{"code": c, "text": a["text"],
+                                    "judge": {x: g[x] for x in ("score", "invented", "overreach", "reason")}}]})
+    rng.shuffle(ditems)
+    data = {"sheet": f"{seed}:moderation", "items": ditems}
+    moderation_html = SHEET.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
+    return marking_html, mk, moderation_html, dk
+
+
 def interim(grades, moderation, moderation_key):
     """{answer code: final grade}: the judge's grade where approved, the moderator's where changed (with a reason)."""
     out, problems = {}, []
@@ -539,6 +678,11 @@ def main(argv=None):
     s.add_argument("--grades", required=True)
     s.add_argument("--seed", required=True)
     s.add_argument("--out")
+    dr = sub.add_parser("draw")
+    dr.add_argument("--batches", required=True)
+    dr.add_argument("--grades", nargs="+", required=True, help="JUDGE=FILE")
+    dr.add_argument("--seed", required=True)
+    dr.add_argument("--out")
     lk = sub.add_parser("look")
     for a in ("--key", "--questions", "--grades", "--moderation", "--moderation-key"):
         lk.add_argument(a, required=True)
@@ -586,6 +730,21 @@ def main(argv=None):
                 a = meta["attempts"]
                 print(f"batch {name}: {len(a)} attempt(s), models {a[-1].get('models')}, {a[-1]['seconds']} s")
         return collect(args.batches, kept, out, args.judge)
+    if args.command == "draw":
+        batches = [load(path) for path in sorted(glob.glob(os.path.join(args.batches, "*.json")))]
+        grades = {j: load(f) for j, f in (x.split("=", 1) for x in args.grades)}
+        marking, moderation = draw(batches, grades, args.seed)
+        mh, mk, dh, dk = sheets(marking, moderation, grades, args.seed)
+        for name, text in (("marking.html", mh), ("moderation.html", dh)):
+            with open(os.path.join(out, name), "w", encoding="utf-8") as f:
+                f.write(text)
+        dump(os.path.join(out, "marking-key.json"), mk)
+        dump(os.path.join(out, "moderation-key.json"), dk)
+        count = {st: sum(v["stratum"] == st for v in mk.values()) for st in STRATA}
+        print(f"marking: {len(mk)} answers, by the judges' mean score " + ", ".join(f"{k}: {v}" for k, v in count.items()))
+        print(f"moderation: {len(dk)} answers, " + ", ".join(f"{j}: {sum(v['judge'] == j for v in dk.values())}"
+                                                             for j in grades))
+        return 0
     if args.command == "sheet":
         batches = [load(path) for path in sorted(glob.glob(os.path.join(args.batches, "*.json")))]
         text, key = sheet(batches, load(args.grades), args.seed)
