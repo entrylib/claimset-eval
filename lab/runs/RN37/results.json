@@ -1,0 +1,162 @@
+[
+ {
+  "variable": "weighted kappa (linear) of the score, judge against the supervisor",
+  "value": 0.4897959183673469,
+  "n": 50,
+  "conditions": {
+   "judge": "fable"
+  }
+ },
+ {
+  "variable": "kappa of the invented flag, judge against the supervisor",
+  "value": 0.4594594594594598,
+  "n": 50,
+  "conditions": {
+   "judge": "fable"
+  }
+ },
+ {
+  "variable": "kappa of the invented flag, judge against the supervisor",
+  "value": 1.0,
+  "n": 13,
+  "conditions": {
+   "judge": "fable",
+   "questions": "absent"
+  }
+ },
+ {
+  "variable": "kappa of the overreach flag, judge against the supervisor",
+  "value": 0.558303886925795,
+  "n": 50,
+  "conditions": {
+   "judge": "fable"
+  }
+ },
+ {
+  "variable": "kappa of the overreach flag, judge against the supervisor",
+  "value": 0.5833333333333333,
+  "n": 15,
+  "conditions": {
+   "judge": "fable",
+   "questions": "scope"
+  }
+ },
+ {
+  "variable": "share of answers on which the judge and the supervisor agree, score",
+  "value": 0.7,
+  "n": 50,
+  "conditions": {
+   "judge": "fable"
+  }
+ },
+ {
+  "variable": "share of answers on which the judge and the supervisor agree, invented",
+  "value": 0.92,
+  "n": 50,
+  "conditions": {
+   "judge": "fable"
+  }
+ },
+ {
+  "variable": "share of answers on which the judge and the supervisor agree, overreach",
+  "value": 0.9,
+  "n": 50,
+  "conditions": {
+   "judge": "fable"
+  }
+ },
+ {
+  "variable": "weighted kappa of the score below 0.6",
+  "value": 1,
+  "conditions": {
+   "judge": "fable"
+  }
+ },
+ {
+  "variable": "weighted kappa (linear) of the score, judge against the supervisor",
+  "value": 0.5479204339963833,
+  "n": 50,
+  "conditions": {
+   "judge": "mistral"
+  }
+ },
+ {
+  "variable": "kappa of the invented flag, judge against the supervisor",
+  "value": 0.2673992673992674,
+  "n": 50,
+  "conditions": {
+   "judge": "mistral"
+  }
+ },
+ {
+  "variable": "kappa of the invented flag, judge against the supervisor",
+  "value": 1.0,
+  "n": 13,
+  "conditions": {
+   "judge": "mistral",
+   "questions": "absent"
+  }
+ },
+ {
+  "variable": "kappa of the overreach flag, judge against the supervisor",
+  "value": 0.3362831858407078,
+  "n": 50,
+  "conditions": {
+   "judge": "mistral"
+  }
+ },
+ {
+  "variable": "kappa of the overreach flag, judge against the supervisor",
+  "value": 0.0,
+  "n": 15,
+  "conditions": {
+   "judge": "mistral",
+   "questions": "scope"
+  }
+ },
+ {
+  "variable": "share of answers on which the judge and the supervisor agree, score",
+  "value": 0.8,
+  "n": 50,
+  "conditions": {
+   "judge": "mistral"
+  }
+ },
+ {
+  "variable": "share of answers on which the judge and the supervisor agree, invented",
+  "value": 0.84,
+  "n": 50,
+  "conditions": {
+   "judge": "mistral"
+  }
+ },
+ {
+  "variable": "share of answers on which the judge and the supervisor agree, overreach",
+  "value": 0.88,
+  "n": 50,
+  "conditions": {
+   "judge": "mistral"
+  }
+ },
+ {
+  "variable": "weighted kappa of the score below 0.6",
+  "value": 1,
+  "conditions": {
+   "judge": "mistral"
+  }
+ },
+ {
+  "variable": "judge dropped",
+  "value": 0,
+  "conditions": {
+   "judge": "fable"
+  }
+ },
+ {
+  "variable": "judge dropped",
+  "value": 0,
+  "conditions": {
+   "judge": "mistral"
+  }
+ }
+]
