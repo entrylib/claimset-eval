@@ -91,6 +91,23 @@ class TranscriptTest(unittest.TestCase):
         self.assertTrue(r["checks"]["complete"], r["problems"])
         self.assertIn("### Sources", r["turns"][2]["assistant"])
 
+    def test_qwens_uploaded_note_before_the_first_message_is_not_part_of_it(self):
+        code = transcript_text().replace("### User 1\n", "### User 1\n(Uploaded [file: a.pdf] [file: b.pdf]) ", 1)
+        r = self.run_check(page(REPLIES[1:], code))
+        self.assertTrue(r["checks"]["users"], r["problems"])
+
+    def test_a_link_displayed_without_its_scheme_is_on_the_page(self):
+        linked = REPLIES[:2] + ["Everything came from the PDF you uploaded and https://example.org/paper.pdf."]
+        shown = [REPLIES[1], "Everything came from the PDF you uploaded and example.org/paper.pdf."]
+        r = self.run_check(page(shown, transcript_text(replies=linked)))
+        self.assertTrue(r["checks"]["tail"], r["problems"])
+
+    def test_a_reply_written_in_two_parts_under_one_heading_is_one_reply(self):
+        code = transcript_text().replace("### User 2", "### Assistant 1\nI'll check the source paper.\n\n### User 2", 1)
+        r = self.run_check(page(REPLIES[1:], code))
+        self.assertTrue(r["checks"]["complete"], r["problems"])
+        self.assertTrue(r["turns"][0]["assistant"].endswith("I'll check the source paper."))
+
     def test_transcript_from_a_downloaded_file(self):
         md = self.write(transcript_text().encode(), ".md")
         r = tr.check(self.write(page(REPLIES[1:], "")), EXPECTED, tail=2, transcript=md)

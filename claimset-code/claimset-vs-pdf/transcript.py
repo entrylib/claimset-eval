@@ -165,7 +165,12 @@ def split_turns(text):
     out = []
     for i, m in enumerate(marks):
         end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
-        out.append((m.group(1).lower(), int(m.group(2)), text[m.end():end].strip("\n")))
+        role, n, body = m.group(1).lower(), int(m.group(2)), text[m.end():end].strip("\n")
+        if role == "assistant" and out and out[-1][:2] == (role, n):
+            # One reply written in two parts under the same heading (Grok: a note before a search, then the answer).
+            out[-1] = (role, n, out[-1][2] + "\n\n" + body)
+        else:
+            out.append((role, n, body))
     return out
 
 
@@ -173,6 +178,7 @@ def words(text):
     """Words for comparing a reply with the page: markdown, LaTeX delimiters and file references dropped."""
     text = FILE_REF.sub(" ", text)
     text = APP_TAG.sub(" ", text)
+    text = re.sub(r"\bhttps?://", " ", text)  # a link the page displays without its scheme (Grok)
     text = re.sub(r"[*_`#>|]|^\s*[-+]\s|^\s*\d+\.\s|-{3,}|:?-{3,}:?|\$+", " ", text, flags=re.M)
     return re.findall(r"[^\W_]+(?:[.,'’][^\W_]+)*|[^\w\s]", text)
 
@@ -189,10 +195,13 @@ def not_found(reply, page_words):
 # Text an app inserts into the user's message for an attached file (DeepSeek: [file content begin] ... [file content
 # end]); it is not what the user typed, so it is left out when messages are compared.
 FILE_CONTENT = re.compile(r"\[file content begin\].*?\[file content end\]", re.S)
+# Qwen's transcript writes the attached files before the first message as "(Uploaded [file: a] [file: b])"; with the
+# references taken out, the bracket and its word are left out too.
+UPLOADED = re.compile(r"\(\s*Uploaded\s*\)")
 
 
 def norm(text):
-    return re.sub(r"\s+", " ", FILE_REF.sub(" ", FILE_CONTENT.sub(" ", text))).strip()
+    return re.sub(r"\s+", " ", UPLOADED.sub(" ", FILE_REF.sub(" ", FILE_CONTENT.sub(" ", text)))).strip()
 
 
 def fill_turns(turns, expected, fill, page_words, result):
