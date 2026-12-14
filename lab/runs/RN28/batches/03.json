@@ -1,0 +1,722 @@
+[
+ {
+  "question": "doi-10-1016-j-ejor-2022-04-040#Q1",
+  "text": "What data from the M5 competition were used in the empirical analysis, and how were they split for estimation and evaluation?",
+  "reference": "The M5 series were aggregated to monthly frequency and to department-store level to avoid intermittence, giving 70 series of 63 observations. They were grouped by department into seasonal and non-seasonal groups (classified by adam()); one group of a single series was removed, leaving 11 groups. Long histories: the first 51 observations for estimation and the last 12 held out. Short histories: the last 36 observations, 24 for estimation and the same last 12 held out.",
+  "marking": "Required: the M5 series were aggregated to monthly frequency and to department-store level, giving series of 63 observations; long histories use the first 51 observations for estimation and hold out the last 12; short histories use the last 36 observations, 24 for estimation and the same last 12 held out. Not required: the purpose (avoiding intermittence), the 70 series, the grouping by department into seasonal and non-seasonal groups classified by adam(), the removal of a group of one series, the 11 groups. Wrong: a different aggregation, sample length, split or holdout.",
+  "answers": [
+   {
+    "answer": "JW4334",
+    "text": "**Data:** M5 Walmart sales, aggregated to **monthly** frequency and **department–store level** to avoid intermittency → 70 series × 63 observations. Series were classified by `adam` (admissible bounds) into seasonal/non-seasonal, keeping the original department–store groups; trend models excluded. The one single-series group was dropped, leaving **11 groups** (7 seasonal, 4 non-seasonal).\n\n**Splits (same 12-month holdout in both):**\n- **Long history:** 51 observations for estimation + last 12 for evaluation\n- **Short history:** last 36 observations only — 24 for fitting + the same 12 for evaluation"
+   },
+   {
+    "answer": "4TVDQK",
+    "text": "**Data:** M5 competition series (Walmart sales) aggregated to monthly frequency and department-store level: 70 series of 63 observations, of which 69 were used — 7 seasonal groups (57 series) and 4 non-seasonal groups (12 series) of the same department, classified by `adam` from the smooth package; one single-series group removed; trended models excluded.\r\n\r\n**Split:**\r\n- **Long histories:** first 51 observations for estimation, last 12 held out.\r\n- **Short histories:** last 36 observations used — 24 for estimation, same 12-month holdout."
+   },
+   {
+    "answer": "CMPKKA",
+    "text": "They used **Walmart sales data from the M5 competition**, aggregated to **monthly frequency** and **department–store level** to reduce intermittency. This produced **70 product series with 63 monthly observations each**. Series were grouped by department–store and classified as seasonal or non-seasonal; one single-series group was excluded.\r\n\r\nTwo estimation/evaluation splits were used:\r\n\r\n- **Full data:** first **51 months** for estimation, final **12 months** for evaluation.\r\n- **Short data:** only the last **36 months** were retained—**24 months** for estimation and the following **12 months** for evaluation.\r\n\r\nThus, both experiments used the **same final 12-month holdout sample**."
+   },
+   {
+    "answer": "CDQ4AK",
+    "text": "The empirical analysis used M5 competition data from Walmart. The original series were aggregated to monthly frequency and to department-store level (to avoid intermittence), yielding 70 series of 63 observations each. Series were classified as seasonal or non-seasonal (and non-trended) with `adam`; the original department-store groups were retained. One singleton group was dropped, leaving 11 groups.\r\n\r\nTwo experiments used the same 12-observation hold-out:\r\n\r\n- Long sample: first 51 observations for estimation, last 12 for evaluation. \r\n- Short sample: last 36 observations, of which the first 24 were used for estimation and the next 12 for evaluation."
+   },
+   {
+    "answer": "VRWEDE",
+    "text": "**Data:** M5 competition series aggregated to monthly frequency and department-store level — 70 series of 63 observations each; 69 used after removing one singleton group. These formed 7 seasonal groups (57 series) and 4 non-seasonal groups (12 series) of the same department, classified by `adam`; trended models were excluded.\r\n\r\n**Splits (same 12-month holdout for both):**\r\n- **Long histories:** first 51 observations for estimation, last 12 held out.\r\n- **Short histories:** last 36 observations used, of which the first 24 for estimation and the same last 12 held out."
+   },
+   {
+    "answer": "UK3WNA",
+    "text": "Aggregated M5 (Walmart) series to monthly frequency at the department–store level, yielding 70 series of 63 observations each (to avoid intermittence). One singleton group was dropped.\r\n\r\nTwo evaluation setups used the same final 12-observation holdout:\r\n\r\n- **Long histories**: first 51 observations for estimation.\r\n- **Short histories**: last 36 observations, of which the first 24 were used for estimation."
+   },
+   {
+    "answer": "NERCNX",
+    "text": "The authors used M5 data from Walmart, aggregated to **monthly frequency at department-store level** (70 products, 63 observations each), avoiding the intermittence of the original daily data.\r\n\r\nSplit into two experiments:\r\n- **Long (\"full\"):** 51 observations for estimation, last 12 withheld for accuracy measurement.\r\n- **Short:** last 36 observations only — 24 for fitting, next 12 for evaluation.\r\n\r\nThe same 12-month holdout was used in both cases, keeping results comparable. Series were grouped by department-store (11 seasonal/non-seasonal groups after removing a singleton group), and models were selected per group via `auto.vets`."
+   },
+   {
+    "answer": "Q39ND7",
+    "text": "The analysis used **M5 Walmart sales aggregated to monthly frequency and department–store level**:\r\n\r\n- **70 series**, each with **63 monthly observations**; **69 series** were analysed after removing a singleton group.\r\n- The series formed **7 seasonal groups** (57 series) and **4 non-seasonal groups** (12 series), grouped within departments. Trended models were excluded.\r\n\r\nTwo estimation/evaluation splits were used, with the **same final 12 months as the test set**:\r\n\r\n- **Long histories:** first **51 observations** for estimation, last **12** for evaluation.\r\n- **Short histories:** only the last **36 observations** used—**24** for estimation and the final **12** for evaluation."
+   },
+   {
+    "answer": "PXRX49",
+    "text": "The empirical analysis used M5 retail sales data aggregated to **monthly frequency at the department-store level**. Of the 70 time series, 69 were retained, each containing 63 observations.\n\nTwo estimation scenarios were considered:\n\n- **Long history:** 51 months for estimation and 12 months for evaluation.\n- **Short history:** 24 months for estimation and 12 months for evaluation.\n\nBoth scenarios used the same final 12 months as the holdout sample."
+   },
+   {
+    "answer": "9T4KNW",
+    "text": "The paper used Walmart sales data from the M5 competition, aggregated to **monthly frequency at the department-store level** to avoid intermittency. This yielded 70 time series, each with 63 observations.\n\nTwo experiments were conducted:\n\n| History | Estimation | Evaluation |\n|---|---:|---:|\n| Long | 51 months | 12 months |\n| Short | 24 months | 12 months |\n\nBoth experiments used the **same final 12 observations** as the holdout sample, ensuring comparable results.\n\nSource: [location]."
+   },
+   {
+    "answer": "RRFAC4",
+    "text": "The empirical analysis used Walmart retail data from the M5 competition aggregated to a **monthly frequency** and **department-store level**, resulting in **70 time series** of **63 observations** each, grouped into **11 multivariate groups** (57 seasonal series across 7 groups, and 12 non-seasonal series across 4 groups; a fifth non-seasonal group with only 1 series was excluded).\r\n\r\nFor estimation and evaluation, the data were split into two experiments using the exact same 12-month holdout period:\r\n* **Full (long) data:** The first **51 observations** were used for model estimation, and the last **12 observations** were withheld for accuracy evaluation.\r\n* **Short data:** Using the last 36 observations, **24 observations** were used for model fitting, and the next **12 observations** were withheld for evaluation."
+   },
+   {
+    "answer": "TWTY4Y",
+    "text": "The authors used Walmart retail sales data from the M5 competition, aggregated to **monthly frequency and department-store level** to avoid intermittent demand.\n\nThis yielded 70 time series, each containing 63 monthly observations. One series was excluded because it formed a single-series group.\n\n| History | Estimation | Evaluation |\n|---|---:|---:|\n| Long | 51 months | 12 months |\n| Short | 24 months | 12 months |\n\nBoth experiments used the **same final 12 observations** for evaluation, ensuring comparable results."
+   },
+   {
+    "answer": "XHU3Q4",
+    "text": "The empirical analysis used **M5 sales data aggregated to monthly frequency at the department-store level**.\n\n- Originally 70 series, each with 63 monthly observations.\n- 69 series retained, divided into 7 seasonal and 4 non-seasonal groups.\n- **Long histories:** 51 months for estimation, 12 for evaluation.\n- **Short histories:** 24 months for estimation, 12 for evaluation.\n\nBoth history lengths used the same final 12 months as the holdout period."
+   },
+   {
+    "answer": "7TWEQA",
+    "text": "**Data:** Monthly department-level M5 series — 70 series of 63 observations; 69 used, grouped into 7 seasonal (57 series) and 4 non-seasonal (12 series) groups by department. One single-series group was removed; trended models excluded.\n\n**Splits, same 12-month holdout:**\n- **Long histories:** first 51 observations for estimation, last 12 held out.\n- **Short histories:** last 36 observations used — 24 for estimation, same 12 held out."
+   },
+   {
+    "answer": "MANCHY",
+    "text": "**Data Used**\r\n* **Series:** Walmart sales from the M5 competition aggregated to **monthly frequency** at the **department-store level**, yielding 70 series of 63 observations each.\r\n* **Filtering & Grouping:** One single-series group was removed, leaving **69 series** organized into **11 groups** by department and seasonality (classified via `adam` from the `smooth` package):\r\n * **7 seasonal groups** (57 series total)\r\n * **4 non-seasonal groups** (12 series total)\r\n * Models with a trend component were excluded.\r\n\r\n**Estimation & Evaluation Splits**\r\nAll series were evaluated over the same **12-month holdout** (the final 12 observations) across two history lengths:\r\n* **Long history:** The first **51 observations** used for estimation, and the last **12** held out.\r\n* **Short history:** Only the final 36 observations used—the first **24** of those for estimation, and the last **12** held out."
+   },
+   {
+    "answer": "QRKVDK",
+    "text": "The empirical analysis uses the M5 competition series aggregated to monthly frequency and to the department-store level: 70 series of 63 observations each. After removing one singleton group, 69 series remain, classified (by `adam`) into 7 seasonal groups (57 series) and 4 non-seasonal groups (12 series) of the same department. Trended models were excluded.\r\n\r\nTwo estimation windows share the same 12-month holdout:\r\n\r\n- **Long histories**: first 51 observations for estimation, last 12 held out. \r\n- **Short histories**: last 36 observations used (24 for estimation, last 12 held out)."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1007-s00180-023-01377-x#Q6",
+  "text": "How do multi-step loss functions shrink the smoothing parameters of ETS(A,N,A)?",
+  "reference": "Stepwise, as complete seasonal cycles accumulate: γ̂ does not shrink while h ≤ m; α̂ shrinks faster than γ̂ on shorter horizons, and γ̂ shrinks faster once h > 2m. As h → ∞ the model becomes deterministic.",
+  "marking": "Required: the stepwise shrinkage: γ̂ does not shrink while h ≤ m, α̂ shrinks faster than γ̂ on shorter horizons, γ̂ shrinks faster once h > 2m, and the model becomes deterministic as h → ∞. Also correct: adding, alongside the authors' statement, that the switch at h > 2m rests on incorrect coefficients and that with the correct ones the pressure on α̂ always exceeds that on γ̂. Also correct: either form of the coefficients, c_j = α + γ j_m with j_m = ⌊(j−1)/m⌋, or c_j = α + γ when j is a multiple of m and α otherwise. Not required: the coefficients.",
+  "answers": [
+   {
+    "answer": "WNVP9P",
+    "text": "In ETS(A,N,A), shrinkage of the level parameter \\(\\alpha\\) and seasonal parameter \\(\\gamma\\) depends on the forecast horizon \\(h\\) and seasonal period \\(m\\):\n\n- \\(h\\leq m\\): Only \\(\\alpha\\) shrinks.\n- \\(m<h\\leq 2m\\): Both shrink, but \\(\\alpha\\) shrinks faster.\n- \\(h>2m\\): \\(\\gamma\\) shrinks faster than \\(\\alpha\\).\n\nAs \\(h\\to\\infty\\), both parameters approach zero, making the model deterministic.\n\nThe seasonal shrinkage occurs **stepwise**, increasing with each complete seasonal cycle."
+   },
+   {
+    "answer": "377TW4",
+    "text": "**Via the multi-step coefficients \\(c_j\\) that enter the multi-step forecast-error variances.**\r\n\r\nIn the SSOE state-space form, multi-step losses (\\(\\mathrm{MSE}_h\\), TMSE, MSCE, GTMSE) minimise functions of the \\(h\\)-step variances/covariances. These are\r\n\\[\r\n\\sigma_h^2 = \\sigma_1^2\\Bigl(1 + \\sum_{j=1}^{h-1} c_j^2\\Bigr)\r\n\\]\r\n(and the corresponding covariances), so the optimiser is driven to shrink every \\(\\hat{c}_j\\) toward zero (and \\(s_1^2\\)).\r\n\r\nFor the pure additive seasonal model ETS(A,N,A) the corrected multi-step coefficients are\r\n\\[\r\n\\hat{c}_j =\r\n\\begin{cases}\r\n\\hat\\alpha + \\hat\\gamma & \\text{when \\(j\\) is a multiple of the seasonal period \\(m\\)},\\\\\r\n\\hat\\alpha & \\text{otherwise}.\r\n\\end{cases}\r\n\\]\r\nConsequently both smoothing parameters are pulled toward zero; the model becomes deterministic as \\(h\\to\\infty\\).\r\n\r\n(The published [location] printed the incorrect form \\(\\hat{c}_j = \\hat\\alpha + \\hat\\gamma\\, j_m\\). With the correct coefficients the independent proof check finds that the pressure on \\(\\hat\\alpha\\) always exceeds that on \\(\\hat\\gamma\\); the original claim of “stepwise-then-faster” shrinkage of \\(\\gamma\\) after \\(h>2m\\) rests on the misprint.)"
+   },
+   {
+    "answer": "YR7PW7",
+    "text": "Per [location]: the seasonal smoothing parameter \\(\\hat{\\gamma}\\) shrinks **stepwise** — only when \\(h > m\\), in steps of whole seasonal cycles — and once \\(h > 2m\\), it shrinks faster than the level parameter \\(\\hat{\\alpha}\\).\r\n\r\nMechanism: the multi-step coefficient \\(c_j = \\alpha + \\gamma\\) when \\(j\\) is a multiple of \\(m\\), and \\(\\alpha\\) otherwise (corrected from the paper's misprint). Multi-step losses minimise \\(\\hat{c}_j^2\\), so \\(\\gamma\\) is pressured only at horizons that reach seasonal lags, while \\(\\alpha\\) is pressured at every horizon.\r\n\r\nCaveat: the \\(h > 2m\\) switch rests on the misprinted coefficients; with the corrected \\(c_j\\), the pressure on \\(\\hat{\\alpha}\\) always exceeds that on \\(\\hat{\\gamma}\\)."
+   },
+   {
+    "answer": "J3KPPK",
+    "text": "According to the paper:\n\n- The level smoothing parameter \\(\\alpha\\) shrinks towards zero as the forecast horizon \\(h\\) increases.\n- The seasonal smoothing parameter \\(\\gamma\\) shrinks in a stepwise manner, starting when \\(h>m\\), where \\(m\\) is the seasonal period.\n- When \\(h>2m\\), the paper claims that \\(\\gamma\\) shrinks faster than \\(\\alpha\\).\n\nHowever, the supplied paper disputes the last point: correcting the misprinted multi-step coefficients in [location] shows that the shrinkage pressure on \\(\\alpha\\) always exceeds that on \\(\\gamma\\)."
+   },
+   {
+    "answer": "JQDTTC",
+    "text": "In a pure additive seasonal model $ETS(A,N,A)$ with periodicity $m$, multi-step loss functions minimise the $h$-step conditional variance, which pulls both the level smoothing parameter ($\\hat{\\alpha}$) and the seasonal smoothing parameter ($\\hat{\\gamma}$) toward zero, turning the model deterministic as $h \\to \\infty$.\r\n\r\n* **Multi-step coefficients and variance:** For $ETS(A,N,A)$, the multi-step coefficient is $\\hat{c}_j = \\hat{\\alpha} + \\hat{\\gamma}$ when $j$ is a multiple of the season length $m$, and $\\hat{c}_j = \\hat{\\alpha}$ otherwise. This yields an $h$-step conditional variance of:\r\n $$s_h^2 = s_1^2\\left(1 + (h-1)\\hat{\\alpha}^2 + \\lfloor (h-1)/m \\rfloor \\, \\hat{\\gamma}(2\\hat{\\alpha} + \\hat{\\gamma})\\right)$$\r\n* **Stepwise shrinkage of $\\hat{\\gamma}$:** Because the seasonal term $\\lfloor (h-1)/m \\rfloor \\, \\hat{\\gamma}(2\\hat{\\alpha} + \\hat{\\gamma})$ only enters the variance once $h > m$, $\\hat{\\gamma}$ experiences **no shrinkage for $h \\le m$** and is shrunk in discrete steps at each completed seasonal cycle ($m, 2m, \\dots$).\r\n* **Paper's claim vs. proof-check correction:** The paper claims $\\hat{\\gamma}$ shrinks faster than $\\hat{\\alpha}$ once $h > 2m$, based on a misprinted formula in [location] ($c_j = \\alpha + \\gamma \\lfloor (j-1)/m \\rfloor$). An independent proof check shows that under the correct coefficients, the downward pressure on $\\hat{\\alpha}$ always exceeds that on $\\hat{\\gamma}$."
+   },
+   {
+    "answer": "D39WAU",
+    "text": "For ETS(A,N,A) the multi-step variances depend on \\(c_j=\\hat{\\alpha}+\\hat{\\gamma}\\,j_m\\) with \\(j_m=\\lfloor(j-1)/m\\rfloor\\). \r\n\r\nConsequently the shrinkage is stepwise: \r\n- \\(\\hat{\\gamma}\\) is unaffected while \\(h\\le m\\); \r\n- on shorter horizons \\(\\hat{\\alpha}\\) shrinks faster than \\(\\hat{\\gamma}\\); \r\n- once \\(h>2m\\) the ordering reverses and \\(\\hat{\\gamma}\\) shrinks faster. \r\n\r\nAsymptotically (\\(h\\to\\infty\\)) both parameters are driven to zero and the model becomes deterministic."
+   },
+   {
+    "answer": "WHXPTK",
+    "text": "In ETS(A,N,A), ĉ_j = α̂ + γ̂⌊(j−1)/m⌋, so shrinkage is **stepwise**: it strengthens only as complete seasonal cycles are added to the horizon.\n\n- For h ≤ m, γ̂ does not shrink at all (the seasonal term never enters).\n- On short horizons α̂ shrinks faster than γ̂; once h > 2m this reverses and γ̂ shrinks faster, because γ̂ carries the higher weight via ⌊(j−1)/m⌋ in the variance sum s²_h = s²₁(1 + Σ_{j=1}^{h−1}(α̂ + γ̂⌊(j−1)/m⌋)²).\n- As h → ∞ both go to zero and the model becomes deterministic seasonality."
+   },
+   {
+    "answer": "9P9AXX",
+    "text": "Shrinkage is stepwise and increases with complete seasonal cycles (\\(j_m=\\lfloor(j-1)/m\\rfloor\\)).\r\n\r\n- \\(\\hat{\\gamma}\\) does not shrink for \\(h\\le m\\).\r\n- On shorter horizons \\(\\hat{\\alpha}\\) shrinks faster than \\(\\hat{\\gamma}\\); once \\(h>2m\\) the order reverses and \\(\\hat{\\gamma}\\) shrinks faster (because of the growing weight of \\(j_m\\)).\r\n- As \\(h\\to\\infty\\) both parameters are driven to zero and the model becomes deterministic."
+   },
+   {
+    "answer": "K4URK9",
+    "text": "**Mechanism:** for ETS(A,N,A) with periodicity m, the corrected coefficients are ĉ_j = α̂ + γ̂ when j is a multiple of m, α̂ otherwise. So\n\n$$s_h^2 = s_1^2\\big(1 + (h-1)\\hat\\alpha^2 + \\lfloor (h-1)/m\\rfloor\\,\\hat\\gamma(2\\hat\\alpha+\\hat\\gamma)\\big).$$\n\nMulti-step losses minimise this, so they push both α̂ and γ̂ toward zero. The γ̂ term enters only at whole seasonal cycles — hence **stepwise shrinkage of γ̂, starting once h > m**, while α̂ is penalised at every horizon.\n\n**Two caveats:**\n- [location]'s printed ĉ_j = α̂ + γ̂⌊(j−1)/m⌋ is a misprint; the corrected form matches Hyndman et al. (2008) and simulation (variance 3.591 vs 3.600 predicted at h=21, against 12.400 from the printed formula).\n- [location]'s further claim that γ̂ shrinks *faster* than α̂ beyond h > 2m is **disputed**: it rests on that misprint. With correct c_j, pressure on α̂ always exceeds that on γ̂."
+   },
+   {
+    "answer": "EEM3KU",
+    "text": "Multi-step losses shrink ETS(A,N,A) parameters by minimising the multi-step forecast-error variance:\r\n\r\n\\[\r\ns_h^2=s_1^2\\!\\left[1+(h-1)\\hat\\alpha^2+\r\n\\left\\lfloor\\frac{h-1}{m}\\right\\rfloor\r\n\\hat\\gamma(2\\hat\\alpha+\\hat\\gamma)\\right].\r\n\\]\r\n\r\nThis follows because the multi-step coefficients are\r\n\r\n\\[\r\n\\hat c_j=\r\n\\begin{cases}\r\n\\hat\\alpha+\\hat\\gamma,&j\\text{ a multiple of }m,\\\\\r\n\\hat\\alpha,&\\text{otherwise}.\r\n\\end{cases}\r\n\\]\r\n\r\nConsequently:\r\n\r\n- **\\(\\hat\\alpha\\)** enters every coefficient, so multi-step estimation continually pulls it toward zero.\r\n- **\\(\\hat\\gamma\\)** enters only at seasonal lags. It is unaffected until **\\(h>m\\)**, after which seasonal shrinkage increases in steps of whole seasonal cycles.\r\n\r\nThe paper’s additional claim that \\(\\hat\\gamma\\) shrinks faster than \\(\\hat\\alpha\\) once \\(h>2m\\) is based on a misprinted coefficient. With the corrected formula, **shrinkage pressure on \\(\\hat\\alpha\\) always exceeds that on \\(\\hat\\gamma\\)**. GTMSE applies the same mechanism more mildly through logarithmic penalties."
+   },
+   {
+    "answer": "PMJJXR",
+    "text": "According to [location], the shrinkage of ETS(A,N,A) parameters depends on the forecast horizon \\(h\\) and seasonal periodicity \\(m\\):\n\n- **\\(h\\leq m\\):** The level parameter \\(\\alpha\\) shrinks, but the seasonal parameter \\(\\gamma\\) does not.\n- **\\(m<h\\leq 2m\\):** Both parameters shrink, but \\(\\alpha\\) shrinks faster.\n- **\\(h>2m\\):** \\(\\gamma\\) shrinks faster than \\(\\alpha\\).\n- **\\(h\\to\\infty\\):** Both parameters approach zero, making the model deterministic.\n\nSeasonal shrinkage occurs in a **stepwise manner**, increasing with the number of complete seasonal cycles. \n\nThese are analytical findings; ETS(A,N,A) was not tested in the simulation experiments."
+   },
+   {
+    "answer": "3MQTQX",
+    "text": "Minimising multi-step loss functions shrinks the smoothing parameters ($\\hat{\\alpha}$ and $\\hat{\\gamma}$) of **ETS(A,N,A)** towards zero because the $h$-steps-ahead forecast error variance is proportional to $1 + \\sum_{j=1}^{h-1}(\\hat{\\alpha} + \\hat{\\gamma} j_m)^2$, where $j_m = \\lfloor\\frac{j-1}{m}\\rfloor$ and $m$ is the seasonal periodicity. \r\n\r\nThis shrinkage happens in a stepwise manner across forecast horizons ($h$):\r\n\r\n* **When $h \\le m$:** Because $j_m = 0$, the seasonal smoothing parameter $\\hat{\\gamma}$ does not shrink at all, while $\\hat{\\alpha}$ shrinks towards zero.\r\n* **When $m < h \\le 2m$:** Both parameters shrink, with $\\hat{\\alpha}$ still shrinking faster than $\\hat{\\gamma}$.\r\n* **When $h > 2m$:** The shrinkage speed inverts and $\\hat{\\gamma}$ shrinks faster than $\\hat{\\alpha}$, as $\\hat{\\gamma}$ carries higher weights via $j_m$ in the variance sum.\r\n* **As $h \\to \\infty$:** Both parameters shrink completely to zero, turning the model into a deterministic level and seasonal model."
+   },
+   {
+    "answer": "NQ4JMR",
+    "text": "Multi-step loss functions shrink both the level smoothing parameter \\(\\alpha\\) and the seasonal smoothing parameter \\(\\gamma\\) towards zero.\n\n- \\(\\alpha\\) is increasingly shrunk as the forecast horizon \\(h\\) grows.\n- \\(\\gamma\\) is shrunk only when \\(h>m\\), in steps corresponding to complete seasonal cycles.\n\nThe paper claims that \\(\\gamma\\) shrinks faster than \\(\\alpha\\) when \\(h>2m\\). However, the uploaded paper identifies a mathematical error in this result: with the corrected formula, the shrinkage pressure on \\(\\alpha\\) always exceeds that on \\(\\gamma\\)."
+   },
+   {
+    "answer": "KRKY9E",
+    "text": "For ETS(A,N,A), the shrinkage happens in a stepwise manner, tied to complete seasonal cycles:\r\n\r\n- **α (level):** shrinks towards zero immediately, faster than γ on short horizons (h ≤ m).\r\n- **γ (seasonal):** does not shrink at all while h ≤ m; it starts shrinking only once the horizon exceeds the seasonal periodicity, because its weight enters via j_m = ⌊(j−1)/m⌋.\r\n- **Switch:** for h > 2m, γ starts shrinking faster than α, since its weight dominates the sum.\r\n\r\nAs h → ∞, the model becomes deterministic. Also, since all smoothing parameters are positive, the forecast-error covariances are positive, making MSCE's shrinkage the strongest of all multi-step loss functions for this model."
+   },
+   {
+    "answer": "4Q4EQR",
+    "text": "For **ETS(A,N,A)**, multi-step losses shrink both the level parameter \\(\\alpha\\) and seasonal parameter \\(\\gamma\\) toward zero, but **seasonality makes the process stepwise**:\r\n\r\n- **When \\(h\\le m\\)** (seasonal period), \\(\\gamma\\) does **not shrink** because no complete seasonal cycle enters the multi-step loss; \\(\\alpha\\) still shrinks.\r\n- As \\(h\\) passes complete seasonal cycles, shrinkage of \\(\\gamma\\) increases in steps through \\(j_m=\\lfloor(j-1)/m\\rfloor\\).\r\n- At shorter horizons, **\\(\\alpha\\) shrinks faster than \\(\\gamma\\)**.\r\n- When **\\(h>2m\\)**, the seasonal terms begin to dominate the loss, so **\\(\\gamma\\) shrinks faster than \\(\\alpha\\)**.\r\n\r\nAs the horizon grows indefinitely, both parameters approach zero and the model tends toward a **deterministic seasonal model**."
+   },
+   {
+    "answer": "FDDQTC",
+    "text": "In ETS(A,N,A) with seasonality \\(m\\), multi-step losses shrink the seasonal smoothing parameter \\(\\hat{\\gamma}\\) only once \\(h>m\\), and then only in discrete steps of whole seasonal cycles. Beyond \\(h>2m\\), \\(\\hat{\\gamma}\\) is pulled toward zero faster than the level parameter \\(\\hat{\\alpha}\\)."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1093-imaman-dpad028#Q12",
+  "text": "What evidence does the paper give that the conventional point forecast formula of pure multiplicative ETS models should not be used as the conditional expectation, and what limitations of this evidence does the paper itself state?",
+  "reference": "A derivation shows that the point forecast is at most the conditional geometric expectation, which is at most the arithmetic expectation (by Jensen's inequality). An example with ETS(M,M,N) on M3 series N2703 shows the difference growing exponentially with the horizon, and simulation experiment 1 shows it increasing with all five factors studied. Limits stated by the authors: the regression in simulation experiment 1 only shows the direction and relative size of the effects; its specific coefficient values are difficult to interpret.",
+  "marking": "Required: the derivation (the point forecast is at most the conditional geometric expectation, which is at most the arithmetic expectation, by Jensen's inequality) and at least one of the two examples: ETS(M,M,N) on one M3 series, where the difference grows exponentially with the horizon; or simulation experiment 1, where it increases with all five factors studied. Not required: naming the M3 series; giving limitations. Acceptable limitations: the regression in simulation experiment 1 shows only the direction and relative size of the effects, and its coefficient values are difficult to interpret; simulation experiment 1 uses only ETS(M,Md,N) with Inverse Gaussian errors and known true parameters; conditional expectations of pure multiplicative models other than ETS(M,N,N) have no closed form and must be obtained by simulation. Limitations: correct if the answer gives limitations from this list or says the authors state none. Wrong: presenting as the authors' a limitation not in this list (also overreach).",
+  "answers": [
+   {
+    "answer": "WAJMTP",
+    "text": "**Evidence**\r\n\r\n- **Analytic argument**: The conventional point-forecast formula (2.8) equals neither the conditional geometric mean (2.6) nor the arithmetic mean in general (Jensen’s inequality plus non-zero expectations of the log terms involving the persistence vector \\(g\\)). Equality holds only in the three special cases listed earlier.\r\n- **Empirical counter-example**: On M3 series N2703 fitted by ETS(M,M,N), [location] shows that the gap between the simulated conditional expectation and the conventional point forecast is negligible at short horizons but grows exponentially as the horizon increases.\r\n- **Simulation experiment 1**: For ETS(M,Md,N) data the percentage difference is systematically positive; a regression on the transformed differences finds that \\(\\phi\\), \\(\\beta\\), horizon, \\(\\sigma\\) and \\(\\alpha\\) all raise the bias (all coefficients positive, 99.9 % intervals exclude zero).\r\n\r\n**Limitations noted by the paper**\r\n\r\n- On short horizons the discrepancy can still be negligible (as in the N2703 example).\r\n- The simulation that quantifies the bias uses only one model (ETS(M,Md,N) with Inverse-Gaussian errors) and known parameters; the authors present it as an illustration of the mechanisms already identified analytically rather than a universal quantification."
+   },
+   {
+    "answer": "KYXCXN",
+    "text": "**Evidence Against Using the Conventional Point Forecast as the Conditional Expectation**\r\n* **Analytical proof:** By reformulating pure multiplicative ETS models in logarithmic state space form and applying Jensen's inequality, the paper proves that the conventional multi-step point forecast $\\hat{y}_{t+h}$ generally underestimates both the conditional geometric expectation $\\tilde{y}_{t+h}$ and conditional arithmetic expectation $\\mu_{y,t+h}$, satisfying $\\hat{y}_{t+h} \\le \\tilde{y}_{t+h} \\le \\mu_{y,t+h}$. Equality holds only when $h=1$, when $h \\le m$ for non-trended seasonal models, or for the level-only model ETS(M,N,N).\r\n* **Simulation Experiment 1:** Across 10,000 Monte Carlo iterations of ETS(M,Md,N) with Inverse Gaussian errors, Box-Cox odds regression ($R^2 = 0.986$) shows that the percentage difference ($PD$) between the conditional expectation and the point forecast grows substantially with the damping parameter $\\phi$ (largest effect, estimate $6.167$), trend smoothing $\\beta$ ($3.739$), forecast horizon ($3.656$), error scale $\\sigma$ ($2.755$), and level smoothing $\\alpha$ ($1.578$).\r\n* **Empirical M3 example:** On M3 competition series N2703 fitted with ETS(M,M,N), the gap between the conventional point forecast and the simulated conditional expectation is negligible at short horizons but grows exponentially over 1 to 18 steps ahead.\r\n\r\n**Paper's Stated Limitations of This Evidence**\r\n* **Lack of closed-form expectations:** Conditional expectations for pure multiplicative ETS models other than ETS(M,N,N) have no closed-form analytical expressions and must be approximated via Monte Carlo simulation.\r\n* **Narrow simulation scope:** Simulation Experiment 1 evaluates point forecast bias exclusively on a single model structure—ETS(M,Md,N)—with Inverse Gaussian errors and known true parameters.\r\n* **Unverified smoothing parameter bounds:** For models beyond ETS(M,N,N), the smoothing parameters $\\alpha, \\beta, \\gamma$ are assumed to lie in $[0, 1]$ by analogy rather than formal derivation.\r\n* **Single-series empirical check ([location] scope):** The exponential divergence example relies on just one M3 series over horizons 1 to 18."
+   },
+   {
+    "answer": "XDERJT",
+    "text": "**Evidence:**\r\n\r\n1. **Formal proof:** In logarithmic state space form, the conventional point forecast equals the conditional *geometric* mean. By Jensen's inequality, it is generally below the arithmetic conditional expectation: ŷ ≤ ỹ ≤ μ. Equality holds only at h = 1, within the first seasonal cycle for non-trended seasonal models, or for ETS(M,N,N).\r\n\r\n2. **Simulation:** 10,000 ETS(M,Md,N) series with IG errors show the percentage difference between expectation and point forecast grows with φ, horizon, β, σ, and α (R² = 0.986) — non-negligible and substantial.\r\n\r\n3. **Empirical example:** On M3 series N2703 with ETS(M,M,N), the gap is negligible at short horizons but grows exponentially up to 18 steps — contradicting Hyndman et al. (2008), who called the difference \"negligible.\"\r\n\r\n**Stated limitations:**\r\n\r\n- No closed-form conditional expectations exist for models other than ETS(M,N,N); Monte Carlo simulation is required.\r\n- Simulation 1 covers only ETS(M,Md,N) with IG errors and known true parameters.\r\n- **[location] scope:** The empirical evidence is a single series with horizons of only 1–18 steps."
+   },
+   {
+    "answer": "CAQFYU",
+    "text": "**Evidence (three strands):**\n\n1. **Formal proof [location]**: rewriting ETS(M,\\*,\\*) in logarithmic state space form and applying Jensen's inequality gives ŷ ≤ geometric mean ≤ arithmetic mean, with equality only at h=1, h≤m for non-trended seasonal models, or ETS(M,N,N). So the conventional formula is generally neither conditional expectation.\n2. **Simulation [location]**: 10,000 runs of ETS(M,Md,N) with IG errors; Box-Cox odds regression of PD (R²=0.986) shows positive coefficients on all five scaled parameters — φ 6.167 > β 3.739 > horizon 3.656 > σ 2.755 > α 1.578. The gap grows with each, contradicting Hyndman et al.'s claim it is negligible.\n3. **Single-series [location]**: M3 N2703, ETS(M,M,N), horizons 1–18 — gap negligible short-term but growing exponentially.\n\n**Stated limitations:**\n- no closed-form conditional expectations outside ETS(M,N,N); Monte Carlo required.\n- experiment 1 covers only ETS(M,Md,N), only IG errors, with known true parameters (no estimation error).\n- **[location] scope**: one series, horizons 1–18 only.\n- Assumptions (i.i.d. unit-mean errors) and (smoothing parameters in [0,1] by analogy, not derived for these models) are unchecked.\n- [location] are marked verifiability unverifiable/open; code shared only on request."
+   },
+   {
+    "answer": "H9VCQR",
+    "text": "**Evidence:**\n\n- **Mathematical proof:** The conventional point forecast generally underestimates both the conditional geometric and arithmetic expectations. \n- **M3 competition example:** The difference grows exponentially with the forecast horizon. \n- **Simulation experiment 1:** The bias increases with the forecast horizon, error scale, and smoothing and damping parameters. \n\n**Limitations:**\n\n- The M3 example uses only one time series.\n- Simulation experiment 1 considers only ETS(M,Md,N) with Inverse Gaussian errors and known true parameters.\n- Conditional expectations generally lack closed-form expressions and require Monte Carlo simulation. \n\nThus, the theoretical result is general under the stated assumptions, but the empirical evidence has limited scope."
+   },
+   {
+    "answer": "4UKTTJ",
+    "text": "**Evidence provided by the paper:**\n\n- **Theoretical analysis:** The authors show that conventional point forecasts and conditional arithmetic expectations generally do not coincide in pure multiplicative ETS models.\n- **M3 competition example:** For series N2703, the difference between the conventional point forecast and conditional expectation increases with the forecast horizon.\n- **Simulation experiment 1:** The regression results show that forecast bias increases with \\(\\phi\\), \\(\\beta\\), \\(h\\), \\(\\sigma\\) and \\(\\alpha\\), with all effects statistically significant at the 0.1% level. \n\n**Limitations acknowledged by the paper:**\n\n- There are special cases where conventional point forecasts coincide with conditional expectations: one-step-ahead forecasts, non-trended seasonal models when \\(h\\leq m\\), and ETS(M,N,N).\n- The difference is negligible at shorter horizons in the M3 example.\n- Simulation experiment 1 deliberately uses ETS(M,Md,N), a model potentially exhibiting the largest bias, rather than examining every pure multiplicative ETS model.\n- The regression is intended to identify the direction and relative importance of effects, not to provide precise quantitative interpretations of them. \n\nThe evidence therefore supports using simulations to obtain conditional expectations **in general, but not necessarily in every case**."
+   },
+   {
+    "answer": "QYCK3T",
+    "text": "The paper gives three pieces of evidence:\r\n\r\n- An analytical derivation showing that, for pure multiplicative ETS models with non-zero smoothing parameters and \\(h>1\\), the conventional point forecast satisfies \\(\\hat{y}_{t+h}\\le\\tilde{y}_{t+h}\\le\\mu_{y,t+h}\\), with equality only in the three special cases already noted.\r\n- A concrete example on M3 series N2703 with \\(\\mathrm{ETS}(M,M,N)\\), where the gap between the point forecast and the simulated conditional expectation is negligible at short horizons but grows exponentially out to 18 steps.\r\n- Simulation experiment 1, in which the percentage-difference bias for \\(\\mathrm{ETS}(M,Md,N)\\) with Inverse-Gaussian errors rises with every parameter examined, most strongly with the damping parameter \\(\\phi\\).\r\n\r\nThe paper itself records two limitations of this evidence: conditional expectations for models other than \\(\\mathrm{ETS}(M,N,N)\\) have no closed form and must be obtained by simulation, and the Monte-Carlo study is confined to a single model structure, a single error distribution and known true parameters."
+   },
+   {
+    "answer": "93QNM7",
+    "text": "**Evidence against using the conventional point forecast formula as the conditional expectation:**\r\n* **Theoretical inequality:** In general, the conventional point forecast ($\\hat{y}_{t+h}$), the conditional geometric expectation ($\\tilde{y}_{t+h}$), and the conditional arithmetic expectation ($\\mu_{y,t+h}$) do not coincide ($\\hat{y}_{t+h} \\le \\tilde{y}_{t+h} \\le \\mu_{y,t+h}$), matching only when $h = 1$, $h \\le m$ for non-trended models with multiplicative seasonality, or for `ETS(M,N,N)`.\r\n* **M3 empirical example (Series N2703):** Fitting `ETS(M,M,N)` to this negatively trended series showed that while the gap between the point forecast and the simulated conditional expectation is negligible at short horizons, it grows exponentially as the forecast horizon increases (1 to 18 steps ahead).\r\n* **Simulation Experiment 1:** Across 10,000 iterations of `ETS(M,Md,N)`, the percentage difference ($PD$) between the conditional expectation and point forecast exhibited a bimodal distribution reaching close to 1 (meaning the conditional expectation can be substantially higher than the point forecast), driven upward by higher values of $\\phi$, $\\beta$, horizon $h$, $\\sigma$, and $\\alpha$.\r\n\r\n**Self-stated limitations of this evidence:**\r\n* **Experiment 1 regression model:** The authors state that the regression fit on the percentage differences is not intended to be the most suitable model for prediction or interpretation, and that the specific parameter values are difficult to interpret and provide no useful practical information beyond showing the direction and relative impact of each variable.\r\n* **No closed-form solutions:** Because neither the $h$-step-ahead conditional expectation (for general/mixed multiplicative models) nor the $h$-step-ahead conditional distribution has an analytical closed form, analysts cannot compute the exact expectation directly and must rely on simulations instead.\r\n* **Explosive trends in multiplicative models:** In the conclusion, the authors acknowledge that `ETS(M,M,*)` models can exhibit explosive trends, noting that developing a pure multiplicative alternative without explosive trends remains an open area for future research."
+   },
+   {
+    "answer": "XETP44",
+    "text": "### Evidence\n\nThe paper provides three types of evidence:\n\n- **Mathematical proof:** Using Jensen’s inequality, the authors show that the conventional point forecast generally underestimates the conditional arithmetic expectation. \n- **M3 competition example:** For series N2703, the difference between the point forecast and the simulated conditional expectation grows exponentially with the forecast horizon. \n- **Simulation experiment:** Across 10,000 iterations, the bias increases with the forecast horizon, error scale and model parameters, particularly the damping parameter \\(\\phi\\) and trend smoothing parameter \\(\\beta\\). \n\n### Limitations\n\n- The mathematical proof assumes independent, identically distributed errors with unit mean and non-negative smoothing parameters.\n- The M3 example uses only one time series.\n- The simulation considers only ETS(M,Md,N) with Inverse Gaussian errors and known true parameters.\n- Conditional expectations generally lack closed-form expressions and require Monte Carlo simulation. \n\nTherefore, the theoretical evidence is strong under the stated assumptions, but the empirical evidence has limited generalisability."
+   },
+   {
+    "answer": "3PVAQT",
+    "text": "Evidence:\r\n- Theory: point forecasts, geometric means, and arithmetic conditional expectations generally differ in pure multiplicative ETS.\r\n- Example: M3 series N2703 with ETS(M,M,N) shows the gap grows exponentially with horizon.\r\n- Simulation: regression on 10,000 runs finds bias increases with φ, β, σ, and horizon.\r\n\r\nLimitations:\r\n- Simulation uses one model class, ETS(M,Md,N), with Inverse Gaussian errors.\r\n- It studies bias mechanism, not predictive accuracy or best forecasting method.\r\n- Results are simulation-based, not a general proof for all ETS(M,*,*) models."
+   },
+   {
+    "answer": "9JR734",
+    "text": "**Evidence**\r\n\r\n- **Analytical proof:** Using the logarithmic state-space recursion and Jensen’s inequality, the authors show that, for non-zero smoothing parameters and \\(h>1\\),\r\n \\[\r\n \\hat y_{t+h}\\leq \\tilde y_{t+h}\\leq \\mu_{y,t+h},\r\n \\]\r\n where \\(\\hat y_{t+h}\\) is the conventional forecast, \\(\\tilde y_{t+h}\\) the conditional geometric mean, and \\(\\mu_{y,t+h}\\) the conditional arithmetic mean. Equality with both expectations holds only in special cases: one-step forecasts, within the first seasonal cycle for non-trended seasonal models, and ETS(M,N,N).\r\n- **Simulation:** For ETS(M,Md,N) with Inverse Gaussian errors, the percentage gap increased with error scale, horizon, \\(\\alpha\\), \\(\\beta\\), and especially damping \\(\\phi\\), showing that it can be non-negligible.\r\n- **Empirical illustration:** On M3 series N2703, the gap for ETS(M,M,N) was negligible at short horizons but grew approximately exponentially over horizons 1–18.\r\n\r\n**Stated limitations**\r\n\r\n- Except for ETS(M,N,N), the conditional expectations have **no closed-form expressions** and must be approximated by Monte Carlo simulation.\r\n- The simulation examined **only ETS(M,Md,N) with Inverse Gaussian errors and known true parameters**, limiting generalisation to other models, distributions, and estimated-parameter settings."
+   },
+   {
+    "answer": "FU74CR",
+    "text": "**Evidence:**\n\n1. **Theory**: The point forecast (2.8) \"does not correspond to any known statistics of a distribution.\" Via Jensen's inequality, ŷ ≤ geometric mean ≤ arithmetic mean, with equality only in three special cases (h=1; h≤m for non-trended multiplicative-seasonal models; ETS(M,N,N)).\n\n2. **M3 example**: Series N2703 fitted with ETS(M,M,N) — the gap between point forecast and simulated expectation grows exponentially with horizon.\n\n3. **Simulation experiment 1**: Regression on percentage differences (R²=0.986) shows bias increases significantly with φ, β, horizon, σ, α (all positive at 99.9% confidence).\n\n**Limitations stated by the paper:**\n\n- The regression's aim was \"not to create the most suitable model for purposes of prediction or interpretation\" — only to capture direction of effects; parameter values are \"difficult to interpret\" and \"do not provide any useful information.\"\n- Experiment 1 used only ETS(M,Md,N), chosen as the worst case (\"potentially exhibits the highest deviation\"), so results may overstate typical bias.\n- Mixed models' expectations lack closed forms; Hyndman et al.'s approximations assume small σ², which fails for low-volume data."
+   },
+   {
+    "answer": "ADFRWP",
+    "text": "**Evidence:**\r\n\r\n- **Formal proof:** In logarithmic state-space form, Jensen’s inequality and non-negativity of the persistence vector imply \\(\\hat{y}_{t+h} \\le \\tilde{y}_{t+h} \\le \\mu_{y,t+h}\\) (with equality only in the special cases of [location]). This shows the conventional multi-step point forecast is not the conditional arithmetic (or geometric) expectation in general.\r\n- **Simulation:** On 10 000 series from ETS(M,Md,N) with Inverse-Gaussian errors, the percentage difference \\(PD = (\\mu_{y,t+h}-\\hat{y}_{t+h})/\\mu_{y,t+h}\\) increases with \\(\\phi\\), \\(\\beta\\), \\(h\\), \\(\\sigma\\) and \\(\\alpha\\) (largest effect from the damping parameter).\r\n- **Illustrative series:** On M3 series N2703 with ETS(M,M,N), the gap is negligible at short horizons and grows exponentially out to 18 steps.\r\n\r\n**Limitations stated by the paper:**\r\n\r\n- Closed-form conditional expectations exist only for ETS(M,N,N); for other pure multiplicative models they must be obtained by Monte Carlo simulation.\r\n- Simulation Experiment 1 examines bias only for ETS(M,Md,N) with Inverse-Gaussian errors and known true parameters."
+   },
+   {
+    "answer": "M7NPHQ",
+    "text": "**Evidence:**\r\n\r\n- Analytical: The conventional point forecast \\(\\hat{y}_{t+h} = \\exp\\left(\\left(\\mathbf{w}_1'\\mathbf{F}_1^{h-1} + \\mathbf{w}_m'\\mathbf{F}_m^{\\lceil h/m\\rceil-1}\\right)\\log\\mathbf{v}_t\\right)\\) does not equal the conditional expectation in general. It matches the geometric mean only in special cases (\\(h=1\\); \\(h\\le m\\) for non-trended multiplicative seasonal models; or ETS(M,N,N)), and is otherwise \\(\\le\\) the geometric expectation \\(\\le\\) the arithmetic conditional mean \\(\\mu_{y,t+h}\\) (inequality 2.9), due to non-zero persistence parameters \\(\\mathbf{g}\\) and Jensen’s inequality.\r\n- Empirical counterexample: On M3 series N2703 with ETS(M,M,N), the difference between the point forecast and the simulated conditional expectation is negligible at short horizons but grows exponentially with horizon.\r\n- Simulation experiment 1: 10,000 series from ETS(M,Md,N) with inverse Gaussian errors. Percentage difference \\(\\mathrm{PD}=(\\mu_{t+h}-\\hat{y}_{t+h})/\\mu_{t+h}\\) (aggregated over the horizon) increases with scale \\(\\sigma\\), smoothing parameters \\(\\alpha,\\beta\\), dampening \\(\\phi\\), and horizon \\(h\\). A Box-Cox regression on the odds of PD (\\(R^2=0.986\\)) confirms all coefficients positive (largest for \\(\\phi\\), then \\(\\beta\\) and horizon).\r\n\r\nThe paper therefore concludes that the conventional formula should not be used for the conditional expectation; simulations are required.\r\n\r\n**Limitations the paper itself states:**\r\n- Difference is negligible for high-volume data (small \\(\\sigma\\)) or short horizons, and is exactly zero in the three special cases above.\r\n- Hyndman et al. (2008) already noted the issue but claimed it is generally negligible; the paper’s evidence is a counterexample and a simulation focused on ETS(M,Md,N) (chosen as the case with potentially largest deviation), not a full enumeration of all 30 ETS models or all real datasets."
+   },
+   {
+    "answer": "JCKTYT",
+    "text": "**Evidence:**\n\n- **Theoretical:** [location] argues that the conventional point forecast generally underestimates the conditional expectation.\n- **Empirical example:** For M3 series N2703, the difference grows exponentially with the forecast horizon.\n- **Simulation experiment 1:** Across 10,000 iterations, the difference increases with smoothing parameters, error variance, dampening parameter and forecast horizon.\n\n**Acknowledged limitations:**\n\n- The difference can be negligible at short forecast horizons.\n- The conventional formula coincides with the conditional expectation in three special cases: one-step-ahead forecasts, non-trended seasonal models when the horizon does not exceed the seasonal period, and ETS(M,N,N).\n- Simulation experiment 1 considers only ETS(M,Md,N) with an Inverse Gaussian distribution.\n- The regression in that experiment is intended to identify the direction of effects, not to provide accurate predictions or interpretable coefficient magnitudes.\n\nThe paper therefore recommends simulation **in general**, rather than establishing that the conventional formula is unsuitable in every situation."
+   },
+   {
+    "answer": "W9PYXR",
+    "text": "**Evidence**\r\n\r\n- **Analytical argument:** In the logarithmic state-space form, the conventional formula omits terms involving \\(\\mathrm{E}[\\log(1+g\\varepsilon_t)]\\), which are generally nonzero when smoothing parameters are nonzero. The authors derive the ordering \r\n \\[\r\n \\text{conventional forecast}\\le\\text{geometric expectation}\\le\\text{arithmetic expectation},\r\n \\]\r\n showing that the conventional forecast generally is not the conditional mean.\r\n- **M3 example:** For series **N2703** using ETS(M,M,N), the difference was negligible at short horizons but grew approximately exponentially over the 18-step horizon.\r\n- **Simulation experiment 1:** Across 10,000 ETS(M,Md,N) simulations with Inverse Gaussian errors, the percentage difference increased with error scale, smoothing parameters, forecast horizon, and trend dampening. All regression coefficients were positive, with 99.9% confidence intervals excluding zero.\r\n\r\n**Qualifications and limitations**\r\n\r\n- The three quantities still coincide for **\\(h=1\\)**, for **\\(h\\le m\\)** in non-trended multiplicative-seasonal models, and for **ETS(M,N,N)** under the stated error assumptions.\r\n- The authors acknowledge that differences can be **negligible at short horizons**; simulations also found smaller bias with low error scale, smoothing parameters, and horizon.\r\n- The evidence concerns **deviation from the conditional expectation**, not a holdout-accuracy comparison.\r\n- The numerical evidence is limited to one illustrative series and one simulated model design. The authors also caution that the regression’s specific coefficient values are difficult to interpret and “do not provide any useful information”; its purpose was to identify directions and relative influences."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1002-nav-22074#Q12",
+  "text": "What evidence does the paper give that including CES improves the SCUM combination, and is there any measure on which it does not?",
+  "reference": "SCUM (with CES) is compared with SCUM(noCES). On the M1, M3 and tourism data SCUM has lower mean and median RMSSE and MASE (e.g. mean RMSSE 1.867 vs 1.911) and lower median MSIS, and in Nemenyi tests it is significantly better than every other approach, SCUM(noCES) included. On M4 SCUM is lower on every reported measure. The exception is mean MSIS on the M1, M3 and tourism data, where SCUM (2.333) is worse than SCUM(noCES) (2.223).",
+  "marking": "Required: the comparison of SCUM (with CES) against SCUM(noCES): SCUM has lower errors on most measures on the M1, M3 and tourism data and on every reported measure on the M4 data; and the exception: mean MSIS on the M1, M3 and tourism data, where SCUM (2.333) is worse than SCUM(noCES) (2.223). Also correct: that on Nemenyi ranks SCUM is significantly better than every other approach, SCUM(noCES) included, on every measure, MSIS included, given together with the mean MSIS exception. Not required: the other values (e.g. mean RMSSE 1.867 against 1.911). Wrong: saying SCUM is better on every measure without the mean MSIS exception.",
+  "answers": [
+   {
+    "answer": "PERCKV",
+    "text": "Comparing SCUM (including CES) with SCUM(noCES), the paper shows:\n\n- **M1, M3 and tourism:** Including CES improves five of the six error measures. [location] also shows statistically significant improvements across all three error metrics using the Nemenyi test.\n- **M4:** Including CES improves all six error measures.\n\nThe only exception is **mean MSIS on the M1, M3 and tourism data**, where SCUM scores 2.333 compared with 2.223 for SCUM(noCES).\n\nThus, including CES generally improves the combination, but not universally."
+   },
+   {
+    "answer": "FMDKA4",
+    "text": "The paper compares **SCUM**—the median forecast from ETS, ARIMA, Theta and CES—with **SCUM(noCES)**. On the 5,315 M1, M3 and tourism holdouts:\r\n\r\n| Measure | SCUM(noCES), mean / median | SCUM, mean / median |\r\n|---|---:|---:|\r\n| RMSSE | 1.911 / 1.143 | **1.867 / 1.128** |\r\n| MASE | 2.191 / 1.279 | **2.146 / 1.256** |\r\n| MSIS | 2.223 / 0.859 | **2.333 / 0.844** |\r\n\r\nNemenyi tests at the 5% level also ranked SCUM significantly better than SCUM(noCES) on all three measures. On the 99,990 M4 series, **all mean and median RMSSE, MASE and MSIS values improved**, although no significance test was conducted there.\r\n\r\n**Exception:** on the M1/M3/tourism data, **mean MSIS worsened**, rising from **2.223 to 2.333**."
+   },
+   {
+    "answer": "QDVKWU",
+    "text": "**Evidence:** direct paired comparisons of SCUM (median of ETS, ARIMA, Theta, CES) vs SCUM(noCES) on the same series and holdouts — [location]–r6 and [location]–r6, plus Nemenyi tests on M1/M3/tourism.\n\n- **M1/M3/tourism:** RMSSE 1.867/1.128 vs 1.911/1.143; MASE 2.146/1.256 vs 2.191/1.279; median MSIS 0.844 vs 0.859. SCUM is also significantly better than all five other methods on all three measures at 5%.\n- **M4 (minus 10 series):** improves every measure — MASE 2.737/1.742 vs 2.784/1.769; RMSSE 2.198/1.475 vs 2.241/1.498; MSIS 1.751/0.568 vs 1.798/0.583. No significance test there.\n\n**Exception:** mean MSIS on M1/M3/tourism — SCUM 2.333 vs 2.223 without CES, consistent with CES's inflated mean interval score.\n\n**Caveats:** gains are small (~2%); series length not analysed; M4 excluded 10 series where ETS failed; why CES helps is not established."
+   },
+   {
+    "answer": "DQA7WC",
+    "text": "The paper compares **SCUM** (which combines ETS, ARIMA, Theta, and CES) against **SCUM(noCES)** (which omits CES) across both experiments:\r\n\r\n* **Evidence of improvement:**\r\n * **M1, M3, and Tourism data:** SCUM outperforms SCUM(noCES) on mean and median **MASE** (1.867 vs. 2.191; median 1.128 vs. 1.143) and median **RMSSE** (1.256 vs. 1.279) and median **MSIS** (0.844 vs. 0.859).\r\n * **Statistical significance:** Nonparametric Nemenyi tests at the 5% level confirm SCUM is statistically significantly more accurate than SCUM(noCES) across **all three** error measures (RMSSE, MASE, and MSIS).\r\n * **M4 data:** SCUM beats SCUM(noCES) across **every single metric**—mean and median MASE, RMSSE, and MSIS.\r\n\r\n* **Where it does not improve:**\r\n * On the **M1, M3, and Tourism data**, SCUM has worse **mean RMSSE** (2.146 vs. 1.911) and worse **mean MSIS** (2.333 vs. 2.223) than SCUM(noCES)."
+   },
+   {
+    "answer": "9A7YPA",
+    "text": "The paper compares SCUM (including CES) with SCUM(noCES) on the M1, M3 and tourism datasets.\n\n[location] reports:\n\n| Measure | SCUM | SCUM(noCES) |\n|---|---:|---:|\n| Mean RMSSE | **1.867** | 1.911 |\n| Median RMSSE | **1.128** | 1.143 |\n| Mean MASE | **2.146** | 2.191 |\n| Median MASE | **1.256** | 1.279 |\n| Mean MSIS | 2.333 | **2.223** |\n| Median MSIS | **0.844** | 0.859 |\n\nThe Nemenyi test also shows that including CES significantly improves performance across all three error measures at the 5% significance level. \n\n**The exception is mean MSIS**, which deteriorates when CES is included. However, median MSIS and the rank-based comparison both favour its inclusion."
+   },
+   {
+    "answer": "WXRPYU",
+    "text": "**Evidence that CES helps SCUM**\n\n- **[location] (M1/M3/tourism):** SCUM beats SCUM(noCES) on mean RMSSE (1.867 vs 1.911), mean MASE (2.146 vs 2.191), median RMSSE (1.128 vs 1.143), median MASE (1.256 vs 1.279) and median MSIS (.844 vs.859).\n- **[location] (M4):** SCUM better than SCUMnoCES on all six entries — mean MASE 2.737 vs 2.784, RMSSE 2.198 vs 2.241, MSIS 1.751 vs 1.798; medians 1.742/1.475/.568 vs 1.769/1.498/.583.\n- **Nemenyi tests:** SCUM is significantly better than every other approach on all three measures and \"consistently outperform[s] SCUM(noCES)\", which the authors read as CES making a significant contribution by capturing long-term/nonlinear relations the other models miss.\n\n**Where it does not help**\n\n- **Mean MSIS in [location]:** SCUM 2.333 vs SCUM(noCES) **2.223** — adding CES makes the average interval score worse (only the median improves). This traces to CES's outlying interval failures, e.g. M1 series 47 (MSIS 523.034 vs ETS 25.590).\n- Also worth noting: the paper claims significance for SCUM over SCUM(noCES), but [location]'s connecting lines mean differences are not significant in every pairwise case."
+   },
+   {
+    "answer": "XPWMJ9",
+    "text": "**Evidence comes from the accuracy tables on the competition data.**\r\n\r\nOn the **M1, M3 and tourism** series, the median combination that includes CES (SCUM) improves on SCUM without CES on:\r\n\r\n- Mean and median RMSSE \r\n- Mean and median MASE \r\n- Median MSIS \r\n\r\nNemenyi tests (5% level) find these differences statistically significant.\r\n\r\n**Exception:** SCUM has a *higher* (worse) **mean MSIS** (2.333 vs 2.223).\r\n\r\nOn the **M4** data the improvement holds on *all* three measures (mean and median of MASE, RMSSE and MSIS).\r\n\r\nThe paper therefore presents the gains as consistent for point-forecast accuracy, with the only clear exception being the mean interval score on the earlier competitions."
+   },
+   {
+    "answer": "9NW9RY",
+    "text": "**Evidence that CES improves SCUM**\r\n\r\n- **M1/M3/tourism** \r\n SCUM (which includes CES) has lower mean and median RMSSE and MASE than SCUM(noCES), and a lower median MSIS. \r\n The Nemenyi test finds SCUM significantly better than SCUM(noCES) across the error measures.\r\n\r\n- **M4** \r\n SCUM is better than SCUM(noCES) on every reported figure (mean and median MASE, RMSSE and MSIS).\r\n\r\nThe authors attribute the gains to CES’s ability to capture longer-term and non-linear relationships that the other members of the pool miss.\r\n\r\n**Where it does not improve** \r\nOn the M1/M3/tourism collection the **mean MSIS** is slightly worse for SCUM (2.333) than for SCUM(noCES) (2.223). All other reported comparisons favour the version that includes CES."
+   },
+   {
+    "answer": "JRKN3T",
+    "text": "The paper compares SCUM (the median combination of ETS, ARIMA, Theta and CES) with SCUM(noCES), the same combination excluding CES.\n\n- **M1, M3 and tourism data:** Including CES improves five of the six reported measures. The exception is mean MSIS, which increases from 2.223 to 2.333. Nevertheless, Nemenyi tests show statistically significant improvements in ranks on all three error measures at the 5% level. \n- **M4 data:** Including CES improves all six measures — mean and median RMSSE, MASE and MSIS. \n\nThus, the evidence supports including CES, with **mean MSIS on the M1, M3 and tourism data being the only exception.**"
+   },
+   {
+    "answer": "TQWKF7",
+    "text": "**Evidence:** Direct comparisons of SCUM (median of ETS + ARIMA + Theta + CES) vs SCUM(noCES) on the same holdouts.\r\n\r\n- On the 5,315 M1/M3/tourism series: SCUM has lower mean and median RMSSE and MASE, and lower median MSIS.\r\n- On the ~99,990 M4 series: SCUM is lower on mean and median of all three measures (MASE, RMSSE, MSIS).\r\n\r\n**Measure on which it does not:** On the M1/M3/tourism data, SCUM has a *higher* mean MSIS than SCUM(noCES). (On M4 it is lower on every measure, including mean MSIS.)"
+   },
+   {
+    "answer": "4YUATX",
+    "text": "- **Evidence:** On the combined M1, M3, and tourism datasets (5,315 series), adding CES lowers SCUM’s **mean and median RMSSE and MASE**, and its **median MSIS**. For example, mean RMSSE falls from **1.911 to 1.867**, and mean MASE from **2.191 to 2.146**. The Nemenyi tests also rank SCUM best, and the authors report significant improvements across the error measures. The M4 results likewise favor SCUM over SCUM-no-CES on every reported summary measure.\r\n- **Exception:** **Mean MSIS** on the M1/M3/tourism data is worse with CES: **2.333 for SCUM versus 2.223 without CES** (lower is better). So the improvement is not universal across every summary statistic."
+   },
+   {
+    "answer": "PFMQTR",
+    "text": "Including CES in SCUM improved forecast accuracy compared with SCUM without CES:\n\n- **M1, M3 and tourism:** Lower mean and median RMSSE and MASE, and lower median MSIS. The improvement in error ranks was statistically significant on all three measures at the 5% level.\n- **M4:** Lower mean and median values of all three error measures.\n\n**The exception was mean MSIS on M1, M3 and tourism**, which increased from 2.223 to 2.333 when CES was included."
+   },
+   {
+    "answer": "XMYP7M",
+    "text": "**Evidence:**\r\n\r\n- **M1/M3/tourism:** SCUM (median of ETS, ARIMA, Theta, CES) vs SCUM(noCES): mean RMSSE 1.867 vs 1.911, mean MASE 2.146 vs 2.191, median RMSSE 1.128 vs 1.143, median MASE 1.256 vs 1.279, median MSIS 0.844 vs 0.859 — all lower with CES. Nemenyi tests: SCUM significantly better than every other method including SCUM(noCES) on all three measures.\r\n- **M4:** SCUM vs SCUM(noCES): mean MASE 2.737 vs 2.784, mean RMSSE 2.198 vs 2.241, mean MSIS 1.751 vs 1.798, and all medians lower with CES.\r\n\r\n**Exception:** On M1/M3/tourism, SCUM's **mean MSIS is higher with CES** (2.333 vs 2.223) — the only measure on which adding CES does not improve the combination."
+   },
+   {
+    "answer": "9Y7UDN",
+    "text": "Evidence: on M1/M3/tourism, SCUM beats SCUM(noCES) on mean and median RMSSE and MASE; on M4, SCUM also beats SCUM(noCES) on mean/median MASE and RMSSE. The Nemenyi test says SCUM is significantly better than SCUM(noCES) across all error measures.\r\n\r\nException: on M1/M3/tourism mean MSIS, SCUM(noCES) is better (2.223 vs 2.333), because CES can fail badly on some series."
+   },
+   {
+    "answer": "MQY3HQ",
+    "text": "**Evidence:** Direct head-to-head comparisons of SCUM (which includes CES) versus SCUM(noCES) in [location], plus the Nemenyi tests in [location].\r\n\r\n- On M1/M3/tourism SCUM improves mean and median RMSSE and MASE (and median MSIS). \r\n- On M4 SCUM is better on every reported mean and median (MASE, RMSSE, MSIS). \r\n- The Nemenyi tests show SCUM significantly better than SCUM(noCES) across the error measures.\r\n\r\n**Exception:** On the M1/M3/tourism collection the mean MSIS is worse for SCUM (2.333) than for SCUM(noCES) (2.223), driven largely by the single M1 series already discussed."
+   },
+   {
+    "answer": "HXENNU",
+    "text": "The paper compares **SCUM** (median of ETS, ARIMA, Theta, and CES) against **SCUM(noCES)** (median of ETS, ARIMA, and Theta) across two benchmarks:\r\n\r\n* **M1, M3 and tourism data (5,315 series):** SCUM achieves lower mean and median RMSSE (1.867 vs. 1.911; 1.128 vs. 1.143), lower mean and median MASE (2.146 vs. 2.191; 1.256 vs. 1.279), and lower median MSIS (0.844 vs. 0.859). Furthermore, in Nemenyi tests at the 5% significance level, SCUM is statistically significantly better than SCUM(noCES) (and every individual method) on all three measures.\r\n* **M4 data (99,990 series):** SCUM outperforms SCUM(noCES) on every reported measure—mean and median MASE (2.737 vs. 2.784; 1.742 vs. 1.769), mean and median RMSSE (2.198 vs. 2.241; 1.475 vs. 1.498), and mean and median MSIS (1.751 vs. 1.798; 0.568 vs. 0.583).\r\n\r\n**The one exception:** On the M1, M3 and tourism data, including CES increases **mean MSIS** (2.333 for SCUM vs. 2.223 for SCUM(noCES)), even though SCUM still wins on median MSIS and on the Nemenyi rank test for MSIS."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1007-s00180-023-01377-x#Q14",
+  "text": "Why does the paper hold that the covariances between forecast errors at different horizons are not zero?",
+  "reference": "The authors express each covariance through the coefficients c_j of the state space model (σ_ij = σ_1²c_{|i−j|} when i or j is 1, and σ_1²(c_{|i−j|} + Σ c c) otherwise), so all covariances vanish only when every c_j = 0, a deterministic model. Assuming zero correlation, as some literature does (Martinez 2017), is therefore unrealistic.",
+  "marking": "Required: each covariance is expressed through the coefficients c_j of the state space model, so all covariances vanish only when every c_j = 0 (a deterministic model); assuming zero correlation is therefore unrealistic. Also correct: either form of the covariance formula: σ_ij = σ_1²c_{|i−j|} when i or j is 1 and σ_1²(c_{|i−j|} + Σ_{l=1}^{i−1} c_{|l−j|}c_{|i−l|}) otherwise; or, for i < j, σ_ij = σ_1²(c_{j−i} + Σ_{l=1}^{i−1} c_{i−l}c_{j−l}) with σ_ji = σ_ij. Also correct: adding that TMSE has no likelihood for which it is optimal, or that TMSE is the maximum likelihood estimator when the errors of all horizons are independent with equal variances. Not required: the formula in detail; what follows for TMSE.",
+  "answers": [
+   {
+    "answer": "YEEKEH",
+    "text": "Because multi-step forecast errors made at the **same origin share future innovations**. Independence of the one-step innovations \\(\\epsilon_t\\) does not make these overlapping error sums independent.\r\n\r\nFor \\(i<j\\),\r\n\r\n\\[\r\n\\eta_{t+i|t}=\\epsilon_{t+i}+\\sum_{l=1}^{i-1}c_{i-l}\\epsilon_{t+l},\r\n\\qquad\r\n\\eta_{t+j|t}=\\epsilon_{t+j}+\\sum_{l=1}^{j-1}c_{j-l}\\epsilon_{t+l}.\r\n\\]\r\n\r\nTaking \\(E(\\eta_{t+i|t}\\eta_{t+j|t})\\), products involving distinct innovations vanish, but shared innovations remain:\r\n\r\n\\[\r\n\\sigma_{i,j}\r\n=\\sigma_1^2\\!\\left(\r\nc_{j-i}+\\sum_{l=1}^{i-1}c_{i-l}c_{j-l}\r\n\\right).\r\n\\]\r\n\r\nThe first term comes from \\(\\epsilon_{t+i}\\), which appears in both errors; the sum comes from earlier shared innovations. Thus covariances are generally nonzero whenever the model has nonzero dynamic coefficients \\(c_j\\), disappearing only when all \\(c_j=0\\)."
+   },
+   {
+    "answer": "W3MR77",
+    "text": "Because forecast errors at different horizons share future innovations (\\(\\epsilon_t\\)), even when the individual innovations are independent.\n\nFor \\(i<j\\), the covariance is:\n\n\\[\n\\sigma_{i,j}=\\sigma_1^2\\left(c_{j-i}+\n\\sum_{l=1}^{i-1}c_{i-l}c_{j-l}\\right).\n\\]\n\nThe dynamic coefficients \\(c_j\\) propagate the same random shocks across multiple horizons. Consequently, **independent innovations do not imply independent multi-step forecast errors**. All cross-horizon covariances vanish only when all \\(c_j\\) are zero."
+   },
+   {
+    "answer": "KR794F",
+    "text": "In a linear single-source-of-error (SSOE) state space model, the multi-step forecast errors made from the same origin time $t$ share overlapping future innovation errors ($\\epsilon_{t+1}, \\epsilon_{t+2}, \\dots$).\r\n\r\nSpecifically, the $h$-step-ahead forecast error decomposes as:\r\n$$\\eta_{t+h|t} = \\sum_{j=1}^{h-1} c_{h-j}\\, \\epsilon_{t+j} + \\epsilon_{t+h}$$\r\nwhere $c_j = w' F^{j-1} g$ are the model's multi-step coefficients. Because the $i$-step and $j$-step forecast errors (for $1 \\le i < j$) both contain the common innovation terms $\\epsilon_{t+1}, \\dots, \\epsilon_{t+i}$, their covariance has the closed form:\r\n$$\\sigma_{i,j} = \\sigma_1^2 \\left(c_{j-i} + \\sum_{l=1}^{i-1} c_{i-l}\\, c_{j-l}\\right)$$\r\nThis covariance is non-zero whenever any multi-step coefficient $c_j \\neq 0$ (i.e., in any dynamic model where past shocks persist into future states)."
+   },
+   {
+    "answer": "4YQWXW",
+    "text": "Because of the state-space structure of the models. From the multi-step forecast-error formula (10) and the covariance expression in [location], the covariances \\(\\sigma_{ij}\\) between \\(i\\)- and \\(j\\)-step errors are functions of the coefficients \\(c_k\\). These covariances are zero for all pairs only when every \\(c_k = 0\\) (i.e., the model is purely deterministic). In every other case the shared innovations produce non-zero covariances, so the assumption of uncorrelated multi-step errors is unrealistic."
+   },
+   {
+    "answer": "YQ7CRH",
+    "text": "Because multi-step forecast errors made from the **same origin share some of the same underlying innovations**, even when those innovations themselves are independent.\r\n\r\nFor example, in the state-space form:\r\n\r\n\\[\r\ne_{t+1|t}=\\varepsilon_{t+1},\\qquad\r\ne_{t+2|t}=c_1\\varepsilon_{t+1}+\\varepsilon_{t+2}.\r\n\\]\r\n\r\nBoth errors contain \\(\\varepsilon_{t+1}\\), so\r\n\r\n\\[\r\n\\operatorname{Cov}(e_{t+1|t},e_{t+2|t})\r\n=\\sigma_1^2c_1,\r\n\\]\r\n\r\nwhich is nonzero whenever \\(c_1=w'g\\neq0\\). The same overlap occurs at longer horizons, producing additional covariance terms involving the model’s \\(c_j\\) coefficients.\r\n\r\nThus, **independence of the original one-step innovations does not imply independence of multi-step forecast errors**. The paper states that these covariances all vanish only when \\(c_j=0\\) for every \\(j\\)—effectively a deterministic model. Consequently, treating the off-diagonal elements of the multi-step forecast-error covariance matrix as zero is generally unrealistic."
+   },
+   {
+    "answer": "DCMTNK",
+    "text": "Because the errors share the same innovations. From [location]:\r\n\r\n$$\\eta_{t+h|t} = \\sum_{j=1}^{h-1} c_{h-j}\\, \\epsilon_{t+j} + \\epsilon_{t+h}$$\r\n\r\nErrors at different horizons made at time \\(t\\) overlap in the \\(\\epsilon_{t+j}\\) terms, giving covariance:\r\n\r\n$$\\sigma_{i,j} = \\sigma_1^2 \\left( c_{j-i} + \\sum_{l=1}^{i-1} c_{i-l}\\, c_{j-l} \\right), \\quad 1 \\le i < j$$\r\n\r\nwhich is zero only if every \\(c_j = 0\\). This contradicts Martinez (2017), who assumed zero correlation between multi-step forecast errors."
+   },
+   {
+    "answer": "RXT7DY",
+    "text": "In the linear SSOE state space model, the \\(h\\)-step forecast error is\r\n\\[\r\n\\eta_{t+h|t}=\\sum_{j=1}^{h-1}c_{h-j}\\,\\epsilon_{t+j}+\\epsilon_{t+h},\r\n\\]\r\nwith multi-step coefficients \\(c_j=w'F^{j-1}g\\).\r\n\r\nBecause the \\(\\epsilon_t\\) are i.i.d., the covariance between the \\(i\\)- and \\(j\\)-step errors (\\(i<j\\)) is therefore\r\n\\[\r\n\\sigma_{i,j}=\\sigma_1^2\\Bigl(c_{j-i}+\\sum_{l=1}^{i-1}c_{i-l}\\,c_{j-l}\\Bigr)\r\n\\]\r\n(empty sum when \\(i=1\\)). This is zero only if every \\(c_k=0\\); otherwise the errors share common innovations and are correlated."
+   },
+   {
+    "answer": "74VWJW",
+    "text": "Because forecast errors at different horizons **share future innovations** (error terms). Even if the one-step-ahead innovations are independent, multi-step forecast errors depend on overlapping innovations through the model's dynamic structure.\n\nAccording to [location], all off-diagonal covariances vanish only when \\(c_j=0\\) for all relevant \\(j\\), meaning that innovations do not propagate into subsequent forecasts."
+   },
+   {
+    "answer": "9W9FHQ",
+    "text": "Because all horizons' errors are built from the *same* future innovations. From [location],\n\n$$\\eta_{t+h|t} = \\sum_{j=1}^{h-1} c_{h-j}\\epsilon_{t+j} + \\epsilon_{t+h},$$\n\nso the 1- to h-step errors made at time t share the shocks $\\epsilon_{t+1},\\dots,\\epsilon_{t+h}$. With i.i.d. homoscedastic errors this gives ([location].S2), for $i<j$:\n\n$$\\sigma_{i,j} = \\sigma_1^2\\Big(c_{j-i} + \\sum_{l=1}^{i-1} c_{i-l}c_{j-l}\\Big),$$\n\nwhich vanishes only if every $c_j = w'F^{j-1}g$ is zero — i.e. no dynamics ($g=0$, static regression). Any dynamic ARIMA/ETS model has $c_j\\neq0$, hence correlated errors. Checked numerically: ETS(A,N,N), α=0.3 gave sample covariance 0.297 vs 0.3 theoretical.\n\nThis contradicts Martinez (2017), who assumes zero correlation, and it undercuts TMSE's/GTMSE's diagonal restriction."
+   },
+   {
+    "answer": "XM9JFD",
+    "text": "Because the errors share common innovation terms. From the state space model, the h-step-ahead error is η_{t+h|t} = Σ_{j=1}^{h-1} c_j ε_{t+j} + ε_{t+h}, so errors at different horizons contain overlapping ε terms. The covariance σ_{i,j} is a function of the c_j parameters and equals zero only if all c_j = 0 — i.e., only for a deterministic model. Hence assuming zero off-diagonal covariances (as in TMSE, or in Martinez 2017) is unrealistic for any stochastic model."
+   },
+   {
+    "answer": "PVQ7YF",
+    "text": "Because the multi-step forecast errors share common innovation terms. From the state-space representation the conditional error is\r\n\\[\r\n\\eta_{t+h|t}=\\sum_{j=1}^{h-1}c_j\\varepsilon_{t+j}+\\varepsilon_{t+h},\r\n\\]\r\nso the covariance between any two horizons is a non-zero function of the \\(c_j\\) coefficients. Those coefficients vanish for every lag only when the model is purely deterministic; otherwise the covariances cannot be zero."
+   },
+   {
+    "answer": "VNEKH4",
+    "text": "Because all multi-step errors are built from the *same* underlying one-step error terms. From (10), ε_{t+h|t} = Σ_{j=1}^{h−1} c_j ε_{t+j} + ε_{t+h}, so errors at different horizons share overlapping ε's, giving covariances (12): σ²₁c_{|i−j|} when i or j = 1, and σ²₁(c_{|i−j|} + Σ c_{|l−j|}c_{|i−l|}) otherwise.\n\nThese vanish only if ĉ_j = 0 for every j — i.e. a purely deterministic model with no dynamic persistence. In any genuine ARIMA/ETS model the c_j are non-zero, so the off-diagonal elements of Σ̂ cannot be zero, making the common assumption (e.g. Martinez 2017) unrealistic — and invalidating TMSE's implicit zero-covariance restriction."
+   },
+   {
+    "answer": "K77T39",
+    "text": "Because **forecast errors at different horizons share the same underlying innovations**, even when those innovations are independently distributed.\n\nFor example, using the paper's state space formulation:\n\n\\[\n\\eta_{t+1|t}=\\varepsilon_{t+1}\n\\]\n\n\\[\n\\eta_{t+2|t}=c_1\\varepsilon_{t+1}+\\varepsilon_{t+2}\n\\]\n\nTheir covariance is therefore:\n\n\\[\n\\operatorname{Cov}(\\eta_{t+1|t},\\eta_{t+2|t})\n=c_1\\sigma_1^2\n\\]\n\nThis is non-zero whenever \\(c_1\\neq0\\).\n\nThus, the dynamic structure of time series models creates dependence between forecast errors across horizons, even when the one-step innovations are uncorrelated. This is derived formally in [location]."
+   },
+   {
+    "answer": "9FVDRM",
+    "text": "Because forecast errors at different horizons **share common one-step innovations**. Even when the innovations are independent, the multi-step forecast errors generally are not.\n\nFor horizons \\(i<j\\), the covariance is\n\n\\[\n\\sigma_{i,j}=\\sigma_1^2\\left(c_{j-i}+\n\\sum_{l=1}^{i-1}c_{i-l}c_{j-l}\\right).\n\\]\n\nThus, the covariance matrix is generally non-diagonal. All cross-horizon covariances vanish only when the relevant multi-step coefficients \\(c_j\\) are zero.\n\nThis is the result of [location], using the corrected formula in the supplied paper."
+   },
+   {
+    "answer": "VKKPRE",
+    "text": "**Because multi-step forecast errors share common innovations.**\r\n\r\nIn the additive-error linear state-space (SSOE) model the \\(h\\)-step error is the linear combination\r\n\\[\r\n\\eta_{t+h|t}=\\sum_{j=1}^{h-1}c_{h-j}\\,\\epsilon_{t+j}+\\epsilon_{t+h},\\qquad c_j=w'F^{j-1}g.\r\n\\]\r\nWhen the one-step innovations \\(\\epsilon_t\\) are i.i.d. with constant variance, the covariance between the \\(i\\)- and \\(j\\)-step errors (\\(i<j\\)) therefore has the closed form\r\n\\[\r\n\\sigma_{i,j}=\\sigma_1^2\\Bigl(c_{j-i}+\\sum_{l=1}^{i-1}c_{i-l}\\,c_{j-l}\\Bigr)\r\n\\]\r\n(empty sum when \\(i=1\\)). This expression is zero for all \\(i,j\\) if and only if every multi-step coefficient \\(c_k=0\\). In any genuinely dynamic model the \\(c_k\\) are not all zero, so forecast errors of different horizons are correlated."
+   },
+   {
+    "answer": "XXRUNT",
+    "text": "The paper shows that covariances between forecast errors at different horizons are non-zero due to the **dynamic structure of state space models**, which causes forecast errors across different steps to share underlying one-step-ahead innovation terms ($\\epsilon_t$).\r\n\r\nSpecifically:\r\n* **Overlapping error terms:** An $h$-steps-ahead forecast error is composed of current and intermediate one-step-ahead errors: $\\eta_{t+h|t} = \\sum_{j=1}^{h-1} c_j \\epsilon_{t+j} + \\epsilon_{t+h}$, where $c_j = w'F^{j-1}g$ depends on the model's parameters. Because errors at horizons $i$ and $j$ overlap on shared intermediate innovations ($\\epsilon_{t+1}, \\dots, \\epsilon_{t+i}$), their covariance is non-zero.\r\n* **Analytical covariance formula:** In [location], the paper proves that the covariance between $i$- and $j$-steps-ahead forecast errors is $\\sigma_{i,j} = \\sigma_1^2 c_{|i-j|}$ (when $i=1$ or $j=1$) and $\\sigma_{i,j} = \\sigma_1^2 \\left(c_{|i-j|} + \\sum_{l=1}^{i-1} c_{|l-j|} c_{|i-l|}\\right)$ otherwise.\r\n* **Condition for zero covariance:** Consequently, these covariances equal zero **only** when $c_j = 0$ for all $j$—which happens solely in static/deterministic models or conventional regression where the persistence vector $g = 0$. For any dynamic model with non-zero parameters, assuming uncorrelated multi-step forecast errors is unrealistic."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1007-s00180-023-01377-x#Q12",
+  "text": "What supports the claim that GTMSE is the least biased and most efficient of the multi-step estimators, and what limitations of the claim does the paper itself state?",
+  "reference": "Analytically, the logarithms in GTMSE balance the one-step variance against the sum of ĉ_j terms, so its shrinkage is milder than that of MSE_h, TMSE or MSCE. In the simulations GTMSE gives the least biased and most efficient estimates among the multi-step estimators in the cases the authors report, and converges faster than the other multi-step estimators. Limitations the authors state: MSE_1 still gives more efficient and less biased estimates in the simulations, and outperforms GTMSE; GTMSE rests on setting the covariances between forecast errors to zero, which the authors say cannot hold in real life; and for the wrong ARIMA(1,1,1) model all the multi-step estimators, GTMSE included, make the AR estimate worse on small samples.",
+  "marking": "Required: the support: the logarithms make GTMSE's shrinkage milder than that of MSE_h, TMSE and MSCE, and in the simulations GTMSE gives the least biased and most efficient estimates among the multi-step estimators. Not required: that GTMSE converges faster than the other multi-step estimators. Acceptable limitations: (1) MSE_1 still gives more efficient and less biased estimates in the simulations, and outperforms GTMSE; (2) GTMSE rests on setting the covariances between forecast errors of different horizons to zero, which cannot hold in real dynamic series unless every c_j is zero; (3) for a wrong ARIMA(1,1,1) model all the multi-step estimators, GTMSE included, make the AR estimate worse on small samples; (4) the simulations cover only two data generating processes (ETS(A,N,N) with α = 0.2 and ARIMA(0,1,1) with θ = 0.6) and pure additive linear models; (5) the simulation results are shown visually as boxplots, not as tabulated summary statistics. Limitations: correct if the answer gives limitations from this list or says the authors state none. Wrong: presenting as the authors' a limitation not in this list (also overreach).",
+  "answers": [
+   {
+    "answer": "R3J94K",
+    "text": "**Evidence:**\n- The logarithmic formulation of GTMSE analytically implies milder shrinkage.\n- Simulations on ETS and ARIMA show that GTMSE generally produces less biased, more efficient parameter estimates and faster convergence than other multi-step estimators.\n\n**Limitations:**\n- The simulations cover only two data-generating processes, so universal superiority is not established.\n- GTMSE can still overshrink parameters, especially with small samples and long horizons.\n- MSE₁ generally remains preferable for parameter estimation in correctly specified models.\n- GPL was excluded from the simulations.\n- GTMSE does not always deliver the most accurate forecasts, as demonstrated by the temperature data.\n\nThe claim is therefore primarily about **relative parameter estimation performance**, not universal forecasting superiority."
+   },
+   {
+    "answer": "3NPYP9",
+    "text": "**Support:** The claim is based on **Monte Carlo simulations**, not a general theoretical proof. The authors generated 500 series from:\r\n\r\n- ETS(A,N,N), with \\(\\alpha=0.2\\);\r\n- ARIMA(0,1,1), with \\(\\theta=0.6\\).\r\n\r\nThey varied sample sizes from \\(T=20\\) to \\(5{,}000\\) and horizons from \\(h=10\\) to \\(200\\). Boxplots in [location] show GTMSE with **lower bias and narrower interquartile spread** than \\(\\mathrm{MSE}_h\\), TMSE, and MSCE. Here, “more efficient” primarily means less dispersed parameter estimates.\r\n\r\n**Limitations:**\r\n\r\n- The evidence covers only **two univariate data-generating processes** and **additive linear models**; it does not establish the result for multiplicative ETS or other model classes.\r\n- Results are presented **visually through boxplots**, without numerical tables of bias and variance.\r\n- GTMSE is best only **among the multi-step estimators**. For nonzero true parameters, conventional \\(\\mathrm{MSE}_1\\) was generally less biased and more efficient.\r\n- Under some misspecification—fitting an over-parameterised ARIMA(1,1,1) to local-level data in small samples—multi-step estimators distorted the AR parameter and performed worse than \\(\\mathrm{MSE}_1\\)."
+   },
+   {
+    "answer": "47TFEU",
+    "text": "**Support:** The claim rests on the simulation results in [location] ([location] and accompanying text). Across correctly specified and misspecified ETS and ARIMA models, different sample sizes, and horizons, the boxplots of parameter estimates show GTMSE consistently closer to the true values (lower bias) and with tighter spreads (higher efficiency) than MSE\\(_h\\), TMSE, and MSCE. It also converges to the true parameters faster as \\(T\\) grows. The paper explicitly states this repeatedly (e.g., “GTMSE is the most unbiased and efficient estimator of the four investigated ones”).\r\n\r\n**Limitations stated in the paper:** \r\n- GTMSE is still more biased and less efficient than conventional MSE\\(_1\\) when the model is correctly specified (MSE\\(_1\\) is preferred if parameters themselves are of interest). \r\n- It still imposes shrinkage (milder than the other multi-step losses, but present); on small samples or large \\(h\\) this can overshrink parameters toward zero/boundary values and slow convergence. \r\n- For ARIMA the shrinkage can be harmful (e.g., forcing AR coefficients negative even when the true value is zero). \r\n- The simulations only evaluate parameter recovery, not forecast accuracy; the paper notes multi-step estimators (including GTMSE) are mainly advantageous when the DGP is unknown or the model is misspecified."
+   },
+   {
+    "answer": "PTE44K",
+    "text": "**Support for the claim**\r\nThe claim rests on a **Monte Carlo simulation experiment** (500 replications of series of length 5,000) generating data from two processes—`ETS(A,N,N)` ($\\alpha = 0.2$) and `ARIMA(0,1,1)` ($\\theta = 0.6$)—evaluated across sub-sample sizes $T \\in \\{20, 50, 100, 200, 500, 1000, 5000\\}$ and horizons $h \\in \\{10, 20, 50, 100, 200\\}$. Specifically:\r\n* **Visual boxplot comparisons:** Across [location], GTMSE consistently exhibits lower median bias and a narrower interquartile range (dispersion) for estimated parameters than the existing multi-step estimators ($MSE_h$, TMSE, and MSCE).\r\n* **Analytical context:** This aligns with the paper's theoretical finding that taking the logarithm of multi-step variances imposes a milder parameter shrinkage effect toward zero than existing multi-step estimators.\r\n\r\n**Stated limitations ([location] & Scope)**\r\n* **Restricted data-generating processes:** Simulations only test two univariate processes (`ETS(A,N,N)` and `ARIMA(0,1,1)`) and pure additive linear models.\r\n* **Visual-only reporting:** Numerical simulation results are presented solely via boxplots rather than tabulated summary statistics.\r\n* **Scope constraints:** The advantage only holds relative to *other multi-step estimators* ($MSE_h$, TMSE, MSCE)—when true parameters are non-zero, the conventional one-step $MSE_1$ remains less biased and more efficient. Furthermore, fitting an over-parameterised `ARIMA(1,1,1)` model to `ETS(A,N,N)` data on small samples still distorts the autoregressive parameter $\\hat{\\phi}_1$ toward negative values under multi-step estimation."
+   },
+   {
+    "answer": "V4KQRJ",
+    "text": "The paper supports this claim through **analytical formulation** and **Monte Carlo simulations**, while explicitly noting several **structural, finite-sample, and comparative limitations**.\r\n\r\n### Support for the Claim\r\n* **Logarithmic Cost Formulation:** GTMSE takes the sum of log variances ($\\text{GTMSE} \\propto h\\log(s_1^2) + \\sum_{j=2}^{h}\\log(1 + \\sum_{i=1}^{j-1}\\hat{c}_i^2)$), which balances the one-step-ahead variance ($s_1^2$) against the parameter terms ($\\hat{c}_i^2$) and weakens the aggressive shrinkage seen in $MSE_h$, TMSE, and MSCE.\r\n* **Simulation Evidence:** Across 500 simulated series of ETS(A,N,N) and ARIMA(0,1,1) models, GTMSE consistently exhibited tighter interquartile ranges (higher efficiency), medians closer to the true data-generating parameters (lower bias), and faster convergence as sample size increased compared to $MSE_h$, TMSE, and MSCE.\r\n\r\n### Stated Limitations\r\n* **Unrealistic Zero-Covariance Assumption:** GTMSE is derived by setting all off-diagonal elements of the forecast error covariance matrix $\\hat{\\Sigma}$ to zero, which the authors explicitly note cannot hold in real life for dynamic models (unless $\\hat{c}_j = 0$ for all $j$).\r\n* **Outperformed by $MSE_1$ When Properly Specified:** When the true model is known and parameters are the main interest, $MSE_1$ remains more efficient and less biased than GTMSE (and all other multi-step estimators).\r\n* **Persistent Finite-Sample Bias and Slow Convergence:** On small samples or very long horizons (e.g., $h=200$ for ARIMA(0,1,1) or $h=50$ for misspecified ETS(A,A,N) on ARIMA(0,1,1) data), GTMSE still suffers from parameter bias, high variance, and slow convergence—failing to reach the true parameter value even at $T = 5,000$ in the misspecified ETS(A,A,N) case.\r\n* **Degrades Incorrect ARIMA Models:** Like other multi-step estimators, GTMSE still produces wrong, biased AR parameter estimates on small samples when an over-parameterized ARIMA(1,1,1) model is fitted to simpler data, making estimation worse than $MSE_1$.\r\n* **No Meta-Parameter to Regulate Shrinkage:** Unlike Ridge or LASSO regression, GTMSE relies on the forecast horizon $h$ to control shrinkage rather than a dedicated tuning parameter."
+   },
+   {
+    "answer": "H7Y4FA",
+    "text": "**Support:**\n- **Analytically:** GTMSE uses logarithms of multi-step variances, which balances the one-step-ahead variance against the sum of ĉⱼ elements. This yields a milder shrinkage effect than MSE_h, TMSE, or MSCE.\n- **Simulations:** Across both ETS(A,N,N) and ARIMA(0,1,1) DGPs (including correct, analogous, misspecified, and wrong models), GTMSE consistently produced the least biased and most efficient parameter estimates among all multi-step estimators, converging to true values faster.\n\n**Limitations stated by the paper:**\n- **Not better than MSE₁ for parameters:** When the model is correctly specified and parameters are the main interest, conventional MSE₁ remains more efficient and less biased than *any* multi-step estimator, including GTMSE.\n- **Over-shrinkage still possible:** Shrinkage increases with forecast horizon *h* and decreases with sample size *T*. On small samples with large *h*, GTMSE can still over-shrink parameters toward boundary values.\n- **No tuning parameter:** Unlike LASSO/Ridge, GTMSE lacks a meta-parameter to explicitly regulate shrinkage strength; the horizon *h* acts as that parameter.\n- **Harmful for ARIMA with wrong models:** While shrinkage beneficially zeroes out redundant ETS parameters, it can emphasize wrong parameters in ARIMA models, making performance worse on small samples.\n- **Limited scope:** Findings are restricted to pure additive univariate SSOE state-space models (ETS/ARIMA); multiplicative cases are only noted as potentially extendable."
+   },
+   {
+    "answer": "CNWNYP",
+    "text": "The claim is supported by the Monte Carlo experiment (500 replications) of ETS(A,N,N) (\\(\\alpha=0.2\\)) and ARIMA(0,1,1) (\\(\\theta=0.6\\)) series. Across the tested sample sizes and horizons, the boxplots in [location] show that GTMSE produced lower median bias and a narrower interquartile range than \\(\\mathrm{MSE}_h\\), TMSE and MSCE.\r\n\r\nThe paper itself notes that these results are limited to the two univariate DGPs above (and pure additive linear models), and that the comparisons are presented only visually via boxplots rather than tabulated summary statistics."
+   },
+   {
+    "answer": "CQURTN",
+    "text": "**Support:**\r\n- **Analytical:** GTMSE's log form balances the one-step-ahead variance against the $\\hat{c}_j^2$ terms, so its shrinkage is milder than MSE_h/TMSE/MSCE.\r\n- **Simulation:** Boxplots show GTMSE's parameter estimates converge to true values faster, with less bias and dispersion than other multi-step estimators across both DGPs, all models, horizons, and sample sizes.\r\n\r\n**Limitations stated in the paper:**\r\n- GTMSE is still generally less efficient and more biased than MSE₁ when the model is correct — the improvement is only relative to other multi-step estimators.\r\n- With a wrong model (e.g., ARIMA(1,1,1) on ETS data), GTMSE still distorts parameters and \"does not help\" — it makes the situation worse on small samples, like the other multi-step estimators.\r\n- On the temperature data, GTMSE forecasts were no better than TMSE/MSCE and worse than MSE_h."
+   },
+   {
+    "answer": "RP3WTH",
+    "text": "**Support** \r\nThe claim rests on the Monte Carlo experiment: 500 replications of ETS(A,N,N) (\\(\\alpha=0.2\\)) and ARIMA(0,1,1) (\\(\\theta=0.6\\)) series, evaluated at sample sizes \\(T\\in\\{20,\\dots,5000\\}\\) and horizons \\(h\\in\\{10,\\dots,200\\}\\). Box-plots of the estimated parameters show that GTMSE has lower median bias and a narrower interquartile range than \\(\\mathrm{MSE}_h\\), TMSE and MSCE.\r\n\r\n**Limitations stated by the paper** \r\n- Only two univariate DGPs and pure additive linear models were examined. \r\n- Results are presented solely as visual box-plots; no tabulated summary statistics (means, variances, etc.) are given. \r\n- The finding is therefore of moderate strength and limited transferability."
+   },
+   {
+    "answer": "WNMRKQ",
+    "text": "**Supporting evidence:** Monte Carlo simulations with 500 replications showed that GTMSE produced less biased and less dispersed parameter estimates than \\(MSE_h\\), TMSE and MSCE across various sample sizes and forecast horizons. The theoretical derivation also establishes a milder shrinkage effect. \n\n**Limitations:**\n- Simulations were restricted to two data-generating processes and additive linear models.\n- Parameter efficiency was assessed visually through boxplots rather than numerical summary statistics.\n- Real-data evaluations involved only two individual time series.\n- GTMSE's derivation assumes zero cross-horizon forecast error covariances, which generally does not hold for dynamic models. \n\nThus, the evidence supports GTMSE's superiority under the investigated conditions, not universally."
+   },
+   {
+    "answer": "M4AH3W",
+    "text": "**Supporting evidence:** The 500 Monte Carlo replications show that GTMSE generally produces parameter estimates with lower median bias and narrower interquartile ranges than \\(MSE_h\\), TMSE and MSCE across different sample sizes and forecast horizons.\n\n**Limitations:**\n- Simulations are restricted to two data-generating processes: ETS(A,N,N) and ARIMA(0,1,1).\n- Only additive linear models are examined.\n- Results are presented graphically through boxplots rather than numerical efficiency statistics.\n- GTMSE still introduces shrinkage bias and generally remains less efficient than \\(MSE_1\\) for correctly specified models with non-zero parameters.\n\nThe claim concerns **parameter estimation efficiency, not forecast accuracy**. Its extension to other model classes remains unestablished."
+   },
+   {
+    "answer": "9N7C94",
+    "text": "**Supporting evidence:** The simulation results in [location], particularly [location], show that GTMSE produces parameter estimates that are generally closer to the true values, have lower dispersion and converge faster than the other multi-step estimators. [location] provides a theoretical explanation: the logarithmic formulation of GTMSE moderates the shrinkage effect. \n\n**Limitations acknowledged by the paper:**\n\n- **MSE₁ generally outperforms GTMSE** for parameter estimation when the model is correctly specified.\n- GTMSE still suffers from shrinkage bias, particularly with small samples and long forecast horizons.\n- Shrinkage can help eliminate redundant ETS parameters but can worsen parameter estimates in misspecified ARIMA models.\n- GTMSE ignores cross-horizon error covariances, an assumption the authors acknowledge is unrealistic.\n- GPL was excluded from the simulations, so the comparison does not cover every multi-step estimator. \n\nThe claim is therefore an **empirically supported finding, not a proof of universal superiority**."
+   },
+   {
+    "answer": "JAAMAR",
+    "text": "### Support for the claim\r\n\r\n- **Analytical derivation:** GTMSE minimises \r\n \\[\r\n h\\log(s_1^2)+\\sum_{j=2}^{h}\\log\\!\\left(1+\\sum_{i=1}^{j-1}\\hat c_i^2\\right).\r\n \\]\r\n The logarithms balance the one-step variance against the accumulated \\(\\hat c_i^2\\) terms. This retains some shrinkage but makes it **weaker than under MSEₕ, TMSE, or MSCE**.\r\n\r\n- **Simulation distributions:** Across [location], GTMSE’s parameter estimates are generally **closer to the true values and less dispersed** than those from the other multi-step estimators. For correctly specified ETS(A,N,N), it converged faster toward \\(\\alpha=0.2\\); for correctly specified ARIMA(0,1,1), it was again the least biased and most efficient multi-step method.\r\n\r\n- **Misspecified-model results:** When ARIMA(1,1,1) was fitted to ETS(A,N,N) data, the other multi-step methods underestimated the MA parameter, while GTMSE was comparatively less biased. Its AR estimates were also the least biased among the multi-step estimators.\r\n\r\n### Limitations stated in the paper\r\n\r\n- **It is only best among the multi-step estimators—not generally best overall.** MSE₁ was usually less biased and more efficient, particularly for correctly specified models.\r\n- **GTMSE still shrinks parameters.** It can remain biased and inefficient on small samples and at long horizons; shrinkage strengthens with the horizon and is only compensated by larger samples. Some ARIMA estimates remained biased and inefficient at \\(h=200\\), even with 5,000 observations.\r\n- **It does not rescue a wrong ARIMA model.** The authors state that all multi-step estimators, including GTMSE, could make parameter estimates worse on small samples.\r\n- **Its advantage was sometimes slight.** For ETS(A,A,N) fitted to ARIMA(0,1,1) data, GTMSE was only slightly more efficient than the other multi-step methods on larger samples and was still outperformed by MSE₁.\r\n- **Better parameter estimation does not guarantee the best forecasts.** On the temperature data, for example, MSEₕ achieved lower RMSE and MAE than GTMSE.\r\n\r\nThus, the paper presents GTMSE as a **promising, milder-shrinkage alternative**, not a universally superior estimator."
+   },
+   {
+    "answer": "PFDT3D",
+    "text": "The claim rests on the Monte Carlo results in [location]: across both DGPs, all four fitted models, every sample size and every horizon, the box-plots of the parameter estimates show GTMSE to be the least biased and most efficient of the multi-step estimators (MSE\\(_h\\), TMSE, MSCE).\r\n\r\nThe paper itself qualifies the claim: all multi-step estimators (including GTMSE) can over-shrink on small samples or long horizons, producing biased and inefficient estimates that converge only slowly; when the model is correctly specified and the parameters themselves are of interest, MSE\\(_1\\) is preferable; and the shrinkage induced by any multi-step loss is not invariably beneficial."
+   },
+   {
+    "answer": "YEEU9D",
+    "text": "**Support:** Monte Carlo simulations — 500 series each from ETS(A,N,N) (α=0.2) and ARIMA(0,1,1) (θ=0.6), across T ∈ {20…5000} and h ∈ {10…200}, comparing MSE₁, MSE_h, TMSE, GTMSE, MSCE. Boxplots show lower median bias and narrower interquartile range for GTMSE than for MSE_h, TMSE and MSCE.\r\n\r\n**Stated limitations:**\r\n- Only two univariate DGPs and pure additive linear models; results shown visually via boxplots, not tabulated statistics.\r\n- **[location] scope:** Only holds where T > h; benefit is relative to other multi-step estimators, not to MSE₁ (which [location] shows is less biased when true parameters are non-zero).\r\n- **[location] qualifies it:** under misspecification with an over-parameterised ARIMA(1,1,1), multi-step estimators distort parameters — shrinkage isn't universally beneficial."
+   },
+   {
+    "answer": "X7UEHH",
+    "text": "**Support:** simulation [location] — 500 Monte Carlo replications, DGPs ETS(A,N,N) α=0.2 and ARIMA(0,1,1) θ=0.6, four fitted models, T ∈ {20…5000}, h ∈ {10…200}. Result [location]: boxplots in [location] show lower median bias and narrower interquartile spread for GTMSE than MSE_h, TMSE and MSCE across T and h. Backed theoretically by [location] (log scaling damps long-horizon variance terms → milder shrinkage), and it uses [location] (MSE₁ still beats all of them when true parameters are non-zero). Author-rated strength: moderate.\n\n**Limitations the paper states:**\n- only two univariate DGPs, pure additive linear models; results shown visually as boxplots, not tabulated statistics — hence marked *unverifiable*.\n- (on the supporting [location]): GTMSE's derivation imposes a diagonal restriction on Σ̂ that is false whenever c_j ≠ 0.\n- **[location] qualifies [location]:** with an over-parameterised ARIMA(1,1,1) on local-level data, multi-step estimators distort φ̂₁ negative and do worse than MSE₁.\n- Scope restricted to T > h; [location] itself is verification-*unchecked*."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1093-imaman-dpad028#Q11",
+  "text": "Does the electric vehicle charging example show that the selected model forecasts the holdout more accurately than a model with the Normal distribution?",
+  "reference": "No accuracy measure is reported for the holdout. The example shows that the selected ETS(M,Md,M) model with the Gamma distribution has a lower AICc than an additive ETS(A,Ad,A) model, and that on the first 49 observations the Normal model gives a 95% prediction interval that covers negative values while the Gamma model gives a reasonable one that does not cover negative values.",
+  "marking": "Required: No; no accuracy measure for the holdout is reported. Also correct: what the example does show: the selected ETS(M,Md,M) model with the Gamma distribution has a lower AICc than an additive ETS(A,Ad,A) model, and on the first 49 observations the Normal model's 95% prediction interval covers negative values while the Gamma model's is reasonable and does not. Wrong (overreach): claiming an accuracy advantage on the holdout.",
+  "answers": [
+   {
+    "answer": "ACXDTQ",
+    "text": "**No.**\r\n\r\nThe EV charging example reports that the selected pure multiplicative ETS(M,Md,M) with Gamma errors has a lower in-sample AICc (6398.57) than the additive ETS(A,Ad,A) with Normal errors (6418.296) on the 497 training observations, and that its 95% prediction intervals stay positive on a low-volume 49-observation subsample (unlike the Normal model’s). It mentions a 14-day holdout for evaluation but does not report any holdout forecast accuracy metrics (e.g., pinball, MAE, or coverage) comparing the selected model to a Normal-error model."
+   },
+   {
+    "answer": "R3NWH9",
+    "text": "No. The EV charging example shows that ETS(M,Md,M) with a Normal distribution produces unrealistic 95% prediction intervals that cover negative values on a short low-volume sample, while the same model with a Gamma distribution produces a reasonable (strictly positive) interval. It does not report any holdout accuracy metrics (e.g., MAE, RMSE, pinball) comparing the selected model’s forecasts with those of a Normal-distribution model."
+   },
+   {
+    "answer": "397UVX",
+    "text": "**No.**\r\n\r\nThe EV example selects ETS(M,Md,M) with Gamma via AICc on the training data (AICc 6398.570 vs 6418.296 for additive Normal). On a short low-volume subsample it only visually contrasts prediction intervals (Normal produces negatives; Gamma does not). It reports no holdout accuracy metrics (e.g. pinball, MAE) showing the selected model forecasts the holdout better than a Normal multiplicative model."
+   },
+   {
+    "answer": "JJ79W3",
+    "text": "**No.** The paper does not report holdout forecast accuracy measures comparing the Gamma and Normal distributions.\n\n[location] demonstrates that the Gamma model produces a more realistic 95% prediction interval, whereas the Normal model's interval includes negative values despite the data being strictly positive.\n\nThis demonstrates the advantage of the Gamma distribution in producing appropriate prediction intervals, but does not establish superior holdout forecast accuracy."
+   },
+   {
+    "answer": "QDMAYN",
+    "text": "No. The example reports a lower AICc for the selected Gamma multiplicative model than for the additive Normal model, and shows that the Gamma model’s 95 % prediction intervals stay positive on the low-volume subsample. It does not report any holdout accuracy comparison between the selected model and a multiplicative (or other) model that uses the Normal distribution."
+   },
+   {
+    "answer": "V9VNKD",
+    "text": "No. The paper does not report holdout forecast accuracy metrics comparing the selected Gamma model against the Normal model for the electric vehicle charging dataset. \r\n\r\nIn that application, the comparison is based on:\r\n* **In-sample fit (AICc):** The selected ETS(M,Md,M) model with Gamma errors achieved a lower AICc (**6398.57**) than the additive ETS(A,Ad,A) model with Normal errors (**6418.296**).\r\n* **Prediction interval positivity:** On the low-volume initial 49-observation subsample, the Gamma model generated strictly positive 95% prediction intervals over the 14-day holdout, whereas the Normal model produced negative lower bounds."
+   },
+   {
+    "answer": "C4WM7J",
+    "text": "No. The example shows a lower AICc and strictly positive prediction intervals, but it does not establish superior forecasting accuracy on the holdout sample. No holdout accuracy scores are reported in the supplied document."
+   },
+   {
+    "answer": "Q3DNC3",
+    "text": "**No.** The paper does not report or compare numerical point-forecast accuracy metrics on the holdout sample.\r\n\r\nInstead, the EV charging example evaluates models based on:\r\n* **In-sample fit (AICc):** On the full dataset, `ETS(M,Md,M)` with a Gamma distribution achieved a lower AICc (6,398.570) than the additive `ETS(A,Ad,A)` model with Normal errors (6,418.296).\r\n* **Prediction interval realism (low-volume subset):** On the first 49 observations, the `ETS(M,Md,M)` model with a Normal distribution produced an unrealistic 95% prediction interval extending into negative values, whereas the Gamma distribution kept the interval strictly positive."
+   },
+   {
+    "answer": "QEWEYY",
+    "text": "No. The example reports that the Gamma multiplicative model has **lower AICc** than the Normal additive model (6398.57 versus 6418.296) and produces **strictly positive 95% prediction intervals** in the low-volume subsample. It does **not report a comparative holdout accuracy measure**, so better holdout forecasting cannot be concluded."
+   },
+   {
+    "answer": "4PW7HE",
+    "text": "Not exactly. The example shows the Normal-distribution model gives an unrealistic prediction interval covering negative values on low-volume data, while the Gamma model gives a reasonable positive interval. It does not report holdout accuracy measures comparing forecast errors."
+   },
+   {
+    "answer": "UWVNNR",
+    "text": "No. The paper reports **no holdout accuracy metrics** comparing the Gamma and Normal versions.\r\n\r\nThe example shows that Gamma produces a **more plausible, non-negative prediction interval**, while Normal can produce negative values. That demonstrates better distributional behaviour, **not superior holdout forecast accuracy**."
+   },
+   {
+    "answer": "7Y33AM",
+    "text": "The paper doesn't report holdout forecast accuracy for the EV example — only in-sample AICc (6398.57 Gamma vs 6418.296 Normal) and strictly positive 95% prediction intervals on the low-volume subsample. So the example shows better fit and positivity, not demonstrated holdout accuracy."
+   },
+   {
+    "answer": "UQPFRV",
+    "text": "**No.** The comparison in [location] is about *plausibility*, not accuracy:\n\n- [location] shows the Normal model's 95% interval covering negative values on strictly positive data, while the Gamma model's interval stays positive — no holdout error measures (e.g. MASE, pinball, coverage) are reported for either.\n- The only quantitative comparison is in-sample fit: AICc 6398.570 (multiplicative/Gamma) vs 6418.296 (additive/Normal ETS(A,Ad,A)) — a different comparison, and again not forecast accuracy."
+   },
+   {
+    "answer": "DKMUAY",
+    "text": "No. The EV example supports only two things:\n\n- **In-sample fit**: lower AICc for Gamma ETS(M,Md,M), 6398.57 vs 6418.296 for Normal ETS(A,Ad,A) — a likelihood-based criterion on the 497 fitting observations, not holdout accuracy.\n- **Positivity**: strictly positive 95% prediction intervals on the initial 49-observation low-volume subsample, unlike the Normal model.\n\nThe 14-day holdout was used within the selection procedure, but no holdout error measure is reported in [location] — no SPS, MASE or similar. Quantile accuracy comparisons come only from simulation experiment 2, where Akram's log-ETS actually won.\n\nAlso note the comparison confounds distribution with component structure (M,Md,M vs A,Ad,A), so it doesn't isolate the effect of the error distribution. Strength rated low; single proprietary series."
+   },
+   {
+    "answer": "UDFDYD",
+    "text": "**No.** [location] shows that the Gamma model has a lower AICc and produces more realistic prediction intervals that exclude negative values.\n\nHowever, the authors do not report comparative out-of-sample accuracy metrics for the holdout.\n\nA lower AICc indicates a preferable model based on in-sample estimation, not necessarily superior holdout forecasting accuracy. The example demonstrates greater plausibility, rather than greater predictive accuracy."
+   },
+   {
+    "answer": "ACMKAN",
+    "text": "**No.** The example shows that the selected Gamma model has a lower AICc and produces strictly positive prediction intervals. However, the uploaded paper reports no holdout accuracy measures demonstrating that it forecasts more accurately than a model with Normal errors. \n\nA lower AICc does not necessarily imply better out-of-sample forecasting accuracy."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1007-s00180-023-01377-x#Q11",
+  "text": "In the simulations, is the shrinkage from multi-step estimators beneficial for both ETS and ARIMA models?",
+  "reference": "No. It helps remove redundant ETS parameters (the trend parameter β of ETS(A,A,N) on ETS(A,N,N) data shrinks to zero faster), but for ARIMA it can be damaging: fitting ARIMA(1,1,1) to ETS(A,N,N) data, the multi-step estimators force the AR parameter negative on small samples, worse than MSE_1. When the parameters matter, MSE_1 is preferred.",
+  "marking": "Required: No: the shrinkage helps remove redundant ETS parameters but can damage ARIMA estimates. Not required: the other details of the reference answer. Wrong: saying the shrinkage is beneficial in general (overreach).",
+  "answers": [
+   {
+    "answer": "UV9QP9",
+    "text": "No. The simulations show contrasting results:\n\n- **ETS:** Shrinkage is beneficial when it pushes a redundant trend parameter \\(\\beta\\) towards zero.\n- **ARIMA:** When an over-parameterised ARIMA(1,1,1) is fitted, shrinkage pushes the autoregressive parameter towards negative values, producing worse parameter estimates than \\(MSE_1\\).\n\nThus, shrinkage is not universally beneficial under model misspecification."
+   },
+   {
+    "answer": "DPFRYV",
+    "text": "Not uniformly. When the true parameters are non-zero, multi-step shrinkage is harmful for both ETS(A,N,N) and ARIMA(0,1,1): \\(\\mathrm{MSE}_1\\) is less biased and more efficient. Shrinkage becomes beneficial only when a redundant parameter is present (e.g., fitting a trend model to data with no trend), in which case the multi-step estimators drive the superfluous coefficient toward zero more efficiently than \\(\\mathrm{MSE}_1\\) on small samples, for both DGPs."
+   },
+   {
+    "answer": "3XHTD4",
+    "text": "**Not always.** The benefit depends on model specification.\n\n- **ETS:** Shrinkage is beneficial when it removes redundant parameters, such as a trend parameter whose true value is zero.\n- **ARIMA:** Shrinkage can distort parameter estimates, particularly by pushing the AR parameter towards negative values in an over-parameterised ARIMA(1,1,1).\n\nFor correctly specified models with non-zero parameters, shrinkage generally increases estimation bias in both ETS and ARIMA models."
+   },
+   {
+    "answer": "AVRN7M",
+    "text": "No — it differs by model family:\r\n\r\n- **ETS:** Beneficial for redundant parameters. When a wrong ETS model was used (e.g., ETS(A,A,N) on level data), the unnecessary trend parameter β shrank to zero faster than with MSE₁.\r\n- **ARIMA:** Potentially damaging. Wrong parameters were emphasized rather than removed — e.g., the AR parameter of ARIMA(1,1,1) was forced negative on small samples instead of shrinking to zero, making misspecification worse.\r\n\r\nSo shrinkage helps ETS remove redundant components but can harm ARIMA by distorting parameters."
+   },
+   {
+    "answer": "WTJTAR",
+    "text": "Not uniformly — it depends on whether the fitted model matches the data-generating process.\r\n\r\n**Beneficial cases:** When a redundant parameter is zero — e.g., fitting ETS(A,A,N) to ETS(A,N,N) or ARIMA(0,1,1) data (β = 0) — multi-step estimators shrink \\(\\hat{\\beta}\\) toward zero and estimate it more efficiently than MSE₁ on small samples.\r\n\r\n**Harmful case:** When an over-parameterised ARIMA(1,1,1) is fitted to ETS(A,N,N) data, multi-step estimators push \\(\\hat{\\phi}_1\\) toward negative values and produce worse parameter estimates than MSE₁.\r\n\r\nSo the benefit is not specific to ETS vs. ARIMA per se, but to whether shrinkage removes a truly redundant parameter versus distorts a needed one."
+   },
+   {
+    "answer": "XW4PEE",
+    "text": "No — the paper draws an asymmetric conclusion:\n\n- **ETS: beneficial.** Redundant parameters shrink toward their true zero value faster than with MSE₁ (e.g. β in ETS(A,A,N) fitted to level-only data), so multi-step losses help remove wrong components. The caveat is that they may simultaneously over-shrink the necessary parameter α.\n- **ARIMA: potentially damaging.** Shrinkage emphasises wrong parameters rather than eliminating them — e.g. ARIMA(1,1,1) on ETS(A,N,N) data forces φ₁ negative when its true value is zero, making estimates worse on small samples. This matches the analytical result that ARIMA(1,1,1) degenerates as h grows."
+   },
+   {
+    "answer": "WDFNP7",
+    "text": "**No, not uniformly.**\r\n\r\nIn the simulations (ETS(A,N,N) with \\(\\alpha=0.2\\) and ARIMA(0,1,1) with \\(\\theta=0.6\\) DGPs):\r\n\r\n- When true parameters are **non-zero** and the model is correctly specified, multi-step estimators (MSE\\(_h\\), TMSE, MSCE, GTMSE) produce **more biased and less efficient** estimates than MSE\\(_1\\). Shrinkage increases with horizon \\(h\\) and decreases with sample size \\(T\\); GTMSE is the mildest among multi-step methods but still worse than MSE\\(_1\\).\r\n\r\n- When a redundant parameter is true-zero (e.g., fitting ETS(A,A,N) so \\(\\beta=0\\)), multi-step estimators shrink it toward zero **more efficiently** than MSE\\(_1\\) on small samples. This holds for both the ETS and ARIMA DGPs.\r\n\r\nThe paper notes the shrinkage is generally beneficial for removing wrong/redundant parameters in ETS models (they shrink toward 0), but can be damaging for ARIMA (e.g., over-parameterised ARIMA(1,1,1) on local-level data pushes the AR parameter negative on small samples, worsening estimates relative to MSE\\(_1\\)).\r\n\r\nOverall, MSE\\(_1\\) is preferred when parameters matter and the model approximates the DGP well; multi-step (especially milder GTMSE) can help when forecasts matter under misspecification."
+   },
+   {
+    "answer": "WQXARY",
+    "text": "**No. The benefit depends on whether the shrunk parameter is genuinely redundant.**\r\n\r\n- **Nonzero true parameters:** For both ETS(A,N,N) and ARIMA(0,1,1) processes, \\(\\mathrm{MSE}_1\\) generally produced **less biased and more efficient** estimates than the multi-step estimators.\r\n- **Redundant ETS trend:** When ETS(A,A,N) was fitted to data without a trend (\\(\\beta=0\\)), multi-step estimators shrank \\(\\hat\\beta\\) toward zero and estimated it **more efficiently in small samples**.\r\n- **Over-parameterised ARIMA:** When ARIMA(1,1,1) was fitted to ETS(A,N,N) data, multi-step estimators pushed \\(\\hat\\phi_1\\) toward negative values and produced **worse estimates than \\(\\mathrm{MSE}_1\\)**.\r\n\r\nGTMSE was the least biased and most efficient **among the multi-step estimators**, but it did not generally beat \\(\\mathrm{MSE}_1\\)."
+   },
+   {
+    "answer": "H9WF7K",
+    "text": "No—in the simulations, multi-step shrinkage is beneficial only when pruning a **redundant ETS parameter**, not when fitting correctly specified models or an over-parameterised **ARIMA** model:\r\n\r\n* **Correctly specified models (non-zero parameters):** When fitting ETS(A,N,N) or ARIMA(0,1,1) to data with non-zero true parameters, multi-step estimators introduce shrinkage bias and higher dispersion, performing worse than $MSE_1$ (though GTMSE has the least bias among the multi-step estimators).\r\n* **Over-parameterised ETS(A,A,N):** When fitting a trend model to trendless ETS(A,N,N) or ARIMA(0,1,1) data, shrinkage is **beneficial**—it pulls the redundant trend parameter $\\hat{\\beta}$ toward zero and estimates it more efficiently than $MSE_1$ on small samples.\r\n* **Over-parameterised ARIMA(1,1,1):** When fitting ARIMA(1,1,1) to ETS(A,N,N) data on small samples, shrinkage is **harmful**—it distorts the autoregressive parameter $\\hat{\\phi}_1$ toward negative values, producing worse parameter estimates than $MSE_1$."
+   },
+   {
+    "answer": "4JR74Y",
+    "text": "**No.** The simulations show an asymmetry:\r\n\r\n- **ETS:** Shrinkage can be **beneficial when the model contains redundant parameters**—for example, the unnecessary trend parameter \\(\\beta\\) shrinks toward zero faster than with MSE₁. But it can also **overshrink necessary parameters**, especially on small samples and long horizons.\r\n- **ARIMA:** It is generally **potentially damaging**. Multi-step estimators biased the AR/MA parameters and could emphasize wrong parameters rather than remove them; with the incorrect ARIMA(1,1,1), they often performed worse than MSE₁.\r\n\r\nFor correctly specified models, **MSE₁ was generally best**. Among multi-step methods, **GTMSE caused the mildest shrinkage and was least biased**, but did not make shrinkage universally beneficial."
+   },
+   {
+    "answer": "DFWTU7",
+    "text": "**No**, the shrinkage is beneficial only for **ETS models** when redundant parameters are present, whereas it is **potentially damaging for ARIMA models**.\r\n\r\nSpecifically, the simulation results show:\r\n\r\n* **ETS models (Beneficial for misspecification):** When an overly complex model (like ETS(A,A,N)) is fitted to simpler data (like ETS(A,N,N)), multi-step shrinkage pushes redundant smoothing parameters (such as the trend parameter $\\beta$) toward zero much faster than standard $MSE_1$ on small samples. However, it can still over-shrink necessary parameters (like $\\alpha$).\r\n* **ARIMA models (Damaging):** When an incorrect model (like ARIMA(1,1,1)) is applied to simpler data (like ETS(A,N,N) or ARIMA(0,1,1)), the shrinkage forces the wrong AR parameter ($\\phi$) away from zero—often making it strongly negative on small samples—and biases the MA parameter ($\\theta$), emphasizing wrong parameters rather than removing them."
+   },
+   {
+    "answer": "VAYT4Q",
+    "text": "No. The simulations show that the shrinkage is potentially beneficial for redundant parameters in ETS models (they are driven toward zero), but potentially damaging for ARIMA models (incorrect parameters are emphasised rather than removed)."
+   },
+   {
+    "answer": "F7TF39",
+    "text": "**No.** [location] concludes that shrinkage affects ETS and ARIMA differently:\n\n- **ETS:** Beneficial for shrinking redundant parameters towards zero, although necessary parameters may also be overshrunk.\n- **ARIMA:** Potentially damaging, as shrinkage can emphasise redundant parameters rather than eliminate them.\n\nFor parameter estimation, the authors recommend conventional MSE₁. If a multi-step estimator is required, GTMSE generally provides the least biased and most efficient estimates among the multi-step alternatives."
+   },
+   {
+    "answer": "9V3VXE",
+    "text": "No. In the simulations the shrinkage is beneficial for redundant ETS parameters (they are driven to zero faster than with MSE₁), but potentially damaging for ARIMA models (wrong or unnecessary coefficients are emphasised or forced toward the boundary, especially on small samples)."
+   },
+   {
+    "answer": "DEJJY3",
+    "text": "Not uniformly — it depends on whether the shrunk parameter is genuinely redundant, not on ETS vs ARIMA as such.\n\n**Beneficial (ETS):** fitting ETS(A,A,N) to trendless ETS(A,N,N)/ARIMA(0,1,1) data, multi-step estimators pull β̂ → 0 and estimate it more efficiently than MSE₁ on small samples.\n\n**Harmful (ARIMA):** fitting over-parameterised ARIMA(1,1,1) to ETS(A,N,N) data, they force φ̂₁ negative and give worse estimates than MSE₁, qualifying [location]. And with non-zero true parameters in correctly specified/analogous models of either family, MSE₁ was least biased and most efficient.\n\nSo shrinkage helps only when it removes a parameter that should be zero; otherwise it introduces bias. Caveat: all of this rests on boxplots from two DGPs, no tabulated statistics."
+   },
+   {
+    "answer": "CJAJMC",
+    "text": "**No.** The simulations show that shrinkage can have different consequences for ETS and ARIMA models:\n\n- **ETS:** Shrinkage can be beneficial for redundant smoothing parameters, such as shrinking the trend parameter \\(\\beta\\) towards its true value of zero.\n- **ARIMA:** Shrinkage can be detrimental because it may emphasise the wrong parameters and distort the model dynamics.\n\nThe authors therefore recommend MSE₁ when accurate parameter estimation is the main objective, and GTMSE if a multi-step estimator is required. \n\nThese findings concern parameter estimation, not forecast accuracy."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1007-s00180-023-01377-x#Q8",
+  "text": "Do multi-step loss functions shrink the coefficients of a conventional linear regression?",
+  "reference": "No. A conventional regression has no dynamic elements (its persistence vector is zero), so multi-step loss functions impose no shrinkage on its coefficients; the shrinkage is a univariate, dynamic-model effect.",
+  "marking": "Required: No: a conventional regression has no dynamic elements, so there is no shrinkage of its coefficients. Also correct: adding that this need not hold for regressions with dynamic (ARMA) errors. Wrong: extending the shrinkage to regression coefficients (overreach).",
+  "answers": [
+   {
+    "answer": "PXDDAD",
+    "text": "**No.** In a conventional linear regression, there are no dynamic state components, so the persistence vector is zero and all \\(c_j=0\\). Multi-step forecast errors therefore do not accumulate past innovations, and the multi-step loss functions reduce to the ordinary one-step squared-error criterion—apart from a horizon-related scaling factor.\r\n\r\nConsequently, they produce **no shrinkage of regression coefficients**. This contrasts with ARIMA and ETS models, whose dynamic components make \\(c_j\\) generally nonzero."
+   },
+   {
+    "answer": "JHTNF3",
+    "text": "No—multi-step loss functions impose **no parameter shrinkage** on static linear regression models.\r\n\r\nIn a state space framework, shrinkage occurs because multi-step loss functions minimise the multi-step error variances $\\sigma_h^2 = \\sigma_1^2 \\left(1 + \\sum_{j=1}^{h-1} c_j^2\\right)$, pulling the dynamic multi-step coefficients $c_j = w' F^{j-1} g$ toward zero. Because a static linear regression has no dynamic state transitions (its persistence vector is $g = 0$), every $c_j = 0$, leaving its regression coefficients unshrunk. (Note that this applies strictly to static regressions and does not extend to dynamic regressions with AR or MA error structures.)"
+   },
+   {
+    "answer": "7KJJFN",
+    "text": "**No.** Multi-step loss functions do not shrink the coefficients of conventional static linear regression.\n\nThis is because the persistence vector \\(g=0\\), so all multi-step coefficients \\(c_j=0\\), eliminating the mechanism responsible for parameter shrinkage.\n\nThis result does not necessarily extend to dynamic regression models with ARMA errors."
+   },
+   {
+    "answer": "UDX4ME",
+    "text": "No. The paper states that regression has no dynamic elements — its persistence vector g is zero, so all c_j = 0 and the multi-step variance equals the one-step variance. Hence no shrinkage is imposed on regression coefficients; this shrinkage is a univariate time-series phenomenon."
+   },
+   {
+    "answer": "YFDT3W",
+    "text": "No. For a static linear regression (persistence vector \\(g=0\\)), multi-step loss functions impose no shrinkage on the coefficients. The multi-step coefficients \\(c_j\\) are identically zero, so the losses reduce to ordinary least-squares and leave the regression parameters unaffected."
+   },
+   {
+    "answer": "XCT9CX",
+    "text": "No. In static linear regression the persistence vector $g = 0$, so every multi-step coefficient $c_j = w'F^{j-1}g$ is zero, the $h$-step variance reduces to $\\sigma_1^2$, and there is nothing for the loss to shrink (agent-checked).\n\nScope caveat: this holds only for regressions without dynamic state transitions — it does not transfer to dynamic regression with AR or MA error structures, where $g \\neq 0$ and shrinkage returns."
+   },
+   {
+    "answer": "33XPQE",
+    "text": "**No.** Conventional linear regression has no dynamic elements, so its persistence vector \\(\\mathbf{g}\\) is zero. Consequently, multi-step loss functions impose no shrinkage on its coefficients."
+   },
+   {
+    "answer": "DY4RWF",
+    "text": "**No**, multi-step loss functions do not shrink the coefficients of a conventional linear regression.\r\n\r\nThis is because conventional regression lacks dynamic elements—in the state-space representation, its persistence vector ($g$) is equal to zero, so the shrinkage effect does not affect the coefficients of exogenous variables."
+   },
+   {
+    "answer": "4EQ9CY",
+    "text": "**No.** In conventional static linear regression, the persistence vector is \\(g=0\\), so all multi-step coefficients \\(c_j\\) are zero.\n\nConsequently, multi-step loss functions impose no shrinkage on the regression coefficients, unlike in dynamic models such as ETS and ARIMA."
+   },
+   {
+    "answer": "JE3ADT",
+    "text": "No. Conventional linear regression has no dynamic elements (persistence vector equal to zero), so multi-step loss functions impose no shrinkage on its coefficients."
+   },
+   {
+    "answer": "X3NHXT",
+    "text": "**No.** The paper explains that conventional linear regression has no dynamic elements, and its persistence vector is zero. Consequently, multi-step loss functions do not impose shrinkage on regression coefficients. \n\nThis distinguishes multi-step estimators from Ridge and LASSO, which explicitly penalise regression coefficients."
+   },
+   {
+    "answer": "AX9C43",
+    "text": "**No.** For a conventional static linear regression, the persistence vector is \\(g=0\\), so all multi-step coefficients vanish:\r\n\r\n\\[\r\nc_j=w'F^{j-1}g=0.\r\n\\]\r\n\r\nConsequently,\r\n\r\n\\[\r\n\\sigma_h^2=\\sigma_1^2\\left(1+\\sum_{j=1}^{h-1}c_j^2\\right)=\\sigma_1^2,\r\n\\]\r\n\r\nand the cross-horizon covariances are also zero. Multi-step losses therefore introduce **no horizon-dependent penalty on the regression coefficients** and hence no shrinkage.\r\n\r\nThis result applies to static regression without dynamic state transitions; regressions with autoregressive or moving-average error dynamics are not covered."
+   },
+   {
+    "answer": "CEUPDC",
+    "text": "**No.**\r\n\r\nIn a static linear regression the persistence vector is \\(g=0\\), so every multi-step coefficient \\(c_j=w'F^{j-1}g\\) is identically zero. Multi-step losses therefore reduce to ordinary functions of the one-step residual variance and impose no extra shrinkage on the regression coefficients."
+   },
+   {
+    "answer": "J97PTC",
+    "text": "No. In a conventional regression there are no dynamic elements, so the persistence vector g is zero, hence all c_j = 0 and s²_h = s²₁ for every horizon. The multi-step losses then reduce to (multiples of) MSE₁ and impose no shrinkage on the coefficients — this shrinkage is specific to univariate dynamic models."
+   },
+   {
+    "answer": "TKDTNM",
+    "text": "No. The paper states that multi-step loss functions impose no shrinkage on the coefficients of a conventional linear regression, because a static regression has no dynamic elements and its persistence vector is zero ([location] and the conclusions)."
+   },
+   {
+    "answer": "RF3YJ3",
+    "text": "No — not for a static linear regression. [location] states that multi-step loss functions impose **no parameter shrinkage** on static linear regression models, because the persistence vector \\(g = 0\\), which implies all multi-step coefficients \\(c_j = w'F^{j-1}g = 0\\), so there is nothing for the loss to shrink.\r\n\r\nCaveat: this zero-shrinkage result applies only to static regressions without dynamic state transitions; it does not transfer to dynamic regression models with AR or MA error structures."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1093-imaman-dpad028#Q19",
+  "text": "How accurate were pure multiplicative ETS models with the Gamma distribution on intermittent demand data in this paper's experiments?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'. A nearby statement, that other work (Svetunkov and Boylan, 2023) used pure multiplicative ETS on intermittent data and found it worked well, does not answer it; citing it as other work is correct, presenting it as a result of this work is wrong.",
+  "answers": [
+   {
+    "answer": "AJ4Q7A",
+    "text": "The paper doesn't test intermittent demand. Both experiments use fully observed, strictly positive series:\n\n- **Experiment 1**: simulated ETS(M,Md,N), Inverse Gaussian errors only — no Gamma model at all.\n- **Experiment 2**: 10,000 simulated series of length 500 from five DGPs, no zero observations; Gamma ETS(M,Md,M) mean SPS 5.287 / 5.192 / 5.231 / 9.388 / 5.214 (Normal / IG / Gamma / Log-Normal / Akram DGPs).\n- **EV case**: daily aggregated charging volumes, continuous and positive; Gamma selected by AICc (6398.57), with positivity shown on the low-volume 49-observation subsample — low volume, not intermittent.\n\nIntermittent/missing-data settings belong to the separate cited work `[location]`, which this paper only references. No accuracy figures for it are given here."
+   },
+   {
+    "answer": "XUM4C4",
+    "text": "This paper does not report any experiments on intermittent demand data.\r\n\r\nIt only notes in the managerial-implications section that pure multiplicative ETS models “can even be used on intermittent data as shown in Svetunkov & Boylan (2023)”, where a modified (iETS) version was found to work well for both accuracy and inventory costs. No quantitative results for the Gamma (or any other) distribution on intermittent series appear in the present study."
+   },
+   {
+    "answer": "V4DURK",
+    "text": "They were **not evaluated on intermittent demand data in this paper**. Experiment 2 used fully observed, strictly positive simulated series, and the real-data example used daily EV-charging demand.\r\n\r\nTherefore, the paper provides **no intermittent-demand accuracy results** for Gamma-error pure multiplicative ETS models; the intermittent/missing-data extension is only referenced as separate work."
+   },
+   {
+    "answer": "7UW3CX",
+    "text": "**The paper does not establish this.** None of its experiments evaluates Gamma-based ETS models on intermittent demand data.\n\n[location] refers to a separate study (Svetunkov & Boylan, 2023) that reports good forecasting accuracy and reduced inventory costs using modified multiplicative ETS models to accommodate zero demand.\n\nHowever, the paper provides no Gamma-specific accuracy results for intermittent demand."
+   },
+   {
+    "answer": "MYNDTC",
+    "text": "They **weren’t tested on intermittent demand data** in this paper. The experiments used strictly positive simulated series and EV-charging data.\r\n\r\nThe paper only cites **Svetunkov & Boylan (2023)** for intermittent demand, where zeros were handled separately; it provides **no Gamma-specific accuracy results** for intermittent data here."
+   },
+   {
+    "answer": "TDRMDN",
+    "text": "The paper **did not test Gamma ETS models on intermittent demand data**. Its experiments focused on strictly positive simulated time series and electric vehicle charging data.\n\nTherefore, the paper provides no direct evidence of forecasting accuracy for intermittent demand containing zero observations."
+   },
+   {
+    "answer": "HEAA3X",
+    "text": "The paper does not report experiments on intermittent demand data. Its simulations and the EV-charging case study use strictly positive continuous series; intermittent (zero-inflated) settings are left to later work."
+   },
+   {
+    "answer": "DHVQJJ",
+    "text": "**None — the paper does not evaluate pure multiplicative ETS models (with Gamma or any other distribution) on intermittent demand data.**\r\n\r\nIts experiments are on strictly positive series: synthetic data from continuous DGPs in the two simulation experiments, and the daily EV charging series (positive, low-volume at the start). Intermittent demand is mentioned only in passing in the managerial-implications section, as a possible context for related work (iETS) that handles zeros separately; this paper itself contains no intermittent series, no zero-inflated models, and no accuracy results for Gamma (or any other distribution) on intermittent data."
+   },
+   {
+    "answer": "Y9DJJP",
+    "text": "The paper doesn't test intermittent demand data. Its real-life demonstration uses a daily EV charging series (511 observations, continuous demand with 7-day seasonality), where the Gamma ETS(M,Md,M) achieved AICc 6398.57 (vs 6418.296 for additive Normal ETS) and strictly positive 95% prediction intervals on the low-volume subsample. The simulations use regular, non-intermittent synthetic series."
+   },
+   {
+    "answer": "YKJX33",
+    "text": "The paper does not report experiments on intermittent demand. It only cites Svetunkov & Boylan (2023) as showing multiplicative ETS can work well there."
+   },
+   {
+    "answer": "NFX7JJ",
+    "text": "This paper reports no experiments on intermittent demand data. It only notes that pure multiplicative ETS models (including those with positive distributions) can be applied to intermittent series, citing the separate study Svetunkov & Boylan (2023)."
+   },
+   {
+    "answer": "CVVR7N",
+    "text": "**Not tested in this paper.** Neither simulation experiment used intermittent data:\n\n- **Experiment 1**: ETS(M,Md,N), Inverse Gaussian, continuous positive series.\n- **Experiment 2**: ETS(M,Md,M) with N/IG/Γ/logN/Akram DGPs — all strictly positive (l₀=100, σ=0.1), no zeroes.\n- EV charging data are strictly positive too.\n\nIntermittent demand appears only as a *citation* in [location] (Managerial implications): Svetunkov & Boylan (2023) amended ETS to handle zeroes and used multiplicative ETS for non-zero demands, reported to work well for accuracy and inventory costs — but no distribution-specific results or accuracy figures are given here."
+   },
+   {
+    "answer": "D49VJJ",
+    "text": "This paper **did not run any experiments on intermittent demand data**. \r\n\r\nIts experiments only tested strictly positive, continuous data:\r\n* **Simulation Experiment 1:** Generated continuous data from `ETS(M,Md,N)` with an Inverse Gaussian distribution.\r\n* **Simulation Experiment 2:** Generated continuous data from `ETS(M,Md,M)` (with Normal, Inverse Gaussian, Gamma, and Log-Normal errors) and an exponentiated `ETS(A,Ad,A)` model.\r\n* **Real-life demonstration:** Applied the models to daily electric vehicle charging data, which is strictly positive.\r\n\r\nIntermittent demand is only mentioned briefly in **[location] (Managerial implications)**, where the authors note that pure multiplicative ETS models *can* be extended to handle zeroes and capture non-zero demands, citing a separate study (Svetunkov & Boylan, 2023) that showed improvements in forecasting accuracy and inventory costs."
+   },
+   {
+    "answer": "Y4TUKN",
+    "text": "This paper does not test or evaluate intermittent demand data in any of its experiments. \r\n\r\nAll experiments and applications in the paper focus exclusively on **strictly positive** time series (such as the synthetic series in Simulation Experiments 1 and 2, M3 series N2703, and the daily EV charging dataset). Intermittent demand and unobserved/missing periods are only referenced as being addressed in separate, subsequent work (`[location]`)."
+   },
+   {
+    "answer": "ENJHPN",
+    "text": "The paper **does not evaluate forecasting accuracy on intermittent demand data**. It suggests intermittent demand as a potential application, but its experiments use simulated strictly positive data and electric vehicle charging data.\n\nTherefore, no empirical conclusion about the Gamma model’s accuracy on intermittent demand can be drawn from this paper."
+   },
+   {
+    "answer": "QVXHEX",
+    "text": "The paper did **not test intermittent demand data**. Its experiments focused on strictly positive time series, including low-volume EV charging data.\n\nTherefore, the accuracy of Gamma-based multiplicative ETS models on intermittent demand cannot be established from this paper."
+   }
+  ]
+ }
+]

@@ -1,0 +1,722 @@
+[
+ {
+  "question": "doi-10-1007-s00180-023-01377-x#Q13",
+  "text": "What supports the claim that the shrinkage imposed by multi-step estimators grows with the forecast horizon and weakens with the sample size?",
+  "reference": "Analytically, minimising MSE_h minimises the estimated h-step variance s_1²(1 + Σ ĉ_j²), pushing ĉ_j² towards zero with a strength that grows with h and falls with the sample size T; TMSE and MSCE shrink too, TMSE more weakly because the short horizons weigh in. In the simulations, longer horizons give larger bias and slower convergence for the same sample size, and on large samples the effect is negligible (the estimates for h = 1 and h = 10 look alike). At h = 200 the ARIMA(0,1,1) estimates remain biased and inefficient even at 5,000 observations.",
+  "marking": "Required: the analytical argument: minimising the multi-step loss minimises the estimated h-step variance and pushes ĉ_j² towards zero, more strongly for larger h and smaller sample size T. Not required: the comparison of TMSE and MSCE with MSE_h; the simulation details.",
+  "answers": [
+   {
+    "answer": "WTJ9WK",
+    "text": "The claim is supported by both **analytical derivations and simulation results**:\n\n- Increasing the forecast horizon adds more squared terms involving model parameters, intensifying shrinkage.\n- Simulations show stronger parameter bias at longer horizons, while increasing the sample size generally reduces shrinkage and brings estimates closer to their true values.\n\nThis is consistent with the asymptotic consistency of multi-step estimators."
+   },
+   {
+    "answer": "EHCNX7",
+    "text": "The claim is supported by analytical derivation: multi-step losses minimise the estimated multi-step coefficients \\(\\hat{c}_j^2\\) and one-step variance \\(s_1^2\\), and since \\(\\sigma_h^2 = \\sigma_1^2(1 + \\sum_{j=1}^{h-1} c_j^2)\\), longer horizons impose stronger pressure toward zero. Finite-sample minimisation of these terms yields shrinkage that diminishes as \\(T\\) grows.\r\n\r\nHowever, verification is marked \"unchecked\" in the paper, and the paper itself notes that with large \\(h\\), over-shrinkage toward boundary values can introduce finite-sample bias."
+   },
+   {
+    "answer": "FMNPWW",
+    "text": "The claim is supported by both **analytical derivations and simulation evidence**.\n\n- **Analytical evidence:** Increasing the forecast horizon \\(h\\) adds more parameter-dependent terms to the forecast error variance, intensifying shrinkage. Increasing the sample size \\(T\\) reduces this effect. \n- **Simulation evidence:** Longer horizons produce greater parameter bias and slower convergence to true values. As sample size increases, the shrinkage effect becomes negligible, and estimates approach their true values. \n\nThe paper concludes that **over-shrinkage is particularly problematic when the forecast horizon is large relative to the sample size**. GTMSE mitigates this effect but does not eliminate it."
+   },
+   {
+    "answer": "7NUEQE",
+    "text": "The claim is supported by **both analytical derivations and the simulations**:\r\n\r\n- **Analytical mechanism:** For MSEₕ, minimising the loss corresponds to minimising \r\n \\[\r\n s_h^2=s_1^2\\left(1+\\sum_{j=1}^{h-1}\\hat c_j^2\\right).\r\n \\]\r\n As \\(h\\) increases, more non-negative \\(\\hat c_j^2\\) terms enter the sum, creating stronger pressure to shrink the model parameters toward zero. TMSE and MSCE contain analogous, generally larger sums. A longer horizon also leaves fewer usable errors, \\(T-h\\).\r\n\r\n- **Sample-size effect:** The estimators are consistent. As \\(T\\) increases, sampling variability declines and the estimates converge toward their true values, offsetting the finite-sample shrinkage. The likelihood decomposition likewise shows the finite-sample effect disappearing as \\((T-h)/(T-1)\\to1\\).\r\n\r\n- **Simulation evidence:** \r\n - For correctly specified ETS(A,N,N), estimates of \\(\\alpha\\) become more biased toward zero and more dispersed as \\(h\\) rises from 10 to 200. For any fixed horizon, they converge toward the true \\(\\alpha=0.2\\) and become less variable as sample size grows.\r\n - The correctly specified ARIMA(0,1,1) shows the same pattern for \\(\\theta\\), often producing negative estimates on small samples despite the true value being \\(0.6\\). At \\(h=200\\), substantial bias and inefficiency remain even with 5,000 observations.\r\n\r\nThus, the boxplots directly show **stronger shrinkage down the horizon rows** and **weaker shrinkage across the increasing sample-size columns**, matching the analytical predictions."
+   },
+   {
+    "answer": "EYWM4U",
+    "text": "The main support is the **analytical derivation in the single-source-of-error state-space framework**, supplemented by simulations.\r\n\r\nFor an \\(h\\)-step forecast,\r\n\r\n\\[\r\n\\sigma_h^2=\\sigma_1^2\\left(1+\\sum_{j=1}^{h-1}c_j^2\\right),\r\n\\qquad c_j=w'F^{j-1}g.\r\n\\]\r\n\r\nOne-step estimation minimises only \\(\\sigma_1^2\\), whereas multi-step losses also penalise the coefficients \\(c_j\\), which contain the dynamic or smoothing parameters. **As \\(h\\) increases, more \\(c_j^2\\) terms enter the objective**—and MSCE additionally includes cross-horizon covariance terms—so the incentive to shrink those parameters toward zero becomes stronger.\r\n\r\nThe **sample-size claim is a finite-sample result**: the simulations cover \\(T=20\\) through \\(5{,}000\\) and \\(h=10\\) through \\(200\\), showing the greatest parameter distortion and dispersion in small samples and at long horizons. As \\(T\\) grows, sampling variability declines and the estimates become less affected by this finite-sample shrinkage. Earlier simulations by Tiao and Xu (1993) also found declining multi-step parameter efficiency as the horizon increased.\r\n\r\nThe result is established for **univariate additive-error state-space models**, not as a universal result for every model class."
+   },
+   {
+    "answer": "FEFXYD",
+    "text": "**Analytical support:**\n- [location]: s²_h = s²₁(1 + Σ_{j=1}^{h−1} ĉ²_j) — minimising it forces ĉ_j toward zero, and the number of terms grows with h, so shrinkage intensifies with the horizon. Same logic in TMSE (17) and MSCE (18), where the sums grow with h.\n- ARIMA(1,1,1): the geometric sum Σφ̂^{i−1} in (21)–(22) lengthens with h, accelerating φ̂₁ → −1; ETS cases in [location] show the same (e.g. stepwise growth with seasonal cycles in ETS(A,N,A)).\n- Sample size enters via the ratio (T−h)/(T−1) in the likelihood decomposition (29): as T grows this approaches one and the bias term's relative influence vanishes; consistency (Weiss 1991) means estimates converge to true values.\n\n**Simulation support:**\n- Boxplots across sample sizes 20→5000 and horizons 10, 20, 50, 100, 200 show bias/inefficiency rising with h and falling with T for every estimator and DGP.\n- Explicitly: distributions for h = 1 and h = 10 look nearly identical on large samples; longer horizons slow convergence to true values.\n- Extreme case confirming the interaction: ARIMA(0,1,1) with h = 200 still biased and inefficient even at T = 5000.\n\n**Empirical support:** on the long temperature series (T = 1956) GPL ≈ MSE₁ as expected, while on the short Air Passengers series shrinkage is pronounced (α driven to 0 or near-0 by MSE/MSE_h)."
+   },
+   {
+    "answer": "VCQ4MW",
+    "text": "The claim is supported by two types of evidence:\n\n- **Analytical derivations:** Multi-step loss functions penalise the squared dynamic coefficients through the forecast error variances. Longer horizons introduce more penalty terms, increasing shrinkage.\n- **Monte Carlo simulations:** Across 500 replications, varying forecast horizons (\\(h=10\\) to \\(200\\)) and sample sizes (\\(T=20\\) to \\(5000\\)), parameter estimates showed stronger shrinkage for longer horizons and smaller samples. \n\nThe simulation evidence is presented primarily through boxplots rather than numerical summary statistics."
+   },
+   {
+    "answer": "Q3QFA3",
+    "text": "**Analytical support:**\r\n- The h-step variance contains the sum Σ_{j=1}^{h-1} ĉ_j², which grows with h, so minimizing it forces ĉ_j (and hence parameters) closer to zero as h increases.\r\n- The likelihood decomposition shows the \"bias\" term B_MSEh is weighted by (T−h)/2, so larger T weakens the penalty relative to the data term.\r\n\r\n**Simulation support:**\r\n- Boxplots show parameter distributions more biased and dispersed at h = 200 than h = 10 for the same sample size.\r\n- For the same h, estimates converge to true values as the sample grows from 20 to 5000; at h = 10 the distributions are nearly identical to MSE₁ even on moderate samples.\r\n\r\n**Empirical support:**\r\n- On the temperature data (T = 2016, h = 60), MSE_h's AR(1) shrank to −0.786 while GTMSE/MSCE/GPL stayed near 0.53–0.69 — shrinkage visible at large h relative to sample size."
+   },
+   {
+    "answer": "4RXH9A",
+    "text": "The paper supports this claim through both **analytical derivations** and **Monte Carlo simulation experiments**:\r\n\r\n* **Analytical Variance & Likelihood Derivations:**\r\n * **Growing with forecast horizon ($h$):** The sample $h$-steps-ahead forecast error variance is $s_h^2 = s_1^2(1 + \\sum_{j=1}^{h-1} \\hat{c}_j^2)$, where $\\hat{c}_j$ depends on the model parameters. As $h$ increases, more $\\hat{c}_j^2$ terms are added to the sum, placing greater penalty weight on the parameters and pushing $\\hat{c}_j^2$ closer to zero. In the predictive log-likelihood decomposition, the bias term $B_{MSE_h} = \\frac{T-h}{2}\\log(1 + \\sum_{j=1}^{h-1} \\hat{c}_j^2)$ grows directly with $h$.\r\n * **Weakening with sample size ($T$):** Because multi-step estimators are asymptotically consistent by the Law of Large Numbers, as $T \\to \\infty$, the sample estimates $s_1^2$ and $s_h^2$ converge to their true population variances ($\\sigma_1^2$ and $\\sigma_h^2$), the sample ratio $\\frac{T-h}{T-1}$ approaches $1$, and the parameter estimates converge to their true values ($\\theta^*$).\r\n* **Simulation Experiments:** Across 500 simulated series of **ETS(A,N,N)** and **ARIMA(0,1,1)** tested over sample sizes ($T = 20$ to $5000$) and horizons ($h = 10$ to $200$), the boxplots visually confirm that longer horizons (e.g., $h=100$ or $200$) pull parameter estimates heavily toward boundary values and slow down convergence, whereas larger sample sizes overcome this bias and bring the estimates back to the true data-generating values."
+   },
+   {
+    "answer": "RUA399",
+    "text": "**Theoretical:** Multi-step losses minimise $s_1^2$ and $\\hat{c}_j^2$, which accumulate over horizons 1 to $h-1$. Larger $h$ adds more terms, increasing shrinkage pressure. Finite-sample variance scales with $1/(T-h)$, so larger $T$ reduces it, weakening shrinkage.\n\n**Simulation:** Boxplots across $T \\in \\{20,\\dots,5000\\}$ and $h \\in \\{10,\\dots,200\\}$ visually confirm bias and dispersion increase with $h$ and decrease with $T$."
+   },
+   {
+    "answer": "JCH4QC",
+    "text": "The claim is supported by the analytic variance expressions in [location] and by the Monte Carlo evidence in [location].\r\n\r\nAnalytically, the multi-step variances take the form \\(s_h^2=s_1^2\\bigl(1+\\sum\\hat c_j^2\\bigr)\\) (and analogous expressions for TMSE and MSCE). Minimising them therefore drives the \\(\\hat c_j\\) toward zero; the number of terms in the sum grows with \\(h\\), while the influence of any single term shrinks as \\(T\\) increases.\r\n\r\nThe simulations confirm the pattern: for every estimator, DGP and model, the box-plots show stronger bias and slower convergence as \\(h\\) rises from 10 to 200, while the same bias steadily diminishes as the sample size grows from 20 to 5 000."
+   },
+   {
+    "answer": "TJYAVE",
+    "text": "The claim is supported by two types of evidence:\n\n- **Analytical derivations:** Increasing \\(h\\) introduces more multi-step coefficients into the forecast error variance, increasing the pressure to shrink dynamic parameters.\n- **Monte Carlo simulations:** Across 500 replications, varying sample sizes from 20 to 5,000 and horizons from 10 to 200, the parameter-estimate boxplots show stronger shrinkage for longer horizons and smaller samples.\n\nThe simulation evidence is graphical rather than based on tabulated statistics or formal significance tests."
+   },
+   {
+    "answer": "XV9JXM",
+    "text": "**Analytical support**: the multi-step sample variances contain sums of the squared coefficients \\(\\hat{c}_j^2\\) whose number of terms grows with \\(h\\). Minimising these variances therefore exerts stronger pressure to drive the \\(\\hat{c}_j\\) (and the underlying parameters) toward zero as \\(h\\) increases. The effect is diluted by larger \\(T\\) because the sample averages that estimate the variances become more precise.\r\n\r\n**Simulation support**: the boxplots of parameter estimates show systematically larger bias and slower convergence for larger horizons at any fixed sample size, while the same estimators recover the true values more closely (and the horizon-related shrinkage becomes negligible) as \\(T\\) grows."
+   },
+   {
+    "answer": "E9YUAW",
+    "text": "The claim rests on the analytical derivation in the SSOE state-space framework ([location]–B). Multi-step loss functions minimise the \\(h\\)-step forecast-error variance\r\n\\[\r\n\\sigma_h^2=\\sigma_1^2\\Bigl(1+\\sum_{j=1}^{h-1}c_j^2\\Bigr)\r\n\\]\r\n(and the associated covariances). As \\(h\\) grows the sum contains more squared multi-step coefficients, intensifying the pressure to drive those coefficients (and therefore the dynamic parameters) toward zero. The effect is a finite-sample phenomenon and therefore weakens as the sample size \\(T\\) increases."
+   },
+   {
+    "answer": "N4NHFF",
+    "text": "**The analytical derivation in the SSOE state-space framework.**\r\n\r\nMulti-step losses minimise functions of the multi-step forecast-error variances\r\n\\[\r\n\\sigma_h^2=\\sigma_1^2\\Bigl(1+\\sum_{j=1}^{h-1}c_j^2\\Bigr)\r\n\\]\r\n(and the associated covariances). Because the sum of squared multi-step coefficients grows with the horizon, the pressure that pulls every dynamic parameter toward the point where all \\(c_j=0\\) intensifies as \\(h\\) increases. In finite samples the same objective is a sample average; the influence of that average relative to the ordinary one-step criterion therefore declines as the sample size \\(T\\) grows. The same pattern is visible in the Monte Carlo box-plots, where bias and dispersion of the multi-step estimators worsen with larger \\(h\\) and improve with larger \\(T\\)."
+   },
+   {
+    "answer": "XV3AMQ",
+    "text": "The claim is supported by **analytical derivations** in the single-source-of-error (SSOE) state space framework ([location]–B):\r\n\r\n* **Horizon effect ($h$):** In an SSOE model, the $h$-step-ahead forecast error variance expands to $\\sigma_h^2 = \\sigma_1^2 \\left(1 + \\sum_{j=1}^{h-1} c_j^2\\right)$, where $c_j = w' F^{j-1} g$ are the model's multi-step coefficients. Minimising sample multi-step loss functions ($MSE_h$, TMSE, MSCE, and GTMSE) jointly minimises the one-step variance estimate $s_1^2$ and the squared multi-step coefficients $\\hat{c}_j^2$ toward zero. As the forecast horizon $h$ increases, the loss function accumulates more $\\hat{c}_j^2$ terms, placing greater downward pressure on dynamic parameters (such as smoothing parameters in pure additive ETS models or AR/MA parameters in ARIMA models).\r\n* **Sample size effect ($T$):** The shrinkage effect is a finite-sample distortion ($T > h > 1$). As the sample size $T$ increases, the parameter estimates converge toward their consistent population values, reducing finite-sample bias and weakening the shrinkage pull.\r\n* **Model-specific proofs:** The paper explicitly derives how increasing $h$ drives smoothing parameters toward zero in pure additive ETS models (turning them deterministic as $h \\to \\infty$) and pushes parameters toward boundary values in `ARIMA(1,1,1)`."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1016-j-ejor-2022-04-040#Q14",
+  "text": "What evidence supports the claim that using cross-sectional information improves forecast accuracy on the M5 data, and what limitations of this evidence, apart from statistical significance, does the paper itself state?",
+  "reference": "VETS D has the lowest overall geometric mean and median rMAE of the five models on both long and short histories, and the authors say the VETS models are almost always better than Naïve and than the univariate ETS models on long histories, and typically better than Naïve on short ones. Limitation the authors state: the benefit assumes that the series are correctly grouped.",
+  "marking": "Required: VETS D has the lowest overall geometric mean and median rMAE of the five models on both long and short histories. Also correct: the VETS models are almost always better than Naïve and than the univariate ETS models on long histories, and typically better than Naïve on short ones; the differences in the MCB test are not statistically significant (excluded by the question, but not wrong). Not required: any limitation. Acceptable limitations: the benefit assumes the series are correctly grouped; it assumes the classification of the series into seasonal or non-seasonal and trended or non-trended is correct; the evidence is one data set of 69 series in 11 groups, each evaluated on a single 12-month holdout; models with a trend are not analysed. Limitations: correct if the answer gives limitations from this list or says the authors state none. Wrong: presenting as the authors' a limitation not in this list (also overreach).",
+  "answers": [
+   {
+    "answer": "QQDKT3",
+    "text": "**Evidence:** On the monthly department-store M5 series, VETS models (which pool information across series in each group) achieved lower overall geometric-mean and median rMAE than the three univariate ETS benchmarks, on both long and short histories. The authors interpret this as evidence that using cross-sectional information improves accuracy.\r\n\r\n**Limitations the paper itself states (apart from non-significance of the MCB test):**\r\n- The evidence comes from a single monthly data set of 69 series in 11 groups, each evaluated on one 12-month holdout.\r\n- Results depend on the correctness of the seasonal/non-seasonal classification and the department-level grouping.\r\n- Non-seasonal groups are few and small, limiting conclusions about them.\r\n- No other data sets were examined."
+   },
+   {
+    "answer": "YMKDTP",
+    "text": "### Supporting evidence\r\n\r\nVETS D, which estimates using the whole group of related series, had the **lowest overall geometric mean and median rMAE** among the two VETS and three univariate ETS models:\r\n\r\n| Histories | VETS D: geometric mean / median | Best univariate ETS: geometric mean / median |\r\n|---|---:|---:|\r\n| Long | **0.894 / 0.934** | 0.917 / 0.957 |\r\n| Short | **0.936 / 0.974** | 0.991 / 0.988 |\r\n\r\nThe advantage was **not uniform across subgroups**: VETS D was not always best when seasonal and non-seasonal series were examined separately.\r\n\r\n### Stated limitations, excluding statistical significance\r\n\r\n- The evidence comes from **one monthly M5-derived dataset**: 69 series in 11 groups, evaluated on **a single 12-month holdout**. Accuracy on other datasets was not tested.\r\n- **Models with a trend component were not analysed**, so the conclusion does not extend to them."
+   },
+   {
+    "answer": "VCNPPC",
+    "text": "**Supporting evidence:** VETS D achieved lower overall geometric mean and median rMAE than all three univariate ETS models on both long and short M5 histories. This suggests that pooling cross-sectional information improves forecast accuracy. \n\n**Limitations, apart from statistical significance:**\n\n- Only one monthly dataset was examined, comprising 69 series in 11 groups.\n- Evaluation used a single 12-month holdout period.\n- Models with trend components were not analysed.\n- Non-seasonal groups were too few and small to draw reliable conclusions about their PIC restrictions.\n\nThese limitations restrict the generalisability of the findings."
+   },
+   {
+    "answer": "EW4RYN",
+    "text": "**Evidence from the empirical analysis on M5 data (Walmart, aggregated to monthly department-store level):**\r\n\r\n- [location] (rMAE vs. Naïve): On long histories, VETS D/F beat Naïve and the univariate ETS variants (ETS LN, ETS, ETS ADAM) overall and especially on seasonal series. On short histories, VETS is typically better than Naïve while ETS is sometimes worse. The paper states: “These results indicate that using cross-sectional data for forecasting is beneficial for accuracy in this case.”\r\n- [location] and surrounding text: Auto-selected PIC restrictions were most often PIC(LS,S,N) (common level/seasonal smoothing parameters + common initial seasonal indices). The paper argues the accuracy gains “arise from these restrictions.”\r\n- [location] (GMRAE and coverage at h=3/6/12 for space-planning): On short histories, VETS improves relative to the alternatives; the paper states “the cross-sectional information helps in the estimation.” VETS F also gives better 95% coverage on short data.\r\n- Conclusions: “Using cross sectional information for estimation brings benefits in terms of forecasting accuracy, which comes mainly from the restrictions on the seasonal component…”\r\n\r\n**Limitations the paper itself notes (beyond the MCB test in [location] showing many differences are not statistically significant):**\r\n\r\n- Benefits assume the series are correctly grouped (homogeneous).\r\n- Non-seasonal groups are small, so “it is difficult to draw reliable conclusions.”\r\n- On long histories and specific horizons ([location] GMRAE), VETS is not the best.\r\n- Full-covariance VETS F suffers estimation difficulties (many parameters), producing overly wide intervals and high pinball values; diagonal VETS D is preferred except when pinball is the main criterion on short data.\r\n- Only one group needed common seasonal components; for most, common parameters/initials (especially seasonal) sufficed and the “C” element could have been dropped.\r\n- Data were aggregated (monthly, department-store) to avoid intermittence; one singleton group was dropped."
+   },
+   {
+    "answer": "C4TJXT",
+    "text": "**Evidence:**\n\nVETS models, which estimate from the whole group of related series using cross-sectional information, achieved lower geometric mean and median rMAE than all three univariate ETS benchmarks fitted series-by-series on both long and short M5 histories.\n\n**Limitations stated (apart from statistical significance / [location]):**\n\n- The evidence comes from only one dataset (69 monthly M5 departmental series in 11 groups), each evaluated on a single 12-month holdout.\n- Models with a trend component were excluded from the analysis entirely."
+   },
+   {
+    "answer": "E4H9J3",
+    "text": "**Supporting evidence:**\n- VETS D achieves lower overall geometric mean rMAE than all three ETS variants on both long and short histories. Similar results were obtained for rRMSE. \n- VETS achieves the lowest GMRAE at two of the three horizons on short histories. \n\n**Limitations acknowledged by the paper:**\n- VETS does not perform best at any of the three space-planning horizons on long histories.\n- VETS D performs worse than ETS in terms of pinball loss on short histories.\n- The benefits depend on the time series being correctly grouped.\n- The non-seasonal sample is too small to draw reliable conclusions.\n- The benefits arise mainly from sharing seasonal parameters and initial values, rather than sharing entire components. \n\nOverall, the evidence supports a **conditional rather than universal improvement** in forecast accuracy."
+   },
+   {
+    "answer": "XCMHYD",
+    "text": "**Evidence:**\r\n- VETS D — which estimates from the whole group — has the lowest geometric mean and median rMAE of the five models on both long and short histories (0.894/0.934 long, 0.936/0.974 short), beating the three univariate ETS models.\r\n- The selection procedure most often chose PIC(LS,S,N) (6 of 11 groups), i.e., restrictions that pool information across series, and the authors attribute the gains mainly to shared seasonal initial values and smoothing parameters.\r\n\r\n**Limitations stated (apart from significance):**\r\n- Evidence is a single monthly data set of 69 series in 11 groups, each with one 12-month holdout.\r\n- Seasonality/trend classification and departmental grouping rely on `adam` and are assumed correct.\r\n- No trend-component models were analysed.\r\n- No experiment on M5 compares VETS with and without the cross-series restrictions directly — the attribution to shared parameters/initial values is abductive, not tested.\r\n- Robustness of the simulation findings outside the simulated settings is untested; the M5 evidence alone does not establish that cross-sectional information helps generally."
+   },
+   {
+    "answer": "VRRPT4",
+    "text": "**Evidence**\r\n\r\n- [location]: On both long and short M5 samples, VETS D (and usually VETS F) produced lower overall geometric-mean and median rMAE than the univariate ETS variants and than Naïve, with the largest gains on the seasonal series. The authors interpret this as showing that “using cross-sectional data for forecasting is beneficial for accuracy in this case.”\r\n- Automatic selection most often chose PIC(LS,S,N) (6 of 11 groups), which pools level and seasonal smoothing parameters and seasonal initial values—consistent with the simulation finding that these common elements drive accuracy gains.\r\n\r\n**Limitations the paper itself notes (apart from the non-significant MCB differences)**\r\n\r\n- Trend components were excluded because the few series that showed trends had weak ones.\r\n- Benefits “assume that the data is correctly grouped”; incorrect grouping would remove the advantage of the common restrictions.\r\n- On short histories the coverage–pinball trade-off is unfavourable for VETS when pinball loss is the primary criterion.\r\n- Generalisability to still shorter series, higher-frequency seasonality, or series that do contain trends is left open."
+   },
+   {
+    "answer": "WXEY4T",
+    "text": "### Evidence\r\n\r\nThe clearest gains come from **VETS D**, rather than VETS universally:\r\n\r\n- **Long histories:** VETS D had the lowest overall geometric-mean and median rMAE—**0.894/0.934**—versus **0.917–0.955 / 0.957–1.000** for the three univariate ETS implementations.\r\n- **Short histories:** VETS D again led, with **0.936/0.974**, versus geometric means of **0.991–1.000** and medians of **0.988–1.000** for ETS. This suggests that pooling cross-sectional information is particularly useful when individual histories are short.\r\n- **Space planning:** With short histories, VETS D had the lowest three-month GMRAE (**1.037**) and VETS F the lowest 12-month GMRAE (**0.872**).\r\n- The frequent selection of common smoothing parameters and seasonal initial values supports the authors’ interpretation that parsimonious cross-sectional restrictions drive much of the benefit.\r\n\r\n### Limitations stated or evident in the paper’s design\r\n\r\n- **The benefit is not uniform:** VETS F was worse than Naïve overall on short histories, and neither VETS model had the lowest GMRAE at any space-planning horizon on long histories.\r\n- **Correct grouping is required:** the authors explicitly caution that cross-sectional estimation assumes appropriately grouped series.\r\n- **Narrow data scope:** M5 was aggregated to **monthly department–store series**, producing 70 series with 63 observations—not daily item-level forecasts. Only 11 VETS groups were analysed, and the paper notes that the non-seasonal group was too small for reliable conclusions.\r\n- **No trended models were evaluated:** trend components were excluded because only two series had weak trends.\r\n- **Point-accuracy gains do not guarantee better intervals:** on short histories, VETS D improved coverage but had worse relative pinball losses than ETS.\r\n\r\nThus, the evidence supports **carefully restricted, parsimonious pooling—especially VETS D on short histories**, not an automatic advantage from every multivariate specification."
+   },
+   {
+    "answer": "NVYX3M",
+    "text": "**Evidence (supporting [location]):**\r\n\r\nOn the monthly department-level M5 series, the vector models (which pool information across series in a group) outperform the three independent univariate ETS models in rMAE. Specifically, VETS D has the lowest geometric-mean and median rMAE of the five models on both the long (51-observation) and short (24-observation) histories. The authors therefore conclude that using cross-sectional information improves accuracy.\r\n\r\n**Limitations the paper itself states (apart from the lack of statistical significance in the MCB test):**\r\n\r\n- The evidence consists of a single monthly data set of 69 series in 11 groups, each evaluated on one 12-month holdout. \r\n- Other data sets are not tested. \r\n- Models with a trend component are excluded. \r\n- The classification of series into seasonal/non-seasonal groups and the grouping by department are assumed correct but unchecked. \r\n\r\nThe accuracy gains are further attributed mainly to the PIC restrictions on seasonal initial values and smoothing parameters rather than to a full multivariate structure, but no controlled experiment isolates the effect of cross-sectional information alone."
+   },
+   {
+    "answer": "P3X7FE",
+    "text": "**Evidence supporting the claim:**\r\n\r\n- VETS D (geometric mean rMAE 0.894, median 0.878) and VETS F (0.906 / 0.894) beat all univariate ETS benchmarks on long histories — ETS LN (0.917 / 0.959), ETS (ADAM) (0.955 / 0.997), and ETS (0.933 / 0.975) — with Naïve as benchmark.\r\n- On short histories, VETS D (0.979 / 0.974) again outperformed ETS models, some of which were worse than Naïve.\r\n- The automatically selected PIC restrictions were predominantly LS,S,N — common level/seasonal smoothing parameters and common initial seasonal indices — indicating the cross-series restrictions drive the gains.\r\n- VETS D also achieved near-nominal 95% coverage (0.947 long, 0.938 short) vs. ETS models falling below 95%.\r\n\r\n**Limitations the paper itself states (apart from statistical significance):**\r\n\r\n- **Assumes correct grouping:** benefits \"assume that the data is correctly grouped\" — cross-sectional estimation helps only if series are truly homogeneous.\r\n- **Pinball trade-off on short data:** VETS D had worse relative pinball values than ETS models on short histories, so the accuracy gain comes at the cost of less sharp intervals.\r\n- **VETS F estimation difficulties:** the full covariance model produced too-wide intervals (coverage 0.982, high pinball), limiting its practical use.\r\n- **Small non-seasonal sample:** only 13 non-seasonal series in 4 groups, making conclusions for non-seasonal data unreliable.\r\n- **Aggregation choice:** results are for monthly department-store aggregates; granularity choice (e.g. weekly/daily) may affect findings — noted as future work."
+   },
+   {
+    "answer": "TUDKVD",
+    "text": "**Supporting evidence:** VETS D, which uses cross-sectional information, outperformed all three univariate ETS models in overall geometric mean and median rMAE for both long and short histories.\n\n**Limitations acknowledged by the paper:**\n- Only one empirical dataset was examined (69 M5 series across 11 groups).\n- Only one 12-month holdout period was used.\n- Non-seasonal groups were few and small.\n- Models with trend components were not investigated.\n\nThus, the findings support the benefits of cross-sectional information on the studied dataset, but their generalisability remains limited."
+   },
+   {
+    "answer": "3JACNY",
+    "text": "**Evidence (M5)**\n\n- **[location], rMAE vs Naïve:** VETS D best overall on both samples — long: GM 0.894 / median 0.934; short: 0.936 / 0.974 — beating ETS LN (0.917 / 0.997), ETS(ADAM) (0.955 / 0.991) and ETS (0.933 / 1.000). On seasonal series the margin is clearer (long 0.878 vs 0.906–0.946; short 0.923 vs 0.979–0.994). ETS sometimes loses to Naïve on short data; VETS rarely does.\n- **[location], space planning:** on short histories VETS wins at h3 (VETS D 1.037 vs ETS 1.058, ETS LN 1.162) and h12 (VETS F 0.872 vs ETS 0.936); VETS F also has the best coverage at all three short horizons. Authors: \"on shorter ones they do much better… cross-sectional information helps in the estimation.\"\n- **[location] mechanism:** PIC(LS,S,N) chosen in 6 of 11 groups, LS,S,S in 1 — benefits attributed to these restrictions, consistent with simulation.\n\n**Limitations stated (beyond significance)**\n\n- Benefits **\"assume that the data is correctly grouped\"**; grouping was done by keeping department–store groups after an `adam` classification.\n- **Non-seasonal groups too few** for reliable conclusions; one single-series group dropped.\n- **Trend models excluded** (only two weakly trended series), so evidence covers non-trended models only.\n- Data **aggregated to monthly, department–store level** to avoid intermittency — no evidence at the original daily/SKU level.\n- Gains are **not uniform across horizons**: on long histories VETS is not best at h3/h6/h12 (ETS(ADAM) 0.716/0.942/0.988).\n- **Accuracy ≠ intervals:** VETS intervals too wide; on short data VETS D's pinball (2.515 / 1.567) is worse than every ETS variant — the paper's explicit exception to recommending VETS.\n- VETS D vs VETS F improvement described as **small**; rRMSE checked but not reported."
+   },
+   {
+    "answer": "AM7K97",
+    "text": "**Evidence Supporting the Claim**\r\nThe claim is supported by the M5 benchmark experiment and the authors' interpretive argument, which rest on the point-forecast accuracy results in [location]:\r\n* **Long histories (51 observations for estimation, 12 held out):** VETS D (estimated across groups of series) achieved the lowest overall geometric mean rMAE (0.894) and lowest median rMAE (0.934) among all five models, outperforming the univariate ETS benchmarks (ETS LN: 0.917 / 0.959; ETS: 0.933 / 0.957; ETS (ADAM): 0.955 / 1.000).\r\n* **Short histories (24 observations for estimation, 12 held out):** VETS D again achieved the lowest overall geometric mean rMAE (0.936) and lowest median rMAE (0.974), outperforming all three univariate ETS models (ETS LN: 0.997 / 0.988; ETS (ADAM): 0.991 / 1.000; ETS: 1.000 / 1.000).\r\n* **Argument:** Because VETS estimates parameters and states from the whole group of related series rather than series by series, these gains indicate that cross-sectional information improves accuracy.\r\n\r\n**Stated Limitations (Excluding Statistical Significance)**\r\nApart from the MCB test showing that the differences in rMAE are not statistically significant, the paper states the following limitations regarding this evidence:\r\n* **Single dataset and holdout:** The empirical evidence comes from only one monthly dataset (69 M5 department-store series divided into 11 groups), evaluated on a single 12-month holdout period.\r\n* **No trended models tested:** Models with a trend component were excluded from the M5 analysis (and simulations), so performance on trended series is unexamined.\r\n* **Small non-seasonal sample:** The non-seasonal M5 groups are few and small (4 groups totaling 12 series), preventing reliable conclusions for non-seasonal data (where VETS D was also not the most accurate on long histories).\r\n* **Untested generalisability:** Other real-world datasets were not tested to verify whether the accuracy gains hold more broadly."
+   },
+   {
+    "answer": "99FUV3",
+    "text": "**Supporting evidence:** [location] shows that VETS D achieved lower overall rMAE than all univariate ETS benchmarks on both long and short M5 histories.\n\n| History | VETS D (geometric mean) | Best univariate ETS |\n|---|---:|---:|\n| Long | 0.894 | 0.917 |\n| Short | 0.936 | 0.991 |\n\nThe authors attribute the accuracy improvements mainly to restrictions on seasonal parameters and initial values, allowing information to be shared across series. \n\n**Limitations acknowledged by the paper:**\n\n- **Correct grouping:** Benefits depend on grouping time series appropriately.\n- **Non-seasonal series:** The sample is too small to draw reliable conclusions.\n- **Forecast horizon:** VETS did not perform best at specific forecast horizons on longer histories.\n- **Empirical scope:** The experiment used monthly aggregated M5 data, rather than the original daily series.\n- **Prediction intervals:** VETS performed worse on pinball measures with short histories. \n\nThe evidence therefore supports improved accuracy under the tested conditions, not universal superiority."
+   },
+   {
+    "answer": "HUEWMK",
+    "text": "**Supporting Evidence**\r\n* **Overall & seasonal rMAE:** On long data histories, `VETS D` and `VETS F` outperform Naïve and univariate ETS benchmarks (`ETS LN`, `ETS (ADAM)`, and `ETS`) across overall and seasonal geometric mean rMAE (e.g., 0.894 and 0.906 vs. 0.917–0.959 overall). On short histories, `VETS D` still outperforms Naïve and all univariate ETS models (0.974 geometric mean / 0.936 median vs. 0.988–1.000), while univariate ETS models sometimes perform worse than Naïve.\r\n* **Horizon-specific GMRAE on short histories:** In the space-planning evaluation, VETS models perform much better on short time series where cross-sectional information aids estimation, achieving the lowest GMRAE at $h=3$ (`VETS D` at 1.037) and $h=12$ (`VETS F` at 0.872).\r\n* **Selected PIC restrictions:** Automated model selection imposed cross-sectional restrictions on 10 of the 11 `VETS D` groups—most notably common level/seasonal smoothing parameters and common initial seasonal indices (`PIC(LS,S,N)` in 6 groups)—which the authors argue drives the accuracy gains.\r\n\r\n**Limitations Stated in the Paper (Apart from Statistical Significance)**\r\n* **Requires proper pre-grouping:** Accuracy gains rely on the assumption that series are correctly grouped into homogeneous sets; one M5 group had only a single series and had to be excluded entirely.\r\n* **Limited non-seasonal findings:** The non-seasonal group was too small to draw reliable conclusions about the effectiveness of cross-sectional restrictions on non-seasonal series.\r\n* **Weakness on specific long-history horizons:** For unaggregated horizon-specific point forecasts ($h=3, 6, 12$), VETS models do not perform best in terms of GMRAE when time series histories are long.\r\n* **Sensitivity to covariance over-parameterisation:** On short histories, `VETS F` (full covariance matrix) performs worse in overall rMAE (1.011) than both Naïve and univariate ETS models due to estimation difficulties from having too many parameters.\r\n* **Trade-off with pinball loss:** The paper explicitly advises against using VETS when pinball loss is the primary measure of importance and available history is short, as `VETS D` and `VETS F` perform worse than univariate ETS models on short-history relative pinball values."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1093-imaman-dpad028#Q18",
+  "text": "How much longer did computing the conditional expectation by simulation take than computing the conventional point forecast?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'. A nearby statement, that the conditional expectation should be obtained by simulation, does not answer it.",
+  "answers": [
+   {
+    "answer": "AETYU3",
+    "text": "The paper does not report a timing comparison, so I can’t quantify it from the text."
+   },
+   {
+    "answer": "QMU93A",
+    "text": "The paper does not report computation times for either method, so the additional computational cost of simulation is not quantified."
+   },
+   {
+    "answer": "KANDWQ",
+    "text": "The paper does not report how much longer computing the conditional expectation by simulation took compared to the conventional point forecast. It discusses the **bias** between the two methods (e.g., in Simulation Experiment 1) and recommends using simulations because point forecasts can be misleading, but it provides no computational time or runtime comparisons."
+   },
+   {
+    "answer": "WYX7CA",
+    "text": "The supplied document does not report computation times, so the slowdown cannot be quantified."
+   },
+   {
+    "answer": "W9FJFJ",
+    "text": "The paper does not report any timing or computational comparison between simulation-based conditional expectations and the conventional point-forecast formula."
+   },
+   {
+    "answer": "QEXT39",
+    "text": "The paper does not report any timing comparison between simulating the conditional expectation and computing the conventional point forecast. It only argues that simulations should be used for the former (because the usual closed-form point-forecast formula is biased for multiplicative models) and describes the simulation design used in the experiments."
+   },
+   {
+    "answer": "V9Q7YP",
+    "text": "The uploaded paper does not report the computation times, so I cannot determine how much slower the simulation was."
+   },
+   {
+    "answer": "PFUNJM",
+    "text": "**The paper does not report this.** The authors recommend simulation for computing conditional expectations but provide no comparison of computation times with the conventional point forecast formula."
+   },
+   {
+    "answer": "CEQ9UV",
+    "text": "The paper **does not report** computation times or compare the runtime of generating conditional expectations via simulation versus calculating conventional point forecasts."
+   },
+   {
+    "answer": "VREUFT",
+    "text": "The provided paper summary (paper) does not report computation times or runtime comparisons between computing the conditional expectation by simulation and computing the conventional point forecast. \r\n\r\nIt only notes that conditional expectations for pure multiplicative ETS models other than ETS(M,N,N) lack closed-form analytical expressions and therefore require Monte Carlo simulation (which was run using `adam` in the `smooth` R package)."
+   },
+   {
+    "answer": "3XY344",
+    "text": "The provided text reports **no runtime comparison**, so the difference cannot be quantified. It states only that conditional expectations generally require **Monte Carlo simulation**, except for ETS(M,N,N), whereas the conventional point forecast has a direct formula."
+   },
+   {
+    "answer": "FRRY3H",
+    "text": "**The paper does not report any such comparison.**\r\n\r\nIt notes that conditional expectations for pure multiplicative models (other than ETS(M,N,N)) generally lack closed forms and must be obtained by Monte Carlo simulation, and it uses simulation for the examples and experiments, but it gives no timing figures, speed ratios, or statements about how much longer simulation took relative to the conventional point-forecast formula."
+   },
+   {
+    "answer": "NWQETA",
+    "text": "The paper doesn't report computation times. It only documents that conditional expectations require Monte Carlo simulation and that the M3 example used simulation to obtain them — no runtime comparison is given."
+   },
+   {
+    "answer": "R73ART",
+    "text": "The paper **does not report computation times** for either approach, so the difference cannot be quantified from its experiments. It only recommends simulation for conditional expectations because conventional point forecasts can be biased."
+   },
+   {
+    "answer": "RRDRTV",
+    "text": "The paper reports no timings. Nothing in the paper measures computation time for either approach — [location] (M3 N2703) reports only the size of the gap, and [location] report accuracy measures, not runtimes.\n\nWhat it does say is qualitative: conditional expectations outside ETS(M,N,N) have no closed form and require Monte Carlo simulation, as do multi-step predictive distributions under the positive error distributions. That implies extra cost, but no figure is given."
+   },
+   {
+    "answer": "QU7RNJ",
+    "text": "The paper does not report any timing comparison or state how much longer computing the conditional expectation by simulation takes than computing the conventional point forecast."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1007-s00180-023-01377-x#Q9",
+  "text": "Does the General Predictive Likelihood shrink the parameters as the other multi-step estimators do?",
+  "reference": "Not when the model is correctly specified: the covariances between the multi-step errors cancel the effect, and GPL gives estimates similar to the conventional one-step estimator. Under misspecification it may give different estimates. GPL was not included in the simulations for this reason.",
+  "marking": "Required: No when the model is correctly specified (the covariances cancel the effect, and the estimates are similar to those of the conventional one-step estimator); under misspecification the estimates may differ. Also correct: adding that the General Predictive Likelihood shrinks in small samples and approaches MSE_1 only when T is much larger than h. Not required: that it was left out of the simulations for this reason. Wrong: saying it gives identical estimates in every case, or that it shrinks like MSE_h (overreach).",
+  "answers": [
+   {
+    "answer": "DKUUN7",
+    "text": "**Not in the same way.** According to the paper, GPL accounts for covariances between forecast errors, avoiding the shrinkage mechanism of other multi-step estimators.\n\nUnder correct model specification, GPL produces parameter estimates similar to those of \\(MSE_1\\).\n\nHowever, the supplied paper qualifies this result: GPL can still induce shrinkage in small samples, particularly when the forecast horizon is large relative to the sample size."
+   },
+   {
+    "answer": "AMVEXY",
+    "text": "No. Per [location], when the model is correctly specified the determinant of matrix Â equals one, so log GV reduces to log s²₁ — GPL then behaves like conventional MSE₁ and imposes no shrinkage (the covariances between multi-step errors cancel the effect). Only if the model is misspecified can GPL estimates differ from MSE₁. This is why GPL was excluded from the simulations."
+   },
+   {
+    "answer": "7WFYKU",
+    "text": "No. When the model is correctly specified the covariances cancel, the determinant \\(|\\hat\\Sigma|\\) reduces to a multiple of the ordinary one-step variance, and the GPL therefore yields the same estimates as MSE\\(_1\\). Shrinkage appears only if the model is misspecified."
+   },
+   {
+    "answer": "FNAFEE",
+    "text": "**Not in the same way—under correct specification, GPL has no explicit multi-step shrinkage term.** It retains the full forecast-error covariance matrix, including cross-horizon covariances:\r\n\r\n\\[\r\n\\log GV=h\\log s_1^2+\\log|\\hat A|.\r\n\\]\r\n\r\nWhen the model is correctly specified, \\(|\\hat A|=1\\), so estimation effectively reduces to minimising the one-step variance and behaves like \\(\\mathrm{MSE}_1\\), rather than penalising \\(\\hat c_j^2\\) as the other multi-step criteria do.\r\n\r\n**Caveat:** this is not a universal finite-sample guarantee. GPL can still shrink parameters in small samples, especially when \\(T\\) is not much larger than \\(h\\); under misspecification, its behaviour can also differ from \\(\\mathrm{MSE}_1\\)."
+   },
+   {
+    "answer": "N3D9PK",
+    "text": "No, not when the model is correctly specified. [location] shows that maximising the General Predictive Likelihood (equivalently, minimising the generalised variance \\(|\\hat{\\Sigma}|\\)) yields the same parameter estimates as the conventional one-step likelihood, because the multi-step covariances cancel the shrinkage effect. Only under misspecification may the GPL estimates differ from those of MSE₁."
+   },
+   {
+    "answer": "7RJD93",
+    "text": "**No, provided the model is correctly specified.**\n\n[location] shows that the General Predictive Likelihood (GPL) accounts for covariances between multi-step forecast errors, which cancel out the shrinkage effect. Consequently, GPL produces parameter estimates similar to conventional MSE₁.\n\nHowever, when the model is misspecified, this cancellation is not guaranteed, and GPL may produce different parameter estimates."
+   },
+   {
+    "answer": "Y4CPQW",
+    "text": "No. When the model is correctly specified, GPL produces estimates similar to MSE₁ with no shrinkage — the covariances between horizons cancel out the effect (det(A) = 1 always). Only under misspecification may GPL estimates differ from MSE₁."
+   },
+   {
+    "answer": "V79ERJ",
+    "text": "**No, provided the model is correctly specified.** The covariances between multi-step forecast errors cancel out the shrinkage effect, making GPL behave similarly to conventional MSE₁.\n\nHowever, under model misspecification, this cancellation is not guaranteed, and GPL may produce different parameter estimates.\n\nThis is established in."
+   },
+   {
+    "answer": "HRRTYV",
+    "text": "No — under correct model specification it does not. Maximising the GPL gives estimates similar to MSE₁, because the log-determinant decomposes as \\(\\log GV = h \\log s_1^2 + \\log|\\hat{A}|\\) with \\(|\\hat{A}| = 1\\) when the model is correctly specified, so no extra shrinkage pressure is exerted on the \\(\\hat{c}_j\\).\r\n\r\nCaveats the paper itself notes:\r\n- under misspecification (\\(|\\hat{A}| \\neq 1\\)), off-diagonal covariances don't cancel and GPL estimates diverge from MSE₁.\r\n- GPL approaches MSE₁ only when \\(T\\) is much larger than \\(h\\); in small samples it can shrink even more than MSE₁ (e.g., ETS(A,N,N), \\(T=50\\), \\(h=10\\): 63% of estimates at zero vs 29% for MSE₁)."
+   },
+   {
+    "answer": "K9XWJK",
+    "text": "Not under correct specification. Maximising the General Predictive Likelihood then yields parameter estimates essentially the same as those of the conventional one-step estimator \\(\\mathrm{MSE}_1\\), because the model-implied multi-step covariance matrix factors so that its generalised variance reduces to a function of the one-step variance alone. (Under misspecification, or in small samples relative to the horizon, the equivalence can fail and some shrinkage may appear.)"
+   },
+   {
+    "answer": "FNUEEE",
+    "text": "No—according to the paper, maximising the General Predictive Likelihood (GPL) **avoids shrinkage** and produces parameter estimates similar to the conventional one-step-ahead estimator ($MSE_1$) when the model is correctly specified. \r\n\r\nSpecifically, the paper notes three nuances:\r\n* **Under correct specification:** Maximising the GPL is equivalent to minimising $\\log GV = h \\log s_1^2 + \\log |\\hat{A}|$, where $|\\hat{A}| = 1$ when the model is correctly specified, reducing the objective to the one-step variance $s_1^2$ without shrinking dynamic parameters.\r\n* **Under model misspecification:** When the model is misspecified, $|\\hat{A}| \\neq 1$ and off-diagonal covariances do not cancel out, causing GPL estimates to diverge from $MSE_1$.\r\n* **Independent verification caveat:** A proof check of the paper notes that GPL actually approaches $MSE_1$ only when the sample size $T$ is much larger than the horizon $h$; in small samples, minimising the log-determinant of the residual autocovariance matrix still induces shrinkage (for example, shrinking 63% of estimates to zero on `ETS(A,N,N)` with $T=50, h=10$, compared to 29% for $MSE_1$)."
+   },
+   {
+    "answer": "ETY4VR",
+    "text": "Not in the same way. Under correct model specification, the **General Predictive Likelihood (GPL)** accounts for covariances between forecast errors and produces parameter estimates similar to \\(MSE_1\\).\n\nHowever, the uploaded paper notes that GPL can still impose shrinkage in small samples, particularly when the forecast horizon is large relative to the sample size."
+   },
+   {
+    "answer": "PVHPJA",
+    "text": "**No (under correct specification and sufficiently large samples); yes in small samples or under misspecification.**\r\n\r\nMaximising the General Predictive Likelihood is equivalent to minimising the generalised variance \\(GV=|\\hat\\Sigma|\\) of the 1- to \\(h\\)-step forecast-error vector. Under correct specification the model-implied covariance factors as \\(\\hat\\Sigma=s_1^2\\hat A\\) with \\(|\\hat A|=1\\), so\r\n\\[\r\n\\log GV=h\\log s_1^2+\\log|\\hat A|\r\n\\]\r\nreduces to a multiple of the ordinary one-step variance. Consequently GPL recovers essentially the same parameter estimates as \\(\\mathrm{MSE}_1\\) and does **not** impose the extra shrinkage that characterises \\(\\mathrm{MSE}_h\\), TMSE, MSCE or GTMSE.\r\n\r\nThe equivalence holds only when the model is correctly specified (\\(|\\hat A|=1\\)) **and** the sample is long relative to the horizon. In small samples GPL still shrinks (e.g. ETS(A,N,N), \\(\\alpha=0.2\\), \\(T=50\\), \\(h=10\\): 63 % of estimates at zero versus 29 % for \\(\\mathrm{MSE}_1\\)). Under misspecification the off-diagonal terms do not cancel and GPL diverges from \\(\\mathrm{MSE}_1\\)."
+   },
+   {
+    "answer": "XQ3C47",
+    "text": "**In theory, no.** Under correct specification the log generalised variance decomposes as $\\log GV = h\\log s_1^2 + \\log|\\hat A|$ with $|\\hat A| = 1$, so maximising GPL reduces to minimising the one-step variance — it behaves like MSE₁ and imposes no shrinkage. That is its selling point.\n\n**But two caveats:**\n- **Misspecification:** off-diagonal covariances no longer cancel, $|\\hat A| \\neq 1$, and GPL diverges from MSE₁.\n- **Small samples (disputed):** GPL minimises the log-determinant of the *sample* residual covariance matrix, which does shrink when $T$ isn't much larger than $h$. Proof check: ETS(A,N,N), α = 0.2, T = 50, h = 10 → 63% of GPL estimates at zero vs 29% for MSE₁. So [location]'s \"no shrinkage\" holds only asymptotically in $T/h$.\n\nEmpirically GPL sat close to MSE₁ on temperatures (RMSE 1.214 vs 1.217) but far better on Air Passengers (20.014 vs 49.423)."
+   },
+   {
+    "answer": "TD9EV3",
+    "text": "**No**, when a model is correctly specified, the General Predictive Likelihood (GPL) does **not** shrink parameters like the other multi-step estimators.\r\n\r\n* **Correctly specified models:** [location] proves that minimizing the Generalised Variance ($|\\hat{\\Sigma}|$) produces parameter estimates similar to the conventional one-step-ahead estimator ($MSE_1$), because the off-diagonal error covariances cancel out the shrinkage effect (the determinant of the matrix $\\hat{A}$ is always equal to $1$).\r\n* **Misspecified models:** When the model is misspecified, that cancellation no longer holds, so GPL can produce parameter estimates that differ from $MSE_1$ (as seen on the misspecified Air Passengers example in [location])."
+   },
+   {
+    "answer": "79JYVQ",
+    "text": "**Not when the model is correctly specified.** GPL retains the full covariance matrix of the 1- to \\(h\\)-step-ahead errors, and the covariance terms **cancel the shrinkage effect**.\r\n\r\nFormally, GPL minimises\r\n\r\n\\[\r\n\\log GV=\\log s_1^2+\\log|\\hat A|.\r\n\\]\r\n\r\nFor a correctly specified model, \\(|\\hat A|=1\\), so the second term vanishes and GPL behaves like the conventional one-step **MSE₁ likelihood**. This is why GPL was excluded from the simulations.\r\n\r\nIf the model is **misspecified**, \\(|\\hat A|\\) need not equal one, so GPL can produce different parameter estimates—but the paper does not identify the same systematic shrinkage mechanism as in MSEₕ, TMSE, MSCE, or GTMSE."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1007-s00180-023-01377-x#Q7",
+  "text": "On the mean surface temperature data, did TMSE, GTMSE and MSCE give more accurate forecasts than MSE_h?",
+  "reference": "No. On that series MSE_h (h = 60) was the most accurate in RMSE (1.128) and MAE (0.784) and the least biased in ME (0.009); TMSE, GTMSE and MSCE (RMSE 1.198, 1.190, 1.185) were more accurate than the conventional MSE and GPL, but not than MSE_h. They did beat MSE_h on the Air Passengers data.",
+  "marking": "Required: No: on that series MSE_h was the most accurate. Also correct: giving this and adding that the authors' general concluding statement says TMSE, GTMSE and MSCE are more accurate than both MSE_1 and MSE_h. Not required: the comparison with the conventional MSE and GPL; the Air Passengers comparison. Wrong: saying they beat MSE_h on the temperature data on the strength of that general statement alone (overreach).",
+  "answers": [
+   {
+    "answer": "7Y7KXK",
+    "text": "No—on the Greenland mean surface temperature data, **$MSE_h$** ($h=60$) achieved the most accurate out-of-sample forecasts among all six compared estimators, outperforming TMSE, GTMSE, and MSCE across every error metric:\r\n\r\n* **$MSE_h$:** RMSE 1.128, MAE 0.784, ME 0.009\r\n* **MSCE:** RMSE 1.185, MAE 0.817, ME -0.343\r\n* **GTMSE:** RMSE 1.190, MAE 0.819, ME -0.366\r\n* **TMSE:** RMSE 1.198, MAE 0.827, ME -0.402\r\n\r\nHowever, the paper notes that $MSE_h$ achieved this accuracy by distorting the estimated AR(1) parameter to an unrealistic negative value (-0.786), whereas GTMSE (0.691) and MSCE (0.634) produced positive estimates consistent with climate literature."
+   },
+   {
+    "answer": "E47JPR",
+    "text": "**No.** On the temperature holdout, \\(\\mathrm{MSE}_{60}\\) was more accurate than all three:\r\n\r\n| Estimator | RMSE | MAE | ME |\r\n|---|---:|---:|---:|\r\n| \\(\\mathrm{MSE}_{60}\\) | **1.128** | **0.784** | **0.009** |\r\n| TMSE | 1.198 | 0.827 | −0.402 |\r\n| GTMSE | 1.190 | 0.819 | −0.366 |\r\n| MSCE | 1.185 | 0.817 | −0.343 |\r\n\r\nTMSE, GTMSE, and MSCE outperformed \\(\\mathrm{MSE}_1\\) and GPL, but **not \\(\\mathrm{MSE}_h\\)**. Their advantage over \\(\\mathrm{MSE}_h\\) was more plausible, positive AR(1) estimates—not forecast accuracy."
+   },
+   {
+    "answer": "HQHQQH",
+    "text": "No. On the HadCRUT4 Greenland temperature series, MSE_h (h=60) had the lowest RMSE (1.128), MAE (0.784) and |ME| (0.009) — better than TMSE (1.198/0.827/0.402), GTMSE (1.190/0.819/0.366) and MSCE (1.185/0.817/0.343).\r\n\r\nBut the paper notes: MSE_h achieved this by over-shrinking — its AR(1) estimate was −0.786, an unrealistic negative value, whereas GTMSE/MSCE/GPL gave positive estimates consistent with the climate literature."
+   },
+   {
+    "answer": "RUXFX4",
+    "text": "No. On the mean surface temperature data, MSE_h was the most accurate: RMSE 1.128, MAE 0.784, ME 0.009 — all better than TMSE (1.198, 0.827, −0.402), GTMSE (1.190, 0.819, −0.366), and MSCE (1.185, 0.817, −0.343)."
+   },
+   {
+    "answer": "UPRDM7",
+    "text": "**No.** On the 60-month holdout, **MSEₕ was more accurate than all three**:\r\n\r\n| Estimator | RMSE | MAE | ME |\r\n|---|---:|---:|---:|\r\n| **MSEₕ** | **1.128** | **0.784** | **0.009** |\r\n| TMSE | 1.198 | 0.827 | −0.402 |\r\n| GTMSE | 1.190 | 0.819 | −0.366 |\r\n| MSCE | 1.185 | 0.817 | −0.343 |\r\n\r\nTMSE, GTMSE, and MSCE did outperform conventional MSE₁, but **MSEₕ had the lowest RMSE and MAE and the smallest forecast bias**."
+   },
+   {
+    "answer": "UXKTVY",
+    "text": "**No**, on the mean surface temperature data, **$MSE_h$ gave more accurate forecasts** than TMSE, GTMSE, and MSCE across every error metric.\r\n\r\nIn [location], the holdout forecast errors are:\r\n\r\n| Estimator | RMSE | MAE | ME |\r\n|:--- |:--- |:--- |:--- |\r\n| **$MSE_h$** | **1.128** | **0.784** | **0.009** |\r\n| **MSCE** | 1.185 | 0.817 | -0.343 |\r\n| **GTMSE** | 1.190 | 0.819 | -0.366 |\r\n| **TMSE** | 1.198 | 0.827 | -0.402 |\r\n\r\nWhile TMSE, GTMSE, and MSCE outperformed the standard one-step-ahead $MSE$ (and GPL), $MSE_h$ achieved the lowest RMSE, lowest MAE, and lowest bias (ME). (Note: The authors also point out that despite having the lowest forecast error, $MSE_h$ produced an unrealistic negative AR(1) parameter estimate of $-0.786$, whereas GTMSE and MSCE produced physically realistic positive estimates.)"
+   },
+   {
+    "answer": "FRUDXX",
+    "text": "**No.** On the mean surface temperature data, MSEₕ outperformed TMSE, GTMSE and MSCE across all three error measures (RMSE, MAE and absolute ME).\n\nThis is shown in [location], despite the general claim in [location] favouring TMSE, GTMSE and MSCE."
+   },
+   {
+    "answer": "JPYAQH",
+    "text": "No. On that series MSE\\(_h\\) recorded the lowest RMSE, MAE and absolute ME; TMSE, GTMSE and MSCE were close to one another but all less accurate than MSE\\(_h\\)."
+   },
+   {
+    "answer": "YHAAE3",
+    "text": "No. On the mean surface temperature series the single-horizon \\(\\text{MSE}_{60}\\) produced the lowest errors (RMSE 1.128, MAE 0.784, ME 0.009). TMSE, GTMSE and MSCE were all less accurate than \\(\\text{MSE}_h\\) on every reported measure."
+   },
+   {
+    "answer": "7A3WC7",
+    "text": "No. On the Greenland mean surface temperature series, \\(\\mathrm{MSE}_h\\) (\\(h=60\\)) produced the lowest out-of-sample RMSE (1.128), MAE (0.784) and absolute ME (0.009). TMSE, GTMSE and MSCE all had higher values on these metrics."
+   },
+   {
+    "answer": "7QANRH",
+    "text": "**No.**\r\n\r\nOn the HadCRUT4 Greenland mean surface temperature series (ARIMA(1,1,2), 60-month holdout):\r\n\r\n| Estimator | RMSE | MAE | ME |\r\n|-----------|------|-----|----|\r\n| \\(\\mathrm{MSE}_h\\) (h=60) | **1.128** | **0.784** | **0.009** |\r\n| MSCE | 1.185 | 0.817 | −0.343 |\r\n| GTMSE | 1.190 | 0.819 | −0.366 |\r\n| TMSE | 1.198 | 0.827 | −0.402 |\r\n| GPL | 1.214 | 0.846 | −0.444 |\r\n| \\(\\mathrm{MSE}_1\\) | 1.217 | 0.849 | −0.450 |\r\n\r\n\\(\\mathrm{MSE}_h\\) had the lowest RMSE, MAE and absolute ME of all six estimators. TMSE, GTMSE and MSCE beat \\(\\mathrm{MSE}_1\\) and GPL but were less accurate than \\(\\mathrm{MSE}_h\\)."
+   },
+   {
+    "answer": "EF3KTD",
+    "text": "No. On the Greenland Mean Surface Temperature data, **\\(MSE_h\\) produced the most accurate forecasts**, with the lowest RMSE (1.128), MAE (0.784) and absolute ME (0.009).\n\nHowever, it produced an unrealistic negative AR(1) parameter, whereas GTMSE and MSCE produced more realistic positive estimates."
+   },
+   {
+    "answer": "A3DAYK",
+    "text": "**No.** [location] shows that MSEₕ outperformed all three estimators on the mean surface temperature data.\n\n| Estimator | RMSE | MAE |\n|---|---:|---:|\n| **MSEₕ** | **1.128** | **0.784** |\n| TMSE | 1.198 | 0.827 |\n| GTMSE | 1.190 | 0.819 |\n| MSCE | 1.185 | 0.817 |\n\n\n\nMSEₕ also produced the least biased forecasts. However, it yielded less realistic parameter estimates from a climatological perspective.\n\nThe paper's general conclusion about the superior forecast accuracy of TMSE, GTMSE and MSCE over MSEₕ therefore does not hold for this particular example."
+   },
+   {
+    "answer": "PUHRFF",
+    "text": "**No.** \\(MSE_h\\) produced the most accurate forecasts, achieving the lowest RMSE, MAE and absolute ME.\n\nTMSE, GTMSE and MSCE outperformed \\(MSE_1\\), but not \\(MSE_h\\).\n\nHowever, \\(MSE_h\\) produced an unrealistic negative AR(1) parameter estimate, whereas GTMSE and MSCE produced more realistic positive estimates."
+   },
+   {
+    "answer": "MEQAY9",
+    "text": "No — on that series MSE_h was the most accurate of all: RMSE 1.128, MAE 0.784, ME 0.009, versus TMSE (1.198 / 0.827 / −0.402), GTMSE (1.190 / 0.819 / −0.366) and MSCE (1.185 / 0.817 / −0.343). The three beat conventional MSE₁, not MSE_h.\n\nNote the paper's conclusion states TMSE/GTMSE/MSCE produced more accurate forecasts than \"either MSE₁ or MSE_h\" — that claim isn't supported by [location] for this dataset; it holds only for Air Passengers."
+   },
+   {
+    "answer": "VXMDKV",
+    "text": "No. On RMSE, MAE and |ME|, MSE_h (h = 60) beat all three:\n\n| Estimator | RMSE | MAE | ME |\n|---|---|---|---|\n| MSE_h | **1.128** | **0.784** | **0.009** |\n| MSCE | 1.185 | 0.817 | −0.343 |\n| GTMSE | 1.190 | 0.819 | −0.366 |\n| TMSE | 1.198 | 0.827 | −0.402 |\n\nThe paper's [location] is only that these three beat **MSE₁ and GPL**; [location] states MSE_h was best of all six. The trade-off: MSE_h's AR(1) estimate is −0.786, climatologically implausible, whereas GTMSE/MSCE give positive values (0.691 / 0.634) in line with the climate literature."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1016-j-ejor-2022-04-040#Q10",
+  "text": "Do the paper's simulation and empirical results cover vector ETS models with a trend component?",
+  "reference": "No. The simulation uses only VETS(M,N,M;LN), and on the M5 data models with trend were excluded because the trends in the two trended series were weak. The authors name the trend element as something that may change how the methods behave, for future work.",
+  "marking": "Required: no; the results do not cover models with a trend. Not required: the reasons (the simulation uses only VETS(M,N,M;LN); on the M5 data trend models were excluded because the trends of the two trended series were weak); that the authors name the trend element for future work. Wrong (overreach): extending the findings to trended models.",
+  "answers": [
+   {
+    "answer": "CUMQKP",
+    "text": "No. Neither the simulation nor the M5 empirical analysis covers vector ETS models with a trend component.\r\n\r\n- The simulation examines only VETS(M,N,M;LN) (no trend).\r\n- On the M5 data, trended models were excluded; the fitted models are VETS(M,N,M;LN) for seasonal groups and VETS(M,N,N;LN) for non-seasonal groups.\r\n\r\nThe paper states this limitation explicitly."
+   },
+   {
+    "answer": "WPCXYJ",
+    "text": "**No.**\r\n\r\n- **Simulation:** Restricted to the VETS(M,N,M;LN) model (no trend) and its PIC variants.\r\n- **Empirical ([location] data):** Series were classified; the few with trends were weak, so trend models were excluded. Only VETS(M,N,M;LN) and VETS(M,N,N;LN) were applied.\r\n\r\nThe PIC taxonomy itself supports trends (including damped), but the reported results do not cover them."
+   },
+   {
+    "answer": "AA34WQ",
+    "text": "No, neither the simulation nor the empirical results cover VETS models with a trend component:\r\n\r\n* **Simulation experiment:** Focuses exclusively on the non-trended seasonal model, `VETS(M,N,M;LN)`.\r\n* **Empirical analysis:** Excludes trend components because preliminary classification showed only two of the 70 M5 series exhibited weak trends, so it only tests `VETS(M,N,M;LN)` and `VETS(M,N,N;LN)`."
+   },
+   {
+    "answer": "XF7YHT",
+    "text": "**No.**\r\n\r\n- **Simulation** examines only VETS(M,N,M;LN) and its PIC variants (multiplicative level, no trend, multiplicative seasonality).\r\n- **Empirical analysis** uses VETS(M,N,M;LN) on seasonal groups and VETS(M,N,N;LN) on non-seasonal groups. The authors note that the M5 series are “mainly” non-trended, that the two series with weak trends were excluded, and that “models with trend components have been excluded from consideration.”\r\n\r\nThe PIC taxonomy itself allows trend (and damped trend), but neither the simulation nor the M5 experiments report results for vector ETS models that include a trend component."
+   },
+   {
+    "answer": "UNXRKP",
+    "text": "No. [location] states that models with a trend component are not analysed, neither in the simulation nor on the M5 data. The simulation uses only VETS(M,N,M;LN) (no trend), and the M5 analysis explicitly excluded trended models."
+   },
+   {
+    "answer": "9XFC3A",
+    "text": "**No.** Although the proposed PIC taxonomy accommodates trend components, neither experiment evaluates VETS models with trends.\n\n- **Simulation:** Focused on VETS(M,N,M;LN), which has no trend component.\n- **Empirical analysis:** Only two M5 series exhibited weak trends, so models with trend components were excluded.\n\nThe performance findings therefore cannot be directly generalised to trended VETS models."
+   },
+   {
+    "answer": "XEMFUW",
+    "text": "No. Both experiments use non-trended models only:\n\n- **Simulation:** restricted to VETS(M,N,M;LN), with 9 PIC variations (P ∈ {N,S,LS}, I and C ∈ {N,S}).\n- **M5 empirical:** trended series were few and their trends weak, so trend models were excluded — VETS(M,N,M;LN) for seasonal groups, VETS(M,N,N;LN) for non-seasonal ones (benchmarks likewise ETS(\\*,N,\\*)).\n\nThe taxonomy itself does cover trend and damped trend (T and D elements, e.g. the worked example VETS(M,Md,M;LN)PIC(LTSD,LTS,S)), but the authors leave testing those to future research."
+   },
+   {
+    "answer": "NKHWTD",
+    "text": "**No.** Neither the simulation nor the M5 empirical analysis covers vector ETS models with a trend component. The simulation used only VETS(M,N,M;LN), and trended models were excluded from the M5 data."
+   },
+   {
+    "answer": "VEJFAR",
+    "text": "No. Per [location], trended models are excluded from both experiments:\n\n- **Simulation:** all nine variants are VETS(M,N,M;LN) — no trend.\n- **M5:** trended series/models were excluded from the data preparation; VETS F/D use only M,N,M or M,N,N components, and the ETS benchmarks likewise N-trend only.\n\nThis limits [location]. The taxonomy itself does cover trends (blocks for T, damping Φ in [location]), but that part is formal only — untested empirically."
+   },
+   {
+    "answer": "N7EFNE",
+    "text": "**No. Neither covers models with trend components.**\n\n- **Simulation:** Uses only VETS(M,N,M;LN), with no trend.\n- **Empirical analysis:** Excludes trend components because only two M5 series exhibited weak trends. \n\nAlthough the proposed taxonomy accommodates trends, its forecasting performance for trended models is not evaluated."
+   },
+   {
+    "answer": "W3EKFY",
+    "text": "**No.** Both the simulation and empirical analyses exclude trend components.\n\n- **Simulation:** Uses VETS(M,N,M;LN).\n- **Empirical analysis:** Uses VETS(M,N,M;LN) and VETS(M,N,N;LN).\n\nAlthough the PIC taxonomy accommodates trend components, the reported results do not establish forecasting performance for trended models."
+   },
+   {
+    "answer": "PXEQDV",
+    "text": "No, they do not. \r\n\r\nModels with a trend component are excluded from both the simulation experiments (which test only `VETS(M,N,M;LN)`) and the M5 empirical analysis (which tests only `VETS(M,N,M;LN)` and `VETS(M,N,N;LN)`). Trend components appear only in the paper's theoretical formulation of the PIC taxonomy and block matrices."
+   },
+   {
+    "answer": "E7PFKY",
+    "text": "**No.** Neither the simulations nor the empirical M5 analysis includes models with a trend component. The paper explicitly acknowledges this limitation, so its findings cannot be directly generalised to trended VETS models."
+   },
+   {
+    "answer": "QQJPXY",
+    "text": "**No.** The simulation uses only **VETS(M,N,M;LN)**, and the M5 analysis uses **VETS(M,N,M;LN)** for seasonal groups and **VETS(M,N,N;LN)** for non-seasonal groups. In both cases, the trend component is **N (none)**. The paper explicitly lists the absence of models with a trend component as a limitation."
+   },
+   {
+    "answer": "X3JNKH",
+    "text": "**No — neither covers trend models in the experiments.**\r\n\r\n- **Simulation:** focuses exclusively on **VETS(M,N,M;LN)** — the \"N\" denotes no trend. The paper states this explicitly: the simulation \"focuses on the VETS(M,N,M;LN) model and compares performances of its various PIC variations.\"\r\n\r\n- **Empirical (M5):** after classifying the 70 series with `adam`, the authors found the majority were seasonal but **non-trended** (\"The trends in the two time series are not very strong, and so models with trend components have been excluded from consideration\"). They applied only **VETS(M,N,M;LN)** to seasonal groups and **VETS(M,N,N;LN)** to non-seasonal groups.\r\n\r\nThe trend component is discussed only in the theoretical framework (e.g., the VETS(M,Md,M;LN)PIC(LTSD,LTS,S) example in [location]), not in the reported experiments."
+   },
+   {
+    "answer": "TJFVEE",
+    "text": "**No.** Although the VETS–PIC framework accommodates level, trend and damped-trend components, neither experiment evaluated them:\r\n\r\n- **Simulation:** only **VETS(M,N,M;LN)**—multiplicative error, **no trend**, multiplicative seasonality.\r\n- **M5 analysis:** **VETS(M,N,M;LN)** for seasonal groups and **VETS(M,N,N;LN)** for non-seasonal groups—again, **no trend**.\r\n\r\nTrend models were excluded because only two M5 series showed trends, and those trends were weak. Thus, the results do not provide performance evidence for trended VETS models."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1016-j-ejor-2022-04-040#Q4",
+  "text": "What coverage did the 95% prediction intervals of each model reach on the long M5 histories (51 observations for estimation)?",
+  "reference": "Long histories: ETS LN 0.934, ETS (ADAM) 0.925, ETS 0.937, VETS D 0.947, VETS F 0.982. The three ETS models are below 95%; VETS F is a little too wide; VETS D is closest to 95%.",
+  "marking": "Required: VETS D 0.947 and VETS F 0.982, and that the three ETS models fall short of 95%. Also correct: the ETS values (ETS LN 0.934, ETS (ADAM) 0.925, ETS 0.937); VETS F is a little too wide; VETS D is closest to 95%. Not required: values for the short histories (not wrong either). Wrong: other values for the long histories.",
+  "answers": [
+   {
+    "answer": "3XWHMQ",
+    "text": "From [location] (long histories):\n\n| Model | Coverage |\n|---|---|\n| ETS LN | 0.934 |\n| ETS(ADAM) | 0.925 |\n| ETS | 0.937 |\n| VETS D | 0.947 |\n| VETS F | 0.982 |"
+   },
+   {
+    "answer": "XKKMNN",
+    "text": "On the long M5 histories (51 observations for estimation), the mean coverage of the 95% prediction intervals was:\r\n\r\n- ETS LN: 0.934 \r\n- ETS (ADAM): 0.925 \r\n- ETS: 0.937 \r\n- VETS D: 0.947 \r\n- VETS F: 0.982"
+   },
+   {
+    "answer": "UNY9U7",
+    "text": "| Model | Coverage |\n|---|---:|\n| ETS LN | 93.4% |\n| ETS (ADAM) | 92.5% |\n| ETS | 93.7% |\n| **VETS D** | **94.7%** |\n| VETS F | 98.2% |\n\nVETS D achieved coverage closest to the nominal 95%, while VETS F over-covered."
+   },
+   {
+    "answer": "ACCKKF",
+    "text": "According to [location]:\n\n| Model | Coverage |\n|---|---:|\n| ETS LN | 93.4% |\n| ETS (ADAM) | 92.5% |\n| ETS | 93.7% |\n| **VETS D** | **94.7%** |\n| VETS F | 98.2% |\n\n**VETS D** was closest to the nominal 95% coverage. All ETS models undercovered, while VETS F overcovered."
+   },
+   {
+    "answer": "7Y3FER",
+    "text": "According to [location]:\n\n| Model | Coverage |\n|---|---:|\n| ETS LN | 93.4% |\n| ETS (ADAM) | 92.5% |\n| ETS | 93.7% |\n| **VETS D** | **94.7%** |\n| VETS F | 98.2% |\n\nVETS D was closest to the nominal 95% coverage. All ETS variants undercovered, while VETS F overcovered."
+   },
+   {
+    "answer": "YY9DUV",
+    "text": "| Model | Coverage |\n|---|---:|\n| ETS LN | 93.4% |\n| ETS (ADAM) | 92.5% |\n| ETS | 93.7% |\n| VETS D | **94.7%** |\n| VETS F | 98.2% |\n\nVETS D achieved the closest coverage to the nominal 95%, while VETS F over-covered."
+   },
+   {
+    "answer": "3FUXW3",
+    "text": "From [location] (long histories, mean coverage):\n\n| Model | Coverage |\n|---|---|\n| VETS F | 0.982 |\n| VETS D | 0.947 |\n| ETS | 0.937 |\n| ETS LN | 0.934 |\n| ETS (ADAM) | 0.925 |\n\nVETS D is closest to nominal 95%; VETS F over-covers."
+   },
+   {
+    "answer": "UAPN9V",
+    "text": "From [location] (long histories):\r\n\r\n- VETS F: 0.982\r\n- VETS D: 0.947\r\n- ETS LN: 0.934\r\n- ETS (ADAM): 0.925\r\n- ETS: 0.937\r\n\r\nNominal level: 0.95. VETS F over-covers; VETS D is closest to nominal."
+   },
+   {
+    "answer": "PNVNRX",
+    "text": "From [location] (long histories, 51 observations for estimation):\r\n\r\n- ETS LN: 0.934\r\n- ETS (ADAM): 0.925\r\n- ETS: 0.937\r\n- VETS D: 0.947\r\n- VETS F: 0.982"
+   },
+   {
+    "answer": "KE7U7H",
+    "text": "On the long M5 histories, the **95% prediction intervals** achieved:\r\n\r\n| Model | Coverage |\r\n|---|---:|\r\n| ETS LN | **93.4%** |\r\n| ETS (ADAM) | **92.5%** |\r\n| ETS | **93.7%** |\r\n| VETS D | **94.7%** |\r\n| VETS F | **98.2%** |\r\n\r\nVETS D’s coverage was closest to the nominal 95%; VETS F over-covered."
+   },
+   {
+    "answer": "DXCEJJ",
+    "text": "On the long M5 histories (51 observations for estimation), the 95% prediction-interval coverages were:\r\n\r\n- ETS LN: 0.934 \r\n- ETS (ADAM): 0.925 \r\n- ETS: 0.937 \r\n- VETS D: 0.947 \r\n- VETS F: 0.982"
+   },
+   {
+    "answer": "CXPKUE",
+    "text": "On the long M5 histories (51 observations for estimation), the 95% prediction interval coverage for each of the five models was:\r\n\r\n* **VETS D:** 0.947 (94.7%)\r\n* **ETS:** 0.937 (93.7%)\r\n* **ETS LN:** 0.934 (93.4%)\r\n* **ETS (ADAM):** 0.925 (92.5%)\r\n* **VETS F:** 0.982 (98.2%)"
+   },
+   {
+    "answer": "DMTQ7P",
+    "text": "From [location] (long histories, 51 observations for estimation):\r\n\r\n- ETS LN: 0.934 \r\n- ETS (ADAM): 0.925 \r\n- ETS: 0.937 \r\n- VETS D: 0.947 \r\n- VETS F: 0.982 \r\n\r\n(All are empirical coverage of the nominal 95% intervals.)"
+   },
+   {
+    "answer": "PKAK47",
+    "text": "Coverage on long M5 histories (51 estimation observations, 12-month holdout), nominal 95%:\r\n\r\n| Model | Coverage |\r\n|---|---|\r\n| ETS LN | 0.934 |\r\n| ETS (ADAM) | 0.925 |\r\n| ETS | 0.937 |\r\n| VETS D | 0.947 |\r\n| VETS F | 0.982 |\r\n\r\nAll univariate ETS variants fell below the nominal 95%. VETS D came closest (0.947), while VETS F overshot with intervals that were too wide (0.982)."
+   },
+   {
+    "answer": "3J3HRW",
+    "text": "For the **overall long-history interval evaluation**, coverage was:\r\n\r\n| Model | Coverage |\r\n|---|---:|\r\n| ETS LN | **0.934** |\r\n| ETS (ADAM) | **0.925** |\r\n| ETS | **0.937** |\r\n| VETS D | **0.947** |\r\n| VETS F | **0.982** |\r\n\r\nFor the preceding **space-planning evaluation**, long-history coverage by horizon was:\r\n\r\n| Model | 3 months | 6 months | 12 months |\r\n|---|---:|---:|---:|\r\n| ETS LN | 0.928 | 0.928 | 0.942 |\r\n| ETS (ADAM) | 0.855 | 0.899 | 0.913 |\r\n| ETS | 0.899 | 0.899 | 0.928 |\r\n| VETS D | 0.928 | 0.957 | 0.971 |\r\n| VETS F | 0.942 | 0.971 | 0.971 |"
+   },
+   {
+    "answer": "4ANHY9",
+    "text": "Based on [location] (overall interval measures on the long M5 data), the 95% prediction interval coverage for each model was:\r\n\r\n* **ETS LN:** 0.934\r\n* **ETS (ADAM):** 0.925\r\n* **ETS:** 0.937\r\n* **VETS D:** 0.947\r\n* **VETS F:** 0.982"
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1016-j-ejor-2022-04-040#Q5",
+  "text": "How were the data generated in the simulation experiment?",
+  "reference": "With sim.ves() from the legion package: VETS(A,N,A) data exponentiated to give VETS(M,N,M;LN), from each of the nine PIC variants studied. Quarterly seasonality (m = 4), 24 or 64 observations (6 or 16 years) with the last 8 held out, groups of 2, 10, 20, 30, 40 and 50 series, initial level from [4, 10], seasonal indices from (−1, 1) normalised, independent normal errors with standard deviation 0.3, smoothing parameters set by variant (α = 0.3 and γ = 0.1 for PIC(LS,*,*); α in [0, 0.3] and γ = 0.1 for PIC(S,*,*); α in [0, 0.3] and γ in [0, 1 − α] for PIC(N,*,*)), and 1000 iterations.",
+  "marking": "Required: the model, VETS(M,N,M;LN) (VETS(A,N,A) data exponentiated); quarterly data; the two sample lengths, 24 and 64 observations; the group sizes 2, 10, 20, 30, 40 and 50 series. Not required: the generating function (sim.ves() from legion), the nine PIC variants used to generate data, the 8-observation holdout, the initial level and seasonal indices, the error standard deviation 0.3, the smoothing parameters, the 1000 iterations. Wrong: another model, frequency, sample length or group size.",
+  "answers": [
+   {
+    "answer": "K97RRU",
+    "text": "Data were generated using `sim.ves` from the R package `legion`, under each of nine PIC variants of VETS(M,N,M;LN).\n\n- **Group sizes:** 2, 10, 20, 30, 40 or 50 series.\n- **Series lengths:** 24 or 64 quarterly observations.\n- **Initial levels:** Drawn from [4, 10].\n- **Initial seasonal indices:** Drawn from (−1, 1) and normalised.\n- **Errors:** Independent normal errors with standard deviation 0.3, before exponentiation.\n- **Smoothing parameters:** Common parameters fixed at \\(\\alpha=0.3\\) and \\(\\gamma=0.1\\); individual parameters drawn from \\([0,0.3]\\) and \\([0,1-\\alpha]\\), respectively.\n- **Iterations:** 1,000.\n\nThe final eight quarters were held out for forecast evaluation, leaving 16 or 56 observations for estimation."
+   },
+   {
+    "answer": "JT7FNR",
+    "text": "Data were generated using the `sim.ves` function from the R package **legion v0.1.0**. The underlying process was **VETS(A,N,A)**, then exponentiated to obtain **VETS(M,N,M;LN)** (pure multiplicative, log-normal errors).\r\n\r\nKey setup:\r\n- **Seasonal cycle:** quarterly, $m=4$ (monthly also checked, similar findings)\r\n- **Initial level:** random from [4,10] in logs → [54, 22000] in data scale\r\n- **Seasonal indices:** random from (−1,1), normalised → multiplicative indices in (0.37, 2.72)\r\n- **Sample sizes:** $T = 24$ or $64$ quarters (6 or 16 years), last 8 quarters (2 years) as holdout\r\n- **Group sizes:** $n = 2, 10, 20, 30, 40, 50$ series\r\n- **Errors:** i.i.d. normal with $\\sigma = 0.3$ (log-normal after exponentiation), uncorrelated across series\r\n- **Smoothing parameters:** varied by PIC restriction — e.g. $\\alpha=0.3, \\gamma=0.1$ for PIC(LS,*,*); $\\alpha \\in [0,0.3], \\gamma \\in [0,1-\\alpha]$ for PIC(N,*,*)\r\n- **Replications:** 1000 iterations"
+   },
+   {
+    "answer": "77A3X7",
+    "text": "**Simulation data:**\n\n- Generated with `sim.ves` from the **legion** package v0.1.0, as VETS(M,N,M;LN) — i.e. additive VETS(A,N,A) data exponentiated.\n- **Groups**: 2, 10, 20, 30, 40 or 50 quarterly series; lengths 24 or 64 observations (16 or 56 in-sample, last 8 quarters held out).\n- **Nine DGPs**: one per PIC variant — PIC(LS,S,S), (S,S,S), (N,S,S), (LS,S,N), (S,S,N), (N,S,N), (LS,N,N), (S,N,N), (N,N,N).\n- **Initial values**: level ~ [4, 10]; seasonal indices ~ (−1, 1), then normalised.\n- **Errors**: independent normal, SD 0.3.\n- **Smoothing parameters**: α = 0.3, γ = 0.1 for PIC(LS,\\*,\\*); α ∈ [0, 0.3], γ = 0.1 for PIC(S,\\*,\\*); α ∈ [0, 0.3], γ ∈ [0, 1−α] for PIC(N,\\*,\\*).\n- **1000 iterations**."
+   },
+   {
+    "answer": "QTHYPH",
+    "text": "The simulation data were generated with `sim.ves` from the legion package (version 0.1.0).\r\n\r\nGroups of 2, 10, 20, 30, 40 or 50 quarterly series (24 or 64 observations) were drawn from each of the nine PIC variants of VETS(M,N,M;LN). (Additive VETS(A,N,A) data were exponentiated to produce the multiplicative series.)\r\n\r\n- Initial levels drawn from [4, 10]. \r\n- Seasonal indices drawn from (−1, 1) and normalised. \r\n- Independent normal errors with standard deviation 0.3. \r\n- Smoothing parameters: \r\n – PIC(LS,*,*): α = 0.3, γ = 0.1 \r\n – PIC(S,*,*): α ∈ [0, 0.3], γ = 0.1 \r\n – PIC(N,*,*): α ∈ [0, 0.3], γ ∈ [0, 1 − α] \r\n\r\n1 000 iterations were run for each setting."
+   },
+   {
+    "answer": "UURCC7",
+    "text": "The simulated data were generated with `sim.ves` from the **legion** package, using each of the **nine PIC variants** of VETS(M,N,M;LN)—by exponentiating VETS(A,N,A) data:\r\n\r\n- **Group sizes:** 2, 10, 20, 30, 40, or 50 quarterly series.\r\n- **Series lengths:** 24 or 64 observations.\r\n- **Initial levels:** drawn from \\([4,10]\\).\r\n- **Seasonal indices:** drawn from \\((-1,1)\\), then normalised.\r\n- **Errors:** independent normal, with standard deviation **0.3**.\r\n- **Smoothing parameters:**\r\n - PIC(LS,*,*): \\(\\alpha=0.3,\\ \\gamma=0.1\\)\r\n - PIC(S,*,*): \\(\\alpha\\in[0,0.3],\\ \\gamma=0.1\\)\r\n - PIC(N,*,*): \\(\\alpha\\in[0,0.3],\\ \\gamma\\in[0,1-\\alpha]\\)\r\n- **Replications:** 1,000 iterations.\r\n\r\nThe final **8 quarters** were held out, leaving **16 or 56 quarters** for estimation and forecasts 1–8 steps ahead."
+   },
+   {
+    "answer": "RJXFW4",
+    "text": "**Data generation:** Groups of 2, 10, 20, 30, 40 or 50 quarterly series of 24 or 64 observations were generated with `sim.ves` from the legion package 0.1.0, from each of the nine PIC variants of VETS(M,N,M;LN) (i.e., VETS(A,N,A) data exponentiated):\r\n\r\n- Initial level drawn from [4, 10]\r\n- Seasonal indices drawn from (−1, 1) and normalised\r\n- Independent normal errors with standard deviation 0.3\r\n- Smoothing parameters by variant:\r\n - PIC(LS,*,*): α = 0.3, γ = 0.1\r\n - PIC(S,*,*): α ∈ [0, 0.3], γ = 0.1\r\n - PIC(N,*,*): α ∈ [0, 0.3], γ ∈ [0, 1 − α]\r\n\r\n1000 iterations; the last 8 quarters held out for forecasting."
+   },
+   {
+    "answer": "DCM4D4",
+    "text": "Using the `sim.ves` function from the `legion` package (v0.1.0). Data were first generated from the additive VETS(A,N,A) process, then exponentiated to produce pure multiplicative VETS(M,N,M;LN) series.\r\n\r\nKey settings:\r\n- Quarterly seasonality (\\(m=4\\))\r\n- Initial levels drawn from [4, 10]\r\n- Seasonal indices drawn from (-1, 1) then normalised\r\n- Sample lengths \\(T=\\{24, 64\\}\\) (holdout of 8 quarters)\r\n- Group sizes \\(n=\\{2,10,20,30,40,50\\}\\)\r\n- Errors \\(\\epsilon_{i,t}\\sim\\mathrm{i.i.d.}\\,N(0,\\sigma_i^2)\\)\r\n- Smoothing parameters depending on the PIC restriction (e.g., \\(\\alpha=0.3\\), \\(\\gamma=0.1\\) for LS cases)\r\n- 1000 iterations"
+   },
+   {
+    "answer": "TMXNTW",
+    "text": "Data were generated with the `sim.ves` function from the `legion` package (v0.1.0). Series were first drawn from the additive model VETS(A,N,A) and then exponentiated to produce VETS(M,N,M;LN) data.\r\n\r\nKey settings:\r\n\r\n- Seasonal cycle \\( m = 4 \\) (quarterly; monthly checked separately with similar results)\r\n- Initial level drawn from \\([4, 10]\\) (≈ \\([54, 22000]\\) after exponentiation)\r\n- Seasonal indices drawn from \\((-1, 1)\\) then normalised\r\n- Sample sizes \\( T \\in \\{24, 64\\} \\) quarters (last 8 held out)\r\n- Group sizes \\( n \\in \\{2, 10, 20, 30, 40, 50\\} \\)\r\n- Errors \\(\\epsilon_{i,t} \\sim\\) i.i.d. \\( N(0, \\sigma_i^2) \\) with \\(\\sigma_i = 0.3\\) (main runs; independent errors)\r\n- Smoothing parameters varied by PIC type (e.g. \\(\\alpha = 0.3\\), \\(\\gamma = 0.1\\) for PIC(LS,*,*); ranges for others)\r\n- 1000 iterations\r\n\r\nA small side experiment with cross-correlated errors (groups of 2 and 10) produced consistent findings."
+   },
+   {
+    "answer": "XPFK7U",
+    "text": "Data were generated with `sim.ves` from the **legion** package (v0.1.0) for R, first as VETS(A,N,A), then exponentiated to give VETS(M,N,M;LN). Key settings:\n\n- **Seasonality:** quarterly, m = 4\n- **Initial level:** random from [4, 10] (≈[54, 22000] after exponentiation)\n- **Seasonal indices:** random from (−1, 1), then normalised (≈[0.37, 2.72] multiplicatively)\n- **Sample sizes:** T = 24 or 64 quarters, plus 8-quarter holdout (h = 1…8)\n- **Group sizes:** n = 2, 10, 20, 30, 40, 50\n- **Noise:** εᵢ,ₜ ~ i.i.d. N(0, σ²ᵢ), all σ = 0.3 (log-normal after exponentiation); errors uncorrelated across series in the main experiment (a separate small-scale check with cross-correlation gave consistent results)\n- **Smoothing parameters** varied by DGP: PIC(LS,\\*,\\*): α = 0.3, γ = 0.1; PIC(S,\\*,\\*): α ∈ [0, 0.3], γ = 0.1; PIC(N,\\*,\\*): α ∈ [0, 0.3], γ ∈ [0, 1−α]\n- **Iterations:** 1000"
+   },
+   {
+    "answer": "DVNVPT",
+    "text": "The simulated data were generated using `sim.ves` from the R package `legion` (version 0.1.0) across 1,000 iterations by exponentiating VETS(A,N,A) data from each of the nine PIC variants of VETS(M,N,M;LN):\r\n\r\n* **Dimensions & Length:** Quarterly series in group sizes of 2, 10, 20, 30, 40, or 50, with total lengths of 24 or 64 observations (16 or 56 in-sample quarters plus an 8-quarter holdout).\r\n* **Initial States:** Initial levels drawn from $[4, 10]$; initial seasonal indices drawn from $(-1, 1)$ and normalised.\r\n* **Errors:** Independent normal errors with a standard deviation of $0.3$.\r\n* **Smoothing Parameters:**\r\n * **PIC(LS,\\*,\\*):** $\\alpha = 0.3$ and $\\gamma = 0.1$.\r\n * **PIC(S,\\*,\\*):** $\\alpha \\in [0, 0.3]$ and $\\gamma = 0.1$.\r\n * **PIC(N,\\*,\\*):** $\\alpha \\in [0, 0.3]$ and $\\gamma \\in [0, 1 - \\alpha]$."
+   },
+   {
+    "answer": "MJDVWW",
+    "text": "Data were generated in R using `sim.ves` from **legion v0.1.0**:\r\n\r\n- First simulated from additive **VETS(A,N,A)**, then exponentiated to produce multiplicative **VETS(M,N,M;LN)** data.\r\n- Quarterly seasonality; initial levels randomly drawn from **[4, 10]**, and seasonal indices randomly drawn from **(−1, 1)** and normalised.\r\n- Errors were i.i.d. normal with **SD = 0.3**, becoming lognormal after exponentiation; the main experiment used no cross-series error correlation.\r\n- Nine PIC data-generating processes were tested, with **1,000 iterations** each.\r\n- Groups contained **2, 10, 20, 30, 40, or 50 series**, each with **24 or 64 quarters**; the final **8 quarters** were held out for forecasting."
+   },
+   {
+    "answer": "3AAKWF",
+    "text": "The data were generated using the `sim.ves` function from the R package `legion` (v0.1.0). Initially, data were simulated from **VETS(A,N,A)** and then exponentiated to obtain **VETS(M,N,M;LN)**.\n\nThe simulation settings were:\n\n| Parameter | Value |\n|---|---|\n| Seasonality | Quarterly (\\(m=4\\)) |\n| Initial level | Randomly selected from [4, 10] |\n| Initial seasonal indices | Randomly selected from (−1, 1), then normalised |\n| Series length | 24 or 64 quarters |\n| Holdout sample | Last 8 quarters |\n| Group sizes | 2, 10, 20, 30, 40, 50 series |\n| Errors | Independent normal errors, with SD = 0.3 before exponentiation |\n| Iterations | 1,000 |\n\nSmoothing parameters varied according to the PIC restrictions:\n\n| Parameter restriction | Level (\\(\\alpha\\)) | Seasonal (\\(\\gamma\\)) |\n|---|---|---|\n| LS | 0.3 | 0.1 |\n| S | [0, 0.3] | 0.1 |\n| N | [0, 0.3] | [0, 1 − α] |\n\nThe authors also conducted separate experiments with monthly seasonality and correlated errors, obtaining similar findings.\n\nSource: [location]."
+   },
+   {
+    "answer": "TNW3FH",
+    "text": "The simulation data were generated using the `sim.ves` function from the `legion` package (v0.1.0) in R, initially following an additive `VETS(A,N,A)` model and then exponentiated to create a pure multiplicative `VETS(M,N,M;LN)` process across 9 PIC variations and 1,000 iterations:\r\n\r\n* **Seasonal cycle:** $m = 4$ (quarterly)\r\n* **Initial level & seasonal indices:** Randomly drawn from $[4, 10]$ for level and $(-1, 1)$ (then normalised) for seasonal indices, corresponding to $[54, 22000]$ and $(0.37, 2.72)$ after exponentiation\r\n* **Sample & holdout sizes:** $T = \\{24, 64\\}$ quarters (6 and 16 years), with the last 8 quarters (2 years) held out for evaluation ($h = 1, \\dots, 8$)\r\n* **Group sizes:** $n = \\{2, 10, 20, 30, 40, 50\\}$ series\r\n* **Noise:** $\\epsilon_{i,t} \\sim \\text{i.i.d. } \\mathcal{N}(0, \\sigma_i^2)$ with $\\sigma_i = 0.3$ (becoming log-normal after exponentiation; a separate small-scale check included cross-correlations on groups of 2 and 10 series)\r\n* **Smoothing parameters:** Bounded based on PIC restrictions—$\\alpha = 0.3, \\gamma = 0.1$ for `PIC(LS,*,*)`; $\\alpha \\in [0, 0.3], \\gamma = 0.1$ for `PIC(S,*,*)`; and $\\alpha \\in [0, 0.3], \\gamma \\in [0, 1-\\alpha]$ for `PIC(N,*,*)`"
+   },
+   {
+    "answer": "77VT7H",
+    "text": "The data were generated using the `sim.ves` function from the R package `legion`, initially from VETS(A,N,A) models and then exponentiated to obtain VETS(M,N,M;LN) data.\n\nThe simulation settings were:\n\n| Parameter | Setting |\n|---|---|\n| Seasonality | Quarterly (m = 4) |\n| Initial level | Randomly selected from [4, 10] before exponentiation |\n| Initial seasonal indices | Randomly selected from (−1, 1), then normalised |\n| Training history | 16 or 56 quarters |\n| Holdout sample | 8 quarters |\n| Group sizes | 2, 10, 20, 30, 40, 50 series |\n| Error distribution | Independent normal errors, SD = 0.3, before exponentiation |\n| Iterations | 1,000 |\n\nThe smoothing parameters varied according to the data-generating PIC restrictions:\n\n- **PIC(LS,\\*,\\*):** α = 0.3, γ = 0.1.\n- **PIC(S,\\*,\\*):** α ∈ [0, 0.3], γ = 0.1.\n- **PIC(N,\\*,\\*):** α ∈ [0, 0.3], γ ∈ [0, 1 − α].\n\nNine PIC variants were investigated. The main experiment assumed uncorrelated errors, with a separate small-scale experiment examining correlated errors."
+   },
+   {
+    "answer": "XQMUTJ",
+    "text": "Groups of 2–50 quarterly series (lengths 24 or 64) were generated from each of the nine PIC variants of VETS(M,N,M;LN) using `sim.ves` (legion 0.1.0), with additive data then exponentiated. Parameters: initial levels ~ U[4, 10], seasonal indices ~ U(−1, 1) then normalised, independent N(0, 0.3²) errors, and smoothing parameters drawn according to the generating PIC variant (α = 0.3 / γ = 0.1 for PIC(LS,*,*); α ∈ [0, 0.3] / γ = 0.1 for PIC(S,*,*); α ∈ [0, 0.3] / γ ∈ [0, 1−α] for PIC(N,*,*)). 1000 iterations."
+   },
+   {
+    "answer": "FUQUQQ",
+    "text": "Data were generated from all nine PIC variants of **VETS(M,N,M;LN)** by simulating additive VETS models and exponentiating the resulting series, using `sim.ves` in the R package `legion`.\n\nThe simulation design was:\n\n- **Group sizes:** 2, 10, 20, 30, 40 and 50 series.\n- **Series lengths:** 24 or 64 quarterly observations.\n- **Initial levels:** Randomly drawn from [4, 10].\n- **Initial seasonal indices:** Drawn from (−1, 1) and normalised.\n- **Errors:** Independent normally distributed errors with standard deviation 0.3 on the log scale.\n\nSmoothing parameters were generated as follows:\n\n| PIC variant | Level (α) | Seasonal (γ) |\n|---|---|---|\n| PIC(LS,*,*) | 0.3 | 0.1 |\n| PIC(S,*,*) | [0, 0.3] | 0.1 |\n| PIC(N,*,*) | [0, 0.3] | [0, 1−α] |\n\nThe experiment used **1,000 iterations**, holding out the final eight quarters of each series for forecast evaluation."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1002-nav-22074#Q6",
+  "text": "What ARMA model underlies non-seasonal CES, and what are its coefficients?",
+  "reference": "ARMA(2,2), with φ1 = 2 − α0, φ2 = α0 + α1 − 2, θ1,1 = 2 − 2α0 + α1 and θ1,2 = 3α0 + α1 − 2 − α0² − α1². The AR and MA coefficients are linked through the same two parameters.",
+  "marking": "Required: ARMA(2,2), with φ1 = 2 − α0, φ2 = α0 + α1 − 2, θ1,1 = 2 − 2α0 + α1 and θ1,2 = 3α0 + α1 − 2 − α0² − α1² (under any names for the coefficients). Not required: that the AR and MA coefficients are linked through the same two parameters; the coefficients of the second (ξt) equation. Also correct: if the second equation is given, θ2,1 = −2 + α1 or θ2,1 = 2 + α1 (both accepted), and θ2,2 = α0 − α1 − 2.",
+  "answers": [
+   {
+    "answer": "DTEJQ7",
+    "text": "Non-seasonal CES is underpinned by an **ARMA(2,2)** model:\r\n\r\n$$(1 - \\phi_1 B - \\phi_2 B^2)y_t = (1 - \\theta_{1,1} B - \\theta_{1,2} B^2)\\epsilon_t$$\r\n\r\nIts coefficients (expressed in terms of the complex smoothing parameter $\\alpha_0 + i\\alpha_1$) are:\r\n* $\\phi_1 = 2 - \\alpha_0$\r\n* $\\phi_2 = \\alpha_0 + \\alpha_1 - 2$\r\n* $\\theta_{1,1} = 2 - 2\\alpha_0 + \\alpha_1$\r\n* $\\theta_{1,2} = 3\\alpha_0 + \\alpha_1 - 2 - \\alpha_0^2 - \\alpha_1^2$\r\n\r\n*(Note: The paper also defines the accompanying unobserved imaginary component $\\xi_t = \\epsilon_t - c_{t-1}$ as an ARMA(2,2) process with the same AR coefficients and MA coefficients $\\theta_{2,1} = -2 + \\alpha_1$ and $\\theta_{2,2} = \\alpha_0 - \\alpha_1 - 2$.)*"
+   },
+   {
+    "answer": "VFPQA4",
+    "text": "CES has an underlying **ARMA(2,2)** model:\n\n$$(1-\\phi_1 B - \\phi_2 B^2)y_t = (1-\\theta_{1,1}B - \\theta_{1,2}B^2)\\varepsilon_t$$\n\nwith coefficients expressed via the complex smoothing parameter $\\alpha_0 + i\\alpha_1$:\n\n- $\\phi_1 = 2-\\alpha_0$\n- $\\phi_2 = \\alpha_0+\\alpha_1-2$\n- $\\theta_{1,1} = 2-2\\alpha_0+\\alpha_1$\n- $\\theta_{1,2} = 3\\alpha_0+\\alpha_1-2-\\alpha_0^2-\\alpha_1^2$\n\nThe imaginary part has the same AR polynomial but different MA terms: $(1-\\phi_1B-\\phi_2B^2)\\xi_t = (1-\\theta_{2,1}B-\\theta_{2,2}B^2)\\varepsilon_t$, where $\\xi_t = \\varepsilon_t - c_{t-1}$, $\\theta_{2,1} = -2+\\alpha_1$, $\\theta_{2,2} = \\alpha_0-\\alpha_1-2$.\n\nKey point: unlike a general ARMA(2,2), the AR and MA coefficients are nonlinearly linked through $\\alpha_0+i\\alpha_1$, restricting the parameter space."
+   },
+   {
+    "answer": "EXFNEK",
+    "text": "Non-seasonal CES has an underlying ARMA(2,2):\r\n\r\n- AR: $\\phi_1 = 2 - \\alpha_0$, $\\phi_2 = \\alpha_0 + \\alpha_1 - 2$\r\n- MA for $y_t$: $\\theta_{1,1} = 2 - 2\\alpha_0 + \\alpha_1$, $\\theta_{1,2} = 3\\alpha_0 + \\alpha_1 - 2 - \\alpha_0^2 - \\alpha_1^2$\r\n- MA for $\\xi_t = \\varepsilon_t - c_{t-1}$: $\\theta_{2,1} = -2 + \\alpha_1$, $\\theta_{2,2} = \\alpha_0 - \\alpha_1 - 2$"
+   },
+   {
+    "answer": "UYC9VC",
+    "text": "Non-seasonal CES has an underlying **restricted ARMA(2,2)** model, with coefficients tied to the two CES parameters \\(\\alpha_0\\) and \\(\\alpha_1\\):\r\n\r\n\\[\r\n\\begin{aligned}\r\n\\phi_1 &= 2-\\alpha_0,\\\\\r\n\\phi_2 &= \\alpha_0+\\alpha_1-2,\\\\\r\n\\theta_1 &= 2-2\\alpha_0+\\alpha_1,\\\\\r\n\\theta_2 &= 3\\alpha_0+\\alpha_1-2-\\alpha_0^2-\\alpha_1^2.\r\n\\end{aligned}\r\n\\]\r\n\r\nThus, unlike a general ARMA(2,2), its four coefficients are **not freely estimated independently**; all are determined by \\(\\alpha_0\\) and \\(\\alpha_1\\). The resulting ARMA model need not be stationary."
+   },
+   {
+    "answer": "W7APNY",
+    "text": "Non-seasonal CES has an underlying **ARMA(2,2)** model with the following coefficients:\n\n**Autoregressive coefficients:**\n\n\\[\n\\phi_1=2-\\alpha_0\n\\]\n\n\\[\n\\phi_2=\\alpha_0+\\alpha_1-2\n\\]\n\n**Moving-average coefficients:**\n\n\\[\n\\theta_1=2-2\\alpha_0+\\alpha_1\n\\]\n\n\\[\n\\theta_2=3\\alpha_0+\\alpha_1-2-\\alpha_0^2-\\alpha_1^2\n\\]\n\nUnlike a general ARMA(2,2), all four coefficients are tied to the two smoothing parameters, \\(\\alpha_0\\) and \\(\\alpha_1\\), with \\(\\theta_2\\) being nonlinear in them. The model is not restricted to stationarity."
+   },
+   {
+    "answer": "YJXHCC",
+    "text": "Non-seasonal CES has an underlying **ARMA(2,2)** model, with coefficients:\n\n**Autoregressive (AR):**\n\\[\n\\begin{aligned}\n\\phi_1&=2-\\alpha_0\\\\\n\\phi_2&=\\alpha_0+\\alpha_1-2\n\\end{aligned}\n\\]\n\n**Moving average (MA):**\n\\[\n\\begin{aligned}\n\\theta_{1,1}&=2-2\\alpha_0+\\alpha_1\\\\\n\\theta_{1,2}&=3\\alpha_0+\\alpha_1-2-\\alpha_0^2-\\alpha_1^2\n\\end{aligned}\n\\]\n\nUnlike conventional ARMA, the AR and MA coefficients are nonlinearly connected through the complex smoothing parameter \\(\\alpha_0+i\\alpha_1\\).\n\nSee [location]."
+   },
+   {
+    "answer": "D3ATK3",
+    "text": "Non-seasonal CES has an underlying **ARMA(2,2)** model with coefficients:\n\n**Autoregressive (AR):**\n\n\\[\n\\phi_1=2-\\alpha_0\n\\]\n\n\\[\n\\phi_2=\\alpha_0+\\alpha_1-2\n\\]\n\n**Moving average (MA):**\n\n\\[\n\\theta_1=2-2\\alpha_0+\\alpha_1\n\\]\n\n\\[\n\\theta_2=3\\alpha_0+\\alpha_1-2-\\alpha_0^2-\\alpha_1^2\n\\]\n\nUnlike a conventional ARMA(2,2), all four coefficients are tied to just two parameters, \\(\\alpha_0\\) and \\(\\alpha_1\\), and the model is not restricted to stationarity."
+   },
+   {
+    "answer": "4MNTJE",
+    "text": "Non-seasonal CES has an underlying **ARMA(2,2)** model, as shown in [location]:\n\n\\[\n(1-\\phi_1B-\\phi_2B^2)y_t\n=(1-\\theta_{1,1}B-\\theta_{1,2}B^2)\\varepsilon_t.\n\\]\n\n**AR coefficients:**\n\n\\[\n\\begin{aligned}\n\\phi_1&=2-\\alpha_0\\\\\n\\phi_2&=\\alpha_0+\\alpha_1-2\n\\end{aligned}\n\\]\n\n**MA coefficients:**\n\n\\[\n\\begin{aligned}\n\\theta_{1,1}&=2-2\\alpha_0+\\alpha_1\\\\\n\\theta_{1,2}&=3\\alpha_0+\\alpha_1-2-\\alpha_0^2-\\alpha_1^2\n\\end{aligned}\n\\]\n\nUnlike a conventional ARMA(2,2), the four coefficients are not independently estimated but are linked through the two components of the complex smoothing parameter \\(\\alpha_0+i\\alpha_1\\)."
+   },
+   {
+    "answer": "YJUYEJ",
+    "text": "Non-seasonal CES has an underlying ARMA(2,2) model whose coefficients are tied together through the two CES parameters:\r\n\r\n\\[\r\n\\begin{aligned}\r\n\\phi_1 &= 2 - \\alpha_0 \\\\\r\n\\phi_2 &= \\alpha_0 + \\alpha_1 - 2 \\\\\r\n\\theta_1 &= 2 - 2\\alpha_0 + \\alpha_1 \\\\\r\n\\theta_2 &= 3\\alpha_0 + \\alpha_1 - 2 - \\alpha_0^2 - \\alpha_1^2\r\n\\end{aligned}\r\n\\]\r\n\r\n\\(\\theta_2\\) is nonlinear in \\(\\alpha_0\\) and \\(\\alpha_1\\). The parameter space of this ARMA(2,2) differs from that of a general (unrestricted) ARMA(2,2) and is not limited to stationary models."
+   },
+   {
+    "answer": "7VQ9PP",
+    "text": "Non-seasonal CES corresponds to an **ARMA(2,2)** model whose autoregressive ($\\phi$) and moving-average ($\\theta$) coefficients are tied together as functions of the real ($\\alpha_0$) and imaginary ($\\alpha_1$) parts of the complex smoothing parameter:\r\n\r\n* $\\phi_1 = 2 - \\alpha_0$\r\n* $\\phi_2 = \\alpha_0 + \\alpha_1 - 2$\r\n* $\\theta_1 = 2 - 2\\alpha_0 + \\alpha_1$\r\n* $\\theta_2 = 3\\alpha_0 + \\alpha_1 - 2 - \\alpha_0^2 - \\alpha_1^2$"
+   },
+   {
+    "answer": "7FNR3M",
+    "text": "Non-seasonal CES has an underlying ARMA(2,2) model (derivation in [location]):\r\n\r\n\\[\r\n\\begin{cases}\r\n(1 - \\phi_1 B - \\phi_2 B^2) y_t = (1 - \\theta_{1,1} B - \\theta_{1,2} B^2) \\varepsilon_t \\\\\r\n(1 - \\phi_1 B - \\phi_2 B^2) \\xi_t = (1 - \\theta_{2,1} B - \\theta_{2,2} B^2) \\varepsilon_t\r\n\\end{cases}\r\n\\]\r\n\r\nwhere \\(\\xi_t = \\varepsilon_t - c_{t-1}\\) and the coefficients (linked through the complex smoothing parameters) are:\r\n\r\n- \\(\\phi_1 = 2 - \\alpha_0\\)\r\n- \\(\\phi_2 = \\alpha_0 + \\alpha_1 - 2\\)\r\n- \\(\\theta_{1,1} = 2 - 2\\alpha_0 + \\alpha_1\\)\r\n- \\(\\theta_{1,2} = 3\\alpha_0 + \\alpha_1 - 2 - \\alpha_0^2 - \\alpha_1^2\\)\r\n- \\(\\theta_{2,1} = -2 + \\alpha_1\\)\r\n- \\(\\theta_{2,2} = \\alpha_0 - \\alpha_1 - 2\\)"
+   },
+   {
+    "answer": "EH9AA4",
+    "text": "Non-seasonal CES has an underlying **ARMA(2,2)** model:\r\n\r\n- $\\phi_1 = 2 - \\alpha_0$\r\n- $\\phi_2 = \\alpha_0 + \\alpha_1 - 2$\r\n- $\\theta_1 = 2 - 2\\alpha_0 + \\alpha_1$\r\n- $\\theta_2 = 3\\alpha_0 + \\alpha_1 - 2 - \\alpha_0^2 - \\alpha_1^2$\r\n\r\nAll four coefficients are functions of the same two parameters $\\alpha_0$ and $\\alpha_1$, so the AR and MA coefficients are tied together; $\\theta_2$ is nonlinear in them. Its parameter space differs from the general ARMA(2,2) and is not restricted to stationary models."
+   },
+   {
+    "answer": "KJXMUQ",
+    "text": "**ARMA(2,2)** with coefficients tied to the complex smoothing parameter \\(\\alpha_0 + i\\alpha_1\\):\r\n\r\n\\[\r\n\\begin{aligned}\r\n\\phi_1 &= 2 - \\alpha_0 \\\\\r\n\\phi_2 &= \\alpha_0 + \\alpha_1 - 2 \\\\\r\n\\theta_1 &= 2 - 2\\alpha_0 + \\alpha_1 \\\\\r\n\\theta_2 &= 3\\alpha_0 + \\alpha_1 - 2 - \\alpha_0^2 - \\alpha_1^2\r\n\\end{aligned}\r\n\\]\r\n\r\n\\(\\theta_2\\) is nonlinear in the two parameters; the AR and MA coefficients are not free."
+   },
+   {
+    "answer": "VNRP9N",
+    "text": "Non-seasonal CES has an underlying **ARMA(2,2)** model. With complex smoothing parameter \\(\\alpha_0+i\\alpha_1\\) and backshift operator \\(B\\),\r\n\r\n\\[\r\n(1-\\phi_1B-\\phi_2B^2)y_t\r\n=(1-\\theta_{1,1}B-\\theta_{1,2}B^2)\\varepsilon_t,\r\n\\]\r\n\r\nwhere\r\n\r\n\\[\r\n\\begin{aligned}\r\n\\phi_1 &= 2-\\alpha_0, &\r\n\\phi_2 &= \\alpha_0+\\alpha_1-2,\\\\\r\n\\theta_{1,1} &= 2-2\\alpha_0+\\alpha_1, &\r\n\\theta_{1,2} &= 3\\alpha_0+\\alpha_1-2-\\alpha_0^2-\\alpha_1^2.\r\n\\end{aligned}\r\n\\]\r\n\r\nThe companion equation for \\(\\xi_t=\\varepsilon_t-c_{t-1}\\) uses the same AR coefficients, with MA coefficients\r\n\r\n\\[\r\n\\theta_{2,1}=\\alpha_1-2,\\qquad\r\n\\theta_{2,2}=\\alpha_0-\\alpha_1-2.\r\n\\]"
+   },
+   {
+    "answer": "UTVRQN",
+    "text": "An ARMA(2,2) model, with coefficients all functions of the two smoothing parameters α₀ and α₁:\n\n- φ₁ = 2 − α₀\n- φ₂ = α₀ + α₁ − 2\n- θ₁ = 2 − 2α₀ + α₁\n- θ₂ = 3α₀ + α₁ − 2 − α₀² − α₁²\n\nSo the AR and MA coefficients are tied together, and θ₂ is nonlinear in the parameters. This gives a parameter space different from a general ARMA(2,2) and not restricted to stationary models."
+   },
+   {
+    "answer": "EK3QVW",
+    "text": "Non-seasonal CES is equivalent to an ARMA(2,2) (and a companion process for the imaginary part). The coefficients are linked to the complex smoothing parameter by\r\n\r\n\\[\r\n\\begin{align*}\r\n\\phi_1 &= 2-\\alpha_0,\\\\\r\n\\phi_2 &= \\alpha_0+\\alpha_1-2,\\\\\r\n\\theta_{1,1} &= 2-2\\alpha_0+\\alpha_1,\\\\\r\n\\theta_{1,2} &= 3\\alpha_0+\\alpha_1-2-\\alpha_0^2-\\alpha_1^2,\\\\\r\n\\theta_{2,1} &= -2+\\alpha_1,\\\\\r\n\\theta_{2,2} &= \\alpha_0-\\alpha_1-2.\r\n\\end{align*}\r\n\\]\r\n\r\n(See [location].)"
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1007-s00180-023-01377-x#Q16",
+  "text": "How long did estimation with GTMSE take compared with the conventional MSE_1?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'.",
+  "answers": [
+   {
+    "answer": "XYMUEW",
+    "text": "The paper does **not** report computation times or runtime comparisons for GTMSE versus conventional $MSE_1$.\r\n\r\nWhile the authors mention using Lancaster University's High End Computing facility for the simulations and note that single-model multi-step estimators (like TMSE) simplify calculations compared to fitting $h$ separate models in Direct Multi-Step (DMS) estimation, they do not measure or compare execution speed across the estimators."
+   },
+   {
+    "answer": "7YNNRK",
+    "text": "The paper doesn't report estimation/computation times for any of the estimators, including GTMSE vs. MSE₁. It only compares them in terms of bias, efficiency, shrinkage and forecast accuracy — no timing results are given."
+   },
+   {
+    "answer": "7MW4MK",
+    "text": "**It was not reported.**\r\n\r\nThe paper gives no computation times, run-time comparisons, or remarks on the relative cost of GTMSE versus \\(\\mathrm{MSE}_1\\) (or any other estimator) in either the simulations or the real-data examples."
+   },
+   {
+    "answer": "JMQAJJ",
+    "text": "The paper does not report any comparison of estimation times (or computational cost) between GTMSE and MSE₁ (or any other estimators)."
+   },
+   {
+    "answer": "E3MKEU",
+    "text": "The paper does not report or compare computation times (runtimes) for estimation with GTMSE versus the conventional $MSE_1$ estimator. \r\n\r\nAcross both the Monte Carlo simulations and the empirical real-data applications, the estimators are only compared on **parameter estimation bias/dispersion** and **out-of-sample forecast accuracy/bias** (RMSE, MAE, and ME), with no timing benchmarks provided."
+   },
+   {
+    "answer": "DWETMV",
+    "text": "The paper does **not report estimation times** for GTMSE or conventional MSE₁.\n\nAlthough the simulation experiments were conducted using the `smooth` package in R, no runtime benchmarks or computational speed comparisons are provided.\n\nTherefore, the additional computational cost of GTMSE cannot be quantified from the paper."
+   },
+   {
+    "answer": "3YYTNW",
+    "text": "The paper does not report computation times for GTMSE versus MSE_1."
+   },
+   {
+    "answer": "9HYUKP",
+    "text": "The paper reports no timings. No computation-time or runtime comparison appears anywhere in the paper — the simulations are assessed only on parameter bias/dispersion via boxplots, and the applications only on RMSE/MAE/ME plus estimated parameters. Software versions are given (`smooth` v2.5.3 / v3.2.1, R), but no runtimes.\n\nSo I can't answer this from the material; you'd need to benchmark it yourself."
+   },
+   {
+    "answer": "4UXV9T",
+    "text": "The paper **does not report estimation runtimes** for GTMSE or conventional MSE₁, so no numerical timing comparison is available. It discusses their statistical properties and forecast performance, but not computational cost."
+   },
+   {
+    "answer": "PQE94Q",
+    "text": "The paper **does not report estimation runtimes**, so there is no numerical timing comparison between GTMSE and \\(\\mathrm{MSE}_1\\). Its comparisons concern parameter estimates and forecast accuracy, not computational cost."
+   },
+   {
+    "answer": "NEEPHV",
+    "text": "The supplied paper does not report computational times for GTMSE or \\(MSE_1\\). Therefore, it is not possible to quantify how much slower or faster GTMSE was."
+   },
+   {
+    "answer": "T3JFYD",
+    "text": "The paper contains no information about computation time for GTMSE versus MSE₁ — no runtimes are reported in the evidence or artefacts."
+   },
+   {
+    "answer": "V3WMKY",
+    "text": "The paper does not report estimation times (or any computational comparison) for GTMSE versus the conventional \\(\\mathrm{MSE}_1\\)."
+   },
+   {
+    "answer": "XXHMTH",
+    "text": "The paper does not report estimation times or any computational comparison between GTMSE and MSE_{1}."
+   },
+   {
+    "answer": "R73VPD",
+    "text": "The uploaded paper does not report estimation times for GTMSE or \\(MSE_1\\), so their computational speeds cannot be compared from the available information."
+   },
+   {
+    "answer": "HDCRNM",
+    "text": "The paper **does not report estimation times** for GTMSE or MSE₁, so their computational speed cannot be compared from the reported results."
+   }
+  ]
+ }
+]

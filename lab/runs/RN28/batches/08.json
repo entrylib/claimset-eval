@@ -1,0 +1,722 @@
+[
+ {
+  "question": "doi-10-1111-jtsa-12843#Q11",
+  "text": "Does the paper show the false detection probability staying at or below the false alarm rate set for the thresholds in every simulated scenario?",
+  "reference": "No. It reports the false detection probability as low across all scenarios of the mean and trend changes, and as below 0.075 for all methods in the autoregressive parameter scenarios, a bound above the false alarm rate of 0.05.",
+  "marking": "Required: no, the authors do not show that. Also correct: the false detection probability is reported as low across the mean and trend change scenarios and as below 0.075 for all methods in the autoregressive parameter scenarios, a bound above 0.05; values read from the authors' plotted results; that it is below 0.05 for variance changes in simpler scenarios. Not required: the 0.075 bound and the variance-change result. Wrong: saying the false detection probability stayed at or below 0.05 everywhere.",
+  "answers": [
+   {
+    "answer": "X7QKEC",
+    "text": "**No.** The nominal false alarm rate was set at 5%, but in the autoregressive parameter change scenarios, the paper reports false detection probabilities below 7.5%, not necessarily below 5%. \n\nThe results demonstrate generally low false detection probabilities, but not consistent adherence to the nominal 5% rate."
+   },
+   {
+    "answer": "NHYAE4",
+    "text": "**No.** Although the nominal false alarm rate was set at 5%, [location] shows some empirical false detection probabilities slightly exceeding 5%.\n\nThe authors report that false detection probabilities remain below 7.5% in the autoregressive parameter-change scenarios, but this does not establish strict control at the 5% level."
+   },
+   {
+    "answer": "PUWE99",
+    "text": "**No.**\r\n\r\nThe thresholds were set for a false-alarm rate of 0.05. In the seasonal mean/trend and non-seasonal variance scenarios the reported false-detection probabilities (FDP) stayed at or below this level, but in the autoregressive-parameter-change scenarios the FDP for each detector was only stated to be below 0.075 (i.e., it could exceed 0.05). The paper also notes that the assumptions justifying the theoretical thresholds are not necessarily met in every scenario."
+   },
+   {
+    "answer": "UFH3ET",
+    "text": "No. The paper reports FDP < 0.075 in the AR parameter change scenarios and \"low\" FDP elsewhere, but does not show it stayed at or below the nominal 0.05 in every scenario."
+   },
+   {
+    "answer": "3FHP3P",
+    "text": "**No.** While the theoretical thresholds were calibrated for a false alarm rate of **0.05**, the False Detection Probability (FDP) exceeded 0.05 in a few specific cases:\r\n\r\n* **Autoregressive parameter changes:** For the $\\phi_0 = 0.2$ scenario, the ARMA Forecast Errors detector reached an FDP slightly above 0.05 (around **0.051–0.052** at $\\phi_1 = 0.5$ and $\\phi_1 = 0.9$), which the authors describe as remaining \"conservative for all methods (<0.075)\".\r\n* **Mean and trend changes:** In these scenarios, the FDP stayed well below the 0.05 threshold across all methods (around **0.00–0.01**)."
+   },
+   {
+    "answer": "CMVNHQ",
+    "text": "No. The false-alarm rate used to set the thresholds was 0.05. In the [location] simulations the paper only reports that the false-detection probability was conservative and below 0.075 for every method; it does not claim (and the reported bound does not establish) that FDP stayed at or below 0.05 in every scenario."
+   },
+   {
+    "answer": "RQRK9E",
+    "text": "No. \r\n\r\nThe nominal false-alarm rate used for the thresholds is 0.05. The paper reports that FDP is “low” for the mean/trend scenarios and “conservative for all methods (< 0.075)” for the autoregressive-parameter scenarios. It therefore does not show FDP remaining at or below 0.05 in every simulated case."
+   },
+   {
+    "answer": "JA3QJE",
+    "text": "**No.** The false alarm rate was set at 0.05 (5%), but for the seasonal autoregressive parameter change scenarios, the paper reports false detection probabilities below 0.075 (7.5%), rather than consistently at or below 0.05."
+   },
+   {
+    "answer": "X3AW7D",
+    "text": "No. The thresholds used a nominal false alarm rate of \\(0.05\\), but in the autoregressive-parameter-change simulations, the paper reports false detection probabilities **below \\(0.075\\)**, not necessarily at or below \\(0.05\\). Thus, the claimed bound does not hold for every simulated scenario."
+   },
+   {
+    "answer": "AFNYWH",
+    "text": "No. The thresholds used a nominal false-alarm rate of **0.05**, but [location] shows the **ARMA Forecast Errors** detector slightly exceeding this in some autoregressive-parameter scenarios—notably around **0.052** when \\(\\phi_{\\text{pre}}=0.2\\) and \\(\\phi_{\\text{post}}=0.9\\). The paper summarizes these FDPs as **below 0.075**, not at or below 0.05. The mean- and trend-change scenarios show lower FDPs."
+   },
+   {
+    "answer": "MUXFQM",
+    "text": "No. The nominal false alarm rate is 0.05, but [location] states the FDP is \"conservative for all methods (< 0.075)\" — i.e. it can exceed 0.05 there ([location]'s FDP axes run to 0.20).\n\nBy contrast, in [location] the FDP stays below 0.05 (mean-change axis tops out at 0.05; trend-change values reach roughly 0.15–0.20 only on a differently scaled axis... actually the trend panel's FDP axis runs to 0.20 as well), so the paper reports low FDP overall but does not claim it never exceeds 0.05."
+   },
+   {
+    "answer": "7Y3RW9",
+    "text": "**No.** The nominal false alarm rate was set at 5%, but the paper reports false detection probabilities below 7.5% in the autoregressive parameter change scenarios.\n\nAlthough the false detection probabilities were generally low, the paper does not establish that they remained at or below 5% in every simulated scenario."
+   },
+   {
+    "answer": "4T4NUK",
+    "text": "No. In the seasonal mean/trend scenarios the FDP is only described as \"low\", and in the autoregressive scenarios it is below 0.075—both above the 0.05 nominal rate. Only in the supplementary non-seasonal variance scenarios does the FDP stay below 0.05."
+   },
+   {
+    "answer": "CMMEXR",
+    "text": "No. The nominal rate is 0.05, but:\n\n- **Autoregressive change scenarios:** FDP is only bounded **below 0.075** for each detector — above the nominal 0.05.\n- **Mean/trend scenarios:** FDP described only as \"low\"; no numeric bound given, results reported as figures only.\n- **Supplementary variance scenarios:** FDP below 0.05 for all detectors — this is the one case where the claim holds.\n\nSo the paper's evidence does not establish FDP ≤ α everywhere; in the autocorrelation simulations it explicitly allows up to 7.5%."
+   },
+   {
+    "answer": "9KCVCV",
+    "text": "**No.** The thresholds were set for a false-alarm rate of 0.05, but the paper reports false detection probabilities that can exceed this (e.g., below 0.075 on the autoregressive-parameter scenarios). It only claims the FDP remained low, not that it stayed at or below the nominal rate in every scenario."
+   },
+   {
+    "answer": "4HPMJ4",
+    "text": "**No.** While the theoretical false alarm rate for the thresholds was set at $\\alpha = 0.05$, the paper does not show the empirical false detection probability (FDP) staying at or below 0.05 in every simulated scenario:\r\n\r\n* **Autoregressive parameter changes (`[location]`, `[location]`):** With the false alarm rate set at 0.05, the paper only reports that the FDP is **below 0.075** (7.5%) for each detector—allowing for values above the 0.05 nominal rate.\r\n* **Seasonal mean and trend changes (`[location]`, `[location]`):** The paper only describes the FDP qualitatively as **\"low\"** across all change sizes, reporting the exact values in a figure only rather than proving they stay at or below 0.05.\r\n* **Non-seasonal variance changes (`[location]`):** Only in the supplementary variance-change scenarios does the paper explicitly confirm that the FDP stayed **below 0.05** for every detector."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1111-jtsa-12843#Q19",
+  "text": "How much did the framework's detection of the change in the Royal Mail forecast errors reduce staffing costs at the delivery office?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'.",
+  "answers": [
+   {
+    "answer": "MAXJAV",
+    "text": "**None.** The paper reports only that both detectors signalled a change on 2 December 2020 and notes that the information *could* be used to adjust forecasts and staffing; it gives no measured reduction in staffing costs (or any other cost figure)."
+   },
+   {
+    "answer": "M7REXH",
+    "text": "The paper doesn't say. The Royal Mail application only reports that both detectors signalled on 2 December 2020; it gives no staffing-cost figures or any cost analysis."
+   },
+   {
+    "answer": "RETCD9",
+    "text": "The paper **does not report any quantified reduction in staffing costs**. It suggests that detecting the Christmas peak season could improve staff scheduling and avoid staff shortages, but provides no evidence of actual financial savings.\n\nSee [location]."
+   },
+   {
+    "answer": "ADYQ7Y",
+    "text": "The paper does not report any reduction in staffing costs (nor any operational deployment or financial savings) at the Royal Mail delivery office. \r\n\r\nIt is a retrospective application showing only that the detectors would have signalled a changepoint on 2 December 2020 using historical forecast errors from July to December 2020."
+   },
+   {
+    "answer": "3PM3MW",
+    "text": "The paper **does not report any staffing cost reductions** or financial figures. \r\n\r\nIn [location], the analysis is a retrospective demonstration on historical 2020 forecast errors—the authors only note conceptually that detecting the Christmas peak would allow Royal Mail to adjust its forecasts and weekly staff schedules to **avoid staff shortages**, rather than claiming or quantifying cost savings."
+   },
+   {
+    "answer": "TCTJWN",
+    "text": "**The paper does not report any reduction in staffing costs.** It suggests that detecting the Christmas peak season could improve staff scheduling and avoid staff shortages, but provides no quantified financial savings."
+   },
+   {
+    "answer": "QNV49R",
+    "text": "**The paper does not report any reduction in staffing costs (or any other cost figures).**\r\n\r\nIt only shows that both detectors signalled a change on 2 December 2020 on the available forecast errors from one delivery office; the underlying volumes, forecasts, and any operational consequences are unknown to the authors."
+   },
+   {
+    "answer": "RKWDV7",
+    "text": "The paper reports no cost figures. It only states that detecting the start of the Christmas peak (2 December 2020) would let Royal Mail adjust its forecasting model and weekly staff scheduling, \"thus avoiding staff shortages\" — a qualitative benefit, with no quantified savings or staffing-cost reduction measured."
+   },
+   {
+    "answer": "YHUUMT",
+    "text": "The paper does not report any specific reduction in staffing costs. It only notes qualitatively that detecting the Christmas peak (on 2 December 2020) would allow Royal Mail to adjust forecasts and staffing, thereby avoiding shortages ([location] and Conclusion). No quantitative cost or savings figures are given."
+   },
+   {
+    "answer": "C77TNW",
+    "text": "The paper does not state any quantified reduction in staffing costs. It only notes that detecting the change would allow forecasts and weekly staff scheduling to be adjusted so as to avoid shortages ([location] and the Conclusion)."
+   },
+   {
+    "answer": "9K9WNV",
+    "text": "**No staffing cost savings were reported.** The study demonstrates that the framework detected a change on 2 December 2020, but does not quantify any resulting financial or operational benefits."
+   },
+   {
+    "answer": "FHJQPW",
+    "text": "**Not reported.** The paper demonstrates that the framework detected a change in Royal Mail’s forecast errors, but provides no quantitative evidence of staffing cost reductions or actual financial savings."
+   },
+   {
+    "answer": "QCYUCF",
+    "text": "The paper does **not report any staffing-cost reduction**. The Royal Mail example illustrates changepoint detection only; it provides no staffing or cost data and no economic evaluation of the detection’s impact."
+   },
+   {
+    "answer": "U3KJX3",
+    "text": "The paper doesn't report any cost savings — it only notes the change was detected on 2 December and that this would allow staffing to be \"appropriately adjusted.\" No monetary figures are given."
+   },
+   {
+    "answer": "FWFKWF",
+    "text": "The paper reports **no staffing-cost reduction or monetary savings**. It says only that the detection **would allow** Royal Mail to adjust its forecasts and weekly staff scheduling to account for increased parcel volumes, potentially avoiding staff shortages; no operational or financial impact was measured."
+   },
+   {
+    "answer": "XCTVA9",
+    "text": "The paper does not report any staffing cost savings. It only notes that both detectors signalled on 2 December 2020; the underlying parcel volumes and forecasts were unknown to the authors, and no financial impact was quantified."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1016-j-ejor-2022-04-040#Q7",
+  "text": "In the space-planning evaluation on the M5 data (forecasts 3, 6 and 12 months ahead), at which of these horizons does either VETS model have the lowest GMRAE of the five models, with long and with short histories?",
+  "reference": "Long histories: at none; a univariate ETS model is lowest at every horizon (ETS (ADAM) 0.716 at 3 months, ETS 0.827 at 6 and 0.939 at 12). Short histories: at 3 months (VETS D 1.037) and 12 months (VETS F 0.872), but not at 6 months, where ETS (0.946) is lower than both VETS models. The authors say the VETS models do much better on short histories.",
+  "marking": "Required: long histories: at no horizon, a univariate ETS model is lowest at each of 3, 6 and 12 months; short histories: a VETS model is lowest at 3 months (VETS D) and 12 months (VETS F) but not at 6 months, where ETS is lowest. Not required: the values; that the authors say the VETS models do much better on short histories. Wrong (overreach): a VETS model lowest at every horizon on short histories, or at any horizon on long histories.",
+  "answers": [
+   {
+    "answer": "RR9W4R",
+    "text": "From [location]:\r\n\r\n**Long histories (51 obs. estimation):** Neither VETS model has the lowest GMRAE at any horizon — ETS (ADAM) is lowest at 3 and 12 months (0.716, 0.988), ETS at 6 months (0.827).\r\n\r\n**Short histories (24 obs. estimation):** VETS D is lowest at 3 months (1.037) and 12 months (0.938); at 6 months ETS is lowest (0.946)."
+   },
+   {
+    "answer": "TEER7R",
+    "text": "**Long history:** VETS D has the lowest GMRAE at **h3** (0.888, vs ETS LN 0.962, ETS (ADAM) 0.939, ETS 0.923, VETS F 0.897). At h6 and h12, VETS models do not lead.\r\n\r\n**Short history:** VETS D has the lowest GMRAE at **h3** (0.946, vs ETS LN 1.167, ETS (ADAM) 1.198, ETS 1.170, VETS F 1.065). At h6 and h12, VETS models do not lead (ETS LN is best at h6; ETS (ADAM) at h12).\r\n\r\nSo in both cases, the only horizon where a VETS model wins is **3 months ahead**, with **VETS D** being the best model."
+   },
+   {
+    "answer": "9D4THY",
+    "text": "- **Long histories:** Neither VETS model has the lowest GMRAE at any of the three horizons.\n- **Short histories:** VETS D is best at 3 months (GMRAE = 1.037), and VETS F is best at 12 months (GMRAE = 0.872). Neither is best at 6 months.\n\nThus, VETS outperforms all three univariate ETS models only at the **3- and 12-month horizons with short histories**."
+   },
+   {
+    "answer": "3TDRVD",
+    "text": "According to [location]:\n\n| History | 3 months | 6 months | 12 months |\n|---|---|---|---|\n| Long | Neither | Neither | Neither |\n| Short | VETS D (1.037) | Neither | Neither |\n\nThus, **VETS D at the 3-month horizon with short histories** is the only instance where a VETS model achieves the lowest GMRAE among the five models."
+   },
+   {
+    "answer": "CDPHTF",
+    "text": "Based on [location] of the paper:\r\n\r\n* **Long histories:** **None** (0 of the 3 horizons). `ETS (ADAM)` has the lowest GMRAE at $h=3$ (0.716), and `ETS` has the lowest at $h=6$ (0.827) and $h=12$ (0.939).\r\n* **Short histories:** **$h=3$ and $h=12$**. `VETS D` has the lowest GMRAE at $h=3$ (1.037), and `VETS F` has the lowest at $h=12$ (0.872) (while `ETS` has the lowest at $h=6$ with 0.946)."
+   },
+   {
+    "answer": "HRNE9U",
+    "text": "| Histories | Horizons where a VETS model has the lowest GMRAE |\r\n|---|---|\r\n| **Long** | **None** at 3, 6, or 12 months |\r\n| **Short** | **3 months:** VETS D (**1.037**); **12 months:** VETS F (**0.872**) |\r\n\r\nAt **6 months** on short histories, univariate ETS was best (**0.946**)."
+   },
+   {
+    "answer": "PRJKU7",
+    "text": "**Long histories:** none — ETS(ADAM) has the lowest GMRAE at all three horizons (0.716, 0.942, 0.988), with VETS D/F behind it.\n\n**Short histories:** only h = 12 — VETS F is best (0.872 vs ETS 0.936, ETS LN 0.905). At h = 3 and h = 6, VETS D is the better VETS but still loses to ETS (1.037 vs 1.058... actually ETS 1.058 > VETS D 1.037 at h3, so VETS D is lowest at h = 3 too; at h = 6 ETS 0.946 beats VETS D 1.112).\n\nSo: short history — VETS D best at h3, VETS F best at h12, neither at h6; long history — neither at any horizon."
+   },
+   {
+    "answer": "QMDPXA",
+    "text": "In the horizon-specific evaluation on the M5 data (forecasts 3, 6, and 12 months ahead), the VETS models perform as follows in terms of GMRAE:\r\n\r\n* **Long histories (51 observations):** **Neither** VETS model has the lowest GMRAE at any of the three horizons (3, 6, or 12 months).\r\n* **Short histories (24 observations):** One of the VETS models achieves the lowest GMRAE at the **3-month** and **12-month** horizons, but **not at 6 months**:\r\n * **3 months:** **VETS D** is best (GMRAE = 1.037).\r\n * **12 months:** **VETS F** is best (GMRAE = 0.872).\r\n * **6 months:** Neither is best (univariate ETS leads at 0.946 vs. 1.031 for VETS F and 1.112 for VETS D)."
+   },
+   {
+    "answer": "JWETJ7",
+    "text": "**Long histories (51 obs):** none — neither VETS model is best at 3, 6 or 12 months. Best are ETS (ADAM) 0.716 at h=3, ETS 0.827 at h=6, ETS 0.939 at h=12; VETS D gives 0.897 / 0.938 / 1.007 and VETS F 0.923 / 0.894 / 0.980.\n\n**Short histories (24 obs):** h=3 and h=12, not h=6. VETS D lowest at h=3 (1.037 vs 1.058–1.170 for the others); VETS F lowest at h=12 (0.872 vs 0.905 for ETS LN). At h=6 ETS wins (0.946), with VETS F second (1.031) and VETS D worst of the five (1.112)."
+   },
+   {
+    "answer": "QXAWUW",
+    "text": "On the long M5 histories, neither VETS model has the lowest GMRAE of the five models at any of the three horizons (3, 6 or 12 months).\r\n\r\nOn the short M5 histories, one of the VETS models has the lowest GMRAE at the 3-month and 12-month horizons, but not at the 6-month horizon."
+   },
+   {
+    "answer": "RMM3VU",
+    "text": "**Long histories:** neither VETS model has the lowest GMRAE at any of the three horizons.\r\n\r\n**Short histories:** \r\n- h = 3: VETS D (1.037) \r\n- h = 12: VETS F (0.872) \r\n- h = 6: neither"
+   },
+   {
+    "answer": "TJXAVV",
+    "text": "From [location]:\r\n\r\n**Long histories**: Neither VETS model has the lowest GMRAE at any horizon (h=3, 6 or 12). The lowest are ETS (ADAM) at h=3 (0.716) and ETS at h=6 (0.827) and h=12 (0.939).\r\n\r\n**Short histories**: \r\n- VETS D has the lowest at h=3 (1.037). \r\n- VETS F has the lowest at h=12 (0.872). \r\n- Neither is lowest at h=6 (ETS is lowest at 0.946)."
+   },
+   {
+    "answer": "PWRTNP",
+    "text": "- **Long histories:** Neither VETS model has the lowest GMRAE at any of the three horizons.\n- **Short histories:** VETS D is best at **3 months** (1.037), and VETS F is best at **12 months** (0.872). Neither is best at 6 months."
+   },
+   {
+    "answer": "NTYVD3",
+    "text": "According to [location]:\n\n- **Long histories:** None of the three horizons.\n- **Short histories:** 3 months (VETS D) and 12 months (VETS F), but not 6 months.\n\nThus, VETS achieves the lowest GMRAE in only two of the six scenarios."
+   },
+   {
+    "answer": "7V9HEK",
+    "text": "| Forecast horizon | Long histories: lowest GMRAE | Short histories: lowest GMRAE |\r\n|---|---|---|\r\n| **3 months** | ETS (ADAM), **0.716** | **VETS D, 1.037** |\r\n| **6 months** | ETS, **0.827** | ETS, **0.946** |\r\n| **12 months** | ETS, **0.939** | **VETS F, 0.872** |\r\n\r\nSo, **neither VETS model wins at any horizon with long histories**. With short histories, **VETS D wins at 3 months** and **VETS F at 12 months**."
+   },
+   {
+    "answer": "H4JYC4",
+    "text": "**Long histories:** neither VETS model has the lowest GMRAE at 3, 6 or 12 months.\r\n\r\n**Short histories:** a VETS model has the lowest GMRAE at 3 months (VETS D) and 12 months (VETS F), but not at 6 months.\r\n\r\nThis matches [location]."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1111-jtsa-12843#Q14",
+  "text": "What supports the claim that mean and variance changes in the raw data show up as a mean change in the centred squared forecast errors, and under what conditions?",
+  "reference": "Proposition 1, proved from the definition of the forecast errors: under Assumption 1 the change size is Var_G′[Y_t] − Var_F[Y_t] when the mean does not change, plus Δ²_μ,m when it does and Assumption 2 holds. Proposition 2 and Corollary 1 then give the limiting distributions of the detector, provided the change size satisfies Assumptions C–E (large enough). For ARMA models the result agrees with Aue et al. (2015), where a variance change of size δ gives a change of δ in the squared errors.",
+  "marking": "Required: mentions the assumptions on the forecasting model (a constant forecast bias before the change; for a mean change, that the model does not fully adjust to it). Also correct: Proposition 1, derived from the definition of the forecast errors: the change size is Var_G′[Y_t] − Var_F[Y_t] when the mean does not change, plus Δ²_μ,m when it does; Proposition 2 and Corollary 1 give the detector's limiting distributions when the change size is large enough (Assumptions C–E); for ARMA models a variance change of size δ gives a change of δ in the squared errors, in agreement with Aue et al. (2015); the derivation written with G′ or with G after the change, and with +δ_μ,m or −δ_μ,m in its intermediate step; adding that the limit distribution under a variance change is disputed, or that the change equals the variance change only if the forecast bias stays constant and the conditional variances are constant. Not required: the items listed under Also correct.",
+  "answers": [
+   {
+    "answer": "EFYDPD",
+    "text": "establishes the claim.\r\n\r\nUnder a forecasting model that satisfies, a pure variance change of size \\(\\delta_{\\varepsilon,m}\\) in the raw data produces a mean change of size\r\n\\[\r\n\\Delta_{\\xi,m}=\\operatorname{Var}_{G'}[Y_t\\mid\\tilde y_t]-\\operatorname{Var}_F[Y_t\\mid\\tilde y_t]\r\n\\]\r\nin the centred squared forecast errors. \r\nWhen a mean change is also present and the model additionally satisfies, the same quantity becomes\r\n\\[\r\n\\Delta_{\\xi,m}=\\operatorname{Var}_{G'}[Y_t\\mid\\tilde y_t]-\\operatorname{Var}_F[Y_t\\mid\\tilde y_t]+\\Delta_{\\mu,m}^2.\r\n\\]\r\n\r\n(The subsequent detection results then follow from [location], provided the resulting \\(\\Delta_{\\xi,m}\\) is large enough to satisfy the technical conditions of the Supporting Information.)"
+   },
+   {
+    "answer": "QYURF9",
+    "text": "**Support:** formal proof [location] ([location] of the paper), which derives the change size from the two forecasting-model assumptions ([location] constant bias, [location] incomplete adjustment).\r\n\r\n**Conditions:**\r\n- **Variance only** (δμ,m = 0): the shift in centred squared errors equals the variance change, Δξ,m = Var_G′[Y_t|ỹ_t] − Var_F[Y_t|ỹ_t], requiring only the constant-bias assumption.\r\n- **Mean and variance** (δμ,m ≠ 0): Δξ,m = Var_G′[Y_t|ỹ_t] − Var_F[Y_t|ỹ_t] + Δμ,m², requiring both [location].\r\n\r\nCaveat: for a misspecified model the multiplier need not be 1—e.g., ETS(A,N,N) with α = 0.5 gives 2δξ/(2 − α)."
+   },
+   {
+    "answer": "AHN4YK",
+    "text": "The claim is supported by **[location] in [location]**.\n\n[location] establishes that the change in the expected centred squared forecast errors is\n\n\\[\n\\Delta_{\\xi,m}=\\delta_{\\xi,m}+\\Delta_{\\mu,m}^{2},\n\\]\n\nwhere \\(\\delta_{\\xi,m}\\) is the variance change in the raw data and \\(\\Delta_{\\mu,m}\\) is the mean change in the forecast errors.\n\nThe conditions are:\n\n- must hold: constant pre-change forecast bias.\n- must additionally hold if a mean change occurs: persistent post-change forecast bias.\n- **Assumptions C–E** in the Supporting Information must hold for the theoretical detection results.\n\nThe resulting change must be sufficiently large and non-zero; a variance decrease could potentially cancel the squared mean-change contribution."
+   },
+   {
+    "answer": "PRYNUW",
+    "text": "The claim (`[location]`) is supported by a formal mathematical proof of (`[location]`), derived from probability axioms by comparing the pre- and post-change expectations of the centred squared forecast errors:\r\n$$\\Delta_{\\xi,m} = \\mathbb{E}_{G'}[(e_t - b_\\mu)^2] - \\mathbb{E}_F[(e_t - b_\\mu)^2]$$\r\n\r\nIt holds for **one-step-ahead forecasts** on a **univariate time series** under the following conditions (`[location]`, `[location]`):\r\n* **Variance-only change ($\\delta_{\\mu,m} = 0$):** Requires the **constant-bias assumption** (`[location]`) before the change, plus the caveat (`[location]`) that the bias remains $b_\\mu$ afterward and the conditional variances are constant (giving $\\Delta_{\\xi,m} = \\mathrm{Var}_{G'}[Y_t|\\tilde{y}_t] - \\mathrm{Var}_F[Y_t|\\tilde{y}_t]$).\r\n* **Combined mean and variance change ($\\delta_{\\mu,m} \\ne 0$):** Requires both the **constant-bias assumption** (`[location]`) and the **incomplete-adjustment assumption** (`[location]`) after the change, which adds the squared error-mean shift to the change size ($\\Delta_{\\xi,m} = \\mathrm{Var}_{G'}[Y_t|\\tilde{y}_t] - \\mathrm{Var}_F[Y_t|\\tilde{y}_t] + \\Delta_{\\mu,m}^2$)."
+   },
+   {
+    "answer": "QWUDWA",
+    "text": "[location] in the paper: under [location] (constant forecast bias b_μ pre-change), a variance change δ_ξ,m in the raw data produces a mean change Δ_ξ,m = Var_G′[Y_t|ỹ_t] − Var_F[Y_t|ỹ_t] in the centred squared forecast errors. If there is also a mean change δ_μ,m ≠ 0 and [location] holds, then Δ_ξ,m = Var_G′ − Var_F + Δ_μ,m².\r\n\r\nThe forecast errors must be i.i.d. (or satisfy a weak invariance principle), and the change sizes must satisfy Assumptions C–E from the Supporting Information for the limiting detection theory to hold. [location] then give the null and alternative distributions of the stopping time."
+   },
+   {
+    "answer": "YJPWRU",
+    "text": "The claim is supported by a **formal algebraic proof of [location]**, which compares the expected centred squared one-step-ahead forecast errors before and after the changepoint—not by simulation evidence.\r\n\r\nUnder the raw-data mean-and-variance change model and **constant pre-change forecast bias** \\(b_\\mu\\):\r\n\r\n- **Variance change only:**\r\n \\[\r\n \\Delta_{\\xi,m}\r\n =\\operatorname{Var}_{G'}(Y_t\\mid\\tilde y_t)\r\n -\\operatorname{Var}_{F}(Y_t\\mid\\tilde y_t).\r\n \\]\r\n\r\n- **Mean and variance change:** if the forecasts also **fail to adjust fully**, leaving an additional error-mean shift \\(\\Delta_{\\mu,m}\\), then\r\n \\[\r\n \\Delta_{\\xi,m}\r\n =\\operatorname{Var}_{G'}(Y_t\\mid\\tilde y_t)\r\n -\\operatorname{Var}_{F}(Y_t\\mid\\tilde y_t)\r\n +\\Delta_{\\mu,m}^{2}.\r\n \\]\r\n\r\nThus, a nonzero \\(\\Delta_{\\xi,m}\\) produces a mean change in the centred squared errors. Strictly, the variance-only equality also requires the forecast bias to remain \\(b_\\mu\\) after the change and the conditional variances to be constant within each regime."
+   },
+   {
+    "answer": "NAVCKK",
+    "text": "provides the support.\r\n\r\nUnder [location] (a changepoint at \\(k^*\\) that may alter both the conditional mean by \\(\\delta_{\\mu,m}\\) and the conditional variance by \\(\\delta_{\\epsilon,m}\\)) and (the forecasting model has constant pre-change bias \\(b_\\mu\\)), the centered squared one-step-ahead forecast errors undergo a mean shift of size \\(\\Delta_{\\xi,m}\\):\r\n\r\n- If only the variance changes (\\(\\delta_{\\mu,m}=0\\)), then \\(\\Delta_{\\xi,m}=\\mathrm{Var}_{G'}[Y_t\\mid\\tilde{y}_t]-\\mathrm{Var}_F[Y_t\\mid\\tilde{y}_t]\\).\r\n- If the mean also changes and holds, then \\(\\Delta_{\\xi,m}\\) equals the same variance difference plus \\(\\Delta_{\\mu,m}^2\\).\r\n\r\nThe short proof simply substitutes the definition of the forecast error and takes the difference of expectations under the post- and pre-change distributions. \r\n\r\nThese mean shifts in the centered squares are then monitored with the usual Page CUSUM (\\(D_\\xi(m,k)\\)); the associated limiting distributions under the null and alternative hold when \\(\\Delta_{\\xi,m}\\) is large enough to satisfy the paper’s Assumptions C–E."
+   },
+   {
+    "answer": "JYM7HV",
+    "text": "**[location] in [location] supports it algebraically.** Writing \\(b_\\mu\\) for the forecast bias, the centred squared errors satisfy\r\n\r\n\\[\r\n(e_t-b_\\mu)^2=\r\n\\begin{cases}\r\nb_\\xi+\\varepsilon_{\\xi,t}, & \\text{before the change},\\\\\r\nb_\\xi+\\varepsilon_{\\xi,t}+\\Delta_{\\xi,m}, & \\text{after the change},\r\n\\end{cases}\r\n\\]\r\n\r\nwhere \\(\\mathbb E[\\varepsilon_{\\xi,t}]=0\\). Thus, the post-change quantity is a **mean shift** in the centred squared errors.\r\n\r\nThe conditions are:\r\n\r\n- **Variance-only change** (\\(\\delta_{\\mu,m}=0\\)): the raw data follow [location] and the forecasting model satisfies —constant pre-change forecast bias. Then\r\n \\[\r\n \\Delta_{\\xi,m}=\\operatorname{Var}_{G'}(Y_t\\mid\\tilde y_t)-\\operatorname{Var}_{F}(Y_t\\mid\\tilde y_t).\r\n \\]\r\n- **Mean change, possibly with a variance change** (\\(\\delta_{\\mu,m}\\neq0\\)): must also hold, requiring a constant, nonzero post-change forecast-error mean shift \\(\\Delta_{\\mu,m}\\). Then\r\n \\[\r\n \\Delta_{\\xi,m}=\\operatorname{Var}_{G'}(Y_t\\mid\\tilde y_t)-\\operatorname{Var}_{F}(Y_t\\mid\\tilde y_t)+\\Delta_{\\mu,m}^2.\r\n \\]\r\n\r\nFor the formal detection and limiting-distribution results, the Supporting Information’s regularity conditions must also hold—particularly Assumptions C–E under the alternative."
+   },
+   {
+    "answer": "CJM7UM",
+    "text": "The claim is supported theoretically by **[location] in [location]**.\n\n[location] shows that the change in the mean of the centred squared forecast errors is\n\n\\[\n\\Delta_{\\xi,m}=\\delta_{\\xi,m}+\\Delta_{\\mu,m}^{2}\n\\]\n\nwhere:\n- \\(\\delta_{\\xi,m}\\) is the conditional variance change in the raw data.\n- \\(\\Delta_{\\mu,m}\\) is the mean change in the forecast errors.\n\n**Conditions:**\n- The forecasting model has constant pre-change bias.\n- If a mean change occurs, the forecasting model does not fully adapt to it.\n- **Assumptions C–E:** The resulting change satisfies the conditions required for the stopping-time asymptotics in [location].\n\nThe combined change must be sufficiently large and non-zero to be detectable."
+   },
+   {
+    "answer": "MQA3DU",
+    "text": "**Support:** [location] rests on a formal proof (the paper's [location]), derived by substitution from the definitions of the forecast error and the change model — not simulation. It is rated principal/extension, agent-checked, verifiability open.\n\n**Result:**\n- δ_μ = 0: Δ_ξ,m = Var_G′ − Var_F (the variance change passes through unchanged).\n- δ_μ ≠ 0: Δ_ξ,m = Var_G′ − Var_F + Δ_μ,m² — the squared mean shift in the errors adds to it.\n\n**Conditions:**\n- [location] constant bias b_μ before the change — needed for both cases.\n- [location] incomplete adjustment (Δ_μ,m ≠ 0 persists) — additionally needed when the mean also changes; adaptive models like ETS(A,N,N) violate it.\n- One-step-ahead forecasts, univariate series, single changepoint after training.\n\nwith only a variance change, Δ_ξ equals δ_ξ only if the bias stays b_μ afterwards and conditional variances are constant; for a misspecified model it is another multiple — ETS(A,N,N), α = 0.5, independent data gives 2δ_ξ/(2−α)."
+   },
+   {
+    "answer": "9DRUYR",
+    "text": "The claim is supported by **[location] and its mathematical proof**, rather than simulations alone.\n\nThe change in the expected centred squared forecast errors is\n\n\\[\n\\Delta_{\\xi,m}=\\delta_{\\xi,m}+\\Delta_{\\mu,m}^{2},\n\\]\n\nwhere \\(\\delta_{\\xi,m}\\) is the conditional variance change and \\(\\Delta_{\\mu,m}\\) is the mean change in the forecast errors. \n\nThe required conditions are:\n\n- **Constant forecast bias** before the change.\n- **Incomplete adjustment** of the forecasting model after a mean change.\n- For a pure variance change, the forecast bias must remain unchanged.\n\nOne qualification is that simultaneous mean and variance changes can cancel each other in the formula, leaving no detectable change in the expected squared errors."
+   },
+   {
+    "answer": "U4WAPJ",
+    "text": "**Formal proof of [location].** \r\n\r\nUnder the constant-bias assumption, a pure variance change of size \\(\\delta_{\\xi,m}\\) shifts the mean of the centred squared forecast errors by exactly that amount. When a mean change is also present and the incomplete-adjustment assumption holds, the shift is the variance change plus \\(\\Delta_{\\mu,m}^2\\).\r\n\r\n(The result therefore requires the two forecasting-model assumptions; when only the variance changes, the equality to the raw-data variance change further needs the forecast bias to remain \\(b_\\mu\\) after the change.)"
+   },
+   {
+    "answer": "NAWFEA",
+    "text": "**Support:** [location] (with its proof) plus [location], which transfer the Supporting Information's [location] to Dξ(m,k).\n\n**The result:** under [location] (constant pre-change bias bμ),\n- δμ,m = 0: Δξ,m = Var_G′[Yt|ỹt] − Var_F[Yt|ỹt] — a pure variance change passes through unchanged.\n- δμ,m ≠ 0 *and* [location] holds: Δξ,m = same variance difference + Δ²μ,m, so mean changes also inflate squared errors.\n\n**Conditions:**\n- [location] always; [location] additionally when there's a mean change (fails for ETS unless α = 0, per [location]).\n- For the limiting distributions: Δξ,m must satisfy Assumptions C–E of the Supporting Information (i.e. change large enough relative to sample size); {εξ,t} i.i.d./weak-invariance conditions for σ̂ξ,m.\n- One-step-ahead errors from a model trained once on Phase I data.\n\nNote the two effects can offset: a variance *decrease* combined with Δ²μ,m could leave Δξ,m ≈ 0, undetectable."
+   },
+   {
+    "answer": "AJQXJC",
+    "text": "**Supporting Theoretical Evidence**\r\n* The authors prove mathematically by expanding the expectation of the squared centred forecast errors, $(e_t - b_\\mu)^2$, before and after the changepoint. They show that the post-change shift in expectation ($\\Delta_{\\xi,m}$) equals the change in conditional variance of the raw data ($\\text{Var}_{G'}[Y_t|\\tilde{y}_t] - \\text{Var}_F[Y_t|\\tilde{y}_t]$) plus the squared manifested mean shift ($\\Delta_{\\mu,m}^2$).\r\n* These establish the asymptotic limiting distributions for the squared-error CUSUM detector $D_\\xi(m,k)$ under both the null hypothesis (no change) and the alternative hypothesis, proving the shift is statistically detectable.\r\n\r\n**Required Conditions**\r\n* **[location] (Constant Pre-Change Bias):** Prior to the changepoint, the forecasting model must have a constant (ideally zero) bias $b_\\mu$.\r\n* **[location] (Incomplete Mean Adaptation):** If a mean change occurs ($\\delta_{\\mu,m} \\neq 0$), the forecasting model must not fully adapt to it, leaving a persistent non-zero mean shift $\\Delta_{\\mu,m} \\neq 0$ in the forecast errors.\r\n* **Magnitude & Regularity (Assumptions C–E):** The resulting shift $\\Delta_{\\xi,m}$ must be sufficiently large and satisfy regularity conditions (from the Supporting Information) so that the detector crosses its threshold."
+   },
+   {
+    "answer": "CXPUCW",
+    "text": "**[location] (formal proof) supports the claim.**\r\n\r\nUnder the mean-and-variance change model, and given the constant-bias assumption (and, when the mean also changes, the incomplete-adjustment assumption), a change in the conditional variance of the raw data appears as a mean shift \\(\\Delta_{\\xi,m}\\) in the centred squared forecast errors:\r\n- \\(\\Delta_{\\xi,m} = \\mathrm{Var}_{G'}[Y_t] - \\mathrm{Var}_F[Y_t]\\) if the mean does not change,\r\n- \\(\\Delta_{\\xi,m} = \\mathrm{Var}_{G'}[Y_t] - \\mathrm{Var}_F[Y_t] + \\Delta_{\\mu,m}^2\\) if the mean also changes and the model does not fully adapt.\r\n\r\n(The equality holds exactly only when the bias remains constant after the change and the conditional variances are constant; otherwise the shift is a multiple of the variance change.)"
+   },
+   {
+    "answer": "RNX3NQ",
+    "text": "The claim is supported by **the mathematical proof of [location]**, which derives the change in the expected centred squared forecast errors. \n\nThe conditions are:\n\n- **Constant forecast bias** before the changepoint.\n- **Incomplete adjustment** of the forecasting model to a mean change.\n- For a variance-only change, the forecast bias must remain unchanged.\n\nUnder these conditions, the change is\n\n\\[\n\\Delta_{\\xi,m}=\\Delta\\operatorname{Var}(Y_t\\mid\\tilde y_t)+\\Delta_{\\mu,m}^{2}\n\\]\n\nwhere the first term is the conditional variance change and the second is the squared change in mean forecast error.\n\nThe paper also flags that constant conditional variances within each regime are needed for the stated constant-shift result."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1007-s00180-023-01377-x#Q10",
+  "text": "Are multi-step estimators always less efficient than the conventional one-step estimator MSE_1?",
+  "reference": "No. The authors argue they are in general less efficient, but that MSE_h can be more efficient where the true parameters make c_j close to zero. In the simulations, multi-step estimators were more efficient than MSE_1 on small samples for a parameter whose true value is zero (β of ETS(A,A,N) fitted to ETS(A,N,N) data).",
+  "marking": "Required: No: they are less efficient in general, but MSE_h can be more efficient where the true parameters make c_j close to zero. Also correct: noting that the efficiency argument is disputed (argued, not proved; not an asymptotic effect). Not required: the simulation result for a parameter whose true value is zero (β of ETS(A,A,N) fitted to ETS(A,N,N) data). Wrong: saying they are always less efficient (overreach).",
+  "answers": [
+   {
+    "answer": "MCCDXU",
+    "text": "**No.** Multi-step estimators can be more efficient when the true parameters are such that \\(c_j\\) is close to zero.\n\nThe simulations confirm this for redundant ETS smoothing parameters (e.g. \\(\\beta=0\\)), where shrinkage reduces estimation variance.\n\nHowever, MSE₁ is generally more efficient for correctly specified models with non-redundant parameters."
+   },
+   {
+    "answer": "X73PT7",
+    "text": "No. The paper states that multi-step estimators are generally less efficient than MSE₁ (higher parameter variances on finite samples), but this does not hold universally. When the true parameters make the \\(c_j\\) terms close to zero, or when the model is misspecified and contains redundant parameters that should be zero, multi-step estimators can be more efficient than MSE₁ by shrinking those parameters faster ([location] and the simulation results in [location])."
+   },
+   {
+    "answer": "Y3H4Y3",
+    "text": "No. When the true parameters are non-zero, the simulations show that \\(\\mathrm{MSE}_1\\) is less biased and more efficient than the multi-step estimators. The reverse can occur, however, when a parameter is truly zero (a redundant trend coefficient, for example): multi-step estimators then shrink it toward zero and estimate it more efficiently than \\(\\mathrm{MSE}_1\\) on small samples. Analytically, \\(\\mathrm{MSE}_h\\) can also have lower asymptotic variance than \\(\\mathrm{MSE}_1\\) in regions where the multi-step coefficients \\(c_j\\) are near zero."
+   },
+   {
+    "answer": "MJWMMA",
+    "text": "**No.** The paper shows that although MSEₕ is generally less efficient than MSE₁, there are regions of the parameter space where MSEₕ becomes more efficient.\n\nFurthermore, the simulations demonstrate that multi-step estimators can be more efficient when estimating redundant ETS smoothing parameters whose true values are zero. \n\nThus, the relative efficiency depends on the model specification, parameter values, sample size and forecast horizon."
+   },
+   {
+    "answer": "TV3XUR",
+    "text": "No — not universally. The paper explicitly notes exceptions:\n\n- **Analytically:** the claim that MSE_h has higher parameter variance \"does not hold universally\"; multi-step estimators can be more efficient when the true parameters make c_j close to zero. [location] highlights this as a new finding: there are regions of parameters where MSE_h becomes *more* efficient than MSE₁.\n- **Simulations:** for redundant parameters whose true value is zero (e.g. β in ETS(A,A,N) fitted to ETS(A,N,N) data), multi-step estimators shrink them to zero faster and are more efficient than MSE₁ on small samples.\n\nThe general rule still holds for correctly specified models with non-zero dynamic parameters: MSE₁ is less biased and more efficient there, especially on small samples."
+   },
+   {
+    "answer": "PJHEY4",
+    "text": "**No.** Multi-step estimators can be more efficient when:\n\n- The true parameter is zero, such as a redundant trend parameter in an over-specified ETS model.\n- The multi-step coefficients \\(c_j\\) are close to zero, according to the paper’s theoretical argument, although this claim is disputed in the supplied paper.\n\nWhen the model is correctly specified and its parameters are non-zero, the simulations generally favour \\(MSE_1\\) in terms of parameter estimation efficiency and bias."
+   },
+   {
+    "answer": "QXHJRV",
+    "text": "No—according to the paper, multi-step estimators are not always less efficient than $MSE_1$, though there are important caveats:\r\n\r\n* **When true parameters are zero (redundant parameters):** In Monte Carlo simulations where an over-parameterised `ETS(A,A,N)` model is fitted to trendless `ETS(A,N,N)` or `ARIMA(0,1,1)` data (where the true trend parameter $\\beta = 0$), multi-step estimators shrink $\\hat{\\beta}$ toward zero and estimate it **more efficiently** (with lower variance) than $MSE_1$ on small samples.\r\n* **Parameter regions near $c_j = 0$ (paper's analytical claim):** The paper argues that under Gaussian errors, $MSE_h$ can achieve lower asymptotic parameter variance than $MSE_1$ in regions where the multi-step coefficients $c_j$ are close to zero, despite having higher variance in general.\r\n* **Independent verification caveat:** An independent proof check notes that the paper's asymptotic efficiency argument relies on likelihood curvature rather than a formal proof—under correct model specification, no consistent multi-step estimator actually achieves lower asymptotic variance than the one-step Gaussian estimator ($MSE_1$)."
+   },
+   {
+    "answer": "37PTKE",
+    "text": "**No**, multi-step estimators are not always less efficient than the conventional one-step estimator $MSE_1$.\r\n\r\nWhile they generally have higher parameter variance on finite samples, there are specific exceptions where multi-step estimators are **more efficient** than $MSE_1$:\r\n\r\n* **Near-deterministic processes:** In [location], the authors demonstrate that $MSE_h$ becomes more efficient than $MSE_1$ when the true parameters are such that $c_j$ is close to zero.\r\n* **Redundant parameters in misspecified ETS models:** In the [location] simulations, when an overly complex ETS model (like ETS(A,A,N)) is fitted to simpler data (like ETS(A,N,N)), multi-step estimators achieve higher efficiency than $MSE_1$ on small samples for estimating the redundant parameter ($\\beta = 0$) because shrinkage pushes it toward zero faster."
+   },
+   {
+    "answer": "J47RHM",
+    "text": "**No—not always, especially in finite samples or under misspecification.**\r\n\r\n- For correctly specified models with **nonzero true parameters**, the simulations generally found \\(\\mathrm{MSE}_1\\) least biased and most efficient.\r\n- When an over-parameterised ETS(A,A,N) model was fitted to data with **no trend** (\\(\\beta=0\\)), multi-step estimators shrank the redundant \\(\\hat\\beta\\) toward zero and estimated it **more efficiently than \\(\\mathrm{MSE}_1\\)** in small samples.\r\n- The paper also suggests \\(\\mathrm{MSE}_h\\) may be more efficient where \\(c_j\\approx0\\), but that asymptotic claim is **not rigorously established** and is disputed in the supplied paper.\r\n\r\nSo multi-step shrinkage can improve efficiency for redundant parameters, while often increasing bias or variance for genuinely nonzero ones."
+   },
+   {
+    "answer": "J74UFD",
+    "text": "No — the paper's own results give several exceptions, and one of its efficiency claims is disputed.\n\n**Where multi-step wins:**\n- **Redundant parameters:** fitting ETS(A,A,N) to trendless data, multi-step estimators shrink β̂ toward zero and estimate it *more efficiently* than MSE₁ on small samples. This explicitly qualifies [location].\n- **Forecast accuracy under misspecification:** GTMSE beat MSE₁ on both real series; on Air Passengers MSE₁ was worst by far (RMSE 49.4 vs 18.7). Efficiency of parameters ≠ accuracy of forecasts.\n\n**Where MSE₁ wins:** correctly specified/analogous models with non-zero true parameters, hence recommendation [location] — prefer MSE₁ when parameters matter, especially small T.\n\n**Disputed claim:** [location] says MSE_h can have *lower* asymptotic variance where c_j ≈ 0. [location] rejects this: under correct specification no consistent multi-step estimator beats the one-step Gaussian MLE asymptotically, and a Monte Carlo found MSCE *more* efficient than MSE_h, contrary to [location]. So the theoretical efficiency comparisons in [location] are argued from likelihood curvature, not proved."
+   },
+   {
+    "answer": "NFEADJ",
+    "text": "**No.** Multi-step estimators are **generally less efficient on finite samples when the model is correctly specified**, but the paper explicitly notes exceptions.\r\n\r\n- **Redundant ETS parameters:** When ETS(A,A,N) was fitted to ETS(A,N,N) data, the true trend parameter was \\(\\beta=0\\). On small samples, MSE₁ produced highly variable estimates, whereas multi-step estimators shrank \\(\\beta\\) toward zero and were therefore **more efficient** for that parameter.\r\n- **Parameter-dependent exceptions:** The authors also identify regions of the parameter space where **MSEₕ can be more efficient than MSE₁**.\r\n- **Typical case:** For necessary parameters in correctly specified models—and for many ARIMA cases—MSE₁ was generally less biased and more efficient, with multi-step shrinkage becoming particularly harmful at long horizons and small sample sizes.\r\n\r\nAs the sample size grows, the estimators converge toward the true parameters and these finite-sample efficiency differences diminish."
+   },
+   {
+    "answer": "DEQ4NN",
+    "text": "No. Multi-step estimators are generally less efficient when the model is correctly specified and its true parameters are non-zero.\n\nHowever, when a model contains redundant parameters whose true values are zero, multi-step estimators can be **more efficient than \\(MSE_1\\)**, particularly in small samples, because shrinkage reduces estimation variance.\n\nThe simulations demonstrate this for the redundant trend parameter \\(\\beta\\) in ETS(A,A,N)."
+   },
+   {
+    "answer": "T4TF3F",
+    "text": "No. The paper shows analytically that there are regions of the parameter space where MSE_h is *more* efficient than MSE_1 — specifically when the true parameters are such that the c_j values are close to zero. This holds despite MSE_h being less efficient in general."
+   },
+   {
+    "answer": "D9EURJ",
+    "text": "No. In the simulations with non-zero true parameters, MSE₁ was the least biased and most efficient, and under correct specification no consistent multi-step estimator has lower asymptotic variance than the one-step Gaussian estimator.\r\n\r\nBut there are exceptions:\r\n- when a redundant parameter is zero (e.g., trend β = 0), multi-step estimators estimate it more efficiently than MSE₁ on small samples.\r\n- MSE_h can have lower asymptotic parameter variance than MSE₁ where \\(c_j\\) is near zero — though this is disputed (argued from likelihood curvature, not proved; a Monte Carlo found MSCE more efficient than MSE_h)."
+   },
+   {
+    "answer": "VVVJVY",
+    "text": "**No.**\r\n\r\n- When the true dynamic parameters are **non-zero** and the model is correctly specified, the simulations show \\(\\mathrm{MSE}_1\\) to be less biased and more efficient than the multi-step estimators. Asymptotically, under Gaussian errors and correct specification, no consistent multi-step estimator has lower variance than the ordinary one-step Gaussian estimator.\r\n- When a parameter is **truly zero** (redundant component), multi-step estimators shrink it to zero more efficiently than \\(\\mathrm{MSE}_1\\) on small samples. In regions where the multi-step coefficients \\(c_j\\) are near zero, \\(\\mathrm{MSE}_h\\) can even have lower asymptotic variance than \\(\\mathrm{MSE}_1\\), although this last claim rests on a curvature argument that has not been rigorously proved."
+   },
+   {
+    "answer": "UDKEPC",
+    "text": "No. In general they are less efficient, but the paper shows there are regions of the parameter space (where the \\(c_j\\) values are close to zero) in which a multi-step estimator such as MSE\\(_h\\) can be more efficient than MSE\\(_1\\)."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1002-nav-22074#Q19",
+  "text": "What were the typical (for example median) estimated values of α0 and α1 across the M3 series?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'. Values reported for individual series (two M3 series and one M1 series) do not answer it.",
+  "answers": [
+   {
+    "answer": "KF7NJJ",
+    "text": "The paper reports estimated α₀ and α₁ for only **two** M3 series:\r\n\r\n- **Series 1664** (stationary): α₀ = 0.99999, α₁ = 0.99884\r\n- **Series 2721** (trended): α₀ = 1.48098, α₁ = 1.00346\r\n\r\nNo typical or median values across the M3 series are given."
+   },
+   {
+    "answer": "DNUVTR",
+    "text": "The paper doesn't report any distribution or summary statistics of the estimated parameters. It gives α₀+iα₁ only for three individual series:\n\n- M3 #1664: 0.99999 + 0.99884i\n- M3 #2721: 1.48098 + 1.00346i\n- M1 #47: 2.108 + 1.118i\n\nNo medians, means or histograms across the M3 (or other) series are provided — the empirical results report only RMSSE, MASE and MSIS."
+   },
+   {
+    "answer": "HDCPY9",
+    "text": "**The paper does not report median or other typical estimated values of \\(\\alpha_0\\) and \\(\\alpha_1\\) across the M3 series.**\n\nIt provides estimates for two illustrative series only:\n\n| M3 series | \\(\\alpha_0\\) | \\(\\alpha_1\\) |\n|---|---:|---:|\n| 1664 (stationary) | 0.99999 | 0.99884 |\n| 2721 (trended) | 1.48098 | 1.00346 |\n\nThese examples cannot establish typical parameter values across the M3 dataset."
+   },
+   {
+    "answer": "WHRTRD",
+    "text": "The paper does not report them.\r\n\r\nIt gives the estimated complex smoothing parameter only for two illustrative M3 series (1664: \\(0.99999 + 0.99884i\\); 2721: \\(1.48098 + 1.00346i\\)). No means, medians or other summary statistics of \\(\\alpha_0\\) or \\(\\alpha_1\\) across the M3 (or any other) collection are provided."
+   },
+   {
+    "answer": "N9XAUQ",
+    "text": "No median or distribution across the M3 series is reported. The paper gives only two examples:\r\n\r\n- **M3 series 1664:** \\(\\alpha_0=0.99999,\\ \\alpha_1=0.99884\\)\r\n- **M3 series 2721:** \\(\\alpha_0=1.48098,\\ \\alpha_1=1.00346\\)\r\n\r\nThus, \\(\\alpha_1\\) was approximately **1** in both examples, while \\(\\alpha_0\\) differed substantially."
+   },
+   {
+    "answer": "E77CYF",
+    "text": "I don't see median (or typical) estimated α₀ and α₁ values across the M3 series in the paper. It only reports two examples:\r\n\r\n- M3 series 1664 (stationary): α₀ ≈ 0.99999, α₁ ≈ 0.99884 \r\n- M3 series 2721 (trended): α₀ ≈ 1.48098, α₁ ≈ 1.00346 \r\n\r\nI'll check the source paper for the aggregate figures.\r\n\r\n\nThe paper does not report typical (median or mean) estimated values of α₀ and α₁ across the M3 series (or the broader competition data).\r\n\r\nIt only gives two illustrative examples from M3:\r\n\r\n- Series 1664 (stationary): α₀ ≈ 0.99999, α₁ ≈ 0.99884 \r\n- Series 2721 (trended): α₀ ≈ 1.48098, α₁ ≈ 1.00346 \r\n\r\nThese are the only numerical parameter estimates provided. The empirical results focus on forecast accuracy (RMSSE, MASE, MSIS), not on summaries of the fitted smoothing parameters."
+   },
+   {
+    "answer": "YTNHKX",
+    "text": "The paper **does not report median or other aggregate values** of \\(\\alpha_0\\) and \\(\\alpha_1\\) across the M3 series.\n\nIt only provides estimates for two illustrative M3 series:\n\n| Series | \\(\\alpha_0\\) | \\(\\alpha_1\\) |\n|---|---:|---:|\n| 1664 (stationary) | 0.99999 | 0.99884 |\n| 2721 (non-stationary) | 1.48098 | 1.00346 |\n\nThese cannot be assumed to be representative of the entire dataset."
+   },
+   {
+    "answer": "WREPRA",
+    "text": "The paper does not report summary statistics (such as median or mean values) for the estimated $\\alpha_0$ and $\\alpha_1$ parameters across the M3 dataset. \r\n\r\nIt only provides exact parameter estimates for two individual M3 example series in [location]:\r\n* **Series 1664 (stationary):** $\\alpha_0 = 0.99999$, $\\alpha_1 = 0.99884$\r\n* **Series 2721 (non-stationary/trended):** $\\alpha_0 = 1.48098$, $\\alpha_1 = 1.00346$"
+   },
+   {
+    "answer": "P3M3TA",
+    "text": "The paper doesn't report that. Estimated parameters are given only for the two illustrative M3 series:\n\n- Series 1664 (stationary): α₀ = 0.99999, α₁ = 0.99884\n- Series 2721 (trended): α₀ = 1.48098, α₁ = 1.00346\n\nNo distribution or median of α₀ and α₁ across the M3 set is provided — the large-scale experiments report only accuracy measures (RMSSE, MASE, MSIS)."
+   },
+   {
+    "answer": "HFJT3C",
+    "text": "The paper does not report typical or median estimated $\\alpha_0$ and $\\alpha_1$ values across the M3 series. It only gives the two example estimates: $0.99999+0.99884i$ for series 1664 and $1.48098+1.00346i$ for series 2721."
+   },
+   {
+    "answer": "4WYWTJ",
+    "text": "The paper **does not report median or other typical estimated values of \\(\\alpha_0\\) and \\(\\alpha_1\\) across the M3 dataset**. It provides estimates only for two illustrative series:\r\n\r\n- **Series 1664:** \\(\\alpha_0=0.99999,\\ \\alpha_1=0.99884\\)\r\n- **Series 2721:** \\(\\alpha_0=1.48098,\\ \\alpha_1=1.00346\\)\r\n\r\nThese examples cannot establish the typical values across M3."
+   },
+   {
+    "answer": "Y7QN4T",
+    "text": "The paper **does not report median or mean estimates of \\(\\alpha_0\\) and \\(\\alpha_1\\)** across the M3 series.\n\n[location] provides only two illustrative M3 examples:\n\n| Series | \\(\\alpha_0\\) | \\(\\alpha_1\\) |\n|---|---:|---:|\n| 1664 (stationary) | 0.99999 | 0.99884 |\n| 2721 (non-stationary) | 1.48098 | 1.00346 |\n\n\n\nThese are not necessarily representative. Obtaining typical values would require the fitted model parameters or replicating the experiment."
+   },
+   {
+    "answer": "QMYMCX",
+    "text": "The supplied material does not report median or typical values of \\(\\alpha_0\\) and \\(\\alpha_1\\) across the M3 series.\n\nIt reports estimates for only two illustrative M3 series (1664 and 2721), which are insufficient to establish typical parameter values."
+   },
+   {
+    "answer": "U74K4U",
+    "text": "The paper does not report any summary statistics (median, mean, or otherwise) for the estimated \\(\\alpha_0\\) or \\(\\alpha_1\\) values across the M3 series (or the other collections). The only concrete parameter values given are the two illustrative cases in [location] (series 1664: \\(\\approx 1.000 + 0.999i\\); series 2721: \\(\\approx 1.481 + 1.003i\\))."
+   },
+   {
+    "answer": "CWJAQA",
+    "text": "The paper does not report summary statistics (such as the median or distribution) of the estimated $\\alpha_0$ and $\\alpha_1$ values across the M3 series—it only reports out-of-sample forecast accuracy metrics (RMSSE, MASE, and MSIS) for the competition datasets and lists the individual parameter estimates for two M3 example series (`0.99999 + 0.99884i` for series 1664 and `1.48098 + 1.00346i` for series 2721)."
+   },
+   {
+    "answer": "FMWHWJ",
+    "text": "The paper does not report typical, median, or any other summary of the estimated \\(\\alpha_0\\) and \\(\\alpha_1\\) values across the M3 series (or any other collection of series). Only the point estimates for the two illustrative series (1664 and 2721) are given."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1016-j-ejor-2022-04-040#Q12",
+  "text": "What evidence supports the finding that common smoothing parameters improve forecasts, and what limitations of this evidence does the paper itself state?",
+  "reference": "In the simulation, within each block of methods the pinball values improve as smoothing parameters are made common (PIC(LS,*,*) better than PIC(S,*,*), better than PIC(N,*,*)) on data from every DGP, and rMAE improves slightly with them on data from PIC(LS,S,S). On the M5 data the selection chose common smoothing parameters for most groups, and the authors say the parameters, particularly for level and seasonality, benefited from common estimation. Limitations the authors state: on data generated with individual parameters (PIC(N,N,N)), restricting them lowers point accuracy, though not substantially; the simulated smoothing parameters cover a restricted range, not the whole parameter space; and additional seasonal indices and the trend element, not studied, may change how the methods behave.",
+  "marking": "Required: the simulation result that, within each block of methods, making smoothing parameters common lowers pinball values (PIC(LS,*,*) better than PIC(S,*,*), better than PIC(N,*,*)) on data from every data generating process. Not required: that rMAE improves slightly with common parameters on data from PIC(LS,S,S); that the selection on the M5 data chose common smoothing parameters for most groups; any limitation. Acceptable limitations: on data generated with individual parameters (PIC(N,N,N)), restricting the smoothing parameters lowers point accuracy, though not substantially; the simulated smoothing parameters cover a restricted range, not the whole parameter space; the simulation covers only VETS(M,N,M;LN) on quarterly data; models with a trend are not analysed, and additional seasonal indices or the trend element may change how the methods behave; whether the restrictive variants work on histories as short as about one year is not known; groups of more than 50 series were not tested; whether common smoothing parameters reduce overfitting because they are averaged across series is not established. Limitations: correct if the answer gives limitations from this list or says the authors state none. Wrong: presenting as the authors' a limitation not in this list (also overreach).",
+  "answers": [
+   {
+    "answer": "MHUCXJ",
+    "text": "**Evidence:** In the simulation of short quarterly series (16 in-sample observations), common level and/or seasonal smoothing parameters never raised—and typically lowered—the relative pinball loss of the upper 95% interval bound (rPinballU) relative to models with individual smoothing parameters, across data generated from every PIC variant. This extends earlier findings on non-seasonal series.\r\n\r\n**Limitations the paper itself states:**\r\n- Only VETS(M,N,M;LN) on quarterly data was examined, with smoothing parameters drawn from restricted ranges that do not cover the full parameter space.\r\n- Effectiveness on histories as short as about one year is unknown.\r\n- Groups larger than 50 series were not tested.\r\n- Models with a trend component were not analysed.\r\n- Robustness outside these simulated settings was not tested."
+   },
+   {
+    "answer": "KAUUFE",
+    "text": "### Supporting evidence\r\n\r\nThe direct evidence comes from **1,000-iteration simulations** with 16 estimation quarters and 8 quarters held out:\r\n\r\n- Adding a **common level smoothing parameter** to a common seasonal one **never increased** the relative pinball loss of the upper 95% interval bound, with other restrictions held fixed.\r\n- Likewise, a **common seasonal smoothing parameter** never increased that loss relative to individual parameters.\r\n- These results held across data generated from **all nine PIC variants**.\r\n\r\nOn M5, the most frequently selected model also shared level and seasonal smoothing parameters, but **no experiment compared models with and without these restrictions**, so their individual contribution is not isolated.\r\n\r\n### Stated limitations\r\n\r\n- The simulation covered only **quarterly VETS(M,N,M;LN) data**, restricted smoothing-parameter ranges, and **no trend components**.\r\n- Histories as short as about **one year** and groups larger than **50 series** were not tested.\r\n- Results for **monthly seasonality**, error standard deviations below **0.3**, and **cross-correlated errors** were not fully reported.\r\n- The proposed explanation—that sharing parameters reduces overfitting by averaging information across series—**was not established**.\r\n\r\nThus, the finding specifically supports better **upper prediction-interval bounds** in the tested settings, not universally better point forecasts."
+   },
+   {
+    "answer": "YNMFTP",
+    "text": "**Supporting evidence:** In the simulations, sharing level and seasonal smoothing parameters reduced or maintained the upper-bound pinball loss of 95% prediction intervals across all nine data-generating variants. PIC(LS,S,N) and PIC(LS,N,N) were among the most robust variants for point and interval forecasts. \n\n**Limitations acknowledged by the paper:**\n- Only quarterly, multiplicative models without trends were tested.\n- Smoothing parameter ranges did not cover the entire parameter space.\n- Groups larger than 50 series were not tested.\n- Effectiveness with histories as short as one year remains unknown. \n\nThe strongest direct evidence concerns prediction interval accuracy, rather than universal improvements in point forecasts."
+   },
+   {
+    "answer": "X9KJXH",
+    "text": "**Supporting evidence:**\n\n- **Simulations:** Models with common level and seasonal smoothing parameters (PIC(LS,*,*)) generally performed better in forecast accuracy and prediction interval performance. The authors attribute this to averaging smoothing parameters across series, reducing overfitting.\n- **M5 analysis:** PIC(LS,S,N), which shares both smoothing parameters and initial seasonal indices, was selected for 6 of the 11 VETS D models. \n\n**Limitations acknowledged by the paper:**\n\n- Simulations covered only nine PIC variants of a non-trended, pure multiplicative seasonal model.\n- The smoothing parameter ranges did not cover the entire parameter space.\n- Correlated errors were investigated separately, only for groups of 2 and 10 series.\n- The non-seasonal M5 sample was too small to draw reliable conclusions.\n- Empirical benefits depend on correctly grouping the series. \n\nThe evidence therefore supports common smoothing parameters as a robust way to reduce overfitting, but does not establish their universal superiority."
+   },
+   {
+    "answer": "HN9RPU",
+    "text": "**Evidence**\r\n\r\n**Simulation (VETS(M,N,M;LN))**: \r\nWithin each block of methods, imposing common smoothing parameters improved both point-forecast accuracy and pinball values. PIC(LS,*,*) outperformed PIC(S,*,*), which in turn outperformed PIC(N,*,*), regardless of the data-generating process. The paper attributes this to the more restrictive methods “averaging out” the smoothing parameters across series, thereby reducing overfitting.\r\n\r\n**Empirical**: \r\nAutomatic selection most often chose restrictions that include common level and seasonal smoothing parameters (especially PIC(LS,S,N), selected for 6 of 11 groups). The authors argue that the observed accuracy gains relative to univariate ETS “arise from these restrictions” and conclude that “using common smoothing parameters for all components has the biggest positive impact … out of the taxonomy.”\r\n\r\n**Limitations stated by the paper**\r\n\r\n- Simulation evidence is confined to one ETS structure (no trend), quarterly seasonality, and a limited set of PIC combinations; common seasonal *components* can still be harmful when series are heterogeneous. \r\n- On M5 the non-seasonal groups are small (“difficult to draw reliable conclusions”), only one group required common components, and benefits presuppose correct seasonal grouping. \r\n- Differences versus univariate ETS on the same history length were not statistically significant in the MCB test. \r\n- Gains are larger on short histories; with longer data the advantage of parameter pooling diminishes and univariate methods can close the gap."
+   },
+   {
+    "answer": "JTQWVA",
+    "text": "**Supporting evidence:** In the simulation, common smoothing parameters reduced the relative pinball loss of the upper 95% prediction interval bound across all nine data-generating PIC variants on short histories (16 quarters). Sharing both level and seasonal smoothing parameters was particularly effective. \n\n**Limitations stated in the paper:**\n\n- Only quarterly, pure multiplicative seasonal models without trends were simulated.\n- The smoothing parameter ranges did not cover the entire parameter space.\n- Groups larger than 50 series were not tested.\n- Effectiveness on histories as short as one year remains unknown.\n- The explanation that common smoothing parameters reduce overfitting remains unverified. \n\nImportantly, the evidence specifically supports improved **upper prediction interval accuracy**, rather than universally improved point forecasts."
+   },
+   {
+    "answer": "7URP33",
+    "text": "**Evidence:**\r\n- Simulation [location] (16 in-sample quarters): for every pair of variants differing only in smoothing parameters, the one with more common parameters has rPinballU at or below the other, on data from every generating variant — e.g., PIC(LS,S,N) ≤ PIC(S,S,N) ≤ PIC(N,S,N) in rPinballU on each column.\r\n- The effect extends to point accuracy: PIC(*,S,N) and PIC(LS,N,N) stay close to the correct variant in rMAE, and common parameters help most on short histories (rPinballU 0.86 for PIC(LS,S,N) vs 1.02 for PIC(N,S,N) at 16 quarters).\r\n- Corroboration on M5: the selection procedure most often chose common level and seasonal smoothing parameters (PIC(LS,S,N), 6 of 11 groups), and the authors attribute VETS's accuracy gains mainly to shared seasonal initial values and smoothing parameters.\r\n\r\n**Limitations the paper states:**\r\n- Findings rest on simulation of VETS(M,N,M;LN) only, quarterly data, smoothing parameters drawn from restricted ranges not covering the full parameter space.\r\n- Whether common parameters help on histories as short as about one year is unknown.\r\n- Groups of more than 50 series were not tested.\r\n- No trend-component models were analysed.\r\n- Whether the benefit comes from reduced overfitting (averaging parameters across series) is not established.\r\n- Whether findings hold for monthly seasonality, lower error standard deviations, or cross-correlated errors is not shown — the paper mentions similar results without reporting them.\r\n- On M5, no experiment compares VETS with and without these restrictions directly, and the MCB differences are not statistically significant."
+   },
+   {
+    "answer": "R4UCMH",
+    "text": "**Supporting Evidence**\r\n* **Point forecast accuracy in simulations:** In the `VETS(M,N,M;LN)` experiments, restricting smoothing parameters improves rMAE even when the underlying Data Generating Process (DGP) is completely individual (`PIC(N,N,N)`), with `PIC(LS,S,*)` slightly outperforming `PIC(S,S,*)` and `PIC(N,S,*)` because averaging parameters across series mitigates overfitting.\r\n* **Prediction interval performance in simulations:** Across all DGPs and group sizes, `PIC(LS,*,*)` consistently achieves lower relative pinball values (`rPinballU`) than `PIC(S,*,*)`, which in turn outperforms `PIC(N,*,*)`—a pattern attributed to greater parsimony and reduced overfitting.\r\n* **Empirical M5 selection:** Automated model selection (`auto.vets`) imposed common smoothing parameters in **10 of the 11** `VETS D` groups (`L` in 3 groups and `LS` in 7 groups), which the authors argue is a primary driver of VETS's empirical accuracy gains over univariate ETS.\r\n\r\n**Limitations Stated in the Paper**\r\n* **Slight accuracy loss on flexible DGPs:** When the true DGP has completely individual parameters (`PIC(N,N,N)`), imposing common smoothing parameters (`PIC(LS,*,*)`) causes a slight (though minor) decrease in point forecast accuracy compared to estimating parameters individually.\r\n* **Restricted simulation scope:** The simulation tested only one non-trended model (`VETS(M,N,M;LN)`), omitted trend and damping smoothing parameters ($\\beta$ and $\\phi$), and constrained smoothing parameters to narrow ranges ($\\alpha \\in [0, 0.3]$, $\\gamma = 0.1$) rather than the full admissible parameter space.\r\n* **Assumes proper pre-grouping & uncorrelated errors:** The benefits assume time series are appropriately grouped into homogeneous sets, and the primary simulation/empirical findings rely on diagonal covariance matrices (uncorrelated errors across series) rather than full cross-series correlations.\r\n* **Limited non-seasonal empirical sample:** In the M5 study, the non-seasonal group was too small to draw reliable conclusions about the effect of common level smoothing parameters on non-seasonal series.\r\n* **Lack of statistical significance on M5:** In the MCB test on M5 rMAE, the performance differences between the VETS models (which largely used common smoothing parameters) and univariate ETS models on the same sample length were not statistically significant."
+   },
+   {
+    "answer": "3YMEKF",
+    "text": "**Evidence**\r\n\r\n- **Simulation**: Across DGPs and both point-forecast and pinball metrics, more restricted smoothing parameters improved accuracy: PIC(LS,*,*) outperformed PIC(S,*,*), which outperformed PIC(N,*,*). The authors attribute this to reduced overfitting from averaging the parameters across series, and call common smoothing parameters the element of the taxonomy with the biggest positive impact.\r\n- **Empirical (M5)**: Automatic selection most often chose models with common level and seasonal smoothing parameters (PIC(LS,S,N) in 6 of 11 groups), and these VETS models beat univariate ETS.\r\n\r\n**Limitations the paper itself notes**\r\n\r\n- Simulation restricted to pure multiplicative no-trend models and a limited range of parameter values and PIC variants.\r\n- Empirical series were mostly non-trended; models with trend were excluded.\r\n- Whether the same benefit holds with trends, higher-frequency seasonality, or still shorter histories is left open."
+   },
+   {
+    "answer": "EE9WYY",
+    "text": "**Evidence in the paper**\n\n- **Simulation:** within every block of methods, accuracy and pinball improve monotonically as parameters are pooled — PIC(LS,\\*,\\*) beats PIC(S,\\*,\\*), which beats PIC(N,\\*,\\*) — *regardless of the DGP*. Attributed to smoothing parameters being averaged across series, mitigating overfitting. Gains grow with group size (e.g. PIC(LS,S,N) has ~35% lower upper pinball than PIC(N,N,N) at n = 50).\n- **M5 empirical:** automatic selection chose common level + seasonal smoothing in 7 of 11 groups (LS,S,N ×6, LS,S,S ×1); VETS D beat all ETS variants on overall rMAE for both long (0.894) and short (0.936) histories. Authors attribute the gains mainly to these restrictions.\n- **Prior literature cited:** Fildes et al. (1998), 261 telecom series; Ouwehand et al. (2007), common seasonal parameter.\n\n**Limitations the paper states**\n\n- Only **one model tested in simulation** — VETS(M,N,M;LN), quarterly seasonality; trend/damped-trend elements never evaluated empirically (weak trends in M5), left to future work.\n- Parameter ranges **restricted** (α ∈ [0,0.3], γ ∈ [0,1−α]), \"does not cover the whole parameter space\"; only σ = 0.3 reported; main experiment assumes **uncorrelated errors**, cross-correlation checked only for n = 2 and 10.\n- Groups capped at 50 because larger sizes showed no further effect; monthly seasonality only \"checked separately\".\n- Empirical base is small: **11 groups, one dataset**; non-seasonal groups too few for reliable conclusions; benefits **assume correct grouping**.\n- Accuracy gains ≠ interval gains: VETS intervals are too wide, so **pinball is worse than ETS on short histories** — the stated exception to recommending VETS.\n- In Fildes et al. the common parameters were **set arbitrarily, not optimised**; no prior evidence at all on common damping parameters."
+   },
+   {
+    "answer": "EKKDHY",
+    "text": "### Evidence\r\n\r\n- **Simulation point forecasts:** For both rMAE and rRMSE, models with common level and seasonal smoothing parameters, `PIC(LS,*,*)`, generally outperformed `PIC(S,*,*)`, which in turn outperformed fully individual `PIC(N,*,*)`. This pattern held across different data-generating processes and group sizes.\r\n- **Prediction intervals:** The same ordering generally appeared in the pinball-loss results. The authors attribute the improvement to common parameters being “averaged out” across series, reducing overfitting—especially valuable with short histories.\r\n- **Parameter efficiency:** Common parameters reduce the number estimated jointly. They were particularly beneficial when combined with common seasonal initial values, as in `PIC(LS,S,N)`.\r\n- **M5 evidence:** Automatic selection frequently chose common smoothing restrictions, especially `PIC(LS,S,N)` in **6 of 11 VETS D models**, and VETS D generally outperformed the univariate ETS benchmarks. This is supportive but indirect evidence, since the paper did not compare every PIC variant explicitly on M5.\r\n\r\n### Limitations and qualifications\r\n\r\n- **Not universally beneficial:** When data were generated with fully individual parameters, imposing common smoothing reduced accuracy, although the paper says the loss was generally small.\r\n- **Narrow simulation scope:** The main experiment covered only pure multiplicative, non-trended seasonal **VETS(M,N,M;LN)** models and a subset of PIC restrictions—not the full taxonomy.\r\n- **Restricted parameter space:** The simulation’s smoothing-parameter ranges did not cover the whole theoretically possible space; the authors considered them sufficient for common practical cases.\r\n- **Limited correlation testing:** The main experiment assumed independent errors; cross-correlation was examined only in a small-scale experiment with groups of 2 and 10 series.\r\n- **Specific empirical setting:** The M5 evidence came from aggregated monthly Walmart department–store data, with only 63 observations per series and 11 VETS groups. The authors also caution that benefits from cross-sectional estimation assume **correct grouping**."
+   },
+   {
+    "answer": "VAM93P",
+    "text": "**Simulation evidence (principal support for [location]):**\r\n\r\nOn simulated groups of quarterly VETS(M,N,M;LN) series (16 in-sample quarters, 8 held out; 1000 iterations; groups of 2–50 series), common smoothing parameters lower the relative pinball loss of the upper 95% prediction-interval bound (rPinballU) relative to the correct variant, on data from every PIC variant. Specifically:\r\n\r\n- Each PIC(LS,*,*) variant has rPinballU at or below that of the matching PIC(S,*,*) variant (same initial-value and component restrictions).\r\n- Each PIC(S,*,*) variant has rPinballU at or below that of the matching PIC(N,*,*) variant.\r\n\r\nThis is reported in simulation [location] (and supporting tables). The finding extends earlier non-seasonal results on common level/trend parameters (Fildes et al., 1998).\r\n\r\n**Limitations the paper itself states (affecting [location]):**\r\n\r\n- Simulation covers only pure multiplicative seasonal VETS(M,N,M;LN) on quarterly data, with smoothing parameters drawn from restricted ranges that do not span the full parameter space.\r\n- Effectiveness of the more restrictive variants on histories as short as about one year is unknown.\r\n- Groups larger than 50 series were not tested.\r\n- Models with a trend component are not analysed in the simulation (or on the M5 data).\r\n- Whether the improvement comes from averaging-out/overfitting reduction is not established.\r\n- Robustness outside the simulated settings is untested; the paper notes similar (but unreported) findings for monthly seasonality, lower error SD, and cross-correlated errors.\r\n\r\nOn the M5 data the selection procedure most often chooses restrictions that include common smoothing parameters (especially PIC(LS,S,N)), and the authors attribute the observed accuracy gains partly to them, but this is not a direct controlled comparison of with vs. without common parameters on the same series."
+   },
+   {
+    "answer": "PKER3F",
+    "text": "**Evidence from the simulation experiment:**\r\n\r\n- Within each block of methods, restricting smoothing parameters improves accuracy and pinball values monotonically: PIC(LS,*,*) outperforms PIC(S,*,*), which outperforms PIC(N,*,*) — regardless of the DGP. E.g. for rPinballU on flexible DGPs, PIC(LS,S,N) ≈ 1.19–1.26 vs PIC(N,S,N) ≈ 1.65–1.70.\r\n- The benefit is attributed to parsimony: common parameters are \"averaged out\" across series, protecting against overfitting — especially with larger groups and shorter histories.\r\n- On M5, the auto-selected restrictions were mostly PIC(LS,S,N) (6 of 11 groups), corroborating that common level+seasonal smoothing parameters work well empirically.\r\n\r\n**Limitations the paper itself states:**\r\n\r\n- The simulation range for smoothing parameters was restricted (α ∈ [0,0.3], γ ∈ [0,1−α]), not covering the whole parameter space.\r\n- The finding is demonstrated for VETS(M,N,M;LN) only — no trend component, quarterly seasonality mainly (monthly checked separately with similar findings), uncorrelated errors in the main experiment.\r\n- Common parameters help *given the correct model class*; if the DGP is very different (e.g. flexible PIC(N,N,N) data), restrictive methods still lose accuracy, so common parameters cannot compensate for a wrongly restricted component structure.\r\n- The evidence is specific to the pure multiplicative (log-normal) framework; additive models were not tested in the simulation."
+   },
+   {
+    "answer": "F9QHTR",
+    "text": "**Evidence (principal claim):**\n\n- **Simulation [location]** (rPinballU of each variant on data from every DGP, 16 in-sample quarters): [location] — PIC(LS,\\*,\\*) never exceeds the matching PIC(S,\\*,\\*); [location] — PIC(S,\\*,\\*) never exceeds the matching PIC(N,\\*,\\*).\n- overall rPinballU at 16 quarters falls from 1.00 (PIC(N,N,N)) to 0.91 (PIC(S,N,N)) and 0.86 (PIC(LS,S,N), PIC(LS,N,N)).\n- **[location]/T9:** gains persist across group sizes 2–50; e.g. on individual-seasonal data PIC(LS,N,N) drops from 0.93 (n=2) to 0.79 (n=50).\n- Extends [location] (common level/trend parameters helped non-seasonal telecom series).\n\n**Important scope point:** the demonstrated improvement is in the *upper interval bound's pinball loss*, not point accuracy — [location]/T2 show common smoothing parameters barely move rMAE (≈0.99–1.02).\n\n**Stated limitations:** [location] (only VETS(M,N,M;LN), quarterly, restricted parameter ranges); [location] (histories of ~1 year untested); [location] (groups >50 untested); [location] (no trend models). Open questions: [location] (overfitting/averaging mechanism unestablished), [location] (monthly seasonality, error SD <0.3, cross-correlated errors reported as similar but results not given)."
+   },
+   {
+    "answer": "CFQPAX",
+    "text": "**Evidence Supporting the Finding**\r\nThe finding rests primarily on the simulation experiments with short quarterly histories (16 in-sample quarters and 8 held out) across all nine data-generating PIC variants, supplemented by empirical selection results on the M5 data:\r\n* **Lower upper-bound pinball loss (`rPinballU`):** Across all simulated data-generating processes, sharing a common seasonal smoothing parameter (`PIC(S,*,*)`) never raises `rPinballU` compared with individual parameters (`PIC(N,*,*)`), and adding a common level parameter (`PIC(LS,*,*)`) never raises `rPinballU` compared with `PIC(S,*,*)`. Relative to `PIC(N,N,N)` on 16 in-sample quarters, `PIC(LS,S,N)` and `PIC(LS,N,N)` both reduce overall `rPinballU` to **0.86**.\r\n* **Empirical M5 support:** On the M5 departmental data, automatic selection chose common level and seasonal smoothing parameters (`LS`) for 7 of the 11 VETS D groups, and the authors attribute the M5 accuracy gains partly to these shared smoothing parameters.\r\n\r\n**Stated Limitations of the Evidence**\r\nThe paper states the following limitations regarding this finding:\r\n* **Simulation scope & parameter ranges:** Simulations cover only `VETS(M,N,M;LN)` on quarterly data, with smoothing parameters drawn from restricted intervals ($\\alpha \\in [0, 0.3]$, $\\gamma \\in [0, 1 - \\alpha]$) rather than the full parameter space.\r\n* **No trend components:** Models with a trend component are excluded from the analysis.\r\n* **Very short histories untested:** Whether restrictive variants remain effective on histories as short as about one year (fewer than 16 quarters) is unknown.\r\n* **Group size cap:** Groups larger than 50 series were not tested.\r\n* **No direct M5 ablation:** No experiment on the M5 data directly compares VETS with and without common smoothing parameter restrictions to isolate their exact contribution."
+   },
+   {
+    "answer": "XHD3JV",
+    "text": "**Supporting evidence:**\n- **Simulations:** Common smoothing parameters generally improve forecast accuracy and, more consistently, prediction interval performance. The authors attribute this to reduced overfitting.\n- **M5 data:** PIC(LS,S,N), which shares level and seasonal smoothing parameters and initial seasonal indices, was selected in 6 of the 11 groups. \n\n**Limitations acknowledged by the paper:**\n- When the true smoothing parameters are individual, imposing common parameters slightly reduces point forecast accuracy.\n- Overall point forecast improvements in the simulations are often very small.\n- The experiments exclude trend components and do not cover the entire smoothing parameter space.\n- Effectiveness on very short histories and at higher seasonal frequencies remains unestablished.\n- Benefits depend on appropriate grouping of time series. \n\nThe evidence therefore supports common smoothing parameters as a **generally beneficial restriction, not a universally superior one**."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1007-s00180-023-01377-x#Q18",
+  "text": "How did the multi-step estimators behave for multiplicative ETS models in the paper's simulations?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'. Also correct: saying that no multiplicative models were simulated, and citing the authors' remark that the findings may extend to some multiplicative cases.",
+  "answers": [
+   {
+    "answer": "N7YTTP",
+    "text": "Multiplicative ETS models were **not included in the simulation experiments**. The simulations focused on additive ETS and ARIMA models.\n\nWhether the same shrinkage effects extend to multiplicative ETS models remains an open question in the paper."
+   },
+   {
+    "answer": "YWERXR",
+    "text": "**They were not tested.** The simulations used only **pure additive ETS models**—ETS(A,N,N) and ETS(A,A,N)—alongside ARIMA models.\r\n\r\nThe authors state that their findings **may extend to some multiplicative ETS cases**, but this was not examined empirically. Even in the Air Passengers application, where the series has multiplicative components, they deliberately fitted the additive **ETS(A,A,A)** model to study misspecification."
+   },
+   {
+    "answer": "QH34YT",
+    "text": "They weren't simulated. The Monte Carlo used only additive-error linear models: DGPs ETS(A,N,N) (α=0.2) and ARIMA(0,1,1) (θ=0.6), fitted with ETS(A,N,N), ETS(A,A,N), ARIMA(0,1,1), ARIMA(1,1,1).\n\nMultiplicative state space ETS is left as open question — the shrinkage mechanism there is only partially explored and not analytically established across multiplicative forms ([location] restricts transferability accordingly)."
+   },
+   {
+    "answer": "FKHYEV",
+    "text": "**They did not.**\r\n\r\nThe simulations used only additive models: DGP ETS(A,N,N) and ARIMA(0,1,1), fitted with ETS(A,N,N), ETS(A,A,N), ARIMA(0,1,1) and ARIMA(1,1,1). No multiplicative ETS forms were examined.\r\n\r\nThe paper notes that extension of the multi-step shrinkage mechanism to pure multiplicative state-space exponential smoothing models remains only partially explored and is not analytically established across all multiplicative forms (open question [location])."
+   },
+   {
+    "answer": "VFQP97",
+    "text": "The paper did not test **multiplicative ETS models** in its simulation experiments. \r\n\r\nSpecifically:\r\n* **Simulations:** Only pure additive models (`ETS(A,N,N)`, `ETS(A,A,N)`, `ARIMA(0,1,1)`, and `ARIMA(1,1,1)`) were evaluated.\r\n* **Theory / Open Question:** The paper notes as an open question that how the multi-step shrinkage mechanism extends to pure multiplicative state space ETS models remains only partially explored and is not analytically established across all multiplicative forms."
+   },
+   {
+    "answer": "YFHUHU",
+    "text": "**Multiplicative ETS models were not tested in the simulations.** The paper only simulated additive ETS models—ETS(A,N,N) and ETS(A,A,N)—alongside ARIMA models. \n\nThe authors suggest that the shrinkage effect can extend to some multiplicative ETS models, but they do not provide simulation evidence to confirm this."
+   },
+   {
+    "answer": "RVFATN",
+    "text": "The paper’s simulations examined only pure additive ETS (and ARIMA) models. Multiplicative ETS models were not included; the authors note that the extension of the multi-step shrinkage mechanism to multiplicative forms remains only partially explored and is not analytically established."
+   },
+   {
+    "answer": "THCCEQ",
+    "text": "The paper did **not** include multiplicative ETS models in its simulation experiments.\r\n\r\nIn [location], the simulations only tested pure additive models—specifically **ETS(A,N,N)** and **ETS(A,A,N)**—alongside ARIMA(0,1,1) and ARIMA(1,1,1). \r\n\r\nMultiplicative ETS models are only mentioned briefly in two places:\r\n* The authors note they examine pure additive ETS models only, while stating that the main findings can be extended to some multiplicative cases.\r\n* The Air Passengers series—which is known to have multiplicative components—is intentionally fitted with a misspecified pure additive **ETS(A,A,A)** model rather than a multiplicative one."
+   },
+   {
+    "answer": "HVE3DN",
+    "text": "The paper did not examine multiplicative ETS models in its simulations. [location] only covers additive ETS(A,N,N) and ETS(A,A,N) (plus ARIMA models). The authors note in [location] that they studied pure additive ETS models only, while remarking that the main findings “can be extended to some of the multiplicative cases as well,” but they provide no simulation results for multiplicative models."
+   },
+   {
+    "answer": "XQ9JJU",
+    "text": "The simulations did not include multiplicative ETS models. They were restricted to additive ETS and ARIMA models.\n\nWhether the same shrinkage properties extend to multiplicative ETS models remains an open question in the paper."
+   },
+   {
+    "answer": "CNY3YP",
+    "text": "They **were not tested on multiplicative ETS models** in the simulations. The experiments used only additive ETS and ARIMA data-generating processes, with additive ETS(A,N,N), ETS(A,A,N), ARIMA(0,1,1), and ARIMA(1,1,1) fitted models.\r\n\r\nTherefore, the simulations provide **no evidence about multi-step shrinkage in multiplicative ETS models**. The paper explicitly leaves the extension of its shrinkage results to pure multiplicative state-space ETS models as only partially explored and analytically unresolved."
+   },
+   {
+    "answer": "X9RPXT",
+    "text": "The paper's simulations used **only pure additive ETS models** (ETS(A,N,N), ETS(A,A,N), ETS(A,Ad,N), ETS(A,N,A), ETS(A,A,A)) — no multiplicative ETS models were included in the simulation study.\r\n\r\nThe authors state they \"examine pure additive ETS models only, keeping in mind that the main findings can be extended to some of the multiplicative cases as well.\" So the shrinkage behavior for multiplicative ETS models was not directly tested or demonstrated in the simulations."
+   },
+   {
+    "answer": "XV99UK",
+    "text": "They weren't tested. The simulations use only additive models — ETS(A,N,N) and ARIMA(0,1,1) as DGPs, fitted with ETS(A,N,N), ETS(A,A,N), ARIMA(0,1,1), ARIMA(1,1,1). [location] explicitly restricts the analysis to pure additive ETS, noting only that findings \"can be extended to some of the multiplicative cases.\" The Air Passengers series is known to be multiplicative but is deliberately fitted with additive ETS(A,A,A) to illustrate misspecification."
+   },
+   {
+    "answer": "7E4PCU",
+    "text": "Multiplicative ETS models were **not included in the simulations**. The authors examined only additive ETS models.\n\n[location] suggests that the analytical findings may extend to some multiplicative models, but this was not verified through simulations."
+   },
+   {
+    "answer": "TC9DT9",
+    "text": "The simulations only used **pure additive** models — ETS(A,N,N), ETS(A,A,N), ARIMA(0,1,1), ARIMA(1,1,1). No multiplicative ETS models were simulated.\r\n\r\nMultiplicative models are noted only as an open question: how the shrinkage mechanism extends to them \"remains only partially explored and is not analytically established.\""
+   },
+   {
+    "answer": "CY7XD4",
+    "text": "They weren’t simulated. The paper only ran simulations with additive ETS (and ARIMA) models, noting that the main shrinkage findings “can be extended to some of the multiplicative cases as well.”"
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1007-s00180-023-01377-x#Q2",
+  "text": "On the mean surface temperature data, which model and data were used, and how did the conventional MSE estimator compare with the other estimators?",
+  "reference": "An ARIMA(1,1,2) model on the monthly HadCRUT4 series for a location in Greenland (322.5°, 62.5°), January 1849 to December 2017, 2,016 observations, with the last 60 held out. The conventional MSE did worst of the six estimators on every measure (RMSE 1.217, MAE 0.849, ME −0.450); GPL was very close to it (1.214, 0.846, −0.444), and the multi-step estimators did better.",
+  "marking": "Required: says the conventional MSE did worst, or did not perform well, on all three error measures (RMSE, MAE, ME). Not required: the other details of the reference answer.",
+  "answers": [
+   {
+    "answer": "THQ7YT",
+    "text": "**Model and data:** An ARIMA(1,1,2) was fitted to the HadCRUT.4.5.0.0 monthly Mean Surface Temperature series for Greenland (grid cell 322.5°E, 62.5°N), trained on 1,956 observations (Jan 1849–Dec 2012) and evaluated on a 60-month holdout (Jan 2013–Dec 2017), using the R package smooth v3.2.1.\r\n\r\n**MSE₁ vs. the others:** MSE₁ was outperformed by all multi-step estimators on accuracy — RMSE 1.217 and MAE 0.849, worse than MSE_h (1.128/0.784), TMSE (1.198/0.827), GTMSE (1.190/0.819), MSCE (1.185/0.817) and GPL (1.214/0.846). Its ME (−0.45) was also more biased than MSE_h's (0.009), though comparable to TMSE (−0.402) and GPL (−0.444). Its parameter estimates were plausible, however: AR(1) = 0.558 (positive, as the climate literature expects), unlike MSE_h's distorted −0.786."
+   },
+   {
+    "answer": "VFDTT3",
+    "text": "* **Data Used:** Monthly Mean Surface Temperature (MST) series from the Hadley Centre / Climatic Research Unit (HadCRUT.4.5.0.0) for a location in Greenland ($322.5^\\circ$, $62.5^\\circ$), spanning January 1849 to December 2017 (2,016 total observations, with 1,956 used for estimation and the final 60 observations—5 years—held out for testing).\r\n* **Model Used:** **ARIMA(1,1,2)**.\r\n\r\n**Comparison with Conventional MSE:**\r\n* **Forecast Accuracy:** Conventional $MSE$ performed the worst of all six estimators across every error metric—producing the highest **RMSE (1.217)**, highest **MAE (0.849)**, and largest forecast bias **ME (-0.450)**, whereas all multi-step estimators (and slightly GPL) achieved better forecast accuracy.\r\n* **Parameter Estimates:** Conventional $MSE$ produced parameter estimates ($AR(1) = 0.558$, $MA(1) = -1.235$, $MA(2) = 0.265$) that were very similar to **GPL**, **GTMSE**, and **MSCE** (and aligned with climatology expectations for a positive $AR(1)$), whereas $MSE_h$ and $TMSE$ shrank the $AR(1)$ parameter heavily toward $-1$ and $0$ respectively."
+   },
+   {
+    "answer": "DEWXKU",
+    "text": "The data were the monthly HadCRUT4 Greenland mean surface temperature series (grid cell \\(322.5^\\circ,62.5^\\circ\\); January 1849–December 2017). An ARIMA(1,1,2) model was fitted to the first 1 956 observations and evaluated on a 60-month hold-out.\r\n\r\nThe conventional one-step estimator \\(\\mathrm{MSE}_1\\) produced higher out-of-sample RMSE (1.217), MAE (0.849) and absolute ME (0.45) than TMSE, GTMSE and MSCE; it was essentially comparable to the General Predictive Likelihood and clearly inferior to \\(\\mathrm{MSE}_h\\) (\\(h=60\\)), which achieved the lowest errors of all six estimators."
+   },
+   {
+    "answer": "RFRWDD",
+    "text": "**Model/data:** ARIMA(1,1,2) fitted to monthly HadCRUT4 mean surface temperature data (HadCRUT.4.5.0.0) for a location in Greenland (322.5°E, 62.5°N), January 1849–December 2017 (2016 observations), with the last 5 years (60 points) withheld for testing.\r\n\r\n**MSE performance:** The conventional MSE performed worst of all six estimators — RMSE 1.217, MAE 0.849, ME −0.450 (highest errors, most biased). All multi-step estimators beat it; MSE_h was best (RMSE 1.128, MAE 0.784, ME 0.009). GPL was nearly identical to MSE."
+   },
+   {
+    "answer": "WV3DMK",
+    "text": "**Model/data:** ARIMA(1,1,2) fitted with `msarima` (smooth v3.2.1) to the HadCRUT.4.5.0.0 monthly Greenland Mean Surface Temperature series at grid cell (322.5°, 62.5°), Jan 1849–Dec 2017: 1,956 training observations, 60-month holdout (Jan 2013–Dec 2017), h = 60.\n\n**MSE₁ vs the rest:** it was the *worst* of the six estimators on all three measures — RMSE 1.217, MAE 0.849, ME −0.45 — beaten by MSE_h (1.128 / 0.784 / 0.009, best overall), MSCE (1.185), GTMSE (1.190), TMSE (1.198) and even GPL (1.214). So TMSE, GTMSE and MSCE all outperformed both MSE₁ and GPL.\n\nCaveat: MSE₁'s AR(1) estimate (0.558) is positive and climatologically plausible, unlike MSE_h's −0.786; the accuracy winner gives an unrealistic parameter."
+   },
+   {
+    "answer": "7KAYCH",
+    "text": "- **Model:** ARIMA(1,1,2), chosen because the series is non-stationary.\r\n- **Data:** HadCRUT.4.5.0.0 monthly mean surface temperatures for Greenland at **322.5°E, 62.5°N**, January 1849–December 2017 (**2,016 observations**). The first **1,956 observations** were used for estimation and the final **60 months** for forecasting.\r\n\r\nConventional **MSE₁ performed worst overall**, although **GPL was very similar** to it. The multi-step estimators produced modestly better forecasts, with **MSEₕ best on all three measures**:\r\n\r\n| Estimator | RMSE | MAE | ME |\r\n|---|---:|---:|---:|\r\n| MSE₁ | 1.217 | 0.849 | −0.450 |\r\n| MSEₕ | **1.128** | **0.784** | **0.009** |\r\n| TMSE | 1.198 | 0.827 | −0.402 |\r\n| GTMSE | 1.190 | 0.819 | −0.366 |\r\n| MSCE | 1.185 | 0.817 | −0.343 |\r\n| GPL | 1.214 | 0.846 | −0.444 |\r\n\r\nMSEₕ fitted the training data poorly, but produced the most accurate and least biased 60-step holdout forecast."
+   },
+   {
+    "answer": "4QWYQM",
+    "text": "- **Model:** ARIMA(1,1,2).\n- **Data:** Monthly mean surface temperatures from Greenland, January 1849–December 2017 (HadCRUT4.5.0.0).\n- **Training sample:** 1,956 observations, with the final 60 withheld for forecast evaluation.\n- **Performance:** Conventional MSE performed worst across all three error measures (RMSE, MAE and absolute ME). GPL performed similarly to MSE, while all other multi-step estimators performed better, with MSEₕ being the most accurate.\n\nSee [location]."
+   },
+   {
+    "answer": "JWTXRE",
+    "text": "**Data and model:** \r\nHadCRUT.4.5.0.0 monthly mean surface temperature series at 322.5°, 62.5° (Greenland), January 1849–December 2017 (2016 observations). The last 60 months were held out for testing; an ARIMA(1,1,2) was estimated on the remaining 1956 observations.\r\n\r\n**Comparison:** \r\nConventional MSE₁ was the second-worst on all three accuracy measures (RMSE 1.217, MAE 0.849, ME −0.450). MSE_{60} was best (RMSE 1.128, MAE 0.784, ME 0.009); TMSE, GTMSE and MSCE also outperformed MSE₁, while GPL was nearly identical to it."
+   },
+   {
+    "answer": "EP9DTU",
+    "text": "The analysis fitted an **ARIMA(1,1,2)** model to **monthly Greenland mean surface temperatures** from **HadCRUT4.5.0.0**, grid cell \\(322.5^\\circ\\mathrm{E},62.5^\\circ\\mathrm{N}\\).\r\n\r\n- **Full sample:** January 1849–December 2017, 2,016 observations \r\n- **Training:** first 1,956 observations, through December 2012 \r\n- **Testing:** final 60 months, January 2013–December 2017 \r\n\r\n| Estimator | RMSE | MAE | ME |\r\n|---|---:|---:|---:|\r\n| \\(\\mathrm{MSE}_1\\) | 1.217 | 0.849 | −0.450 |\r\n| \\(\\mathrm{MSE}_{60}\\) | **1.128** | **0.784** | **0.009** |\r\n| TMSE | 1.198 | 0.827 | −0.402 |\r\n| GTMSE | 1.190 | 0.819 | −0.366 |\r\n| MSCE | 1.185 | 0.817 | −0.343 |\r\n| GPL | 1.214 | 0.846 | −0.444 |\r\n\r\nConventional \\(\\mathrm{MSE}_1\\) therefore had the **highest RMSE, MAE, and absolute ME**, although GPL performed only slightly better. \\(\\mathrm{MSE}_{60}\\) was most accurate, but its AR(1) estimate was **−0.786**, which the authors considered unrealistic; \\(\\mathrm{MSE}_1\\), GTMSE, MSCE, and GPL all gave positive AR(1) estimates."
+   },
+   {
+    "answer": "WKECXX",
+    "text": "In [location], the authors used:\n\n- **Model:** ARIMA(1,1,2).\n- **Data:** Monthly mean surface temperatures from Greenland (HadCRUT.4.5.0.0), January 1849 to December 2017.\n- **Sample:** 1,956 training observations and 60 holdout observations (five years). \n\nThe conventional MSE₁ estimator performed worst across all three accuracy measures:\n\n| Estimator | RMSE | MAE | ME |\n|---|---:|---:|---:|\n| MSE₁ | 1.217 | 0.849 | −0.450 |\n| MSEₕ | **1.128** | **0.784** | **0.009** |\n| TMSE | 1.198 | 0.827 | −0.402 |\n| GTMSE | 1.190 | 0.819 | −0.366 |\n| MSCE | 1.185 | 0.817 | −0.343 |\n| GPL | 1.214 | 0.846 | −0.444 |\n\n\n\nAll other estimators outperformed MSE₁, although GPL produced very similar results. MSEₕ was the most accurate but yielded less climatologically realistic parameter estimates."
+   },
+   {
+    "answer": "VVAPA9",
+    "text": "- **Model:** ARIMA(1,1,2).\n- **Data:** Monthly HadCRUT4 Mean Surface Temperature observations for Greenland, January 1849–December 2017 (2,016 observations).\n- **Forecast horizon:** 60 months, with 1,956 observations used for training.\n- **Performance:** The conventional \\(MSE_1\\) estimator produced the least accurate forecasts of all six estimators, with RMSE of 1.217 and MAE of 0.849. \\(MSE_h\\) was the most accurate, although it produced an unrealistic negative AR(1) parameter."
+   },
+   {
+    "answer": "VYJMTA",
+    "text": "* **Data:** The **HadCRUT.4.5.0.0** monthly Mean Surface Temperature series for a Greenland grid cell $(322.5^\\circ, 62.5^\\circ)$ from January 1849 to December 2017 (2,016 total observations, split into 1,956 training observations and a 60-month holdout period from January 2013 to December 2017).\r\n* **Model:** An **ARIMA(1,1,2)** model.\r\n* **Comparison with $MSE_1$:** The conventional one-step-ahead estimator ($MSE_1$) was the **least accurate and most biased** out of sample among all six compared estimators, recording the highest RMSE (1.217), highest MAE (0.849), and largest absolute ME (-0.450), though it produced a realistic positive AR(1) parameter estimate (0.558) consistent with climate literature."
+   },
+   {
+    "answer": "RWHJ4H",
+    "text": "They used the HadCRUT.4.5.0.0 monthly mean surface temperature series for the grid cell at 322.5°, 62.5° (Greenland), January 1849–December 2017 (2 016 observations). The last 60 points were held out and an ARIMA(1,1,2) was fitted to the first 1 956 observations.\r\n\r\nThe conventional MSE estimator performed worse than the multi-step estimators on every metric. MSE\\(_h\\) was the most accurate and least biased; TMSE, GTMSE and MSCE were similar to each other and all better than MSE."
+   },
+   {
+    "answer": "CJNDTF",
+    "text": "**Model:** ARIMA(1,1,2).\n\n**Data:** Monthly Greenland Mean Surface Temperature (HadCRUT4), January 1849–December 2017, with 1,956 training observations and a 60-month holdout period.\n\n**Forecast accuracy:**\n\n| Estimator | RMSE | MAE | ME |\n|---|---:|---:|---:|\n| \\(MSE_1\\) | 1.217 | 0.849 | −0.450 |\n| \\(MSE_h\\) | **1.128** | **0.784** | **0.009** |\n| TMSE | 1.198 | 0.827 | −0.402 |\n| GTMSE | 1.190 | 0.819 | −0.366 |\n| MSCE | 1.185 | 0.817 | −0.343 |\n| GPL | 1.214 | 0.846 | −0.444 |\n\nThe conventional one-step estimator \\(MSE_1\\) produced the **least accurate and most biased forecasts** of all six estimators. However, its positive AR(1) parameter estimate was consistent with climate literature."
+   },
+   {
+    "answer": "VM3E4R",
+    "text": "**Data and model** \r\nHadCRUT4.5.0.0 monthly mean surface temperature at the Greenland grid cell (322.5°, 62.5°), January 1849–December 2017 (2 016 observations). First 1 956 observations used for estimation, final 60 months (January 2013–December 2017) held out. Model: ARIMA(1,1,2).\r\n\r\n**Comparison of \\(\\mathrm{MSE}_1\\) with the others** (60-month holdout)\r\n\r\n| Estimator | RMSE | MAE | ME |\r\n|--------------------|--------|-------|--------|\r\n| \\(\\mathrm{MSE}_h\\) (h=60) | **1.128** | **0.784** | **0.009** |\r\n| MSCE | 1.185 | 0.817 | −0.343 |\r\n| GTMSE | 1.190 | 0.819 | −0.366 |\r\n| TMSE | 1.198 | 0.827 | −0.402 |\r\n| GPL | 1.214 | 0.846 | −0.444 |\r\n| \\(\\mathrm{MSE}_1\\) | 1.217 | 0.849 | −0.450 |\r\n\r\nThe conventional one-step estimator was the least accurate of the six methods on RMSE and MAE and showed the largest absolute bias. All multi-step estimators (and GPL) improved on it; \\(\\mathrm{MSE}_h\\) was best."
+   },
+   {
+    "answer": "FHMHDC",
+    "text": "**Setup:** ARIMA(1,1,2) fitted to HadCRUT4.5.0.0 mean surface temperature for a Greenland location (322.5°, 62.5°), monthly Jan 1849–Dec 2017 (2016 observations). Last 60 months withheld; estimation on the first 1956. Six losses compared: MSE₁, MSE_h (h=60 only), TMSE, GTMSE, MSCE, GPL.\n\n**Conventional MSE:** worst on all three error measures — RMSE 1.217, MAE 0.849, ME −0.450. All multi-step losses did better; MSE_h was best (1.128 / 0.784 / 0.009), with TMSE, GTMSE and MSCE close together and slightly worse than MSE_h but better than MSE₁. GPL was nearly identical to MSE₁ (1.214 / 0.846 / −0.444), as expected given the large sample.\n\nOn parameters, MSE₁ gave AR(1) = 0.558; GTMSE/MSCE/GPL gave similar positive values judged realistic against the climate literature, while MSE_h's −0.786 was deemed unrealistic despite its accuracy."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1111-jtsa-12843#Q18",
+  "text": "How many hospitals contributed to the GRP admissions data?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'.",
+  "answers": [
+   {
+    "answer": "HDWQFC",
+    "text": "The paper does not specify the exact number of hospitals. It only states that the GRP admissions data came from participating hospitals across England, using NHS Hospital Episode Statistics."
+   },
+   {
+    "answer": "CVWUKP",
+    "text": "The supplied document does **not specify the number of hospitals**. It only states that participating hospitals across England contributed data from 2010 to 2020."
+   },
+   {
+    "answer": "KM9ADD",
+    "text": "The paper does not state a specific number. It only says the GRP admissions data come from “a number of participating hospitals across England”."
+   },
+   {
+    "answer": "NUR3KM",
+    "text": "The paper does not state the exact number of hospitals; it only describes the series as coming from **\"participating hospitals across England\"** based on NHS Hospital Episode Statistics (from Taib et al., 2021)."
+   },
+   {
+    "answer": "CETTCA",
+    "text": "**The paper does not state a specific number.**\r\n\r\nIt describes the series as the monthly proportion of A&E admissions related to gallstone-related pathology (GRP) “from a number of participating hospitals across England” (based on NHS Hospital Episode Statistics). No exact count is given."
+   },
+   {
+    "answer": "FFUAYA",
+    "text": "The paper doesn't say. [location] describes the data only as coming from \"a number of participating hospitals across England,\" based on NHS Hospital Episode Statistics and originally analysed in Taib et al. (2021) — no count is given. You'd need to check that reference for the number."
+   },
+   {
+    "answer": "TXWM3M",
+    "text": "The supplied document does not specify the number of hospitals. It only states that participating hospitals across England contributed data from 2010 to 2020."
+   },
+   {
+    "answer": "47XMNU",
+    "text": "The paper does **not specify the number**; it says only that the data came from “a number of participating hospitals across England.”"
+   },
+   {
+    "answer": "7CMKAP",
+    "text": "The number is **not specified** in the provided text. The data are described only as coming from “participating hospitals across England,” based on NHS Hospital Episode Statistics."
+   },
+   {
+    "answer": "YA7CKW",
+    "text": "The paper doesn't give a number. It describes the data only as the monthly proportion of GRP-related A&E admissions in \"participating hospitals across England\", 2010–2020, from NHS Hospital Episode Statistics. No hospital count is reported."
+   },
+   {
+    "answer": "PTTVWQ",
+    "text": "The paper does not specify the exact number of hospitals; in [location], it only states that the data comes from **\"a number of participating hospitals across England\"** based on NHS Hospital Episode Statistics (initially analyzed in Taib et al., 2021)."
+   },
+   {
+    "answer": "9CHCVK",
+    "text": "The paper does not give a number. It describes the series as the monthly proportion of GRP A&E admissions “from a number of participating hospitals across England” (NHS Hospital Episode Statistics, 2010–2020)."
+   },
+   {
+    "answer": "9KVQE4",
+    "text": "**The paper does not specify the number of hospitals.** [location] only states that data came from participating hospitals across England and were originally analysed by Taib et al. (2021)."
+   },
+   {
+    "answer": "YMY7WX",
+    "text": "The paper doesn't say. [location] only describes the data as the monthly proportion of GRP A&E admissions \"in participating hospitals across England\"—no hospital count is given."
+   },
+   {
+    "answer": "4YFHHM",
+    "text": "The paper does not give a number. It states only that the data come from “a number of participating hospitals across England”."
+   },
+   {
+    "answer": "KET3TW",
+    "text": "The paper doesn't say — it only mentions \"a number of participating hospitals across England,\" with no specific count given."
+   }
+  ]
+ }
+]

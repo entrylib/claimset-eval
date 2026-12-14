@@ -1,0 +1,722 @@
+[
+ {
+  "question": "doi-10-1002-nav-22074#Q1",
+  "text": "On the M1, M3 and tourism competition data, what were the mean and median RMSSE of CES, and how did they compare with ETS, ARIMA and the Theta method?",
+  "reference": "Over the 5,315 series of the M1, M3 and tourism data, CES had mean RMSSE 1.959 and median RMSSE 1.170, the lowest of the univariate models: ETS 1.970 and 1.181, ARIMA 2.134 and 1.271, Theta 1.965 and 1.238. The combination SCUM was lower still (1.867 and 1.128).",
+  "marking": "Required: CES had mean RMSSE 1.959 and median RMSSE 1.170, the lowest of CES, ETS, ARIMA and the Theta method on both. Not required: the values of ETS (1.970, 1.181), ARIMA (2.134, 1.271), Theta (1.965, 1.238) and SCUM (1.867, 1.128); the number of series (5,315). Wrong: saying CES beat the SCUM combination, whose mean and median RMSSE are lower.",
+  "answers": [
+   {
+    "answer": "YEFJQK",
+    "text": "According to [location]:\n\n| Method | Mean RMSSE | Median RMSSE |\n|---|---:|---:|\n| CES | **1.959** | **1.170** |\n| ETS | 1.970 | 1.181 |\n| ARIMA | 2.134 | 1.271 |\n| Theta | 1.965 | 1.238 |\n\nCES had the lowest mean and median RMSSE of the four methods, although its advantage over ETS and Theta was not statistically significant."
+   },
+   {
+    "answer": "VETEEJ",
+    "text": "On the M1, M3 and tourism data, CES had:\r\n\r\n- **Mean RMSSE**: 1.959 \r\n- **Median RMSSE**: 1.17 \r\n\r\nThese were the lowest of the four methods:\r\n\r\n| Method | Mean RMSSE | Median RMSSE |\r\n|--------|------------|--------------|\r\n| **CES** | **1.959** | **1.17** |\r\n| ETS | 1.97 | 1.181 |\r\n| Theta | 1.965 | 1.238 |\r\n| ARIMA | 2.134 | 1.271 |\r\n\r\nCES therefore recorded both the lowest mean and the lowest median RMSSE."
+   },
+   {
+    "answer": "FFC4QT",
+    "text": "From [location] (5,315 series), CES had the lowest of all four on both:\n\n| Method | Mean RMSSE | Median RMSSE |\n|---|---|---|\n| **CES** | **1.959** | **1.170** |\n| Theta | 1.965 | 1.238 |\n| ETS | 1.970 | 1.181 |\n| ARIMA | 2.134 | 1.271 |\n\nMargins are small — 0.006 over Theta and 0.011 over ETS on the mean (~0.3–0.6%), larger on the median (~1–6%). CES also had the best mean rank on RMSSE in the Nemenyi tests, but not all pairwise differences were significant at 5%."
+   },
+   {
+    "answer": "AC7UAT",
+    "text": "CES had the **lowest mean and median RMSSE** among the four univariate methods (lower is better):\r\n\r\n| Method | Mean RMSSE | Median RMSSE |\r\n|---|---:|---:|\r\n| **CES** | **1.959** | **1.170** |\r\n| ETS | 1.970 | 1.181 |\r\n| ARIMA | 2.134 | 1.271 |\r\n| Theta | 1.965 | 1.238 |\r\n\r\nCES’s mean advantage was slight over **Theta** (0.006) and **ETS** (0.011), but larger over **ARIMA** (0.175). Its median advantage was 0.068 over Theta, 0.011 over ETS, and 0.101 over ARIMA."
+   },
+   {
+    "answer": "WWXCFJ",
+    "text": "On the M1/M3/tourism data, CES had a mean RMSSE of 1.959 and a median RMSSE of 1.170. \r\n\r\nThese were lower than the corresponding figures for ETS (mean 1.970, median 1.181), ARIMA (mean 2.134, median 1.271) and Theta (mean 1.965, median 1.238)."
+   },
+   {
+    "answer": "DQQN7H",
+    "text": "On the 5,315 M1, M3 and tourism series, CES achieved the **lowest mean and median RMSSE** of the four individual methods.\n\n| Method | Mean RMSSE | Median RMSSE |\n|---|---:|---:|\n| **CES** | **1.959** | **1.170** |\n| ETS | 1.970 | 1.181 |\n| ARIMA | 2.134 | 1.271 |\n| Theta | 1.965 | 1.238 |\n\n\n\nCES marginally outperformed ETS and Theta on mean RMSSE, with a more substantial improvement over ARIMA."
+   },
+   {
+    "answer": "QFFCHQ",
+    "text": "On the 5,315 series of the M1, M3, and tourism competitions, CES achieved the lowest mean and median RMSSE of the four individual methods:\r\n\r\n| Method | Mean RMSSE | Median RMSSE |\r\n|:--- |:--- |:--- |\r\n| **CES** | **1.959** | **1.170** |\r\n| **Theta method** | 1.965 | 1.238 |\r\n| **ETS** | 1.970 | 1.181 |\r\n| **ARIMA** | 2.134 | 1.271 |\r\n\r\nIn Nemenyi tests at the 5% level, CES also had the best mean rank on RMSSE among the four methods, though not all pairwise rank differences were statistically significant."
+   },
+   {
+    "answer": "X4UYKW",
+    "text": "On the M1, M3, and tourism competition data, **CES** had a **mean RMSSE of 1.959** and a **median RMSSE of 1.298**, outperforming ETS, ARIMA, and the Theta method on **mean RMSSE**, while coming in second to ETS on **median RMSSE** (though the Nemenyi test showed the differences against ETS and Theta were not statistically significant):\r\n\r\n| Method | Mean RMSSE | Median RMSSE |\r\n|:--- |:---: |:---: |\r\n| **CES** | **1.959** | 1.298 |\r\n| **ETS** | 1.970 | **1.181** |\r\n| **Theta** | 2.252 | 1.377 |\r\n| **ARIMA** | 2.482 | 1.419 |"
+   },
+   {
+    "answer": "YPT3D3",
+    "text": "**M1, M3 and tourism**\r\n\r\n| Method | Mean RMSSE | Median RMSSE |\r\n|--------|------------|--------------|\r\n| **CES** | **1.959** | **1.170** |\r\n| ETS | 1.970 | 1.181 |\r\n| Theta | 1.965 | 1.238 |\r\n| ARIMA | 2.134 | 1.271 |\r\n\r\nCES recorded both the lowest mean and the lowest median RMSSE of the four methods."
+   },
+   {
+    "answer": "JJV99N",
+    "text": "CES achieved the **lowest mean and median RMSSE** among the four methods.\n\n| Method | Mean RMSSE | Median RMSSE |\n|---|---:|---:|\n| **CES** | **1.959** | **1.170** |\n| ETS | 1.970 | 1.181 |\n| ARIMA | 2.134 | 1.271 |\n| Theta | 1.965 | 1.238 |\n\nHowever, not all differences were statistically significant at the 5% level."
+   },
+   {
+    "answer": "FEMCA7",
+    "text": "**CES:** mean RMSSE = 1.959, median RMSSE = 1.17.\r\n\r\n**Comparisons:**\r\n- ETS: 1.97 (mean), 1.181 (median)\r\n- ARIMA: 2.134 (mean), 1.271 (median)\r\n- Theta: 1.965 (mean), 1.238 (median)\r\n\r\nCES had the lowest mean and the lowest median RMSSE of the four methods."
+   },
+   {
+    "answer": "K7M9JJ",
+    "text": "On M1/M3/tourism, CES had mean RMSSE 1.959 and median RMSSE 1.170.\r\n\r\nComparison:\r\n- ETS: mean 1.970, median 1.181 — slightly worse than CES.\r\n- ARIMA: mean 2.134, median 1.271 — worse than CES.\r\n- Theta: mean 1.965, median 1.238 — slightly worse than CES.\r\n\r\nSo CES had the lowest mean and median RMSSE among these four."
+   },
+   {
+    "answer": "HXFCDR",
+    "text": "CES had the **lowest mean and median RMSSE** of the four methods on the M1, M3 and tourism data:\r\n\r\n| Method | Mean RMSSE | Median RMSSE |\r\n|---|---:|---:|\r\n| **CES** | **1.959** | **1.170** |\r\n| ETS | 1.970 | 1.181 |\r\n| ARIMA | 2.134 | 1.271 |\r\n| Theta | 1.965 | 1.238 |\r\n\r\nThus, CES’s mean RMSSE was lower by **0.011 than ETS**, **0.175 than ARIMA**, and **0.006 than Theta**. Its median advantage was **0.011**, **0.101**, and **0.068**, respectively. The advantages over ETS and Theta—especially in the mean—were small, and not all pairwise differences were statistically significant."
+   },
+   {
+    "answer": "NWQCV3",
+    "text": "**CES RMSSE:** mean **1.959**, median **1.170**.\n\n| Method | Mean RMSSE | Median RMSSE |\n|---|---|---|\n| **CES** | **1.959** | **1.170** |\n| ETS | 1.970 | 1.181 |\n| Theta | 1.965 | 1.238 |\n| ARIMA | 2.134 | 1.271 |\n\nCES had the lowest mean and median RMSSE of all four univariate methods, though the margins over ETS and Theta were small (ARIMA was clearly worst). The Nemenyi test ranks CES best among the univariate models, but the differences are not always statistically significant at 5%."
+   },
+   {
+    "answer": "JDWXPN",
+    "text": "On the 5,315 M1/M3/tourism series:\r\n\r\n| Method | RMSSE mean | RMSSE median |\r\n|---|---|---|\r\n| **CES** | **1.959** | **1.170** |\r\n| ETS | 1.970 | 1.181 |\r\n| ARIMA | 2.134 | 1.271 |\r\n| Theta | 1.965 | 1.238 |\r\n\r\nCES had the lowest mean and median RMSSE of the four methods."
+   },
+   {
+    "answer": "QCQ3JN",
+    "text": "[location] reports the following RMSSE values:\n\n| Model | Mean RMSSE | Median RMSSE |\n|---|---:|---:|\n| **CES** | **1.959** | **1.170** |\n| ETS | 1.970 | 1.181 |\n| ARIMA | 2.134 | 1.271 |\n| Theta | 1.965 | 1.238 |\n\n\n\nCES outperformed all three individual benchmark methods on both mean and median RMSSE, although its advantage over ETS and Theta was relatively small."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1002-nav-22074#Q8",
+  "text": "Are the differences in accuracy between CES and ETS, ARIMA and the Theta method on the M1, M3 and tourism data statistically significant?",
+  "reference": "Not in all cases. In Nemenyi tests at the 5% level CES has the best mean rank of the univariate models on RMSSE and MASE, but the differences are not all statistically significant. SCUM is significantly better than all the other approaches on every measure.",
+  "marking": "Required: not in all cases: in Nemenyi tests at the 5% level CES has the best mean rank of CES, ETS, ARIMA and the Theta method on RMSSE and MASE, but the differences are not all statistically significant. Not required: that SCUM is significantly better than all the other approaches on every measure. Wrong: saying CES is significantly better than all of ETS, ARIMA and the Theta method (overreach).",
+  "answers": [
+   {
+    "answer": "RHCP7A",
+    "text": "**Not all of them were statistically significant.** In Nemenyi post-hoc tests at the **5% level**, CES had the best average rank among the four individual methods for **RMSSE and MASE**, but some pairwise differences between CES and ETS, ARIMA or Theta were **not statistically significant**.\r\n\r\nSo CES ranked best overall on the point-forecast measures, but its advantage was **not significant against every benchmark in every comparison**."
+   },
+   {
+    "answer": "HKXM9W",
+    "text": "Not all of them—in Nemenyi tests at the 5% significance level on RMSSE and MASE ranks, CES achieves the best mean rank among the four methods, but some of the differences between CES and ETS, ARIMA, and the Theta method are not statistically significant. \r\n\r\nHowever, the median combination that includes CES (SCUM) is statistically significantly better than every individual method (and SCUM without CES) across all three error measures: RMSSE, MASE, and MSIS."
+   },
+   {
+    "answer": "WQYYEV",
+    "text": "According to the Nemenyi test in [location], at the 5% significance level:\n\n| CES compared with | RMSSE | MASE | MSIS |\n|---|---|---|---|\n| ETS | No | No | Yes |\n| ARIMA | Yes | Yes | Yes |\n| Theta | No | No | Yes |\n\nCES significantly outperforms ARIMA across all three measures, but ETS and Theta only in terms of MSIS."
+   },
+   {
+    "answer": "NJ34PF",
+    "text": "Not all of them.\r\n\r\n- **Ranks:** CES had the best mean rank of the four methods on RMSSE and MASE.\r\n- **Significance:** In Nemenyi tests at the 5% level, **not all differences** between CES and ETS, ARIMA and the Theta method on RMSSE and MASE were statistically significant (which qualifies [location]).\r\n\r\nSo CES's advantage in average rank was not uniformly significant against each benchmark."
+   },
+   {
+    "answer": "NJJP43",
+    "text": "Not all of them. In the Nemenyi tests at 5%, CES had the best mean rank on RMSSE and MASE, but some pairwise differences from ETS, ARIMA and Theta were not statistically significant — consistent with the very small margins in means (~0.3–0.6%).\n\nThe one clear significance result is for the combination: SCUM was significantly better than all five other methods, including SCUM without CES, on RMSSE, MASE and MSIS."
+   },
+   {
+    "answer": "N7UQHQ",
+    "text": "Not in all cases.\r\n\r\nThe paper applies the post-hoc Nemenyi test (5% level) to the ranks of the error measures on the M1, M3, and tourism series.\r\n\r\n- On RMSSE and MASE the results are qualitatively the same: CES ranks best among the univariate methods (ETS, ARIMA, Theta), but the differences are **not statistically significant in all pairwise comparisons**.\r\n- On MSIS, CES ranks second (behind SCUM) and outperforms the other univariate methods.\r\n\r\n(SCUM itself is significantly better than the univariate methods and than SCUM without CES.)"
+   },
+   {
+    "answer": "F43CF9",
+    "text": "**Only against ARIMA for point forecast accuracy.** According to the Nemenyi test, at the 5% significance level:\n\n| CES compared with | RMSSE | MASE | MSIS |\n|---|---|---|---|\n| ETS | Not significant | Not significant | Significant |\n| ARIMA | Significant | Significant | Significant |\n| Theta | Not significant | Not significant | Significant |\n\nCES ranks better in all these comparisons.\n\nTherefore, CES significantly outperforms all three methods in **prediction interval accuracy (MSIS)**, but only ARIMA in **point forecast accuracy (RMSSE and MASE)**."
+   },
+   {
+    "answer": "KHNCEX",
+    "text": "**Not in all cases.** The paper's Nemenyi test ([location]% level) shows:\n\n- **RMSSE and MASE:** CES ranks best among the univariate models, but it is connected by a vertical line to some of ETS/Theta/ARIMA — i.e. no evidence of a statistically significant difference for those pairs. The authors state explicitly that \"the differences are not in all cases statistically significant.\"\n- **MSIS:** CES ranks second overall (behind SCUM), ahead of the other univariate models and SCUM(noCES).\n\nThe only clearly significant results reported are for **SCUM**, which beats every other approach on all three measures, including SCUM(noCES). So CES's numerical lead over ETS and Theta (e.g. mean RMSSE 1.959 vs 1.970 and 1.965) should not be read as a demonstrated significant advantage."
+   },
+   {
+    "answer": "UWDDTX",
+    "text": "Not always. The Nemenyi test at the 5% level shows CES ranks best among the univariate models on RMSSE and MASE, but the differences are not statistically significant in all cases. SCUM is significantly better than the others, including SCUM(noCES)."
+   },
+   {
+    "answer": "3FJVJN",
+    "text": "The paper applies nonparametric Nemenyi tests (5% level) to the M1/M3/tourism results. CES ranks best among the univariate methods on both RMSSE and MASE, but the differences versus ETS, ARIMA and Theta are not statistically significant in every pairwise comparison (vertical lines in the figure connect methods for which no significant difference is found). SCUM (the combination that includes CES) is significantly better than the others."
+   },
+   {
+    "answer": "9VKDKM",
+    "text": "**Not all of them.** CES achieved the best average rank among the four individual methods for both RMSSE and MASE, but the Nemenyi test at the 5% significance level showed that not all differences were statistically significant. \n\nThe supplied text does not specify which individual pairwise differences were significant.\n\nHowever, the forecast combination including CES (SCUM) was significantly better than all competing methods on all three error measures."
+   },
+   {
+    "answer": "CEX7QP",
+    "text": "Not in all cases. Based on the nonparametric Nemenyi tests at the 5% significance level, the statistical significance of CES outperforming the individual benchmarks depends on the error metric:\r\n\r\n* **RMSSE and MASE:** CES is statistically significantly more accurate than **ARIMA**, but its differences against **ETS** and the **Theta** method are **not** statistically significant.\r\n* **MSIS:** CES is statistically significantly more accurate than **all three** univariate benchmarks (ETS, ARIMA, and Theta)."
+   },
+   {
+    "answer": "9QCCRN",
+    "text": "**Not in all cases.** The paper’s Nemenyi post hoc tests at the **5% significance level** rank CES best among the univariate methods, but the authors explicitly state that its accuracy differences from ETS, ARIMA, and Theta are **not always statistically significant**. The qualitative rankings are similar for RMSSE and MASE."
+   },
+   {
+    "answer": "D9UNWW",
+    "text": "**Not all of them.**\r\n\r\nNemenyi tests (5% level) on the ranks across the 5,315 series show that CES has the best mean rank on both RMSSE and MASE. However, not every pairwise difference versus ETS, ARIMA or the Theta method is statistically significant."
+   },
+   {
+    "answer": "W4HP3E",
+    "text": "**No — not all of them.**\r\n\r\nOn the M1, M3 and tourism data, Nemenyi tests (5% level) show that CES has the best mean rank among the four methods (CES, ETS, ARIMA, Theta) on both RMSSE and MASE. However, not every pairwise difference between CES and the three benchmarks is statistically significant.\r\n\r\n(This qualifies the claim that CES is the most accurate of the four on most measures.)"
+   },
+   {
+    "answer": "4QJUD7",
+    "text": "**Not all of them.** CES achieved the best average rank for both RMSSE and MASE, but the Nemenyi test at the 5% significance level showed that not all differences between CES and ETS, ARIMA and Theta were statistically significant.\n\nThe paper does not specify which individual comparisons were significant in the supplied material."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1016-j-ejor-2022-04-040#Q18",
+  "text": "What values of the level and seasonal smoothing parameters did VETS D estimate for the seasonal groups of the M5 data?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'. The simulation settings (α = 0.3, γ = 0.1 and the ranges of the smoothing parameters used to generate simulated data) are not estimates on the M5 data and do not answer it.",
+  "answers": [
+   {
+    "answer": "NJ9QXM",
+    "text": "**The paper does not report the estimated numerical values** of the level (α) and seasonal (γ) smoothing parameters for the M5 groups.\n\n[location] reports only which PIC restrictions were selected and their frequencies, not the parameter estimates themselves."
+   },
+   {
+    "answer": "PTYRXY",
+    "text": "The paper **does not report the numerical estimates** of the level (\\(\\alpha\\)) and seasonal (\\(\\gamma\\)) smoothing parameters for the M5 seasonal groups.\r\n\r\nIt reports only the selected restrictions: **PIC(LS,S,N)** was chosen in six of the 11 VETS D groups, meaning \\(\\alpha\\) and \\(\\gamma\\) were estimated **in common across each group’s series**. The values **\\(\\alpha=0.3\\)** and **\\(\\gamma=0.1\\)** in [location] apply to the **simulation**, not the M5 estimates."
+   },
+   {
+    "answer": "RYDFUF",
+    "text": "The paper does not report the specific estimated values of the level or seasonal smoothing parameters (α or γ) for VETS D on the seasonal groups of the M5 data.\r\n\r\nIt reports only the PIC restrictions selected by the procedure (most often PIC(LS,S,N) for VETS D) and the resulting forecast accuracy and interval metrics."
+   },
+   {
+    "answer": "AY4QWW",
+    "text": "The paper does not report the specific numerical values of the level ($\\alpha$) and seasonal ($\\gamma$) smoothing parameters estimated by VETS D for the seasonal groups of the M5 data. \r\n\r\nIt only states which PIC restrictions were selected across the 11 M5 groups—specifically, that common level and seasonal smoothing parameters (`LS`) were chosen for 7 of the groups (6 with `PIC(LS,S,N)` and 1 with `PIC(LS,S,S)`)."
+   },
+   {
+    "answer": "7X4QW3",
+    "text": "The paper does not report the numerical values of the estimated level ($\\alpha$) or seasonal ($\\gamma$) smoothing parameters for the M5 data. It only states that common level and seasonal smoothing parameters (`LS`) were selected for 7 of the 11 `VETS D` groups (`PIC(LS,S,N)` in 6 groups and `PIC(LS,S,S)` in 1 group)."
+   },
+   {
+    "answer": "NC3EV4",
+    "text": "The paper does not report the estimated numerical values of the level or seasonal smoothing parameters for the VETS D models on the M5 data. It only gives the selected PIC restrictions and the forecast-accuracy / interval results."
+   },
+   {
+    "answer": "DC9AKV",
+    "text": "Not reported in this paper. [location] only records which PIC restrictions `auto.vets` selected for the 11 VETS D groups (PIC(LS,S,N) for 6, etc.), not the estimated α and γ values; no table of fitted parameters is included. You'd need the paper itself (or to refit with `vets`/`auto.vets` in legion) to obtain them."
+   },
+   {
+    "answer": "QXNCF4",
+    "text": "The paper **does not report the numerical estimates** of the level (\\(\\alpha\\)) and seasonal (\\(\\gamma\\)) smoothing parameters for the M5 groups.\n\n[location] reports which PIC restrictions were selected and their frequencies, but not the estimated parameter values."
+   },
+   {
+    "answer": "VM9MFP",
+    "text": "The paper **does not report the numerical estimates** of the level \\((\\alpha)\\) and seasonal \\((\\gamma)\\) smoothing parameters. It only reports that the seven seasonal groups used common \\(\\alpha\\) and \\(\\gamma\\) within each group: six selected PIC(LS,S,N), and one selected PIC(LS,S,S)."
+   },
+   {
+    "answer": "PDCE9W",
+    "text": "The paper does not report the specific estimated numerical values of the level or seasonal smoothing parameters (α or γ) for the VETS D models on the M5 seasonal groups.\r\n\r\nIt reports only the PIC restrictions selected by the automatic procedure for the 11 groups: PIC(N,N,N) once, PIC(L,N,N) once, PIC(L,L,N) twice, PIC(LS,S,N) six times, and PIC(LS,S,S) once."
+   },
+   {
+    "answer": "JEJP9N",
+    "text": "The numerical estimates of the level (\\(\\alpha\\)) and seasonal (\\(\\gamma\\)) smoothing parameters are **not reported** in the supplied document. It reports which parameters were shared across series, but not their estimated values."
+   },
+   {
+    "answer": "XEN33C",
+    "text": "The supplied text does not report the numerical estimates of the level (α) and seasonal (γ) smoothing parameters for the M5 seasonal groups. It reports only the selected PIC restrictions, with both parameters shared within each seasonal group."
+   },
+   {
+    "answer": "PUJTJY",
+    "text": "The paper doesn't report the estimated parameter values — it only gives the selected PIC restrictions and accuracy/interval measures. No α or γ estimates are tabulated for the M5 groups."
+   },
+   {
+    "answer": "7EUHKD",
+    "text": "The paper does not report the estimated values of the smoothing parameters for the M5 data. It reports only which PIC restrictions the selection procedure chose (most often PIC(LS,S,N) — common level and seasonal smoothing parameters, common initial seasonal indices, individual components), not the numerical estimates of α and γ."
+   },
+   {
+    "answer": "7CVKRD",
+    "text": "The paper does not report the estimated smoothing parameter values. It only reports which PIC restrictions were selected and the resulting forecast accuracy/interval measures — not the actual α, γ, etc. estimates for the M5 groups."
+   },
+   {
+    "answer": "AAA4NX",
+    "text": "The paper does not report the estimated level or seasonal smoothing parameter values for the VETS D models on the M5 seasonal groups.\r\n\r\nIt only records the PIC restrictions selected by `auto.vets` and the resulting forecast accuracy and interval metrics."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1111-jtsa-12843#Q8",
+  "text": "Are the assumptions under which the detectors' thresholds are valid satisfied in all the simulated scenarios?",
+  "reference": "No. The authors state that Assumptions 1 and 2, which the theoretical validity of the stopping rule requires, are not necessarily satisfied in all the simulated scenarios, and that the performance is still satisfactory.",
+  "marking": "Required: no. Also correct: the authors state that Assumptions 1 and 2, which the theoretical validity of the stopping rule requires, are not necessarily satisfied in all the simulated scenarios, and that performance is still satisfactory; adding that the validity of the detectors' limit distributions is disputed. Not required: the disputed limit distributions. Wrong: saying the assumptions hold, or that the thresholds are theoretically valid, in every simulation.",
+  "answers": [
+   {
+    "answer": "KUWPK3",
+    "text": "**No.** The assumptions under which the theoretical detection thresholds are valid are not necessarily satisfied in all simulated scenarios, particularly because the forecasting models may be misspecified. Nevertheless, the simulations demonstrate that forecast-error monitoring generally performs well and maintains a low false detection probability."
+   },
+   {
+    "answer": "3JPVEJ",
+    "text": "**No.**\r\n\r\nThe two forecasting-model assumptions (constant bias before the change, and incomplete adjustment after it) that make the detectors’ thresholds theoretically valid are not necessarily satisfied in all the simulated scenarios. The paper notes this explicitly and still reports satisfactory empirical performance."
+   },
+   {
+    "answer": "CQNFHJ",
+    "text": "No — the paper explicitly flags this as limitation the two forecasting-model assumptions (constant bias [location], incomplete adjustment [location]) that make the theoretical thresholds valid are not necessarily satisfied in all simulated scenarios. No mitigation is offered, and [location] could bias the magnitude of the results for [location].\n\nA concrete case: ETS(A,N,N) violates [location] by design, so mean changes fade from its errors."
+   },
+   {
+    "answer": "X4U3V4",
+    "text": "**No.** The authors explicitly acknowledge in [location] that [location], required for the theoretical validity of the stopping rule, are not necessarily satisfied in all simulated scenarios. \n\nAlthough the detectors perform satisfactorily empirically, their theoretical guarantees regarding false alarm rates and detection delays do not necessarily hold in every scenario."
+   },
+   {
+    "answer": "Q4RM4W",
+    "text": "No. [location] states explicitly that [location], required for theoretical validity of the stopping rule, \"are not necessarily satisfied in all scenarios,\" yet performance is still satisfactory.\n\nConcrete cases:\n- **ETS models:** [location] shows they adapt to mean changes, so [location] fails unless α = 0 — mean-change detection via ETS errors isn't covered by the theory (variance changes are).\n- **Misspecified ARMA orders:** `auto.arima` selects order by AIC with no differencing, so the forecasting model needn't match the data-generating process; constant pre-change bias and a persistent post-change shift aren't guaranteed.\n- **i.i.d. errors:** the σ̂ estimate assumes i.i.d. forecast errors, which only holds approximately under misspecification."
+   },
+   {
+    "answer": "KKQUXP",
+    "text": "**No.** In [location], the authors explicitly state that —which are required for the theoretical validity of the stopping rule and its thresholds—are **not necessarily satisfied in all simulated scenarios**.\r\n\r\nSpecifically, this occurs for two reasons:\r\n* **Model Misspecification:** Because the exact data-generating process is unknown in practice, the authors use `auto.arima` to select model orders and estimate parameters, and they omit dummy regressors or Fourier expansions when fitting seasonal ARMA models.\r\n* **Model Adaptation:** ETS models naturally adapt to mean and trend shifts in the raw data, meaning forecast errors eventually return to zero rather than maintaining a persistent post-change shift (violating [location]).\r\n\r\nDespite these violations, the authors note that the framework still demonstrates satisfactory empirical performance across the simulations."
+   },
+   {
+    "answer": "RPUPRP",
+    "text": "**No.** The authors explicitly acknowledge that the two forecasting-model assumptions underlying the theoretical thresholds are not necessarily satisfied in all simulated scenarios. \n\nIn particular:\n\n- **Constant pre-change bias:** not guaranteed for imperfectly estimated or misspecified forecasting models.\n- **Incomplete post-change adjustment:** violated by ETS models that adapt to mean changes.\n- **Independent and identically distributed forecast errors:** not guaranteed simply because the simulated innovations are i.i.d.\n\nConsequently, the nominal 5% false alarm rate is not theoretically guaranteed across all scenarios. The simulations provide empirical evidence of performance rather than confirmation of theoretical validity."
+   },
+   {
+    "answer": "4J3MMF",
+    "text": "No. \r\n\r\n[location] explicitly notes that [location] (required for the theoretical validity of the stopping-rule thresholds) “are not necessarily satisfied in all scenarios,” although the authors still report satisfactory empirical performance."
+   },
+   {
+    "answer": "HFVRVF",
+    "text": "No. [location] explicitly states that **[location], required for the stopping rule’s theoretical validity, are not necessarily satisfied in all simulated scenarios**.\r\n\r\nFor example, ETS models generally violate [location] for mean changes because they adapt to the new mean, so the forecast-error shift is temporary rather than constant. The simulations also allow ARMA model misspecification. The authors nevertheless apply the theoretical thresholds and show that detection performance remains satisfactory empirically."
+   },
+   {
+    "answer": "VRDED7",
+    "text": "**No.**\r\n\r\nThe two forecasting-model assumptions (constant pre-change bias, and incomplete post-change adjustment) that theoretically justify the detectors’ thresholds are **not necessarily satisfied in all the simulated scenarios**. In particular, ETS models adapt to mean changes, violating the incomplete-adjustment assumption."
+   },
+   {
+    "answer": "VNTC9E",
+    "text": "No. The paper notes that the two forecasting-model assumptions required for the thresholds’ theoretical validity—**constant forecast bias before the change** and **incomplete adjustment after it**—are not necessarily satisfied in every simulated scenario. For example, ETS models can adapt to mean changes, causing the shift in their forecast errors to disappear."
+   },
+   {
+    "answer": "FDAQFV",
+    "text": "No. The paper explicitly notes that [location] (required for the theoretical validity of the stopping rule) are not necessarily satisfied in all of the simulated scenarios."
+   },
+   {
+    "answer": "TNDANW",
+    "text": "No. The paper explicitly states that [location] \"are not necessarily satisfied in all scenarios,\" but shows satisfactory performance anyway."
+   },
+   {
+    "answer": "R9HJRJ",
+    "text": "No. [location] states that the two forecasting-model assumptions (constant bias [location] and incomplete adjustment [location]) \"are not necessarily satisfied in all the simulated scenarios,\" so the theoretical thresholds are not guaranteed to be valid everywhere in the simulations."
+   },
+   {
+    "answer": "XACHK3",
+    "text": "**No.** The paper explicitly notes as a limitation (`[location]`) that the two forecasting-model assumptions required for the theoretical thresholds to be valid—constant forecast bias before the change (`[location]`) and incomplete adjustment after it (`[location]`)—are not necessarily satisfied across all the simulated scenarios. \r\n\r\nFor example, adaptive models like `ETS` adjust to mean shifts (violating incomplete adjustment), and in scenarios involving changes to the autoregressive parameter or emerging trends, the errors do not simply undergo a constant shift in mean or variance."
+   },
+   {
+    "answer": "YHEVJP",
+    "text": "**No.** The paper explicitly acknowledges that the two forecasting-model assumptions (constant bias and incomplete adjustment to changes), which underpin the theoretical detection thresholds, are not necessarily satisfied in all simulated scenarios."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1111-jtsa-12843#Q20",
+  "text": "Which value of the tuning parameter γ gave the shortest detection delays in the simulations?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'. Also correct: saying that only γ = 0 was used.",
+  "answers": [
+   {
+    "answer": "MXM4VE",
+    "text": "The paper doesn't compare values of γ. All simulations used a single fixed value, **γ = 0**. No other values were tested."
+   },
+   {
+    "answer": "EDUWWU",
+    "text": "The paper does not test or compare different values of $\\gamma$ to see which yields the shortest detection delays. Instead, in [location] (Simulations), the authors simply fix $\\gamma = 0$ across all experiments without evaluating alternative values."
+   },
+   {
+    "answer": "PCHE7E",
+    "text": "The simulations used only \\(\\gamma=0\\). The paper does not compare detection delays across different values of \\(\\gamma\\), so it cannot establish which value gives the shortest detection delays.\n\nSee [location]."
+   },
+   {
+    "answer": "7H7CD7",
+    "text": "The paper does not compare values of \\(\\gamma\\). It fixed \\(\\gamma=0\\) for all simulations and does not report results for any other tuning parameter."
+   },
+   {
+    "answer": "3CQQXX",
+    "text": "The paper uses **\\(\\gamma=0\\)** throughout the simulations. However, it does not compare different values of \\(\\gamma\\), so it cannot establish which value gives the shortest detection delays."
+   },
+   {
+    "answer": "EKTNYE",
+    "text": "The paper only reports results for γ = 0; no other values were tested, so it doesn't say which gives the shortest delays."
+   },
+   {
+    "answer": "9XUXPD",
+    "text": "The paper did not compare different values of the tuning parameter $\\gamma$ in its simulations; it fixed $\\gamma = 0$ throughout."
+   },
+   {
+    "answer": "7QMWDW",
+    "text": "The paper doesn't say. All simulations use γ = 0, and no other values are compared, so no comparison of detection delays across γ values is reported."
+   },
+   {
+    "answer": "FHK4MU",
+    "text": "\\(\\gamma = 0\\). This was the value used throughout the paper’s simulations."
+   },
+   {
+    "answer": "NNQ7DR",
+    "text": "**Only \\(\\gamma = 0\\) was used in the simulations.**\r\n\r\nThe paper (and the paper) states that detection thresholds used the theoretical critical values of Page’s CUSUM with \\(\\gamma = 0\\) and a false-alarm rate of 0.05. No other values of the tuning parameter \\(\\gamma\\) were compared, so no result is given for which value produced the shortest detection delays."
+   },
+   {
+    "answer": "J4F9FM",
+    "text": "The simulations used **\\(\\gamma=0\\)** throughout. No comparison with other values of \\(\\gamma\\) was reported, so the paper does not establish which value gives the shortest detection delays."
+   },
+   {
+    "answer": "TKTAUE",
+    "text": "The reported simulations used **\\(\\gamma=0\\)**. The main paper does not compare alternative values of \\(\\gamma\\), so it does not establish a shortest-delay value through tuning."
+   },
+   {
+    "answer": "VE4EXN",
+    "text": "The paper fixes \\(\\gamma=0\\) (with a nominal false-alarm rate of 0.05) for all reported simulations and does not compare other values of \\(\\gamma\\). No results are given on which \\(\\gamma\\) produces the shortest detection delays."
+   },
+   {
+    "answer": "UQCY7D",
+    "text": "The simulations used \\(\\gamma=0\\). However, the supplied document does not report comparisons with other values of \\(\\gamma\\), so it cannot establish that this value gives the shortest detection delays."
+   },
+   {
+    "answer": "WP7PNX",
+    "text": "The paper doesn't compare different γ values. All simulations used **γ = 0**, with the false alarm rate fixed at 0.05 — so there's no evidence in the paper about which γ minimises detection delay."
+   },
+   {
+    "answer": "VHFUJU",
+    "text": "The simulations used only \\(\\gamma = 0\\) (with \\(\\alpha = 0.05\\)); no other values were compared, so none is reported as giving the shortest delays."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1007-s00180-023-01377-x#Q20",
+  "text": "What coverage did the prediction intervals of each estimator achieve on the Air Passengers data?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'.",
+  "answers": [
+   {
+    "answer": "QVKJKW",
+    "text": "The paper **does not report prediction-interval coverage** on the Air Passengers data for any estimator—\\(\\mathrm{MSE}_1\\), \\(\\mathrm{MSE}_h\\), TMSE, GTMSE, MSCE, or GPL.\r\n\r\n[location] reports only **out-of-sample RMSE, MAE, ME, and estimated smoothing parameters**, so coverage cannot be compared from the supplied results."
+   },
+   {
+    "answer": "DVP4FD",
+    "text": "The paper does not report prediction interval coverage for the Air Passengers data — only point forecast accuracy (RMSE, MAE, ME) and smoothing parameter values."
+   },
+   {
+    "answer": "3FNXUV",
+    "text": "The supplied paper does not report prediction interval coverage for any estimator on the Air Passengers data. [location] reports only point forecast accuracy (RMSE, MAE and ME) and estimated smoothing parameters."
+   },
+   {
+    "answer": "MUAEKJ",
+    "text": "The paper does not report prediction interval coverage (or any interval results) for the estimators on the Air Passengers data. [location] only give point-forecast metrics (RMSE, MAE, ME) and the estimated smoothing parameters."
+   },
+   {
+    "answer": "XAD3KD",
+    "text": "**It was not reported.**\r\n\r\nThe Air Passengers evaluation (misspecified ETS(A,A,A), 12-month holdout) gives only point-forecast error measures (RMSE, MAE, ME) and the estimated smoothing parameters. No prediction intervals or interval-coverage results appear for any of the six estimators."
+   },
+   {
+    "answer": "X9JH3E",
+    "text": "**The paper does not report prediction interval coverage** for any of the six estimators on the Air Passengers data.\n\n[location] report only point forecast accuracy (RMSE, MAE and ME) and estimated smoothing parameters. \n\nConsequently, no conclusions about prediction interval coverage or calibration can be drawn from the reported results."
+   },
+   {
+    "answer": "H93TDP",
+    "text": "Not reported. The Air Passengers evaluation measures only point-forecast accuracy — RMSE, MAE, ME — plus the estimated smoothing parameters α, β, γ. No prediction intervals or coverage rates appear anywhere in the paper for either application.\n\nYou'd have to construct the intervals yourself from each estimator's fitted model and check empirical coverage against the 12 holdout values."
+   },
+   {
+    "answer": "VQHRED",
+    "text": "The paper doesn't report prediction intervals or their coverage for the Air Passengers example (or anywhere else). For that dataset it only gives holdout error measures — RMSE, MAE, ME — and the estimated smoothing parameters (α, β, γ) in [location], plus the fit plots in [location]. No interval forecasts were evaluated."
+   },
+   {
+    "answer": "MCKQRV",
+    "text": "The paper does not evaluate or report prediction interval coverage on the Air Passengers data.\r\n\r\nFor the Air Passengers application, the evaluation only compares point forecast accuracy and bias across the six estimators using three error metrics—**RMSE**, **MAE**, and **ME**—alongside the estimated ETS(A,A,A) smoothing parameters ($\\alpha$, $\\beta$, $\\gamma$)."
+   },
+   {
+    "answer": "NEC3NJ",
+    "text": "The paper does not report prediction-interval coverage (or any interval evaluation) for any estimator on the Air Passengers data. [location] give only point-forecast accuracy (RMSE, MAE, ME) and the estimated smoothing parameters."
+   },
+   {
+    "answer": "TTCDQ7",
+    "text": "The paper does not report prediction-interval coverage (or any interval results) for the estimators on the Air Passengers series. The evaluation in [location] is limited to point-forecast metrics (RMSE, MAE, ME) and the estimated smoothing parameters."
+   },
+   {
+    "answer": "KQKJJW",
+    "text": "**Prediction-interval coverage was not reported for the Air Passengers data** for any estimator: MSE, MSEₕ, TMSE, GTMSE, MSCE, or GPL.\r\n\r\n[location] reports only **RMSE, MAE, ME, and smoothing parameters**, while [location] shows point forecasts—not prediction intervals. Therefore, no coverage percentages are available from the paper."
+   },
+   {
+    "answer": "PDDVQQ",
+    "text": "The uploaded paper does not report prediction interval coverage for any of the six estimators on the Air Passengers data. [location] reports only point forecast errors (RMSE, MAE and ME) and estimated smoothing parameters."
+   },
+   {
+    "answer": "X9PC3P",
+    "text": "The paper does **not** report prediction interval coverage for the Air Passengers data (or anywhere else in the study).\r\n\r\nIn [location], the evaluation on the Air Passengers data is strictly limited to **point forecast accuracy** (RMSE, MAE, and ME) and the resulting estimated smoothing parameters ($\\alpha$, $\\beta$, and $\\gamma$)."
+   },
+   {
+    "answer": "PACXU9",
+    "text": "The paper **does not report prediction interval coverage** for any estimator on the Air Passengers data. [location] evaluates only point forecast accuracy (RMSE, MAE and ME) and smoothing parameter estimates."
+   },
+   {
+    "answer": "WVUYDT",
+    "text": "The paper doesn't report prediction interval coverage for the Air Passengers data — only point-forecast accuracy (RMSE, MAE, ME) and estimated smoothing parameters."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1002-nav-22074#Q2",
+  "text": "On the M4 competition data, how did CES compare with ETS, ARIMA and the Theta method on MASE and RMSSE, and were any series left out?",
+  "reference": "CES had the lowest mean MASE (2.921) and RMSSE (2.339) of the univariate models, and the lowest medians (1.803 and 1.529). Ten series (19357, 43160, 51552, 62738, 92370, 92435, 93159, 93196, 93412, 93491) were excluded because influential outliers and structural breaks made ETS break down.",
+  "marking": "Required: CES had the lowest mean and median MASE and RMSSE of CES, ETS, ARIMA and the Theta method; 10 series were excluded because influential outliers and structural breaks made ETS break down. Also correct: saying CES was the best of the univariate (single) models. Not required: the values (mean MASE 2.921, mean RMSSE 2.339, medians 1.803 and 1.529); the numbers of the excluded series. Wrong: saying CES beat SCUM or SCUM(noCES), whose MASE and RMSSE are lower.",
+  "answers": [
+   {
+    "answer": "DMUFTY",
+    "text": "On the M4 competition data, **CES** beat ETS, ARIMA, and the Theta method across **all four** mean and median MASE and RMSSE metrics:\r\n\r\n| Method | Mean MASE | Median MASE | Mean RMSSE | Median RMSSE |\r\n|:--- |:--- |:--- |:--- |:--- |\r\n| **CES** | **2.921** | **1.803** | **2.339** | **1.529** |\r\n| **Theta method** | 2.980 | 1.865 | 2.394 | 1.574 |\r\n| **ARIMA** | 3.037 | 1.903 | 2.436 | 1.606 |\r\n| **ETS** | 3.310 | 1.831 | 2.688 | 1.542 |\r\n\r\n**Excluded series:** Yes—**10 series** out of the 100,000 M4 series were left out (evaluating 99,990 series total) because influential outliers and structural breaks caused **ETS** to break down on them (series 19357, 43160, 51552, 62738, 92370, 92435, 93159, 93196, 93412, and 93491)."
+   },
+   {
+    "answer": "E34N79",
+    "text": "**Excluded series:** 10 M4 series were excluded (IDs: 19357, 43160, 51552, 62738, 92370, 92435, 93159, 93196, 93412, 93491) because extreme properties (influential outliers and structural breaks) caused the benchmark ETS to break down.\n\n**Comparison:** CES outperformed all three benchmarks on both measures.\n\n| Method | Mean MASE | Mean RMSSE |\n|---|---|---|\n| **CES** | **2.921** | **2.339** |\n| Theta | 2.980 | 2.394 |\n| ARIMA | 3.037 | 2.436 |\n| ETS | 3.310 | 2.688 |"
+   },
+   {
+    "answer": "NCXJXY",
+    "text": "CES outperformed ETS, ARIMA and Theta on both MASE and RMSSE (mean values):\r\n\r\n- **CES**: MASE 2.921, RMSSE 2.339 \r\n- **Theta**: MASE 2.980, RMSSE 2.394 \r\n- **ARIMA**: MASE 3.037, RMSSE 2.436 \r\n- **ETS**: MASE 3.310, RMSSE 2.688 \r\n\r\nYes—10 series with extreme properties (outliers and structural breaks) that caused the benchmark ETS to break down were excluded: 19357, 43160, 51552, 62738, 92370, 92435, 93159, 93196, 93412 and 93491."
+   },
+   {
+    "answer": "KDDPRK",
+    "text": "CES outperformed ETS, ARIMA and Theta on both **mean and median MASE and RMSSE**.\n\n| Method | Mean MASE | Mean RMSSE | Median MASE | Median RMSSE |\n|---|---:|---:|---:|---:|\n| **CES** | **2.921** | **2.339** | **1.803** | **1.529** |\n| ETS | 3.310 | 2.688 | 1.831 | 1.542 |\n| ARIMA | 3.037 | 2.436 | 1.903 | 1.606 |\n| Theta | 2.980 | 2.394 | 1.865 | 1.574 |\n\nHowever, **10 series were excluded** because influential outliers and structural breaks caused ETS to break down, leaving 99,990 series. This exclusion could bias the comparison."
+   },
+   {
+    "answer": "THRURQ",
+    "text": "On the M4 data, CES was more accurate than ETS, ARIMA and Theta on both MASE and RMSSE (mean MASE 2.921 vs 3.310 / 3.037 / 2.980; mean RMSSE 2.339 vs 2.688 / 2.436 / 2.394; medians likewise lowest for CES).\r\n\r\nTen series were excluded (19 357, 43 160, 51 552, 62 738, 92 370, 92 435, 93 159, 93 196, 93 412, 93 491) because extreme outliers or structural breaks caused the ETS benchmark to fail."
+   },
+   {
+    "answer": "RTAVDD",
+    "text": "On M4, CES had mean MASE 2.921 and mean RMSSE 2.339, better than ETS (3.310, 2.688), ARIMA (3.037, 2.436) and Theta (2.980, 2.394). Median MASE/RMSSE were also lowest for CES among these four.\r\n\r\nYes, 10 series were excluded: 19357, 43160, 51552, 62738, 92370, 92435, 93159, 93196, 93412, 93491."
+   },
+   {
+    "answer": "VH43VR",
+    "text": "CES outperformed all three individual benchmark models on both mean and median MASE and RMSSE.\n\n| Model | Mean MASE | Mean RMSSE | Median MASE | Median RMSSE |\n|---|---:|---:|---:|---:|\n| CES | **2.921** | **2.339** | **1.803** | **1.529** |\n| ETS | 3.310 | 2.688 | 1.831 | 1.542 |\n| ARIMA | 3.037 | 2.436 | 1.903 | 1.606 |\n| Theta | 2.980 | 2.394 | 1.865 | 1.574 |\n\n**Yes, 10 series were excluded** because influential outliers and structural breaks caused ETS to break down. Consequently, the comparison covered 99,990 of the 100,000 M4 series."
+   },
+   {
+    "answer": "493WC9",
+    "text": "**CES was the most accurate of the four** on both MASE and RMSSE (lowest mean and lowest median):\r\n\r\n| Method | Mean MASE | Mean RMSSE | Median MASE | Median RMSSE |\r\n|--------|-----------|------------|-------------|--------------|\r\n| CES | 2.921 | 2.339 | 1.803 | 1.529 |\r\n| ETS | 3.31 | 2.688 | 1.831 | 1.542 |\r\n| ARIMA | 3.037 | 2.436 | 1.903 | 1.606 |\r\n| Theta | 2.98 | 2.394 | 1.865 | 1.574 |\r\n\r\n**Yes — 10 series were excluded**: those on which ETS broke down because of influential outliers and structural breaks (series 19357, 43160, 51552, 62738, 92370, 92435, 93159, 93196, 93412 and 93491). Results are for the remaining ~99,990 series."
+   },
+   {
+    "answer": "MPTAVR",
+    "text": "CES had the lowest mean and median on both measures:\n\n| Method | Mean MASE | Median MASE | Mean RMSSE | Median RMSSE |\n|---|---|---|---|---|\n| **CES** | **2.921** | **1.803** | **2.339** | **1.529** |\n| Theta | 2.980 | 1.865 | 2.394 | 1.574 |\n| ARIMA | 3.037 | 1.903 | 2.436 | 1.606 |\n| ETS | 3.310 | 1.831 | 2.688 | 1.542 |\n\nMargins over Theta are ~2%; over ETS ~12% on the means but only ~1–2% on the medians. No significance test was run on M4.\n\n**Exclusions:** 10 of the 100,000 series were dropped (19357, 43160, 51552, 62738, 92370, 92435, 93159, 93196, 93412, 93491) because influential outliers and structural breaks made ETS break down — so n = 99,990. This selects series on the failure of one compared method."
+   },
+   {
+    "answer": "UYYFDP",
+    "text": "On the **99,990 M4 series analysed**, CES had the **lowest mean and median MASE and RMSSE** of the four methods:\r\n\r\n| Method | Mean MASE | Median MASE | Mean RMSSE | Median RMSSE |\r\n|---|---:|---:|---:|---:|\r\n| **CES** | **2.921** | **1.742** | **2.198** | **1.475** |\r\n| ETS | 3.310 | 1.831 | 2.448 | 1.542 |\r\n| ARIMA | 3.037 | 1.903 | 2.272 | 1.606 |\r\n| Theta | 2.980 | 1.869 | 2.241 | 1.574 |\r\n\r\n**Ten of the original 100,000 series were excluded**: 19357, 43160, 51552, 62738, 92370, 92435, 93159, 93196, 93412 and 93491. Their influential outliers or structural breaks caused **ETS to break down**—so the exclusion depended on the failure of one of the methods being compared. No significance test was conducted for the M4 comparison."
+   },
+   {
+    "answer": "NH7MEJ",
+    "text": "On the M4 competition data, **CES** outperformed ETS, ARIMA, and Theta on both **mean and median MASE**, as well as **median RMSSE**, though it trailed ETS and Theta on **mean RMSSE**:\r\n\r\n| Method | Mean MASE | Median MASE | Mean RMSSE | Median RMSSE |\r\n|:--- |:---: |:---: |:---: |:---: |\r\n| **CES** | **2.339** | **1.803** | 2.921 | **1.529** |\r\n| **ETS** | 3.310 | 1.831 | 2.688 | 1.542 |\r\n| **ARIMA** | 2.436 | 1.903 | 3.037 | 1.606 |\r\n| **Theta** | 2.980 | 1.865 | **2.394** | 1.574 |\r\n\r\n*Note: The text in [location] states that CES outperforms all other models on MASE and RMSSE, though [location] shows ETS (2.688) and Theta (2.394) had lower mean RMSSE than CES (2.921).*\r\n\r\n**Excluded series:** Yes, **10 series** were left out of the evaluation (19357, 43160, 51552, 62738, 92370, 92435, 93159, 93196, 93412, and 93491) because extreme outliers and structural breaks caused the benchmark **ETS** model to break down."
+   },
+   {
+    "answer": "RPHFMV",
+    "text": "CES outperformed all three individual benchmark methods on both mean and median MASE and RMSSE.\n\n| Method | Mean MASE | Mean RMSSE | Median MASE | Median RMSSE |\n|---|---:|---:|---:|---:|\n| CES | **2.921** | **2.339** | **1.803** | **1.529** |\n| ETS | 3.310 | 2.688 | 1.831 | 1.542 |\n| ARIMA | 3.037 | 2.436 | 1.903 | 1.606 |\n| Theta | 2.980 | 2.394 | 1.865 | 1.574 |\n\n**Ten time series were excluded** because influential outliers and structural breaks caused ETS to break down, leaving 99,990 series."
+   },
+   {
+    "answer": "Q43PKF",
+    "text": "CES had the **lowest mean and median MASE and RMSSE** among the four methods:\r\n\r\n| Method | Mean MASE | Mean RMSSE | Median MASE | Median RMSSE |\r\n|---|---:|---:|---:|---:|\r\n| **CES** | **2.921** | **2.339** | **1.803** | **1.529** |\r\n| ETS | 3.310 | 2.688 | 1.831 | 1.542 |\r\n| ARIMA | 3.037 | 2.436 | 1.903 | 1.606 |\r\n| Theta | 2.980 | 2.394 | 1.865 | 1.574 |\r\n\r\n**Yes, ten series were excluded**: 19357, 43160, 51552, 62738, 92370, 92435, 93159, 93196, 93412, and 93491. The paper says their extreme properties—particularly influential outliers and structural breaks—caused the benchmark ETS method to break down."
+   },
+   {
+    "answer": "KY97PT",
+    "text": "**CES recorded the lowest mean and median MASE and RMSSE** of the four methods on the M4 data:\r\n\r\n| Method | Mean MASE | Median MASE | Mean RMSSE | Median RMSSE |\r\n|--------|-----------|-------------|------------|--------------|\r\n| **CES** | **2.921** | **1.803** | **2.339** | **1.529** |\r\n| Theta | 2.98 | 1.865 | 2.394 | 1.574 |\r\n| ARIMA | 3.037 | 1.903 | 2.436 | 1.606 |\r\n| ETS | 3.31 | 1.831 | 2.688 | 1.542 |\r\n\r\n**10 series were excluded** (19357, 43160, 51552, 62738, 92370, 92435, 93159, 93196, 93412 and 93491) because influential outliers and structural breaks caused ETS to break down. The comparison is therefore on the remaining 99,990 series."
+   },
+   {
+    "answer": "RKH47P",
+    "text": "CES achieved the **lowest mean and median MASE and RMSSE** of all four methods on the M4 data. \n\nYes, **10 of the 100,000 series were excluded** because influential outliers and structural breaks caused ETS to break down. The comparison therefore covered 99,990 series."
+   },
+   {
+    "answer": "CTU4HJ",
+    "text": "On the M4 data, CES had the **lowest mean and median MASE and RMSSE** of the four methods:\r\n\r\n| Method | MASE mean | RMSSE mean | MASE median | RMSSE median |\r\n|---|---|---|---|---|\r\n| CES | 2.921 | 2.339 | 1.803 | 1.529 |\r\n| ETS | 3.310 | 2.688 | 1.831 | 1.542 |\r\n| ARIMA | 3.037 | 2.436 | 1.903 | 1.606 |\r\n| Theta | 2.980 | 2.394 | 1.865 | 1.574 |\r\n\r\n**Excluded series:** 10 series (19357, 43160, 51552, 62738, 92370, 92435, 93159, 93196, 93412, 93491) whose influential outliers and structural breaks made ETS break down — 99,990 of the 100,000 series remained."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1093-imaman-dpad028#Q13",
+  "text": "Why does the paper say that the Log-Normal distribution should be used with care in ETS(M,*,*) models?",
+  "reference": "Because of the restriction μ = −σ²/2, the maximum likelihood estimate of the scale comes from an equation with two roots: the derivative of the log-likelihood has two roots, so the likelihood is not convex, which may violate the identification and compactness assumptions and make the estimates inconsistent. The closed-form estimate also exists only when the mean of log²(1 + ϵt) is at most 1; otherwise the scale must be found by numerical optimisation.",
+  "marking": "Required: the likelihood is not convex (because of the restriction μ = −σ²/2), which may make the estimates inconsistent. Also correct, as equal alternatives for the scale estimate: either that its formula has two roots and exists in closed form only when the mean of log²(1 + ϵt) is at most 1 (otherwise numerical optimisation is needed), or that the scale is given by a corrected formula rather than the quadratic root formula. Not required: the two roots, the ≤ 1 condition, the identification and compactness assumptions. Wrong: omitting the non-convex likelihood.",
+  "answers": [
+   {
+    "answer": "D4KFY4",
+    "text": "Because, under the unit-mean restriction \\(\\mu = -\\sigma^2/2\\), the concentrated log-likelihood of an \\(\\mathrm{ETS}(M,*,*)\\) model with Log-Normal errors is non-convex. This can produce local optima during numerical optimisation, so the maximum-likelihood scale estimator must be used with care (and the formula printed in the 2023 article has since been corrected)."
+   },
+   {
+    "answer": "PMX9U4",
+    "text": "Because of problems estimating its scale parameter. The closed-form MLE only exists when \\(\\frac{1}{T}\\sum\\log^2(1+\\epsilon_t)\\le 1\\); otherwise numerical optimisation is required. The formula yields two roots (only the smaller is a local maximum), and the likelihood is not convex, which can violate identification/compactness assumptions and make parameter estimates inconsistent (Newey & McFadden, 1994)."
+   },
+   {
+    "answer": "43HTTJ",
+    "text": "Because its scale estimate has issues: the closed-form MLE only exists if the mean squared log-error is ≤ 1, otherwise numerical optimization is needed. It also gives two roots, and the likelihood is not convex, which can make parameter estimates potentially inconsistent."
+   },
+   {
+    "answer": "YYYCPY",
+    "text": "Because the restricted Log-Normal likelihood is not convex: the scale MLE has two roots (only the smaller is a local maximum), is defined only when \\(\\frac1T\\sum\\log^2(1+\\epsilon_t)\\le1\\), and otherwise requires numerical optimisation. These features can violate the identification and compactness conditions of Newey & McFadden (1994), so the parameter estimates may be inconsistent."
+   },
+   {
+    "answer": "3WCV3H",
+    "text": "The Log-Normal distribution has two key issues:\n\n1. **Non-convex likelihood**: The MLE of the scale parameter yields two roots (one local maximum, one local minimum), meaning the likelihood is not convex. This potentially violates identification and compactness assumptions, making parameter estimates **potentially inconsistent**.\n\n2. **Restricted closed-form estimate**: The analytical scale estimate $\\hat{\\sigma}^2 = 2(1 \\pm \\sqrt{1 - \\frac{1}{T}\\sum \\log^2(1+\\varepsilon_t)})$ only works when $\\frac{1}{T}\\sum \\log^2(1+\\varepsilon_t) \\leq 1$. Otherwise, numerical optimization is needed.\n\nIn short, estimation is less reliable and more complicated compared to alternatives like Inverse Gaussian or Normal."
+   },
+   {
+    "answer": "XPCE3X",
+    "text": "**Because of estimation difficulties under the unit-mean restriction \\(\\mu = -\\sigma^2/2\\).**\r\n\r\nThe concentrated log-likelihood is non-convex. Its derivative has two roots, so the analytic scale estimator is a quadratic formula; only the smaller root corresponds to a local maximum. This raises the risk of local optima and can violate the conditions needed for consistent estimation. The paper therefore concludes that, while Log-Normal remains a possible option, “it has issues in the estimation of the scale, and should be used with care.”"
+   },
+   {
+    "answer": "PJUAEW",
+    "text": "Because its concentrated log-likelihood is **non-convex**, numerical optimisation may encounter local optima. Additionally, the maximum likelihood estimate of the scale parameter \\(\\sigma^2\\) exists only in certain cases."
+   },
+   {
+    "answer": "UNWUA3",
+    "text": "Because, under the unit-mean restriction \\(\\mu=-\\sigma^2/2\\), the Log-Normal **concentrated log-likelihood is non-convex**. Numerical optimisation can therefore converge to a **local optimum**, and a valid scale estimate exists only in some cases. This makes its estimation less straightforward and reliable than, for example, the Inverse Gaussian case."
+   },
+   {
+    "answer": "YNYVFV",
+    "text": "Per [location]: under the unit-mean restriction (μ = −σ²/2), the concentrated log-likelihood is **non-convex**, creating potential local optima during numerical optimisation, and the MLE of σ² exists only in some cases — the paper references a corrected formula superseding the erroneous closed-form root printed in the 2023 article."
+   },
+   {
+    "answer": "N4PAVH",
+    "text": "Under the unit-mean restriction ($\\mu = -\\frac{\\sigma^2}{2}$), the paper notes two main optimization issues with the Log-Normal distribution in ETS(M,*,*) models:\r\n\r\n* **Non-convex log-likelihood:** Its concentrated log-likelihood is not convex, which creates the risk of getting trapped in local optima during numerical optimization.\r\n* **Scale MLE existence:** Its maximum likelihood scale estimator exists only in certain cases."
+   },
+   {
+    "answer": "HXXWTX",
+    "text": "The paper advises caution because of difficulties in estimating the Log-Normal **scale parameter \\(\\sigma^2\\)**:\n\n- The analytical maximum likelihood estimate is only applicable when \\(\\frac{1}{T}\\sum_{t=1}^{T}\\log^2(1+\\epsilon_t)\\leq 1\\). Otherwise, numerical optimisation is required.\n- The analytical formula produces two roots, only the smaller of which corresponds to a local maximum.\n- The likelihood function is not convex, making the parameter estimates potentially inconsistent.\n\nThese issues arise from the restriction \\(\\mu=-\\sigma^2/2\\). ([location].)"
+   },
+   {
+    "answer": "RWQ4U7",
+    "text": "According to [location], the Log-Normal distribution should be used with care because:\n\n- The analytical maximum likelihood estimator of the scale parameter is only valid under certain conditions; otherwise, numerical optimisation is required.\n- The likelihood derivative has two roots, corresponding to a local maximum and a local minimum.\n- The likelihood function is not convex, potentially making parameter estimates inconsistent.\n\nThe concern is therefore **estimation reliability**, rather than demonstrated inferior forecasting accuracy."
+   },
+   {
+    "answer": "UQ3NEH",
+    "text": "Because **estimating its scale parameter is problematic**. The unit-mean restriction \\(\\mu=-\\sigma^2/2\\) makes the likelihood **non-convex**, and the closed-form scale estimate:\r\n\r\n- applies only when \\(\\frac1T\\sum_t\\log^2(1+\\varepsilon_t)\\le 1\\);\r\n- has two roots, corresponding to a local maximum and a local minimum;\r\n- otherwise requires numerical optimisation.\r\n\r\nThe non-convexity may violate identification and compactness assumptions, potentially making parameter estimates **inconsistent**."
+   },
+   {
+    "answer": "UXUQHE",
+    "text": "Two reasons, both from the unit-mean restriction μ = −σ²/2:\n\n- **Non-convex concentrated log-likelihood**: numerical optimisation can hit local optima rather than the global maximum.\n- **Scale estimate exists only in some cases**, unlike Normal and Inverse Gaussian, which have closed-form MLEs. The scale formula printed in [location] of the 2023 article was wrong; [location] supersedes it with the corrected derivation in `[location]`.\n\nThis is why [location] rank Inverse Gaussian as most convenient — though Folks & Chhikara (1978) found all three fit equally well, and simulation experiment 2 shows no significant SPS differences."
+   },
+   {
+    "answer": "T7TFPX",
+    "text": "The authors warn that the Log-Normal distribution should be used with care in $ETS(M,*,*)$ models due to scale parameter estimation issues caused by the restriction $\\mu = -\\frac{\\sigma^2}{2}$:\r\n\r\n* **Conditional closed-form MLE:** The analytical scale estimator $\\hat{\\sigma}^2 = 2\\left(1 \\pm \\sqrt{1 - \\frac{1}{T}\\sum_{t=1}^{T}\\log^2(1+\\epsilon_t)}\\right)$ is only valid when $\\frac{1}{T}\\sum_{t=1}^{T}\\log^2(1+\\epsilon_t) \\le 1$; otherwise, numerical optimization is required.\r\n* **Non-convex likelihood & potential inconsistency:** Because the derivative of the log-likelihood yields two roots (where the smaller root corresponds to a local maximum and the larger to a local minimum), the likelihood function is not convex. This can violate identification and compactness assumptions, potentially leading to inconsistent parameter estimates."
+   },
+   {
+    "answer": "V9N49X",
+    "text": "The Log-Normal distribution should be used with care because:\n\n- Its concentrated log-likelihood function is **non-convex**, potentially leading to local optima during estimation.\n- Its maximum likelihood estimate of the scale parameter \\(\\sigma^2\\) exists only under certain conditions.\n\nThese issues make parameter estimation less reliable."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1016-j-ejor-2022-04-040#Q8",
+  "text": "On short M5 histories, are the prediction intervals of VETS D better than those of the univariate ETS models?",
+  "reference": "In coverage yes: 0.970 against 0.815–0.886 for the ETS models. In relative pinball no: VETS D has higher upper and lower pinball values than all three ETS models (e.g. upper 2.515). The authors therefore do not recommend VETS when the pinball measure matters most and the history is short.",
+  "marking": "Required: separates the two measures: in coverage yes (VETS D 0.970 against 0.815 to 0.886 for the ETS models); in relative pinball no (VETS D has higher upper and lower pinball values than all three ETS models). Not required: the values; that the authors do not recommend VETS when pinball matters most and the history is short. Wrong (overreach): saying VETS D has better intervals without separating coverage and pinball.",
+  "answers": [
+   {
+    "answer": "34JH3E",
+    "text": "**Not overall.** On short M5 histories, VETS D achieves better coverage (97%) than the univariate ETS models, but has higher pinball loss for both the upper and lower prediction interval bounds.\n\nThus, VETS D is better in terms of coverage but worse in terms of pinball loss."
+   },
+   {
+    "answer": "PTJQJE",
+    "text": "**Better in coverage, but not in overall interval efficiency.**\r\n\r\n- **Coverage:** VETS D achieved **97.0%**, close to the nominal 95%, whereas the univariate ETS models undercovered: **85.4%** (ETS LN), **81.5%** (ETS ADAM), and **88.6%** (ETS).\r\n- **Relative pinball loss:** VETS D was worse, with upper/lower values of **2.515/1.567**, versus **0.938–1.155/0.895–1.194** for the ETS models.\r\n\r\nSo VETS D gave more reliable coverage, but at the cost of less efficient, more conservative intervals."
+   },
+   {
+    "answer": "WXDFQ7",
+    "text": "**Mixed: better coverage, worse pinball.**\r\n\r\nOn short M5 histories:\r\n- **Coverage**: VETS D is closer to the nominal 95% (0.970) than the univariate ETS models (0.815–0.886).\r\n- **Relative pinball**: VETS D is worse (higher values: pinballU 2.515, pinballL 1.567) than the ETS models.\r\n\r\nThe paper notes this coverage–pinball trade-off explicitly."
+   },
+   {
+    "answer": "VE9FQF",
+    "text": "No. On the short M5 histories, the prediction intervals of VETS D are worse than those of the univariate ETS models.\r\n\r\nVETS D has higher relative pinball losses (both rPinballU and rPinballL) than ETS LN, ETS (ADAM) and ETS for the 95% prediction-interval bounds."
+   },
+   {
+    "answer": "93HM9J",
+    "text": "It depends on the criterion.\r\n\r\nFrom [location] (short histories):\r\n\r\n- **Coverage** of nominal 95% intervals: VETS D reaches 0.970, closer to the target than the univariate ETS models (ETS LN 0.854, ETS (ADAM) 0.815, ETS 0.886), which undercover.\r\n- **Relative pinball** (upper and lower): VETS D is worse (higher) than the ETS models (e.g., pinballU 2.515 vs. 0.938–1.155). The paper explicitly notes that “for short data, VETS D does not perform as well as ETS models in terms of relative pinball values.”\r\n\r\nThe paper highlights the coverage–pinball trade-off and says it depends on the application; it does not claim VETS D intervals are unambiguously better on short histories."
+   },
+   {
+    "answer": "YEKCWE",
+    "text": "**No.** On short M5 histories, VETS D has higher (worse) relative pinball losses than all three univariate ETS models for both the upper and lower bounds of the 95% prediction interval."
+   },
+   {
+    "answer": "TUWXN7",
+    "text": "**It depends on the metric.** According to [location]:\n\n- **Coverage:** VETS D is better (97.0%, closer to the nominal 95% than any ETS variant).\n- **Pinball loss:** VETS D is worse than all three ETS variants, for both interval bounds.\n\nTherefore, VETS D provides better coverage but poorer quantile accuracy. There is no unambiguous superiority."
+   },
+   {
+    "answer": "CCCCFW",
+    "text": "Mixed — it depends on the metric:\r\n\r\n- **Coverage:** Yes. VETS D achieves 0.938 coverage on short data, close to the nominal 95% and better than ETS LN (0.826), ETS (ADAM) (0.870) and ETS (0.870), which all fall well below 95%.\r\n- **Pinball values:** No. On short data, VETS D has worse relative pinball values than the ETS models (e.g. pinballU 1.567 for VETS D vs 0.895–1.194 for ETS variants), meaning its intervals are wider/less sharp.\r\n\r\nSo VETS D intervals are better calibrated (coverage) but less sharp (higher pinball) than univariate ETS on short histories."
+   },
+   {
+    "answer": "KAFYJW",
+    "text": "It depends on the evaluation metric:\r\n\r\n* **Coverage (Better):** `VETS D` reaches **0.970** (slightly above the 0.95 nominal target), whereas all three univariate ETS models substantially undercover—`ETS LN` (0.854), `ETS (ADAM)` (0.815), and `ETS` (0.886).\r\n* **Relative Pinball Values (Worse):** `VETS D` performs worse than the univariate ETS models on both the upper (`pinballU`: 2.515 vs. 0.938–1.155) and lower bounds (`pinballL`: 1.567 vs. 0.895–1.194)."
+   },
+   {
+    "answer": "JKYDVN",
+    "text": "On short M5 histories (24 observations for estimation), the results are mixed—**VETS D** has worse pinball losses than all three univariate ETS models, though its nominal coverage is closer to 95%:\r\n\r\n* **Pinball Loss (Worse than ETS):** VETS D has higher relative pinball losses for both the upper and lower 95% interval bounds (`rPinballU` = **2.515**, `rPinballL` = **1.567**) than ETS (**0.938** / **1.194**), ETS LN (**1.061** / **0.895**), and ETS (ADAM) (**1.155** / **0.908**).\r\n* **95% Coverage (Closer to Nominal):** VETS D achieves **0.970** (97.0%) coverage—slightly over-covering the 95% target—whereas the univariate ETS models all under-cover (ETS: **0.886**, ETS LN: **0.854**, ETS (ADAM): **0.815**).\r\n\r\nBecause of those higher pinball losses, the paper explicitly advises against using VETS D over univariate ETS on short histories when pinball values matter most."
+   },
+   {
+    "answer": "Q3PHVT",
+    "text": "It depends on the evaluation metric:\n\n- **Coverage:** Yes. VETS D achieved 97.0% coverage, closer to the nominal 95% than any univariate ETS model.\n- **Pinball loss:** No. VETS D performed worse than all three univariate ETS models for both interval bounds. \n\nThe paper therefore recommends univariate ETS for short histories when pinball loss is the primary concern."
+   },
+   {
+    "answer": "NNQMCH",
+    "text": "**It depends on the evaluation metric.**\n\n- **Coverage:** VETS D achieved 97.0%, closer to the nominal 95% than the univariate ETS models (81.5–88.6%).\n- **Pinball loss:** VETS D performed worse than all three univariate ETS models, for both interval bounds.\n\nThe paper therefore does not recommend VETS on short histories when the pinball measure is the primary concern.\n\nSource: [location] and accompanying discussion, [location]."
+   },
+   {
+    "answer": "YKC4TY",
+    "text": "No. On short histories, VETS D has higher rPinballU and rPinballL than all three ETS models (rPinballU 2.515 vs 0.938–1.155; rPinballL 1.567 vs 0.895–1.194). Its coverage (0.970) is close to nominal, but its intervals are wider/less sharp than ETS's. Hence the recommendation [location]: VETS D over ETS except when pinball values matter most and the history is short."
+   },
+   {
+    "answer": "YYDVE7",
+    "text": "**No — worse on pinball loss, better on coverage.**\n\nFrom [location] (short histories, 24 obs; benchmark ETS on long histories):\n\n| Model | Coverage | rPinballU | rPinballL |\n|---|---|---|---|\n| VETS D | 0.970 | 2.515 | 1.567 |\n| ETS LN | 0.854 | 1.061 | 0.895 |\n| ETS (ADAM) | 0.815 | 1.155 | 0.908 |\n| ETS | 0.886 | 0.938 | 1.194 |\n\n- VETS D has higher rPinballU *and* rPinballL than all three ETS models — its intervals are too wide/misplaced despite decent point accuracy.\n- Coverage is closer to nominal 95% (0.970 vs 0.815–0.886, all under-covering).\n\nHence the caveat in [location]: prefer ETS when pinball losses matter most and the history is short."
+   },
+   {
+    "answer": "3CMMHQ",
+    "text": "**No.** VETS D’s coverage is 97.0%, close to the nominal 95%, but its relative pinball losses are **higher than all three univariate ETS models for both interval bounds**. Overall, its short-history prediction intervals are worse."
+   },
+   {
+    "answer": "HV3UH4",
+    "text": "**Mixed — better on coverage, worse on pinball.**\n\nShort histories:\n\n| Model | Coverage | rPinballU | rPinballL |\n|---|---|---|---|\n| ETS LN | 0.854 | 1.061 | 0.895 |\n| ETS(ADAM) | 0.815 | 1.155 | 0.908 |\n| ETS | 0.886 | 0.938 | 1.194 |\n| VETS D | 0.970 | 2.515 | 1.567 |\n\nVETS D is closest to the nominal 95% (slightly over-covering), while all ETS models under-cover badly. But its intervals are too wide, so its relative pinball values are much worse than every ETS variant. This is the paper's one stated exception: don't use VETS when pinball matters most and history is short."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1016-j-ejor-2022-04-040#Q13",
+  "text": "What evidence supports the claim that PIC(LS,S,N) is one of the most robust variants, and what limitations of this evidence does the paper itself state?",
+  "reference": "In the simulation the PIC(*,S,N) methods have rMAE close to that of the correct method on data from every DGP, being only slightly less accurate, and in pinball values they are robust compared with the other methods: worse than the correct method on the most flexible data, but less so than PIC(*,S,S), and better than the flexible methods on the most restrictive data. With 50 series of common seasonality, PIC(LS,S,N) has a 35% lower pinball value than PIC(N,N,N). On the M5 data it was the restriction chosen most often (6 of 11 groups), which the authors say validates the simulation finding. Limitations the authors state: the PIC(*,S,N) methods are outperformed by the flexible PIC(*,N,N) methods when the data favour those, so they suit series with similar seasonal patterns; and the simulated smoothing parameters cover a restricted range, not the whole parameter space.",
+  "marking": "Required: the simulation evidence that the PIC(*,S,N) methods have rMAE close to that of the correct method on data from every data generating process, and that on the M5 data PIC(LS,S,N) was the restriction chosen most often (6 of 11 groups). Not required: the pinball results; the 35% lower pinball value than PIC(N,N,N) with 50 series; that the authors say the M5 selection validates the simulation finding; any limitation. Wrong: saying PIC(*,S,N) has lower pinball values than every method except the correct one. Acceptable limitations: the PIC(*,S,N) methods are outperformed by the flexible PIC(*,N,N) methods when the data favour those, so they suit series with similar seasonal patterns; the simulated smoothing parameters cover a restricted range, not the whole parameter space; the simulation covers only VETS(M,N,M;LN) on quarterly data; models with a trend are not analysed; whether the restrictive variants work on histories as short as about one year is not known; groups of more than 50 series were not tested; robustness outside the simulated settings is not tested; how often a restriction is selected does not itself measure its robustness; the empirical evidence is one data set of 69 series in 11 groups, each evaluated on a single 12-month holdout; the non-seasonal groups are few and small, so no reliable conclusion can be drawn about the restrictions chosen for them. Limitations: correct if the answer gives limitations from this list or says the authors state none. Wrong: presenting as the authors' a limitation not in this list (also overreach).",
+  "answers": [
+   {
+    "answer": "4PQJ79",
+    "text": "**Supporting evidence:**\n\n- **Simulations:** Across nine data-generating variants and 1,000 iterations, PIC(LS,S,N) remained within 6% of the correctly specified model’s MAE for short histories.\n- **Prediction intervals:** It achieved among the lowest pinball losses, supporting robustness in both point and interval forecasts.\n- **Real-world evidence:** It was the most frequently selected variant on the M5 dataset, chosen for 6 of 11 groups.\n\n**Limitations acknowledged by the paper:**\n\n- Simulations covered only quarterly, multiplicative, non-trended models with restricted smoothing parameter ranges.\n- Groups exceeding 50 series were not tested.\n- Effectiveness with histories as short as one year remains unknown.\n- Empirical validation used only one M5 dataset, with few and small non-seasonal groups.\n- Differences in forecasting accuracy between the five models on M5 were not statistically significant.\n\nTherefore, the evidence supports **robustness against model misspecification within the tested settings**, rather than universal superiority."
+   },
+   {
+    "answer": "RDKEVX",
+    "text": "### Supporting evidence\r\n\r\n- Across simulations from **all nine PIC data-generating variants**, PIC(LS,S,N)’s geometric mean rMAE remained close to the correctly specified variant: approximately **1.00–1.06** with 16 estimation quarters.\r\n- It combines **common level and seasonal smoothing parameters and common initial seasonal indices with individual components**. This avoids both:\r\n - the severe losses from imposing a common seasonal component when seasonality is actually individual;\r\n - the losses from fully individual models when seasonality is common.\r\n- Its prediction-interval losses were among the lowest. With 16 estimation quarters, its relative upper/lower pinball losses were **0.86/0.98**, with **93.7% coverage**.\r\n- On M5, automatic selection chose PIC(LS,S,N) most often—**6 of 11 groups**—although selection frequency itself does **not** demonstrate robustness.\r\n\r\n### Stated limitations\r\n\r\n- The evidence is primarily simulated: **quarterly VETS(M,N,M;LN) data**, restricted smoothing-parameter ranges, and **no trend components**.\r\n- Robustness outside the simulated settings was not tested.\r\n- Histories as short as about **one year** and groups larger than **50 series** were not examined.\r\n- Results for **monthly seasonality**, error standard deviations below **0.3**, and **cross-correlated errors** were not fully reported.\r\n\r\nThus, “robust” means robust **within the tested simulation settings**, not a generally established result."
+   },
+   {
+    "answer": "U9DA7V",
+    "text": "**Evidence:**\n\n- **Simulation [location] [location]:** PIC(LS,S,N) stays close to the correct variant in rMAE across all nine data-generating processes, and common smoothing parameters lower its upper-bound pinball loss. [location] infers robustness from these two results.\n- **M5 selection frequency:** `auto.vets` chose PIC(LS,S,N) for VETS D more often than any other restriction — 6 of 11 groups.\n\n**Stated limitations:**\n\n- Simulation covers only VETS(M,N,M;LN) on quarterly data with smoothing parameters drawn from restricted ranges.\n- Effectiveness on histories as short as ~1 year is unknown.\n- Groups larger than 50 series were not tested.\n- Trend models are excluded from both simulation and M5 analysis.\n- **[location] caveat:** Robustness outside the simulated settings is not actually tested."
+   },
+   {
+    "answer": "UJVJYP",
+    "text": "**Supporting evidence:**\n\n- **Simulation experiments:** PIC(LS,S,N) and PIC(LS,N,N) performed robustly across different conditions, both in point forecast accuracy and prediction interval performance.\n- **Empirical M5 analysis:** PIC(LS,S,N) was automatically selected for 6 of the 11 VETS D models.\n- **Parsimony and flexibility:** Common smoothing parameters reduce overfitting, while common initial seasonal indices reduce the number of parameters without forcing identical seasonal components. \n\n**Limitations acknowledged by the paper:**\n\n- **Restricted simulations:** Only nine PIC variants of a non-trended, pure multiplicative seasonal model were tested, with limited smoothing parameter ranges.\n- **Cross-correlations:** Correlated errors were tested separately, but only for groups of 2 and 10 series.\n- **Limited empirical scope:** The M5 analysis used monthly aggregated Walmart data, with too few non-seasonal groups to draw reliable conclusions.\n- **Dependence on correct grouping:** Benefits depend on appropriately grouping time series.\n- **Prediction interval trade-off:** VETS D performed worse than ETS on relative pinball measures for short histories. \n\nThus, the evidence supports PIC(LS,S,N) as a robust choice under the tested conditions, rather than a universally optimal variant."
+   },
+   {
+    "answer": "FHCQ3Y",
+    "text": "**Supporting Evidence**\r\n* **Simulation results:** Across all Data Generating Processes (DGPs) in the `VETS(M,N,M;LN)` experiment, the `PIC(*,S,N)` group—and `PIC(LS,S,N)` specifically—delivers point forecast accuracy (rMAE/rRMSE) and 95% prediction interval performance (coverage and pinball values) close to the true DGP model, avoiding the severe accuracy losses of overly restrictive common seasonal components (`PIC(*,S,S)`) while mitigating overfitting via common smoothing parameters (`LS`).\r\n* **Empirical M5 selection:** Automated model selection (`auto.vets`) chose `PIC(LS,S,N)` for **6 out of the 11** M5 department-store groups—making it by far the most frequently selected variant.\r\n\r\n**Limitations Stated in the Paper**\r\n* **Restricted model scope:** The simulation tested only one non-trended model structure (`VETS(M,N,M;LN)`), 9 of the 64 possible PIC combinations, and bounded smoothing parameters ($\\alpha \\in [0, 0.3]$) rather than the full parameter space.\r\n* **Uncorrelated errors assumption:** Main simulation results and the recommended `VETS D` empirical model assume diagonal covariance matrices (uncorrelated errors across series) because estimating full covariance matrices on large groups or short histories leads to over-parameterisation; cross-correlations were only checked in a small-scale simulation on 2 and 10 series.\r\n* **Data history & grouping assumptions:** Benefits assume time series are properly pre-grouped into seasonally homogeneous sets and require sufficient history (advisably at least $2m$ observations; very short histories of a year or less remain untested).\r\n* **Small non-seasonal sample:** In the M5 study, the non-seasonal group was too small to draw reliable conclusions about PIC restrictions for non-seasonal series.\r\n* **Specific metric trade-off:** The paper advises against using VETS (including `PIC(LS,S,N)`) when pinball loss is the primary evaluation metric and available data history is short."
+   },
+   {
+    "answer": "EFY3QD",
+    "text": "**Evidence:**\r\n- **Point accuracy:** PIC(LS,S,N) stays close to the correct variant in rMAE on data from every generating variant (1.00–1.06, vs up to 1.7 for PIC(*,S,S) and up to 1.07 for PIC(*,N,N) on mismatched data).\r\n- **Prediction intervals:** Among the lowest rPinballU values across all data-generating processes (0.89–1.26, vs up to 2.05 for PIC(*,S,S) and 1.39 for PIC(N,N,N)).\r\n- **Corroboration on real data:** The selection procedure chose PIC(LS,S,N) most often on the M5 data (6 of 11 groups).\r\n\r\n**Limitations the paper states:**\r\n- Robustness is only shown in simulation; it is **not tested outside the simulated settings**.\r\n- The simulation covers only VETS(M,N,M;LN), quarterly data, smoothing parameters from restricted ranges.\r\n- Groups of more than 50 series were not tested.\r\n- Models with a trend component are not analysed.\r\n- Whether the findings hold for histories as short as about one year is unknown.\r\n- Selection frequency on M5 does not measure robustness as such, and the M5 evidence is a single data set of 69 series with one 12-month holdout."
+   },
+   {
+    "answer": "XVMKQ4",
+    "text": "**Evidence (simulation, supporting [location]):**\r\n\r\nIn the simulation of short quarterly VETS(M,N,M;LN) series (16 in-sample quarters, 8 held out; data from all nine PIC variants), PIC(LS,S,N) stays close to the correct variant in rMAE on data from every generating process and has among the lowest rPinballU values across those processes. The authors therefore call it one of the most robust of the nine variants for both point-forecast accuracy and prediction intervals (using [location]).\r\n\r\nThis is reinforced by the M5 results: the automatic selection procedure chooses PIC(LS,S,N) for VETS D more often than any other restriction (6 of 11 groups), which the authors treat as confirming the simulation finding.\r\n\r\n**Limitations the paper itself states:**\r\n\r\n- The simulation covers only pure multiplicative seasonal VETS(M,N,M;LN) on quarterly data, with smoothing parameters drawn from restricted ranges that do not span the full space.\r\n- Whether the restrictive variants remain effective on histories as short as about one year is unknown.\r\n- Groups larger than 50 series were not tested.\r\n- Models with a trend component are not analysed.\r\n- Robustness outside the simulated settings is not tested; the paper notes similar but unreported findings for monthly seasonality, lower error standard deviations, and cross-correlated errors.\r\n\r\nThe M5 confirmation is based on selection frequency rather than a direct controlled comparison of robustness."
+   },
+   {
+    "answer": "HW4NVK",
+    "text": "**Evidence for PIC(LS,S,N)**\n\n- **[location] (short sample, benchmark = correct DGP):** the middle block PIC(\\*,S,N) stays close to 1.00 across all nine DGPs — including flexible ones where PIC(\\*,S,S) collapses (rMAE up to 1.70). Only mildly worse than the true method when the DGP is PIC(\\*,N,N).\n- unlike PIC(\\*,S,S) (rMAE 1.23–1.24 long, 1.17 short vs PIC(N,N,N)), PIC(LS,S,N) is ≈0.99–1.00 overall.\n- **[location] (DGP LS,S,S):** performs as well as, sometimes better than, the correct restrictive method; gains grow with group size.\n- **[location] (DGP N,N,N):** rMAE ≈1.00–1.02 — little loss from over-restriction.\n- **Intervals:** closer to nominal coverage and lower pinball than PIC(\\*,S,S); at n = 50 under the LS,S,S DGP its upper pinball is ~35% below PIC(N,N,N), and slightly better than PIC(LS,S,S) itself. Within-block ordering LS > S > N holds regardless of DGP (overfitting mitigation).\n- **Summary [location]:** named, with PIC(LS,N,N), among the most robust methods; conclusion: \"performs the best in both simulations and empirical analysis\".\n- **M5:** selected automatically in 6 of 11 groups; VETS D best overall rMAE on both samples (0.894 / 0.936).\n\n**Limitations stated**\n\n- Simulation covers **one model only**, VETS(M,N,M;LN), quarterly seasonality (monthly checked separately); trend/damping untested.\n- Restricted parameter ranges (α ∈ [0,0.3], γ ∈ [0,1−α]), σ = 0.3 only; main experiment assumes **uncorrelated errors**, cross-correlation checked only at n = 2 and 10.\n- Groups capped at 50 (no further effect beyond 10).\n- Robustness is **relative, not universal**: still beaten by PIC(\\*,N,N) when the DGP favours them; common components should be used only for genuinely homogeneous series.\n- Empirical base: **11 groups, one dataset**; non-seasonal groups too few for reliable conclusions; benefits **assume correct grouping**; data aggregated to monthly department–store level.\n- Accuracy ≠ intervals: VETS intervals too wide; on short M5 histories VETS D's pinball (2.515 / 1.567) is worse than all ETS variants — the paper's explicit exception."
+   },
+   {
+    "answer": "DY7J7X",
+    "text": "### Evidence\r\n\r\n- **Simulation robustness:** Across the nine data-generating processes, the `PIC(*,S,N)` family performed well under both correct and incorrect specifications. It was generally only slightly less accurate than the true model.\r\n- **Avoided extremes:** Fully common seasonal components `PIC(*,S,S)` could perform very poorly when seasonality was actually individual, while fully flexible `PIC(*,N,N)` models lost accuracy when the underlying process was restrictive. `PIC(LS,S,N)` offered a compromise.\r\n- **Parameter parsimony:** Common seasonal initial values reduced the number of estimated parameters, while common level and seasonal smoothing parameters helped mitigate overfitting. More restrictive smoothing generally performed better, favouring the **LS** specification.\r\n- **Prediction intervals:** The same pattern appeared in coverage and pinball-loss results; the paper identifies `PIC(LS,S,N)` and `PIC(LS,N,N)` as providing the best balance between accuracy and flexibility.\r\n- **M5 support:** `PIC(LS,S,N)` was the most frequently selected restriction—**6 of the 11 VETS D models**—and VETS D generally forecast well against univariate ETS benchmarks. This empirical support is indirect because the paper did not run a separate horse race among all PIC variants on M5.\r\n\r\n### Stated limitations\r\n\r\n- It is **not universally best**: fully individual methods can outperform it when the data-generating process favours them, and substantially different seasonal patterns call for individual components.\r\n- The main simulation covered only **pure multiplicative, non-trended seasonal VETS(M,N,M;LN)**, selected PIC variants, restricted parameter ranges, and groups of at most 50 series.\r\n- Cross-correlated errors were examined only in a **small-scale experiment** with groups of 2 and 10.\r\n- The empirical results assume **correct grouping** of series.\r\n- The paper says further research is needed on still shorter histories, trends, higher-frequency data and multiple seasonal patterns."
+   },
+   {
+    "answer": "EF4CTP",
+    "text": "**Evidence**\r\n\r\n- **Simulation** (VETS(M,N,M;LN) only): PIC(LS,S,N) (and PIC(LS,N,N)) ranked among the most robust across DGPs for both point forecasts and prediction intervals. PIC(*,S,N) methods stayed close to the correct method in most settings and avoided the large losses of PIC(*,S,S) on flexible DGPs; common smoothing parameters further reduced overfitting.\r\n- **Empirical (M5)**: Automatic selection chose PIC(LS,S,N) for 6 of the 11 VETS D groups, the highest frequency; the authors treat this as confirmation of the simulation finding ([location] and conclusions).\r\n\r\n**Limitations the paper itself notes**\r\n\r\n- Simulation restricted to pure multiplicative no-trend models and a limited set of PIC variants, parameter ranges, and group sizes.\r\n- Empirical series were mostly non-trended; trend models were excluded.\r\n- Effectiveness on still shorter histories (e.g. one year), higher-frequency seasonality, or series with trends is left for future work."
+   },
+   {
+    "answer": "TDWKFN",
+    "text": "**Evidence Supporting the Claim**\r\nThe claim is supported by the simulation experiment across 1,000 runs, combined with two underlying findings and an inductive argument:\r\n* **Point forecast accuracy ([location]–T2):** Across all nine data-generating processes in short quarterly simulations (16 in-sample quarters), `PIC(LS,S,N)` keeps its geometric mean rMAE very close to that of the true data-generating model (between 1.00 and 1.06 across all variants), avoiding the severe accuracy losses that `PIC(*,S,S)` suffers on individually seasonal data (up to 1.70).\r\n* **Prediction interval performance ([location]–T7):** Sharing both level and seasonal smoothing parameters (`LS`) gives `PIC(LS,S,N)` one of the lowest upper-bound pinball losses (`rPinballU` of 0.86 relative to `PIC(N,N,N)` on 16 in-sample quarters) across all data-generating variants.\r\n* **Empirical confirmation:** On the real-world M5 departmental data, automatic selection chose `PIC(LS,S,N)` for 6 of the 11 VETS D groups—more often than any other restriction.\r\n\r\n**Stated Limitations**\r\nThe paper states the following limitations regarding this simulation evidence and its generalizability:\r\n* **Model & frequency scope:** Simulations cover only `VETS(M,N,M;LN)` on quarterly data, with smoothing parameters drawn from restricted ranges ($\\alpha \\in [0, 0.3]$, $\\gamma \\in [0, 1 - \\alpha]$) rather than the full parameter space.\r\n* **No trend components:** Models with a trend component are excluded from the analysis.\r\n* **Very short histories untested:** Whether restrictive variants remain effective on histories as short as about one year (fewer than 16 quarters) is unknown.\r\n* **Group size cap:** Groups larger than 50 series were not tested.\r\n* **Untested outside simulated settings:** Robustness outside the specific simulated data-generating settings is not tested, and frequent selection on M5 data does not directly measure robustness."
+   },
+   {
+    "answer": "NUDFRD",
+    "text": "**Evidence**\r\n\r\n**Simulation (focused on VETS(M,N,M;LN))**: \r\nAcross the nine feasible PIC variants examined, methods with common initial seasonal indices (PIC(*,S,N)) were robust under all data-generating processes. They were outperformed by the most flexible methods (PIC(*,N,N)) only when the DGP itself matched those flexible methods; otherwise they performed as well as or better than the alternatives. The paper singles out PIC(LS,S,N) and PIC(LS,N,N) as “the most robust methods from the proposed taxonomy,” noting that they balance accuracy and flexibility for both point forecasts and prediction intervals and that restrictions on smoothing parameters further reduce overfitting.\r\n\r\n**Empirical ([location] monthly department-store data)**: \r\nWhen PIC restrictions were selected automatically, PIC(LS,S,N) was chosen for 6 of the 11 groups—by far the most frequent choice. The paper states that this “validates our simulation findings that PIC(LS,S,N) is one of the most robust models that performs consistently well across different settings” and that the observed accuracy gains “arise from these restrictions.” The conclusions reiterate that PIC(LS,S,N) “performs the best in both simulations and empirical analysis.”\r\n\r\n**Limitations stated by the paper**\r\n\r\n- The simulation evidence is limited to one ETS structure (VETS(M,N,M;LN)), quarterly seasonality, independent errors in the main runs, and a restricted subset of PIC combinations; common seasonal *components* (PIC(*,S,S)) can be too restrictive when series are heterogeneous. \r\n- On the M5 data the non-seasonal groups are small, so “it is difficult to draw reliable conclusions” for them; only one group required common seasonal components, and for the rest the “C” element could have been dropped. \r\n- Benefits assume the series have been correctly grouped as seasonally homogeneous; the paper notes that incorrect grouping would undermine the value of the restrictions. \r\n- Longer data histories improve all methods, and on some longer-horizon GMRAE measures the VETS variants (including those that selected PIC(LS,S,N)) were not the best."
+   },
+   {
+    "answer": "XK9ADR",
+    "text": "**Evidence:** Simulation results on the nine PIC variants of VETS(M,N,M;LN) applied to data generated from each variant (quarterly series, 16 or 56 in-sample observations). PIC(LS,S,N) stays close to the correct variant in rMAE across data-generating processes and ranks among the lowest in upper-bound pinball loss (rPinballU), supporting the interpretation (via [location]) that it is robust to misspecification in both point forecasts and prediction intervals. This builds on the broader finding that PIC(*,S,N) variants are the most robust overall and that common smoothing parameters improve interval bounds.\r\n\r\n**Limitations stated by the paper:**\r\n- Simulation restricted to VETS(M,N,M;LN) on quarterly data, with smoothing parameters drawn from limited ranges that do not cover the full space.\r\n- Effectiveness on very short histories (~1 year) unknown.\r\n- Groups larger than 50 series not tested.\r\n- No models with a trend component analysed.\r\n- Robustness outside these simulated settings not tested."
+   },
+   {
+    "answer": "4U7T7C",
+    "text": "**Supporting evidence:**\n\n- In simulations, PIC(LS,S,N) achieved rMAE close to that of the correct model across different data-generating PIC variants.\n- It was among the best variants in terms of prediction interval accuracy (pinball loss).\n- On the M5 data, it was the most frequently selected restriction, chosen for 6 of the 11 groups. \n\n**Limitations:**\n\n- Simulations covered only quarterly, pure multiplicative models without trends.\n- The smoothing parameter ranges did not cover the entire parameter space.\n- Groups larger than 50 series were not tested.\n- Effectiveness on histories as short as one year remains unknown. \n\nFurthermore, frequent selection on the M5 data does not itself demonstrate robustness to model misspecification."
+   },
+   {
+    "answer": "3RD7HC",
+    "text": "**Evidence for robustness of PIC(LS,S,N):**\r\n\r\n- **Simulation, point forecasts:** It performs well across all nine DGPs — never far from the correct method's rMAE, and much better than PIC(*,S,S) when DGPs are flexible (top-right corners), while only slightly worse than flexible methods on restrictive DGPs.\r\n- **Simulation, prediction intervals:** Consistently strong rPinballU across DGPs; e.g. on flexible DGPs it achieves ~1.19–1.26 vs ~1.7–2.0 for PIC(*,S,S) methods. With 50 series its pinball is ~35% lower than the benchmark.\r\n- **Group size:** Benefits grow with group size, stabilising after ~10 series.\r\n- **Empirical validation:** Auto-selection chose PIC(LS,S,N) in 6 of 11 M5 groups — the most frequent restriction — and the paper states this \"validates our simulation findings.\"\r\n\r\n**Limitations the paper itself states:**\r\n\r\n- Simulation covers only **VETS(M,N,M;LN)** — no trend, quarterly seasonality (monthly checked separately), uncorrelated errors in the main experiment; correlated errors tested only in a small side experiment (groups of 2 and 10).\r\n- Smoothing parameter ranges were restricted (α ∈ [0,0.3], γ ∈ [0,1−α]), not the full parameter space.\r\n- Robustness holds \"as long as the time series exhibit similar seasonal patterns\"; if seasonality differs substantially, individual-component methods PIC(*,N,N) are needed instead.\r\n- The M5 evidence is aggregated monthly department-store data; higher-frequency (weekly/daily) behaviour is untested and flagged as future work."
+   },
+   {
+    "answer": "CN7AQT",
+    "text": "**Supporting evidence:**\n- **Simulations:** PIC(LS,S,N) performs well across different data-generating processes, group sizes and history lengths, for both point forecasts and prediction intervals. PIC(LS,N,N) is also identified as particularly robust.\n- **M5 data:** PIC(LS,S,N) was the most frequently selected variant, chosen in 6 of 11 groups. \n\n**Limitations acknowledged by the paper:**\n- More flexible variants perform better when the underlying seasonal patterns differ substantially.\n- Overall simulated point forecast improvements are often marginal.\n- The simulations examine only nine PIC variants of a non-trended, multiplicative seasonal model.\n- Effectiveness on very short histories, at higher seasonal frequencies and with trend components remains unestablished.\n- Benefits depend on appropriate grouping of time series. \n\nThus, robustness means **consistently good performance across the tested conditions**, not universal superiority."
+   }
+  ]
+ }
+]

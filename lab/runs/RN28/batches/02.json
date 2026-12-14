@@ -1,0 +1,722 @@
+[
+ {
+  "question": "doi-10-1093-imaman-dpad028#Q14",
+  "text": "Why do the authors consider the Inverse Gaussian distribution the most convenient of the positive distributions, and what supports that?",
+  "reference": "Its unit-mean restriction is simply μ = 1, its scale has a closed-form maximum likelihood estimate, and the convolution of i.i.d. Inverse Gaussian variables is well defined. The Log-Normal has a non-convex likelihood and a problematic scale estimate, and the Gamma has no closed-form maximum likelihood estimate of the scale. Folks and Chhikara (1978) found that data can be described equally well by the Log-Normal, Gamma and Inverse Gaussian distributions, so the choice can rest on convenience. The support is an argument, not an empirical result: in the simulation the models perform very similarly.",
+  "marking": "Required: at least one convenience property: its unit-mean restriction is simply μ = 1; its scale has a closed-form maximum likelihood estimate; the convolution of i.i.d. Inverse Gaussian variables is well defined; or, by contrast, the Log-Normal has a non-convex likelihood and a problematic scale estimate and the Gamma has no closed-form maximum likelihood estimate of the scale. Also correct: that Folks and Chhikara (1978) found data described equally well by the Log-Normal, Gamma and Inverse Gaussian distributions, so the choice can rest on convenience. Not required: that the support is an argument, not an empirical result.",
+  "answers": [
+   {
+    "answer": "TD3P7C",
+    "text": "**Why it is considered most convenient**\r\nThe authors argue that the Inverse Gaussian is the most convenient positive distribution for pure multiplicative ETS models based on practical mathematical properties rather than empirical superiority:\r\n\r\n* **Simple unit-mean restriction:** Setting $E(1+\\epsilon_t) = 1$ simply requires setting the location parameter $\\mu = 1$.\r\n* **Closed-form scale MLE:** Unlike Gamma (which has no closed-form scale MLE) and Log-Normal (which has a non-convex log-likelihood whose scale MLE only exists in some cases), Inverse Gaussian has a clean closed-form estimator: $\\hat{\\sigma}^2 = \\frac{1}{T}\\sum_{t=1}^T \\frac{\\epsilon_t^2}{1+\\epsilon_t}$.\r\n* **Well-defined convolution:** The convolution of i.i.d. Inverse Gaussian variables is well defined.\r\n\r\n**What supports this**\r\nThe claim is supported by a deductive theoretical argument combining the derived likelihood/estimator properties with a citation to Folks & Chhikara (1978), which found that data can be described equally well by Log-Normal, Gamma, and Inverse Gaussian distributions—meaning the choice between them can rest on convenience. The authors note this convenience argument is not directly tested, though their simulations show all three positive distributions perform very similarly."
+   },
+   {
+    "answer": "AXPTCM",
+    "text": "They consider the **Inverse Gaussian (IG)** most convenient because:\r\n\r\n- Its unit-mean restriction is simply \\(\\mu=1\\).\r\n- Its scale has a closed-form maximum-likelihood estimator:\r\n \\[\r\n \\hat{\\sigma}^2=\\frac1T\\sum_{t=1}^T\\frac{\\epsilon_t^2}{1+\\epsilon_t}.\r\n \\]\r\n- The convolution of i.i.d. IG variables is well defined.\r\n\r\nBy contrast, the **Log-Normal** likelihood is non-convex and its scale estimate exists only in some cases, while the **Gamma** scale has no closed-form MLE.\r\n\r\nThis is supported by their **analytical likelihood and estimator derivations**, plus Folks and Chhikara (1978), cited for the three distributions often fitting data equally well. The simulations likewise show very similar forecast performance—but the authors explicitly note that the **convenience argument itself was not tested**."
+   },
+   {
+    "answer": "VEPJ9J",
+    "text": "The authors consider the Inverse Gaussian distribution the most convenient primarily because of its mathematical and estimation properties:\n\n- **Inverse Gaussian:** has a straightforward, closed-form maximum likelihood estimator for the scale parameter.\n- **Log-Normal:** has difficulties with scale estimation and potentially inconsistent parameter estimates.\n- **Gamma:** requires numerical optimisation for maximum likelihood estimation.\n\nThe Inverse Gaussian also has well-defined scalability and convolution properties, although its product distribution has no closed form. \n\n**Supporting evidence:** Folks & Chhikara (1978) found that the three distributions could describe the same data equally well, suggesting that convenience could guide the choice. \n\nThe authors' preference is therefore based on mathematical convenience rather than evidence of superior forecasting accuracy."
+   },
+   {
+    "answer": "HWV3YF",
+    "text": "* **Why it is most convenient:**\r\n * **Simple parameterization & closed-form MLE:** Setting the mean $E(1+\\epsilon_t) = 1$ requires only setting $\\mu = 1$, and its scale parameter ($\\hat{\\sigma}^2$) has a straightforward, closed-form Maximum Likelihood Estimate (unlike Gamma, which has no closed-form MLE, and Log-Normal, which has a non-convex likelihood with two roots that can cause estimation issues).\r\n * **Well-defined convolution:** The sum of i.i.d. Inverse Gaussian random variables is well-defined (unlike Log-Normal).\r\n* **What supports this choice:**\r\n * **Literature precedent:** Folks & Chhikara (1978) showed that data can be equally well described by Log-Normal, Gamma, and Inverse Gaussian distributions, justifying choosing one based on mathematical convenience.\r\n * **Simulation results:** The authors' second simulation experiment confirmed that all three positive distributions perform very similarly across predictive metrics (with differences generally statistically insignificant), meaning convenience is a valid deciding factor."
+   },
+   {
+    "answer": "YM9PNK",
+    "text": "The authors favour the Inverse Gaussian primarily because of **ease of estimation**:\n\n- Its scale parameter has a straightforward, closed-form maximum likelihood estimator.\n- The Log-Normal distribution has potential likelihood convexity and estimation problems.\n- The Gamma distribution requires numerical optimisation to obtain the maximum likelihood estimate of its scale.\n\nThis preference is also supported by Folks & Chhikara (1978), who found that the three distributions could describe data equally well, making mathematical convenience a reasonable selection criterion.\n\nHowever, **simulation experiment 2 does not demonstrate superior forecasting accuracy** for the Inverse Gaussian distribution."
+   },
+   {
+    "answer": "VMX7CU",
+    "text": "The authors consider the **Inverse Gaussian** the most convenient because:\n\n- Its unit-mean restriction is simple (\\(\\mu=1\\)).\n- Its scale parameter has a closed-form maximum likelihood estimator.\n- The convolution of independent, identically distributed Inverse Gaussian variables is well defined.\n\nThis preference is supported by mathematical properties, earlier findings by Folks and Chhikara (1978), and similar forecasting performance across the three positive distributions in simulation experiment 2.\n\nIt is therefore a preference based on **mathematical convenience, not superior forecasting accuracy**."
+   },
+   {
+    "answer": "THWCQJ",
+    "text": "They consider it most convenient because it has simple location/scale parameters tied to mean and variance, flexible positive skewness/kurtosis, a tractable closed-form MLE for scale, and a direct relation to the Normal case on high-volume data. They also cite Folks & Chhikara (1978), who found Log-Normal, Gamma and Inverse Gaussian often fit data equally well, so convenience can decide."
+   },
+   {
+    "answer": "U9KPAH",
+    "text": "Three reasons:\n\n- **Simple mean-one restriction**: just set location μ = 1 (Log-Normal needs μ = −σ²/2; Gamma needs shape ξ = σ⁻²).\n- **Closed-form scale MLE**: σ̂² = (1/T)Σ εₜ²/(1+εₜ). Log-Normal's likelihood is non-convex with a scale estimate that exists only in some cases; Gamma has no closed-form MLE at all.\n- i.i.d. Inverse Gaussian convolutions are well defined.\n\n**Supporting basis:** Folks & Chhikara (1978) found data can be described equally well by Log-Normal, Gamma and Inverse Gaussian — so if fit is equivalent, the choice can rest on convenience. Consistent with this, simulation experiment 2 shows the three perform very similarly (differences small and not significant at 5%).\n\n**Caveat:** [location] is interpretive/secondary — an argument of convenience, not empirically tested."
+   },
+   {
+    "answer": "KVNJA4",
+    "text": "The authors prefer the Inverse Gaussian because its scale parameter has a simple closed-form MLE\r\n\r\n\\[\r\n\\hat{\\sigma}^2=\\frac1T\\sum_{t=1}^T\\frac{\\epsilon_t^2}{1+\\epsilon_t},\r\n\\]\r\n\r\nexactly as the Normal does, whereas:\r\n\r\n- Log-Normal’s MLE is only valid when \\(\\frac1T\\sum\\log^2(1+\\epsilon_t)\\le1\\), yields two roots, and the likelihood is not convex (risking inconsistency);\r\n- Gamma’s restricted MLE has no closed form and requires numerical optimisation (or a method-of-moments start that does not maximise the likelihood).\r\n\r\nThey also cite Folks & Chhikara (1978), who found that Log-Normal, Gamma and Inverse Gaussian fit real data equally well, so the deciding factor is computational convenience."
+   },
+   {
+    "answer": "MRK94X",
+    "text": "**Convenience of estimation under the unit-mean restriction \\(E(1+\\epsilon_t)=1\\).**\r\n\r\n- Inverse Gaussian: location simply set to \\(\\mu=1\\); scale has the closed-form MLE \\(\\hat{\\sigma}^2=\\frac1T\\sum\\frac{\\epsilon_t^2}{1+\\epsilon_t}\\); likelihood is convex.\r\n- Log-Normal: requires \\(\\mu=-\\sigma^2/2\\); concentrated log-likelihood is non-convex; scale estimator is more involved (and was corrected from the published formula).\r\n- Gamma: requires \\(\\xi=\\sigma^{-2}\\); no closed-form MLE for the scale (only method-of-moments).\r\n\r\nThis is supported by the closed-form derivations and by Folks & Chhikara (1978), who noted that data can often be described equally well by the three distributions, so the choice can rest on convenience. The argument is one of convenience and is not tested by comparative performance (the simulations show the three distributions perform very similarly)."
+   },
+   {
+    "answer": "EQTQN9",
+    "text": "**Why:**\r\n- Its unit-mean restriction is simple: just set location μ = 1.\r\n- Its scale σ² has a closed-form MLE: (1/T)Σ εₜ²/(1+εₜ).\r\n- The convolution of i.i.d. Inverse Gaussian variables is well defined.\r\n- By contrast, Log-Normal has a non-convex likelihood with a scale estimate existing only in some cases, and Gamma has no closed-form scale MLE.\r\n\r\n**Support:** The argument is explicitly one of convenience, not empirical superiority — the authors note that Folks & Chhikara (1978) found data can be described equally well by all three distributions, and their own simulations show the three perform very similarly. [location] concedes \"the argument is not tested.\""
+   },
+   {
+    "answer": "XYTXAH",
+    "text": "The authors call the Inverse Gaussian the most convenient of the positive distributions because:\r\n\r\n- its parameters map directly onto mean and variance,\r\n- the restriction that enforces \\(\\mathrm{E}(1+\\epsilon_t)=1\\) is simply \\(\\mu=1\\),\r\n- the MLE of the scale has the closed form \\(\\hat\\sigma^2=\\frac1T\\sum\\frac{\\epsilon_t^2}{1+\\epsilon_t}\\),\r\n- the likelihood is convex under this restriction.\r\n\r\nBy contrast, the Log-Normal MLE for \\(\\sigma^2\\) is not closed-form (and the likelihood is not convex), while the Gamma scale lacks a closed-form MLE and must be obtained numerically or by method of moments. The claim is further supported by the observation of Folks & Chhikara (1978) that the three distributions often fit data equally well, so convenience of use can decide the choice."
+   },
+   {
+    "answer": "4E4QRP",
+    "text": "The authors consider the Inverse Gaussian distribution the most convenient because:\n\n- Its mean-one restriction is easily satisfied by setting \\(\\mu=1\\).\n- Its scale parameter has a closed-form maximum likelihood estimator.\n- The convolution of independent, identically distributed Inverse Gaussian variables is well defined.\n\nThis choice is supported by **Folks and Chhikara (1978)**, who found that the Inverse Gaussian, Gamma and Log-Normal distributions can describe data equally well. The paper's simulations also show comparable forecasting performance.\n\nThe preference is therefore based on mathematical convenience rather than superior forecasting accuracy."
+   },
+   {
+    "answer": "3RN9CF",
+    "text": "**Why IG is most convenient:**\n\n- **Simple parameter restriction**: E(1+εₜ)=1 achieved just by setting μ=1 (vs. μ=−σ²/2 for logN, ξ=1/σ² for Gamma).\n- **Closed-form MLE of scale**: σ̂² = (1/T)Σ εₜ²/(1+εₜ), obtained directly from the likelihood — unlike logN (two roots, non-convex likelihood, restricted validity) and Gamma (no closed form; needs numerical optimization or method of moments).\n- **Well-defined convolution** for i.i.d. IG variables (logN's isn't), though like N and Gamma it lacks a closed-form product distribution.\n- It also converges toward Normal-like behaviour as the level rises, satisfying the desired properties in [location].\n\n**What supports the choice:** Folks & Chhikara (1978) found that data can be *equally well* described by Log-Normal, Gamma and Inverse Gaussian — so the choice can be based on convenience rather than fit. Simulation experiment 2 reinforces this: all distributions perform very similarly (small, statistically insignificant differences), so no fit advantage offsets IG's practical simplicity."
+   },
+   {
+    "answer": "UKQYFK",
+    "text": "The authors’ preference is based mainly on **mathematical and estimation convenience**, not superior forecast accuracy:\r\n\r\n- The required unit mean is imposed simply by setting \\(\\mu=1\\).\r\n- Its scale has a straightforward closed-form MLE:\r\n \\[\r\n \\hat{\\sigma}^2=\\frac1T\\sum_t\\frac{\\varepsilon_t^2}{1+\\varepsilon_t}.\r\n \\]\r\n- It is scalable and has a well-defined convolution for i.i.d. Inverse Gaussian variables.\r\n\r\nBy contrast, **Log-Normal** scale estimation has a non-convex likelihood and potentially inconsistent estimates, while **Gamma** requires numerical optimisation for its scale MLE.\r\n\r\nSupport comes from **Folks & Chhikara (1978)**, who found that Log-Normal, Gamma, and Inverse Gaussian distributions described their investigated data equally well—making convenience a reasonable selection criterion. The paper’s own simulations also show broadly similar performance across distributions, **not that Inverse Gaussian is more accurate**. Moreover, none of these distributions, including Inverse Gaussian, provides a closed-form multi-step predictive distribution for the general ETS model."
+   },
+   {
+    "answer": "HKWYQH",
+    "text": "The authors judge the Inverse Gaussian the most convenient of the three positive distributions purely on grounds of analytical ease.\r\n\r\nIt meets the unit-mean restriction simply by setting its location parameter to 1, it has a closed-form maximum-likelihood estimator of the scale, and the convolution of i.i.d. Inverse-Gaussian variables is well-defined. By contrast the Log-Normal concentrated log-likelihood is non-convex (so the scale estimator exists only in some cases) and the Gamma has no closed-form scale MLE.\r\n\r\nThe argument rests on these properties together with the earlier finding of Folks & Chhikara (1978) that the three distributions describe data equally well, so the choice among them can be made on convenience alone. The authors note that the claim is not tested empirically; in the simulations the three distributions perform very similarly."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1002-nav-22074#Q17",
+  "text": "What were the mean MASE and RMSSE of CES on the 414 hourly series of the M4 competition?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'.",
+  "answers": [
+   {
+    "answer": "PFCFYU",
+    "text": "The paper **does not report these separately** for the 414 hourly series.\n\n[location] reports only the aggregate M4 results for CES: mean MASE of 2.921 and mean RMSSE of 2.339, across all frequencies combined."
+   },
+   {
+    "answer": "WY7RKN",
+    "text": "The paper **does not report separate mean MASE or RMSSE for the 414 hourly series**. Its CES values—**mean MASE 2.921** and **mean RMSSE 2.339** in [location]—are aggregated across the M4 evaluation after excluding ten problematic series, not calculated for the hourly subset alone."
+   },
+   {
+    "answer": "PXAP9H",
+    "text": "The paper does not report mean MASE or RMSSE for CES on the 414 hourly M4 series.\r\n\r\nIt gives only the aggregate results over all M4 frequencies (excluding the 10 series on which ETS broke down): mean MASE 2.921 and mean RMSSE 2.339 for CES. No frequency breakdown is provided."
+   },
+   {
+    "answer": "7JFUJR",
+    "text": "The supplied paper does **not report separate results for the 414 hourly series**.\n\nAcross all 99,990 evaluated M4 series, CES achieved:\n\n- Mean MASE: **2.921**\n- Mean RMSSE: **2.339**\n\nThe hourly-specific values cannot be determined from these aggregate results."
+   },
+   {
+    "answer": "NWAFRR",
+    "text": "**The hourly-specific results are not reported.** The paper only provides aggregate results across the 99,990 analysed M4 series:\n\n- Mean MASE: **2.921**\n- Mean RMSSE: **2.339**\n\nThese values cannot be attributed specifically to the 414 hourly series."
+   },
+   {
+    "answer": "DJVPMC",
+    "text": "The paper **does not report separate accuracy measures for the 414 hourly series**.\n\n[location] reports aggregate M4 results for CES across all frequencies:\n\n- Mean MASE: **2.921**\n- Mean RMSSE: **2.339**\n\nThe hourly-specific values cannot be determined from the reported results."
+   },
+   {
+    "answer": "XX3443",
+    "text": "The paper does not report MASE or RMSSE (mean or otherwise) for CES on the hourly subset of the M4 data. [location] gives only the aggregate figures across all retained series."
+   },
+   {
+    "answer": "9XY7HX",
+    "text": "The provided document does not report separate results for the 414 hourly series—it only gives aggregate mean and median errors across all 99,990 evaluated M4 series combined (2.921 mean MASE and 2.339 mean RMSSE)."
+   },
+   {
+    "answer": "NRQH9Y",
+    "text": "The paper doesn't break accuracy down by M4 frequency — [location] reports only overall means/medians across all 99,990 series. No per-frequency (hourly, daily, etc.) results are given."
+   },
+   {
+    "answer": "PNJDXW",
+    "text": "The paper **does not report CES’s mean MASE or RMSSE separately for the 414 hourly M4 series**. It reports results pooled across all frequencies.\r\n\r\nFor the **99,990 M4 series analysed overall**, CES’s means were:\r\n\r\n- **MASE: 2.921**\r\n- **RMSSE: 2.198**\r\n\r\nThese are **whole-dataset figures, not hourly-only results**."
+   },
+   {
+    "answer": "AXKKMA",
+    "text": "The paper does not report them.\r\n\r\n[location] notes that the M4 data contain 414 hourly series (horizon 48), but the CES results in [location] are aggregates over the whole M4 collection (after the ten extreme series were dropped). No frequency-specific MASE or RMSSE figures are given."
+   },
+   {
+    "answer": "3HF9DK",
+    "text": "The paper does not report M4 results broken down by frequency, so mean MASE and RMSSE for the 414 hourly series are not given."
+   },
+   {
+    "answer": "CP3TJQ",
+    "text": "The paper does not report mean MASE or RMSSE (or any other accuracy measure) for CES on the 414 hourly M4 series separately. All M4 results in the paper are given only for the full set of series (excluding 10)."
+   },
+   {
+    "answer": "EERCP3",
+    "text": "The paper doesn't report that. [location] gives M4 results only in aggregate across all frequencies (CES mean MASE 2.921, RMSSE 2.339); the hourly subset appears only in [location] as a count (414 series) and horizon (48). No frequency-specific error measures are provided anywhere in the paper."
+   },
+   {
+    "answer": "AEN9EN",
+    "text": "The paper doesn't report results by frequency. [location] gives MASE and RMSSE only aggregated over all 99,990 M4 series (CES: mean MASE 2.921, mean RMSSE 2.339). The hourly count of 414 appears in the data description table, not in any accuracy breakdown."
+   },
+   {
+    "answer": "HXMNYT",
+    "text": "The paper does **not** report a separate breakdown of MASE and RMSSE specifically for the 414 hourly series of the M4 competition. \r\n\r\nWhile [location] lists the 414 hourly series (with a forecast horizon of 48) as part of the M4 dataset summary, [location] only reports aggregate results across the entire M4 competition dataset combined (99,990 series after excluding 10 extreme outlier series), where CES achieved a **mean MASE of 2.339** and a **mean RMSSE of 2.921**."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1002-nav-22074#Q3",
+  "text": "What complex smoothing parameter did CES estimate on M3 series 1664, and what did the authors conclude from it?",
+  "reference": "α0 + iα1 = 0.99999 + 0.99884i. It satisfies the stationarity condition, so the model produces a stationary trajectory: CES identified the series as stationary, in agreement with graphical analysis and the ADF and KPSS tests. The implied ARMA is stationary with long memory, and all holdout observations lay inside the 95% prediction interval.",
+  "marking": "Required: α0 + iα1 = 0.99999 + 0.99884i, and that it indicates a stationary model (CES identified the series as stationary). Not required: the stationarity condition it satisfies; the implied ARMA parameters (stationary, with long memory); the agreement with graphical analysis and the ADF and KPSS tests; that all holdout observations lay inside the 95% prediction interval.",
+  "answers": [
+   {
+    "answer": "H47KK7",
+    "text": "CES estimated the complex smoothing parameter as\n\n\\[\n\\alpha_0+i\\alpha_1=0.99999+0.99884i.\n\\]\n\nThe authors concluded that CES correctly identified the series as **stationary**, since the estimated parameters satisfy the stationarity conditions in [location].\n\nThe corresponding ARMA model also exhibited long memory, and all holdout observations fell within the 95% prediction interval."
+   },
+   {
+    "answer": "NACV3X",
+    "text": "On M3 series 1664, CES estimated **α₀ + iα₁ = 0.99999 + 0.99884i**.\r\n\r\nSince graphical analysis and the ADF and KPSS tests indicate the series is stationary, the authors concluded that CES estimated a parameter in its **stationary region** — with α₁ ≈ 1, close to the ETS(A,N,N)/simple exponential smoothing case."
+   },
+   {
+    "answer": "7VHCHU",
+    "text": "The estimated complex smoothing parameter was\n\n\\[\n\\alpha_0+i\\alpha_1=0.99999+0.99884i.\n\\]\n\nThe authors concluded that:\n\n- CES correctly identified the series as stationary.\n- The underlying ARMA model was stationary with long memory.\n- All holdout observations fell within the 95% prediction intervals.\n\nSee [location]."
+   },
+   {
+    "answer": "FJHPWC",
+    "text": "On M3 series 1664, non-seasonal CES estimated the complex smoothing parameter $\\alpha_0 + i\\alpha_1 = 0.99999 + 0.99884i$. \r\n\r\nBecause graphical analysis along with the ADF and KPSS tests indicated that series 1664 is stationary, the authors concluded that CES automatically estimates a complex smoothing parameter inside its stationary region when applied to a stationary series (without needing to impose stationarity constraints or select a separate model)."
+   },
+   {
+    "answer": "X4VDAV",
+    "text": "For **M3 series 1664**, CES estimated\r\n\r\n\\[\r\n\\alpha_0+i\\alpha_1 = 0.99999+0.99884i.\r\n\\]\r\n\r\nSince this parameter lies in CES’s **stationary region**, the authors concluded that CES had identified a stationary model for a series also judged stationary by graphical analysis and ADF/KPSS tests. This supported their broader point that CES can be stationary or non-stationary depending on its estimated parameter."
+   },
+   {
+    "answer": "ARPPPN",
+    "text": "For M3 series 1664, CES estimated $\\alpha_0+i\\alpha_1=0.99999+0.99884i$. The authors concluded that CES identified the series as stationary and produced a stationary trajectory."
+   },
+   {
+    "answer": "44DWY9",
+    "text": "α₀ + iα₁ = **0.99999 + 0.99884i** ([location]–R2).\n\nSince α₁ < 1 and the pair satisfies the stationarity inequalities of [location], this lies in CES's stationary region — matching the graphical analysis and ADF/KPSS tests indicating series 1664 is stationary. The authors take this as evidence that CES adapts to a level-only series without a model-selection step; note α₁ ≈ 1 also makes it behave like simple exponential smoothing with parameter α₀ − 1 ≈ 0 over short horizons."
+   },
+   {
+    "answer": "EVYQHV",
+    "text": "On M3 series 1664, CES estimated the complex smoothing parameter:\r\n$$\\alpha_0 + i\\alpha_1 = 0.99999 + 0.99884i$$\r\n\r\nFrom this estimate, the authors concluded:\r\n* **Stationarity:** Because all roots of the characteristic equation lie outside the unit circle and the stationarity inequalities (11) are satisfied, the model produces a stationary trajectory—demonstrating that CES successfully identified the series as stationary without requiring a model selection procedure.\r\n* **Long memory:** The corresponding ARMA(2,2) parameters ($\\phi_1 = 1.00001$, $\\phi_2 = -0.00116$, $\\theta_{1,1} = 0.99884$, $\\theta_{1,2} = 0.00116$) represent a stationary ARMA process with long memory, as the sum of the moving-average parameters is very close to one.\r\n* **Forecast accuracy:** All holdout observations fell within the model's 95% prediction interval."
+   },
+   {
+    "answer": "PDYXED",
+    "text": "On M3 series 1664 (a series that graphical analysis and the ADF and KPSS tests indicate is stationary), CES estimated\r\n\r\n\\[\r\n\\alpha_0 + i\\alpha_1 = 0.99999 + 0.99884i.\r\n\\]\r\n\r\nThe authors concluded that this value lies in the stationary region of CES, so the method correctly identified the series as stationary."
+   },
+   {
+    "answer": "43PRFP",
+    "text": "CES estimated the complex smoothing parameter:\n\n\\[\n\\alpha=0.99999+0.99884i\n\\]\n\nThis lies within the **stationary region** of CES, consistent with the ADF and KPSS tests. The authors concluded that CES successfully identified the stationary nature of the series without requiring explicit model selection."
+   },
+   {
+    "answer": "XTHQ4A",
+    "text": "CES estimated the complex smoothing parameter\r\n\r\n\\[\r\n\\hat{\\alpha}_0+i\\hat{\\alpha}_1=\\mathbf{0.99999+0.99884i}.\r\n\\]\r\n\r\nAll roots of the characteristic equation lay outside the unit circle, and the stationarity condition in [location] was satisfied. The authors therefore concluded that CES had **automatically identified the series as stationary** and produced a stationary trajectory. The implied ARMA representation was stationary with **long memory**, and all holdout observations fell within CES’s 95% prediction interval."
+   },
+   {
+    "answer": "KAYU9U",
+    "text": "On M3 series 1664 CES estimated \\(\\alpha_0+i\\alpha_1\\approx0.99999+0.99884i\\). The authors concluded that the parameters place the model in the stationary region (inequality (11) holds and the characteristic roots lie outside the unit circle), so CES correctly recognised the series as stationary; the implied ARMA coefficients likewise correspond to a stationary long-memory process."
+   },
+   {
+    "answer": "U3JD7V",
+    "text": "On M3 series 1664, CES estimated \\(\\alpha_0 + i\\alpha_1 = 0.99999 + 0.99884i\\).\r\n\r\nAll roots of the characteristic equation lie outside the unit circle and inequality (11) holds, so the model produces a stationary trajectory. The authors conclude that CES automatically identified the series as stationary (confirmed by ADF/KPSS tests) and generated appropriate forecasts without a separate model-selection step."
+   },
+   {
+    "answer": "YDAMKY",
+    "text": "CES estimated the complex smoothing parameter:\n\n\\[\n\\alpha=0.99999+0.99884i\n\\]\n\nThe authors concluded that CES correctly identified the stationary nature of M3 series 1664, consistent with graphical analysis and the ADF and KPSS tests, without requiring a separate model selection step for stationarity."
+   },
+   {
+    "answer": "EDFUDQ",
+    "text": "**α₀ + iα₁ = 0.99999 + 0.99884i.**\n\nAll roots of the characteristic equation lie outside the unit circle and condition (11) holds, so CES produced a **stationary trajectory** — it correctly identified series 1664 as stationary without any model selection step. The implied ARMA coefficients (φ₁ = 1.00001, φ₂ = −0.00116, θ₁,₁ = 0.99884, θ₁,₂ = 0.00116) correspond to a stationary ARMA with **long memory** (MA parameters sum very close to one). All holdout observations fell inside the 95% prediction interval."
+   },
+   {
+    "answer": "PK3UDW",
+    "text": "**\\(\\alpha_0 + i\\alpha_1 = 0.99999 + 0.99884i\\)** ([location]–R2).\r\n\r\nThe authors conclude that this value lies in the stationary region of CES, matching the series (which graphical analysis plus ADF and KPSS tests indicated was stationary)."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1093-imaman-dpad028#Q4",
+  "text": "In simulation experiment 2, which approach had the lowest mean scaled pinball score for each data generating process?",
+  "reference": "Akram's approach (ETS(A,Ad,A) on the logarithms of the data) on every one of the five data generating processes: 5.110 on Normal, 5.052 on Inverse Gaussian, 5.074 on Gamma, 9.180 on Log-Normal and 5.089 on Akram's data.",
+  "marking": "Required: Akram's approach (ETS(A,Ad,A) on the logarithms of the data) for all five data generating processes. Not required: the score values. Wrong: any other approach named as lowest for any process.",
+  "answers": [
+   {
+    "answer": "WPCUH9",
+    "text": "In Simulation Experiment 2, **Akram's approach** had the lowest mean scaled pinball score across **all five** data generating processes (DGPs):\r\n\r\n* **Normal (N):** **5.110**\r\n* **Inverse Gaussian (IG):** **5.052**\r\n* **Gamma ($\\Gamma$):** **5.074**\r\n* **Log-Normal (logN):** **9.180**\r\n* **Akram:** **5.089**"
+   },
+   {
+    "answer": "MAYUAU",
+    "text": "**Akram’s approach** had the lowest mean scaled pinball score for every data-generating process.\n\n| Data-generating process | Best approach | Mean scaled pinball score |\n|---|---|---:|\n| Normal | Akram | 5.110 |\n| Inverse Gaussian | Akram | 5.052 |\n| Gamma | Akram | 5.074 |\n| Log-Normal | Akram | 9.180 |\n| Akram | Akram | 5.089 |\n\nAkram’s approach fits an ETS(A,Ad,A) model to the logarithms of the data."
+   },
+   {
+    "answer": "KA9W44",
+    "text": "**Akram’s log-ETS model** had the lowest mean scaled pinball score for **every** data-generating process:\r\n\r\n| Data-generating process | Lowest mean SPS |\r\n|---|---:|\r\n| Normal | **5.110** |\r\n| Inverse Gaussian | **5.052** |\r\n| Gamma | **5.074** |\r\n| Log-Normal | **9.180** |\r\n| Akram’s log-ETS | **5.089** |"
+   },
+   {
+    "answer": "NCV9JW",
+    "text": "**Akram's log-ETS approach** achieved the lowest mean scaled pinball score for all five data-generating processes.\n\n| Data-generating process | Lowest mean SPS |\n|---|---:|\n| Normal | 5.110 |\n| Inverse Gaussian | 5.052 |\n| Gamma | 5.074 |\n| Log-Normal | 9.180 |\n| Akram's log-ETS | 5.089 |"
+   },
+   {
+    "answer": "QNCMVC",
+    "text": "Akram's log-ETS model had the lowest mean SPS for every DGP:\r\n\r\n| DGP | Lowest SPS | Akram's SPS |\r\n|---|---|---|\r\n| Normal | Akram | 5.110 |\r\n| Inverse Gaussian | Akram | 5.052 |\r\n| Gamma | Akram | 5.074 |\r\n| Log-Normal | Akram | 9.180 |\r\n| Akram | Akram | 5.089 |\r\n\r\nThe AICc-selected multiplicative model was second-best in most cases."
+   },
+   {
+    "answer": "9DFQRH",
+    "text": "**Akram’s approach had the lowest mean scaled pinball score for all five data-generating processes**, according to [location].\n\n| Data-generating process | Best approach | Mean scaled pinball score |\n|---|---|---:|\n| Normal | Akram | 5.110 |\n| Inverse Gaussian | Akram | 5.052 |\n| Gamma | Akram | 5.074 |\n| Log-Normal | Akram | 9.180 |\n| Akram | Akram | 5.089 |\n\nHowever, its advantage comes mainly from better performance in the middle of the predictive distribution, rather than in the tails."
+   },
+   {
+    "answer": "R3YFQM",
+    "text": "Akram's log-ETS model (exponentiated ETS(A,Ad,A)) had the lowest mean SPS under all five DGPs:\n\n| DGP | Akram | Best pure multiplicative |\n|---|---|---|\n| Normal | 5.110 | 5.255 (Normal) |\n| Inverse Gaussian | 5.052 | 5.175 (Auto/AICc) |\n| Gamma | 5.074 | 5.192 (Gamma) |\n| Log-Normal | 9.180 | 9.332 (Auto/AICc) |\n| Akram | 5.089 | 5.178 (Auto/AICc) |\n\nThe advantage comes from central quantiles (τ ∈ [0.2, 0.8]); tails are similar."
+   },
+   {
+    "answer": "CTHNQA",
+    "text": "Akram’s log-ETS model had the lowest mean scaled pinball score on every data-generating process (scores 5.11, 5.052, 5.074, 9.18 and 5.089 respectively)."
+   },
+   {
+    "answer": "3DMMTJ",
+    "text": "**Akram’s log-ETS model** had the lowest mean scaled pinball score on every data-generating process:\r\n\r\n| DGP | Lowest approach | Mean SPS |\r\n|-----|-----------------|----------|\r\n| Normal | Akram | 5.11 |\r\n| Inverse Gaussian | Akram | 5.052 |\r\n| Gamma | Akram | 5.074 |\r\n| Log-Normal | Akram | 9.18 |\r\n| Akram | Akram | 5.089 |"
+   },
+   {
+    "answer": "XJMHX4",
+    "text": "**Akram’s approach** (ETS(A,Ad,A) on the logarithms) had the lowest mean scaled pinball score on every data generating process (N, IG, Γ, logN, and Akram)."
+   },
+   {
+    "answer": "CHK9UF",
+    "text": "Akram’s approach had the lowest mean scaled pinball score for every DGP."
+   },
+   {
+    "answer": "7K7Q7M",
+    "text": "Akram’s approach had the lowest mean scaled pinball score on every data-generating process."
+   },
+   {
+    "answer": "WFVMCE",
+    "text": "**Akram’s approach** had the lowest mean scaled pinball score for every data-generating process:\r\n\r\n| Data-generating process | Lowest score |\r\n|---|---:|\r\n| Normal | **5.110** |\r\n| Inverse Gaussian | **5.052** |\r\n| Gamma | **5.074** |\r\n| Log-Normal | **9.180** |\r\n| Akram | **5.089** |"
+   },
+   {
+    "answer": "9W9W4V",
+    "text": "**Akram’s log-ETS model** achieved the lowest mean scaled pinball score for every data-generating process.\n\n| Data-generating process | Best approach | Lowest mean SPS |\n|---|---|---:|\n| Normal | Akram | 5.110 |\n| Inverse Gaussian | Akram | 5.052 |\n| Gamma | Akram | 5.074 |\n| Log-Normal | Akram | 9.180 |\n| Akram | Akram | 5.089 |\n\nSource: Simulation Experiment 2, [location]."
+   },
+   {
+    "answer": "9VJM4Y",
+    "text": "**Akram's log-ETS model** had the lowest mean scaled pinball score (SPS) across every single data-generating process in simulation experiment 2:\r\n\r\n* **Normal DGP:** Akram (**5.110**)\r\n* **Inverse Gaussian DGP:** Akram (**5.052**)\r\n* **Gamma DGP:** Akram (**5.074**)\r\n* **Log-Normal DGP:** Akram (**9.180**)\r\n* **Akram DGP:** Akram (**5.089**)"
+   },
+   {
+    "answer": "QTHRFR",
+    "text": "From [location] (lowest per column):\n\n- **N**: Akram — 5.110\n- **IG**: Akram — 5.052\n- **Γ**: Akram — 5.074\n- **logN**: Akram — 9.180\n- **Akram**: Akram — 5.089\n\nAkram's approach wins for every DGP; among the pure multiplicative ETS models, Auto (AICc-selected) is best in each case."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1111-jtsa-12843#Q5",
+  "text": "In the illustration with a variance change, which forecasting model was used and how long after the change did the detector signal it?",
+  "reference": "The data have a trend and a variance change at time point 400. An ETS(A,A,N) model was used, with prediction intervals of ±2 standard errors. The squared-error detector D_ξ(m,k), with m = 300, reached its threshold 7 time points after the change.",
+  "marking": "Required: an ETS(A,A,N) model; the detector signals 7 time points after the change. Also correct: data with a trend and a variance change at time point 400; the squared-error detector D_ξ(m,k) with m = 300. Not required: prediction intervals of ±2 standard errors, and the other details.",
+  "answers": [
+   {
+    "answer": "9RYVVQ",
+    "text": "**ETS(A,A,N) model; the squared-error detector signalled 7 time points after the change (at time point 400, with m=300).**\r\n\r\nThis is the single-series illustration in [location] of the paper (not the multi-run simulations)."
+   },
+   {
+    "answer": "X3Y7PA",
+    "text": "An **ETS(A,A,N)** forecasting model was used. The variance change occurred at time point 400, and the detector signalled it at time point 407, giving a **detection delay of 7 time points**.\n\nSee [location]."
+   },
+   {
+    "answer": "AQ93H3",
+    "text": "- **Forecasting model:** ETS(A,A,N), with additive errors, additive trend and no seasonality.\n- **Detection delay:** The squared-error detector signalled 7 time points after the variance change."
+   },
+   {
+    "answer": "YJ7YY3",
+    "text": "An ETS(A,A,N) model. The detector \\(D_\\xi(m,k)\\) (with \\(m=300\\)) signalled the change 7 time points after it occurred."
+   },
+   {
+    "answer": "9DYXVM",
+    "text": "The illustration used an **ETS(A,A,N)** model (Holt's linear trend, additive error) on data with a trend and a variance change at time point 400. The squared-error detector signalled **7 time points** after the change."
+   },
+   {
+    "answer": "DHK3DU",
+    "text": "ETS(A,A,N); the detector \\(D_\\xi(m,k)\\) (with \\(m=300\\)) signalled it 7 time points after the change at time 400."
+   },
+   {
+    "answer": "3FHCRR",
+    "text": "In [location]:\n\n- **Forecasting model:** ETS(A,A,N), with additive errors, additive trend and no seasonality.\n- **Changepoint:** \\(t=400\\).\n- **Detection time:** \\(t=407\\).\n- **Detection delay:** 7 time points."
+   },
+   {
+    "answer": "CV9VNA",
+    "text": "* **Forecasting model:** **ETS(A,A,N)** (exponential smoothing with additive error, additive trend, and no seasonality).\r\n* **Detection delay:** **7 time points** after the variance change (which occurred at time point 400, using the squared-error detector $D_\\xi$)."
+   },
+   {
+    "answer": "HCHUNE",
+    "text": "The illustration used an **ETS(A,A,N)** forecasting model (additive error, additive trend, no seasonality). The squared-error detector signalled the variance change **7 time points after it occurred**."
+   },
+   {
+    "answer": "QM49HF",
+    "text": "The illustration used an **ETS(A,A,N)** forecasting model—additive errors, additive trend, and no seasonality. The **squared-error detector** signalled the change **7 time points after it occurred**."
+   },
+   {
+    "answer": "P4KRCA",
+    "text": "**ETS(A,A,N)** model; the squared-error detector signalled **7** time points after the change (at time point 400)."
+   },
+   {
+    "answer": "N3X3CA",
+    "text": "ETS(A,A,N) (Holt's linear trend, additive errors), fitted to data with a trend and a variance change at time point 400. The squared-error detector Dξ(m,k) with m = 300 crossed its threshold **7 time points** after the change."
+   },
+   {
+    "answer": "FQWYJK",
+    "text": "The illustration used an **ETS(A,A,N)** model—additive errors, additive trend, and no seasonality. The squared-forecast-error detector \\(D_\\xi(m,k)\\) signaled the variance change **7 time points after it occurred**, at time **407** following the change at time **400**."
+   },
+   {
+    "answer": "9TYK3M",
+    "text": "In [location], the authors used an **ETS(A,A,N)** forecasting model, and the detector $D_{\\xi}(m,k)$ signaled the variance change **7 time points** after it occurred (at time 407, following the change at time 400)."
+   },
+   {
+    "answer": "KCATJC",
+    "text": "**ETS(A,A,N)** — additive trend, no seasonality. The squared-error detector signalled **7 time points** after the change at time point 400 (training sample m = 300)."
+   },
+   {
+    "answer": "CK7XR7",
+    "text": "An ETS(A,A,N) model was used, and the detector D_ξ(m,k) signalled 7 time points after the change."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1016-j-ejor-2022-04-040#Q2",
+  "text": "Which PIC restrictions did the automatic selection choose for the 11 VETS D models on the M5 data, and how often was each chosen?",
+  "reference": "PIC(LS,S,N) in 6 groups, PIC(L,L,N) in 2, and PIC(N,N,N), PIC(L,N,N) and PIC(LS,S,S) in 1 each. Only one (seasonal) group had common seasonal components.",
+  "marking": "Required: PIC(LS,S,N) is the most frequent, chosen in 6 of the 11 groups. Not required: the other restrictions and counts (PIC(L,L,N) in 2; PIC(N,N,N), PIC(L,N,N) and PIC(LS,S,S) in 1 each), or that only one group had common seasonal components. Wrong: another restriction as the most frequent, or another count for PIC(LS,S,N).",
+  "answers": [
+   {
+    "answer": "AKC9DQ",
+    "text": "From [location], for the 11 VETS D groups:\r\n\r\n- PIC(LS,S,N): 6 groups (most often)\r\n- PIC(L,L,N): 2 groups\r\n- PIC(N,N,N): 1 group\r\n- PIC(L,N,N): 1 group\r\n- PIC(LS,S,S): 1 group (the only group needing a common seasonal component)"
+   },
+   {
+    "answer": "HJXKFP",
+    "text": "Based on [location] of the paper, automatic selection chose the following PIC restrictions for the 11 `VETS D` models on the M5 data:\r\n\r\n* **PIC(LS,S,N):** 6\r\n* **PIC(L,L,N):** 2\r\n* **PIC(N,N,N):** 1\r\n* **PIC(L,N,N):** 1\r\n* **PIC(LS,S,S):** 1"
+   },
+   {
+    "answer": "7H7UNM",
+    "text": "The automatic procedure selected:\r\n\r\n| PIC restriction | Times chosen | Meaning |\r\n|---|---:|---|\r\n| **PIC(N,N,N)** | **1** | Fully individual parameters, initial values, and components |\r\n| **PIC(L,N,N)** | **1** | Common level smoothing parameter only |\r\n| **PIC(L,L,N)** | **2** | Common level smoothing parameter and initial level values |\r\n| **PIC(LS,S,N)** | **6** | Common level and seasonal smoothing parameters and initial seasonal indices; individual components |\r\n| **PIC(LS,S,S)** | **1** | As above, but also a common seasonal component |\r\n\r\n**PIC(LS,S,N)** was selected most often: **6 of the 11 groups**. The seven seasonal groups account for the final two rows; the four non-seasonal groups account for the first three."
+   },
+   {
+    "answer": "PUARKY",
+    "text": "According to [location]:\n\n| PIC restriction | Frequency |\n|---|---:|\n| PIC(N,N,N) | 1 |\n| PIC(L,N,N) | 1 |\n| PIC(L,L,N) | 2 |\n| **PIC(LS,S,N)** | **6** |\n| PIC(LS,S,S) | 1 |\n| **Total** | **11** |\n\nCommon smoothing parameters were selected in 10 of the 11 groups, but common seasonal components were selected in only one group."
+   },
+   {
+    "answer": "JEJCJV",
+    "text": "The automatic selection procedure (`auto.vets`) chose the following PIC restrictions for the 11 VETS D models on the M5 data:\n\n* **PIC(LS,S,N):** 6 models\n* **PIC(L,L,N):** 2 models\n* **PIC(N,N,N):** 1 model\n* **PIC(L,N,N):** 1 model\n* **PIC(LS,S,S):** 1 model"
+   },
+   {
+    "answer": "Q7HHXT",
+    "text": "The automatic selection chose the following PIC restrictions:\n\n| PIC restriction | Frequency |\n|---|---:|\n| PIC(N,N,N) | 1 |\n| PIC(L,N,N) | 1 |\n| PIC(L,L,N) | 2 |\n| **PIC(LS,S,N)** | **6** |\n| PIC(LS,S,S) | 1 |\n| Total | 11 |\n\nThe most frequently selected restriction was **PIC(LS,S,N)**, chosen for 6 of the 11 models (54.5%).\n\nSource: [location]."
+   },
+   {
+    "answer": "9PEM7J",
+    "text": "On the 11 groups of M5 departmental series, the automatic PIC selection procedure (`auto.vets`) chose the following restrictions for the VETS D models:\r\n\r\n- PIC(N,N,N): 1 group \r\n- PIC(L,N,N): 1 group \r\n- PIC(L,L,N): 2 groups \r\n- PIC(LS,S,N): 6 groups \r\n- PIC(LS,S,S): 1 group \r\n\r\nPIC(LS,S,N) was selected most often."
+   },
+   {
+    "answer": "JCXPAF",
+    "text": "The auto.vets selection chose these PIC restrictions for the 11 VETS D models:\r\n\r\n| PIC restriction | Frequency |\r\n|---|---|\r\n| N,N,N | 1 |\r\n| L,N,N | 1 |\r\n| L,L,N | 2 |\r\n| LS,S,N | 6 |\r\n| LS,S,S | 1 |\r\n\r\nThe most frequently selected was **PIC(LS,S,N)** — common smoothing parameters for level and seasonality plus common initial seasonal indices (chosen 6 times). One seasonal group got the stricter PIC(LS,S,S) with common seasonal components."
+   },
+   {
+    "answer": "47WMEJ",
+    "text": "From [location]:\n\n| PIC | Frequency |\n|---|---|\n| N,N,N | 1 |\n| L,N,N | 1 |\n| L,L,N | 2 |\n| LS,S,N | 6 |\n| LS,S,S | 1 |\n\nPIC(LS,S,N) — common level and seasonal smoothing parameters plus common initial seasonal indices, but individual seasonal components — dominated (6 of 11), matching the simulation finding that it's the most robust variant. Only one group needed fully common seasonal components (LS,S,S)."
+   },
+   {
+    "answer": "NCHPWN",
+    "text": "From [location] (11 groups):\n\n| PIC restriction | Groups |\n|---|---|\n| PIC(LS,S,N) | 6 |\n| PIC(L,L,N) | 2 |\n| PIC(N,N,N) | 1 |\n| PIC(L,N,N) | 1 |\n| PIC(LS,S,S) | 1 |\n\nSo PIC(LS,S,N) dominates, and only one group needed a common seasonal component. Caveat [location]: the non-seasonal groups are too few/small for reliable conclusions about their selections."
+   },
+   {
+    "answer": "NRUU7Y",
+    "text": "From [location] (extracted via `modelType(..., pic=TRUE)`):\r\n\r\n| PIC restriction | Frequency |\r\n|-----------------|-----------|\r\n| N,N,N | 1 |\r\n| L,N,N | 1 |\r\n| L,L,N | 2 |\r\n| LS,S,N | 6 |\r\n| LS,S,S | 1 |"
+   },
+   {
+    "answer": "RX4U4N",
+    "text": "For the 11 VETS D models on the M5 data, the automatic PIC selection chose:\r\n\r\n- PIC(LS,S,N): 6 groups \r\n- PIC(L,L,N): 2 groups \r\n- PIC(N,N,N): 1 group \r\n- PIC(L,N,N): 1 group \r\n- PIC(LS,S,S): 1 group"
+   },
+   {
+    "answer": "QPEWRM",
+    "text": "The automatic selection procedure chose the following PIC restrictions:\n\n| PIC restriction | Number of groups |\n|---|---:|\n| PIC(N,N,N) | 1 |\n| PIC(L,N,N) | 1 |\n| PIC(L,L,N) | 2 |\n| **PIC(LS,S,N)** | **6** |\n| PIC(LS,S,S) | 1 |\n| Total | 11 |\n\nPIC(LS,S,N) was the most frequently selected variant (54.5%). Only one group required a common seasonal component."
+   },
+   {
+    "answer": "RPVA4M",
+    "text": "The automatic selection chose the following PIC restrictions:\n\n| PIC restriction | Number of groups |\n|---|---:|\n| PIC(N,N,N) | 1 |\n| PIC(L,N,N) | 1 |\n| PIC(L,L,N) | 2 |\n| **PIC(LS,S,N)** | **6** |\n| PIC(LS,S,S) | 1 |\n| **Total** | **11** |\n\nThe most frequently selected restriction was PIC(LS,S,N), with common level and seasonal smoothing parameters, common initial seasonal indices, and individual components."
+   },
+   {
+    "answer": "XEC4A4",
+    "text": "From [location] (frequencies across the 11 VETS D models):\r\n\r\n- PIC(N,N,N): 1 \r\n- PIC(L,N,N): 1 \r\n- PIC(L,L,N): 2 \r\n- PIC(LS,S,N): 6 \r\n- PIC(LS,S,S): 1 \r\n\r\nPIC(LS,S,N) was by far the most frequent selection."
+   },
+   {
+    "answer": "KVR7AY",
+    "text": "Automatic selection chose five PIC configurations across the **11 VETS D models**:\r\n\r\n| PIC restriction | Frequency | Meaning |\r\n|---|---:|---|\r\n| **PIC(N,N,N)** | 1 | All parameters, initial values and components individual |\r\n| **PIC(L,N,N)** | 1 | Common level smoothing parameter only |\r\n| **PIC(L,L,N)** | 2 | Common level smoothing parameter and initial level |\r\n| **PIC(LS,S,N)** | 6 | Common level and seasonal smoothing parameters, plus common initial seasonal indices |\r\n| **PIC(LS,S,S)** | 1 | Same as above, but also a common seasonal component |\r\n\r\nThus, **PIC(LS,S,N)** dominated, accounting for **6 of the 11 models**."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1007-s00180-023-01377-x#Q15",
+  "text": "On what does the paper base its view that the AR(1) estimates from GTMSE, MSCE and GPL on the temperature data are realistic?",
+  "reference": "Climatologists argue that the AR(1) parameter should be positive. The GTMSE, MSCE and GPL estimates (0.691, 0.634, 0.532) are similar to those found by others in the field (Hartmann et al. 2013; Cahill et al. 2015; Rahmstorf et al. 2017), whereas MSE_h shrinks it to −0.786, which the authors call unrealistic. The authors conclude that the shrinkage is beneficial compared with the model estimated by MSE.",
+  "marking": "Required: climatologists expect the AR(1) parameter to be positive; the GTMSE, MSCE and GPL estimates are positive and similar to those of earlier climate studies, whereas MSE_h gives a negative estimate. Also correct: adding that the conventional MSE also gives a positive AR(1) estimate (0.558), close to GPL's. Not required: the cited studies by name; the estimates' values.",
+  "answers": [
+   {
+    "answer": "RXYYND",
+    "text": "**[location] (abductive), supporting [location]:**\n\n- **Premise:** climatologists expect a positive AR(1) coefficient for temperature series.\n- **Evidence:** the fitted values are positive — GTMSE 0.691, MSCE 0.634, GPL 0.532 — and read as similar to those in three cited climate studies: Hartmann et al. (2013), Cahill et al. (2015), Rahmstorf et al. (2017). MSE_h's −0.786 is negative, hence judged unrealistic.\n- **Inference:** milder shrinkage is beneficial relative to the MSE₁ fit.\n\n**Weaknesses noted in [location]:** the literature comparison is qualitative (no numerical benchmarking), rests on a single series with one fixed holdout origin, and MSE₁'s estimate (0.558) is positive too — so positivity doesn't distinguish these estimators from the conventional one."
+   },
+   {
+    "answer": "7RFWRP",
+    "text": "The paper uses a **qualitative consistency check with climate research**, not a formal statistical test:\r\n\r\n- Climatologists generally expect temperature series to exhibit **positive AR(1) persistence**.\r\n- GTMSE, MSCE, and GPL produce positive estimates: **0.691, 0.634, and 0.532**, respectively.\r\n- The authors regard these as consistent with earlier climate studies by **Hartmann et al. (2013), Cahill et al. (2015), and Rahmstorf et al. (2017)**.\r\n- By contrast, \\(\\mathrm{MSE}_h\\) gives **−0.786**, which they consider unrealistic.\r\n\r\nThis is only a qualitative argument based on one temperature series; moreover, \\(\\mathrm{MSE}_1\\) also gives a positive estimate (**0.558**)."
+   },
+   {
+    "answer": "MCWTTR",
+    "text": "The paper bases this on two points:\n\n- The AR(1) estimates are positive, as climatologists expect: GTMSE (0.691), MSCE (0.634) and GPL (0.532).\n- They are similar to estimates reported in earlier climate studies by Hartmann et al. (2013), Cahill et al. (2015) and Rahmstorf et al. (2017).\n\nHowever, this comparison is qualitative and does not establish that these estimates are the true parameter values."
+   },
+   {
+    "answer": "799CFQ",
+    "text": "The paper bases this on **climatological evidence and agreement with previous studies**, not forecast accuracy alone.\r\n\r\n- Climatologists expect the temperature series’ **AR(1) parameter to be positive**.\r\n- GTMSE, MSCE, and GPL produced positive estimates of **0.691, 0.634, and 0.532**, respectively.\r\n- The authors state that these are similar to estimates reported by **Hartmann et al. (2013), Cahill et al. (2015), and Rahmstorf et al. (2017)**.\r\n\r\nBy contrast, MSEₕ produced **−0.786**, which the authors regard as climatologically unrealistic despite its superior holdout forecast accuracy."
+   },
+   {
+    "answer": "Q47N43",
+    "text": "**Two points:**\r\n\r\n1. Climatologists expect the AR(1) coefficient of temperature series to be **positive**.\r\n2. The GTMSE (0.691), MSCE (0.634) and GPL (0.532) estimates on the Greenland series are positive and qualitatively similar to values reported in the climate literature (Hartmann et al. 2013; Cahill et al. 2015; Rahmstorf et al. 2017), whereas \\(\\mathrm{MSE}_h\\) produced a large negative value (−0.786).\r\n\r\nThe comparison is qualitative and based on a single series; note that the ordinary \\(\\mathrm{MSE}_1\\) estimate (0.558) is also positive."
+   },
+   {
+    "answer": "JNNMDX",
+    "text": "On external domain evidence, not on statistical fit: climatologists expect the AR(1) coefficient to be positive (Beaulieu & Killick 2018), and the GTMSE/MSCE/GPL estimates (0.691, 0.634, 0.532) are close to values reported in the climate literature (Hartmann et al. 2013; Cahill et al. 2015; Rahmstorf et al. 2017). MSE_h's −0.786 is negative, hence judged unrealistic despite its better holdout errors."
+   },
+   {
+    "answer": "V3TNM7",
+    "text": "The paper bases this on two points: climatologists expect the AR(1) coefficient to be positive, and the AR(1) values obtained with GTMSE, MSCE and GPL match the estimates reported in earlier climate studies (Hartmann et al. 2013; Cahill et al. 2015; Rahmstorf et al. 2017)."
+   },
+   {
+    "answer": "A7R3MW",
+    "text": "The paper bases this view on three points:\r\n\r\n* **Physical/climatological expectations:** Climatologists expect the AR(1) parameter of surface temperature series to be positive, and GTMSE (0.691), MSCE (0.634), and GPL (0.532) all produce positive estimates—unlike $MSE_h$, which distorts the estimate to a negative value (-0.786).\r\n* **Alignment with climate literature:** These positive parameter values are qualitatively similar to those reported in earlier climate studies (citing Hartmann et al., 2013; Cahill et al., 2015; and Rahmstorf et al., 2017).\r\n* **Note on scope:** The paper's assessment is a qualitative comparison on a single temperature series (and the conventional $MSE_1$ estimator also produces a positive AR(1) estimate of 0.558)."
+   },
+   {
+    "answer": "DHJCNP",
+    "text": "The paper bases this on consistency with published estimates in the climate literature — specifically Hartmann et al. (2013), Cahill et al. (2015), and Rahmstorf et al. (2017) — whose AR(1) estimates for global temperature data are similar to those produced by GTMSE, MSCE and GPL (around 0.53–0.69), unlike MSE_h's −0.786."
+   },
+   {
+    "answer": "UPX7TC",
+    "text": "The authors base their claim on previous climatological research (Hartmann et al., 2013; Cahill et al., 2015; Rahmstorf et al., 2017), which supports positive AR(1) coefficients.\n\nGTMSE (0.691), MSCE (0.634) and GPL (0.532) produce estimates consistent with that literature, whereas MSEₕ produces a negative coefficient (−0.786).\n\nThis is support from existing literature, not independent validation of the true parameter value."
+   },
+   {
+    "answer": "9NTUDU",
+    "text": "The paper bases this view on two points:\n\n- Climatologists expect the AR(1) parameter to be positive.\n- The estimates are similar to those reported by Hartmann et al. (2013), Cahill et al. (2015) and Rahmstorf et al. (2017).\n\nThis is a qualitative comparison with previous climate studies, rather than a formal statistical validation."
+   },
+   {
+    "answer": "J9U3PD",
+    "text": "Climatologists expect a positive AR(1) coefficient, and the positive estimates produced by GTMSE, MSCE and GPL match published results for this type of series (Hartmann et al. 2013; Cahill et al. 2015; Rahmstorf et al. 2017)."
+   },
+   {
+    "answer": "FN49ET",
+    "text": "The [location]: those estimates are positive (0.691, 0.634, 0.532), matching climatologists' expectation of a positive AR(1) parameter for temperature series, and similar to values reported in the climate literature (Hartmann et al. 2013; Cahill et al. 2015; Rahmstorf et al. 2017). By contrast, MSE_h's estimate was −0.786, which the authors read as unrealistic over-shrinkage.\r\n\r\nCaveats the paper itself notes: the comparison is qualitative, based on a single series, and MSE₁'s estimate (0.558) is also positive."
+   },
+   {
+    "answer": "D4A9HW",
+    "text": "The paper bases this on two points: the AR(1) estimates from GTMSE (0.691), MSCE (0.634) and GPL (0.532) are positive, matching what climatologists expect for temperature series, and they are similar to the positive values reported in earlier climate studies (Hartmann et al. 2013; Cahill et al. 2015; Rahmstorf et al. 2017). By contrast, \\(\\mathrm{MSE}_h\\) yields a negative AR(1) of \\(-0.786\\)."
+   },
+   {
+    "answer": "7Y4CF4",
+    "text": "The paper bases this view on two arguments:\n\n- **Climatological knowledge:** Climatologists expect the AR(1) coefficient to be positive, unlike the negative estimate of −0.786 obtained using MSEₕ.\n- **Previous literature:** The estimates from GTMSE (0.691), MSCE (0.634) and GPL (0.532) are reportedly consistent with findings by Hartmann et al. (2013), Cahill et al. (2015) and Rahmstorf et al. (2017). \n\nThe justification is therefore based on domain knowledge and agreement with previous studies, rather than knowledge of the true parameter value."
+   },
+   {
+    "answer": "MQFPTN",
+    "text": "The paper bases this view on **climatology literature**:\r\n\r\n* Climatologists argue that the $AR(1)$ parameter for mean surface temperature data should be **positive** (making the negative $-0.786$ estimate from $MSE_h$ unrealistic).\r\n* The positive $AR(1)$ estimates produced by **GTMSE** ($0.691$), **MSCE** ($0.634$), and **GPL** ($0.532$) align closely with values established in prior climate studies—specifically **Hartmann et al. (2013)**, **Cahill et al. (2015)**, and **Rahmstorf et al. (2017)**."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1002-nav-22074#Q18",
+  "text": "On the M1, M3 and tourism data, was CES more or less accurate in RMSSE than machine learning methods such as gradient-boosted trees or neural networks?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'.",
+  "answers": [
+   {
+    "answer": "3MH3AT",
+    "text": "The paper doesn't compare CES with any machine learning methods. The benchmarks are only ETS, ARIMA and the Theta method, plus the two SCUM combinations — no gradient-boosted trees, neural networks or other ML approaches were run, so no such comparison can be drawn from it."
+   },
+   {
+    "answer": "7TEJ74",
+    "text": "The paper does not compare CES with machine-learning methods (gradient-boosted trees, neural networks, etc.) on the M1, M3 or tourism data.\r\n\r\nIts accuracy results are only against ETS, ARIMA, the Theta method and combinations of those."
+   },
+   {
+    "answer": "7WFNJX",
+    "text": "The paper does **not** test or compare CES against machine learning methods (such as gradient-boosted trees or neural networks) on the M1, M3, or tourism datasets. \r\n\r\nIn [location], CES is benchmarked strictly against statistical time series models and combinations: **ETS**, **ARIMA**, the **Theta** method, **SCUM**, and **SCUM(noCES)**. Machine learning methods are only mentioned in the Introduction as background context regarding their data requirements and M5 competition performance."
+   },
+   {
+    "answer": "4FN7EH",
+    "text": "The paper does **not establish this**. On the M1, M3 and tourism data, CES was compared against ETS, ARIMA, Theta and combinations of these methods, not against gradient-boosted trees or neural networks.\n\nTherefore, no conclusion can be drawn about their relative RMSSE performance."
+   },
+   {
+    "answer": "79E7WE",
+    "text": "The paper does not report any such comparison.\r\n\r\nIts empirical evaluation on the M1, M3 and tourism series benchmarks CES only against ETS, ARIMA, the Theta method and simple combinations of those models (SCUM). Machine-learning methods such as gradient-boosted trees or neural networks are mentioned only in the introduction (in the context of the later M5 competition) and are not evaluated here."
+   },
+   {
+    "answer": "CNJ3RK",
+    "text": "The paper does not say—it does not compare CES against machine learning methods such as gradient-boosted trees or neural networks. \r\n\r\nOn the M1, M3, and tourism data, CES is only compared against classical statistical benchmarks (ETS, ARIMA, and the Theta method) and two median forecast combinations (SCUM and SCUM(noCES))."
+   },
+   {
+    "answer": "XVC9UW",
+    "text": "**The paper does not make that comparison.** Its M1, M3 and tourism experiment benchmarks CES against **ETS, ARIMA, the Theta method, and SCUM combinations**—not gradient-boosted trees or neural networks.\r\n\r\nTherefore, the paper provides **no RMSSE evidence** on whether CES was more or less accurate than those machine-learning methods."
+   },
+   {
+    "answer": "VJF4XQ",
+    "text": "The paper doesn't test any ML methods. The benchmarks on M1/M3/tourism are only ETS, ARIMA, Theta, SCUM and SCUM(noCES) — no gradient-boosted trees or neural networks appear in the experiment, so no such comparison can be made from it.\n\nML is mentioned only qualitatively in [location]: M5 showed ML can be effective for short-term forecasting, but many ML entries failed to beat basic time series procedures, and ML needs long training samples and costly tuning. The authors explicitly caution that these findings cannot be used to make a general statement."
+   },
+   {
+    "answer": "WWXDPT",
+    "text": "**The paper does not establish this.** Gradient-boosted trees and neural networks were not included in the comparison.\n\nCES achieved lower mean and median RMSSE (1.959 and 1.170, respectively) than ETS, ARIMA and Theta, but its relative accuracy against machine learning methods remains unknown."
+   },
+   {
+    "answer": "RAVYJ7",
+    "text": "**The paper does not establish this.** Neither gradient-boosted trees nor neural networks were included in the empirical comparison.\n\nCES achieved a mean RMSSE of **1.959** and a median RMSSE of **1.170** across the M1, M3 and tourism datasets, outperforming ETS, ARIMA and Theta on both measures. \n\nNo conclusion about its relative accuracy against machine learning methods can be drawn from the reported results."
+   },
+   {
+    "answer": "TUJQAU",
+    "text": "**The paper does not establish this.** CES was compared with ETS, ARIMA and the Theta method, but not with gradient-boosted trees or neural networks. \n\nTherefore, no conclusion can be drawn about its relative RMSSE accuracy against machine learning methods."
+   },
+   {
+    "answer": "XNW7EM",
+    "text": "The paper **does not compare CES with gradient-boosted trees, neural networks, or other machine-learning methods** on the M1, M3, and tourism data. Its RMSSE benchmarks are ETS, ARIMA, Theta, and forecast combinations. Therefore, the paper provides **no basis for determining whether CES was more or less accurate than those ML methods**."
+   },
+   {
+    "answer": "373REN",
+    "text": "The paper does not compare CES with gradient-boosted trees or neural networks on M1/M3/tourism, so that comparison cannot be made from its results."
+   },
+   {
+    "answer": "X94QHM",
+    "text": "The paper does not report any comparison of CES to machine-learning methods (gradient-boosted trees, neural networks, or otherwise) on the M1, M3 or tourism data. Its benchmarks for those collections are limited to ETS, ARIMA, Theta and the SCUM combinations."
+   },
+   {
+    "answer": "NY4KKK",
+    "text": "The paper doesn't compare CES with machine learning methods — only with ETS, ARIMA, the Theta method, and the SCUM combinations. No gradient-boosted trees or neural networks appear in the evidence."
+   },
+   {
+    "answer": "P73RTX",
+    "text": "The paper does not compare CES to any machine-learning methods (gradient-boosted trees, neural networks, or otherwise) on the M1, M3 or tourism data. Its benchmarks are only ETS, ARIMA, the Theta method, and the two SCUM combinations."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1093-imaman-dpad028#Q2",
+  "text": "How was simulation experiment 1 set up?",
+  "reference": "Series of 100 observations were generated from ETS(M,Md,N) with an Inverse Gaussian error distribution (sim.es() from smooth 3.2.0), and the same model with the known parameters was applied to produce point forecasts and conditional expectations. The grid was σ ∈ {0.01, 0.05, 0.1, 0.5, 1}, α, β ∈ {0.1, 0.2, 0.5}, φ ∈ {0.5, 0.9, 0.95, 1} and h ∈ {10, 50, 100}, with 10,000 iterations. The percentage difference between the conditional expectation and the point forecast was aggregated over the horizon and regressed on the scaled variables (a Box-Cox transformed odds regression with alm() from greybox).",
+  "marking": "Required: ETS(M,Md,N) as the generating and applied model, the Inverse Gaussian error distribution, the known (true) parameters used for forecasting, and the varied factors (σ, α, β, φ and the horizon h). Not required: the exact grid values, the series length, the number of iterations, the software and the regression used to summarise the results; giving them correctly is also correct.",
+  "answers": [
+   {
+    "answer": "HVXUUM",
+    "text": "Simulation Experiment 1 was set up to measure how specific model parameters affect the bias between point forecasts and conditional expectations:\r\n\r\n* **Model & Distribution:** `ETS(M,Md,N)` with an Inverse Gaussian error distribution.\r\n* **Parameter Grid:**\r\n * Scale ($\\sigma$): $\\{0.01, 0.05, 0.1, 0.5, 1\\}$\r\n * Smoothing parameters ($\\alpha, \\beta$): $\\{0.1, 0.2, 0.5\\}$\r\n * Forecast horizon ($h$): $\\{10, 50, 100\\}$\r\n * Trend dampening ($\\phi$): $\\{0.5, 0.9, 0.95, 1\\}$\r\n* **Data Generation & Forecasting:** 100 observations were generated per series using `sim.es` (from R's `smooth` package), then the exact same model with known parameters was applied to generate point forecasts and conditional expectations across 10,000 iterations.\r\n* **Evaluation & Analysis:** Bias was measured via the percentage difference $PD = \\frac{\\mu_{t+h} - \\hat{y}_{t+h}}{\\mu_{t+h}}$ aggregated over the horizon, transformed into odds with a Box-Cox transformation ($\\lambda = 0.146$), and regressed against the scaled parameters using `alm` (from R's `greybox` package)."
+   },
+   {
+    "answer": "WJAECJ",
+    "text": "Simulation experiment 1 was set up as follows:\r\n\r\n- **Model:** ETS(M,Md,N)—multiplicative error, damped multiplicative trend, no seasonality—with **Inverse Gaussian errors** and known true parameters.\r\n- **Data:** 10,000 simulated series of **100 observations**, generated using `smooth::sim.es`.\r\n- **Parameter grid:** \r\n - \\(\\sigma \\in \\{0.01, 0.05, 0.1, 0.5, 1\\}\\)\r\n - \\(\\alpha,\\beta \\in \\{0.1, 0.2, 0.5\\}\\)\r\n - \\(\\phi \\in \\{0.5, 0.9, 0.95, 1\\}\\)\r\n - Forecast horizons \\(h \\in \\{10, 50, 100\\}\\)\r\n- **Comparison:** The conventional point forecast was compared with the simulated conditional expectation using percentage difference, \\(PD=(\\mu_{y,t+h}-\\hat y_{t+h})/\\mu_{y,t+h}\\).\r\n- **Analysis:** \\(PD\\) was converted to odds, Box-Cox transformed (\\(\\lambda=0.146\\)), and regressed on the rescaled parameters and horizon using `greybox::alm` with `distribution=\"dbcnorm\"`."
+   },
+   {
+    "answer": "HHMCD7",
+    "text": "Simulation experiment 1 examined the bias of conventional point forecasts relative to simulated conditional expectations.\r\n\r\n- **Model:** ETS(M,Md,N)—multiplicative error, damped multiplicative trend, no seasonality—chosen because it was expected to show the largest forecast bias.\r\n- **Data:** 100 observations per series, generated with an **Inverse Gaussian error distribution**.\r\n- **Parameter grid:**\r\n - Scale: \\(\\sigma=\\{0.01,0.05,0.1,0.5,1\\}\\)\r\n - Smoothing: \\(\\alpha,\\beta=\\{0.1,0.2,0.5\\}\\)\r\n - Maximum forecast horizon: \\(h=\\{10,50,100\\}\\)\r\n - Dampening: \\(\\phi=\\{0.5,0.9,0.95,1\\}\\)\r\n- **Forecasting:** The authors applied the same model with the **known generating parameters**, producing conventional point forecasts \\(\\hat y_{t+h}\\) and simulated conditional expectations \\(\\mu_{t+h}\\).\r\n- **Bias measure:**\r\n \\[\r\n PD=\\frac{\\mu_{t+h}-\\hat y_{t+h}}{\\mu_{t+h}},\r\n \\]\r\n aggregated from one step ahead up to the selected horizon. The experiment was repeated **10,000 times**.\r\n- **Analysis:** They regressed PD on the scaled experimental variables, after transforming PD to odds, \\(PD/(1-PD)\\), and applying a likelihood-selected Box–Cox transformation."
+   },
+   {
+    "answer": "DTNYJY",
+    "text": "Simulation experiment 1 generated 10,000 series of length 100 from an \\(\\mathrm{ETS}(M,Md,N)\\) model with Inverse Gaussian errors (using `smooth::sim.es`), over the grids \\(\\sigma\\in\\{0.01,0.05,0.1,0.5,1\\}\\), \\(\\alpha,\\beta\\in\\{0.1,0.2,0.5\\}\\), \\(\\phi\\in\\{0.5,0.9,0.95,1\\}\\) and horizons \\(h\\in\\{10,50,100\\}\\).\r\n\r\nFor each series the conventional point forecast and the (simulated) conditional expectation were computed and the percentage difference \\(PD=(\\mu_{y,t+h}-\\hat{y}_{t+h})/\\mu_{y,t+h}\\) was recorded. These \\(PD\\) values were transformed to odds, Box–Cox transformed (\\(\\lambda=0.146\\)) and regressed on the scaled predictors \\(\\sigma\\), horizon, \\(\\alpha\\), \\(\\beta\\) and \\(\\phi\\) via `greybox::alm` (`distribution='dbcnorm'`)."
+   },
+   {
+    "answer": "CQPA3Y",
+    "text": "Simulation Experiment 1 was set up as follows:\r\n\r\n- Model: ETS(M,Md,N) with inverse-Gaussian errors.\r\n- Design factors: \r\n \\(\\sigma\\in\\{0.01,0.05,0.1,0.5,1\\}\\), \r\n \\(\\alpha,\\beta\\in\\{0.1,0.2,0.5\\}\\), \r\n \\(h\\in\\{10,50,100\\}\\), \r\n \\(\\phi\\in\\{0.5,0.9,0.95,1\\}\\).\r\n- For each combination, 100 observations were generated with `sim.es` (smooth package). \r\n- The same model with known parameters was re-fitted; both the conventional point forecast and the simulated conditional expectation were obtained. \r\n- Percentage difference \\(\\mathrm{PD}=(\\mu_{t+h}-\\hat{y}_{t+h})/\\mu_{t+h}\\) was calculated, aggregated over the horizon, and the experiment was repeated for 10 000 iterations. \r\n- A Box-Cox regression on the odds of PD (via `alm` in greybox) was then fitted to quantify the effects of the design factors."
+   },
+   {
+    "answer": "AQ3JWV",
+    "text": "[location] sets up simulation experiment 1 as follows:\n\n- **Model:** ETS(M,Md,N) with an Inverse Gaussian distribution.\n- **Sample size:** 100 observations.\n- **Iterations:** 10,000.\n\nThe authors varied five parameters:\n\n| Parameter | Values |\n|---|---|\n| Scale (σ) | 0.01, 0.05, 0.1, 0.5, 1 |\n| Level smoothing (α) | 0.1, 0.2, 0.5 |\n| Trend smoothing (β) | 0.1, 0.2, 0.5 |\n| Forecast horizon (h) | 10, 50, 100 |\n| Dampening (φ) | 0.5, 0.9, 0.95, 1 |\n\nThey applied the same model with known parameters to the generated data and measured the relative difference between the simulated conditional expectation and the conventional point forecast:\n\n\\[\nPD=\\frac{\\mu_{t+h}-\\hat y_{t+h}}{\\mu_{t+h}}\n\\]\n\nThey aggregated this measure over the forecast horizon and used regression analysis to investigate how each parameter affected the bias."
+   },
+   {
+    "answer": "PTECMD",
+    "text": "**Setup:**\r\n- 10,000 iterations of 100-observation series simulated from ETS(M,Md,N) (damped multiplicative trend, no seasonality) with Inverse Gaussian errors, using `smooth::sim.es`\r\n\r\n**Parameter grids:**\r\n- σ ∈ {0.01, 0.05, 0.1, 0.5, 1}\r\n- α, β ∈ {0.1, 0.2, 0.5}\r\n- φ ∈ {0.5, 0.9, 0.95, 1}\r\n- Horizons h ∈ {10, 50, 100}\r\n\r\n**Procedure:** For each simulated series, the percentage difference (PD) between the conditional expectation and the conventional point forecast was computed, transformed to odds PD/(1−PD), then Box-Cox transformed (λ = 0.146) and regressed on scaled parameters (σ, horizon, α, β, φ) via `greybox::alm` with a Box-Cox Normal distribution.\r\n\r\n**Limitation:** Only ETS(M,Md,N) with IG errors and known true parameters was evaluated."
+   },
+   {
+    "answer": "MDNJJV",
+    "text": "Simulation experiment 1 investigated the bias of conventional point forecasts using:\n\n- **Model:** ETS(M,Md,N) with Inverse Gaussian errors.\n- **Simulations:** 10,000 iterations of 100-observation time series.\n- **Scale parameter:** \\(\\sigma\\in\\{0.01,0.05,0.1,0.5,1\\}\\).\n- **Smoothing parameters:** \\(\\alpha,\\beta\\in\\{0.1,0.2,0.5\\}\\).\n- **Damping parameter:** \\(\\phi\\in\\{0.5,0.9,0.95,1\\}\\).\n- **Forecast horizons:** \\(h\\in\\{10,50,100\\}\\).\n\nThe percentage difference between the conventional point forecast and the simulated conditional expectation was calculated. A Box-Cox transformed odds regression was then used to assess the influence of each parameter and forecast horizon on the bias."
+   },
+   {
+    "answer": "EK7DAW",
+    "text": "**[location] setup:**\n\n- **Model**: ETS(M,Md,N), damped multiplicative trend, no seasonality\n- **Errors**: Inverse Gaussian only, unit mean\n- **Runs**: 10,000 iterations × 100 observations, via `smooth::sim.es` (v3.2.0)\n- **Grids**: σ ∈ {0.01, 0.05, 0.1, 0.5, 1}; α, β ∈ {0.1, 0.2, 0.5}; φ ∈ {0.5, 0.9, 0.95, 1}; h ∈ {10, 50, 100}\n- **Outcome**: PD = (μ − ŷ)/μ\n- **Analysis**: PD → odds PD/(1−PD) → Box-Cox (λ = 0.146, ML-chosen) → linear regression on the five predictors, each rescaled to [0,1], using `greybox::alm(distribution='dbcnorm')` (v1.0.3). Output: R² = 0.986, df = 534,884.\n\n**Limits**: [location] — one model, one distribution, known true parameters (no estimation error); [location] assumed unchecked; verifiability unverifiable, code on request."
+   },
+   {
+    "answer": "3Q4AEC",
+    "text": "Simulation experiment 1 was set up as a Monte Carlo simulation with the following design:\r\n\r\n* **Model & Distribution:** An **ETS(M,Md,N)** model (multiplicative error, damped multiplicative trend, no seasonality) with an **Inverse Gaussian** error distribution, simulated using `smooth::sim.es` in R.\r\n* **Sample Size & Iterations:** **10,000** iterations of **100-observation** time series across every parameter combination.\r\n* **Parameter Grid & Horizons:**\r\n * Error scale: $\\sigma \\in \\{0.01, 0.05, 0.1, 0.5, 1\\}$\r\n * Smoothing parameters: $\\alpha, \\beta \\in \\{0.1, 0.2, 0.5\\}$\r\n * Damping parameter: $\\phi \\in \\{0.5, 0.9, 0.95, 1\\}$\r\n * Forecast horizons: $h \\in \\{10, 50, 100\\}$\r\n* **Evaluation & Analysis:** The experiment measured the percentage difference ($PD$) between the conditional expectation and the conventional point forecast, transformed $PD$ into odds ($\\frac{PD}{1-PD}$) with a Box-Cox transformation ($\\lambda = 0.146$), and regressed it on the scaled parameters ($\\sigma$, horizon, $\\alpha$, $\\beta$, and $\\phi$) using `greybox::alm` (`distribution='dbcnorm'`)."
+   },
+   {
+    "answer": "P3RHAJ",
+    "text": "Simulation experiment 1 investigated the bias of conventional point forecasts using **ETS(M,Md,N) with Inverse Gaussian errors**.\n\nThe authors ran 10,000 simulation iterations with 100 observations per time series, varying the following parameters:\n\n| Parameter | Values |\n|---|---|\n| Error scale \\(\\sigma\\) | 0.01, 0.05, 0.1, 0.5, 1 |\n| Level smoothing \\(\\alpha\\) | 0.1, 0.2, 0.5 |\n| Trend smoothing \\(\\beta\\) | 0.1, 0.2, 0.5 |\n| Damping \\(\\phi\\) | 0.5, 0.9, 0.95, 1 |\n| Forecast horizon \\(h\\) | 10, 50, 100 |\n\nThey calculated the percentage difference between the conventional point forecast and the simulated conditional expectation, then used a **Box–Cox-transformed odds regression** to assess the influence of each parameter on the bias."
+   },
+   {
+    "answer": "Q3Q7CF",
+    "text": "They simulated 10,000 series of 100 observations from an ETS(M,Md,N) DGP with Inverse Gaussian errors, using known parameters, then applied the same model to produce point forecasts and simulated conditional expectations. They measured percentage difference PD = (μₜ₊ₕ − ŷₜ₊ₕ)/μₜ₊ₕ, aggregated over horizons, and regressed it on σ, α, β, horizon, and φ. Factors varied: σ ∈ {0.01, 0.05, 0.1, 0.5, 1}, α, β ∈ {0.1, 0.2, 0.5}, h ∈ {10, 50, 100}, φ ∈ {0.5, 0.9, 0.95, 1}."
+   },
+   {
+    "answer": "H7PNKN",
+    "text": "**Simulation Experiment 1** generated 10 000 series of length 100 from ETS(M,Md,N) with Inverse-Gaussian errors, using the known true parameters, via `smooth::sim.es`.\r\n\r\n**Parameter grid:** \r\n- \\(\\sigma \\in \\{0.01, 0.05, 0.1, 0.5, 1\\}\\) \r\n- \\(\\alpha, \\beta \\in \\{0.1, 0.2, 0.5\\}\\) \r\n- \\(\\phi \\in \\{0.5, 0.9, 0.95, 1\\}\\) \r\n- horizons \\(h \\in \\{10, 50, 100\\}\\) (PD aggregated from step 1 to the chosen \\(h\\))\r\n\r\n**Outcome:** Percentage difference \r\n\\[PD = \\frac{\\mu_{y,t+h}-\\hat{y}_{t+h}}{\\mu_{y,t+h}}\\] \r\nbetween the simulated conditional expectation and the conventional point forecast.\r\n\r\n**Analysis:** PD converted to odds \\(PD/(1-PD)\\), Box-Cox transformed (\\(\\lambda=0.146\\)), and regressed on the predictors (each rescaled to \\([0,1]\\)) with `greybox::alm(distribution=\"dbcnorm\")`."
+   },
+   {
+    "answer": "NNQFF7",
+    "text": "**Simulation Experiment 1 setup:**\n\n- **Model**: ETS(M,Md,N) — chosen because it potentially exhibits the highest deviation of point forecasts from conditional expectations\n- **Data generation**: 100 observations per series using Inverse Gaussian distribution, via `sim.es` from smooth package v3.2.0\n- **Parameters varied**:\n - Scale σ: {0.01, 0.05, 0.1, 0.5, 1}\n - Smoothing parameters α, β: {0.1, 0.2, 0.5}\n - Forecast horizon h: {10, 50, 100}\n - Dampening parameter φ: {0.5, 0.9, 0.95, 1}\n- **Procedure**: Applied the same model with known parameters to each generated series, producing both point forecasts and conditional expectations (via simulation), then calculated the percentage difference PD = (μ − ŷ)/μ, aggregated over the forecast horizon\n- **Repetitions**: 10,000 iterations\n- **Analysis**: Fit a regression (with Box-Cox transformed odds of PD as response) on scale, smoothing parameters, horizon, and φ to assess their impact on bias"
+   },
+   {
+    "answer": "NMF99Y",
+    "text": "Simulation experiment 1 investigated the factors affecting the bias of conventional point forecasts.\n\n**Model:** ETS(M,Md,N) with an Inverse Gaussian distribution.\n\n**Parameter settings:**\n\n| Parameter | Values |\n|---|---|\n| Scale \\(\\sigma\\) | 0.01, 0.05, 0.1, 0.5, 1 |\n| Level smoothing \\(\\alpha\\) | 0.1, 0.2, 0.5 |\n| Trend smoothing \\(\\beta\\) | 0.1, 0.2, 0.5 |\n| Forecast horizon \\(h\\) | 10, 50, 100 |\n| Dampening \\(\\phi\\) | 0.5, 0.9, 0.95, 1 |\n\n**Procedure:**\n\n1. Generate time series of 100 observations.\n2. Apply the same model using the known parameters.\n3. Produce conventional point forecasts and simulated conditional expectations.\n4. Calculate the percentage difference:\n \\[\n PD=\\frac{\\mu_{t+h}-\\hat y_{t+h}}{\\mu_{t+h}}\n \\]\n5. Aggregate the differences over the forecast horizon and repeat the experiment for 10,000 iterations.\n6. Fit a regression model to the odds-transformed and subsequently Box–Cox-transformed percentage differences to assess the impact of each variable.\n\nThe forecast horizon was rescaled to lie between 0 and 1 for the regression."
+   },
+   {
+    "answer": "E799RQ",
+    "text": "Simulation experiment 1 studied the bias of conventional point forecasts relative to simulated conditional expectations for pure multiplicative models.\r\n\r\n- **Model**: ETS(M,Md,N), chosen because it can produce the largest deviation.\r\n- **Data generation**: 100 observations from that model with Inverse-Gaussian errors, using `sim.es` (smooth package).\r\n- **Factors varied**:\r\n - scale \\(\\sigma \\in \\{0.01, 0.05, 0.1, 0.5, 1\\}\\)\r\n - smoothing parameters \\(\\alpha,\\beta \\in \\{0.1, 0.2, 0.5\\}\\)\r\n - dampening \\(\\phi \\in \\{0.5, 0.9, 0.95, 1\\}\\)\r\n - maximum horizon \\(h \\in \\{10, 50, 100\\}\\)\r\n- **Procedure**: Fit the true model (known parameters), compute both the conventional point forecast and the simulated conditional expectation, form the percentage difference\r\n \\[\r\n \\mathrm{PD}=\\frac{\\mu_{t+h}-\\hat y_{t+h}}{\\mu_{t+h}},\r\n \\]\r\n average PD from horizon 1 to \\(h\\), and repeat for 10 000 replications.\r\n- **Analysis**: Odds transformation of PD followed by Box-Cox, then a linear regression on the scaled factors (alm function, greybox package) to quantify each factor’s effect on bias."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1002-nav-22074#Q16",
+  "text": "How long did CES take to estimate per series compared with ETS and auto.ssarima?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'.",
+  "answers": [
+   {
+    "answer": "JKTC4A",
+    "text": "The paper does not report any estimation times or computational comparisons for CES, ETS or auto.ssarima."
+   },
+   {
+    "answer": "FQKATH",
+    "text": "**In the attached paper:** The paper does **not** report computation times or estimation speeds per series for CES, ETS, or `auto.ssarima`. It only notes conceptually that CES eliminates the multi-model selection procedure required by ETS (reducing selection to just seasonal vs. non-seasonal).\r\n\r\n**From external benchmarks by the same author (Svetunkov, 2023):** In separate benchmarking of the `smooth` package on the same M1, M3, and tourism datasets, CES was substantially faster per series than both ETS and SSARIMA:\r\n* **CES (`auto.ces`):** 0.236 seconds\r\n* **ETS (`es`):** 0.477 seconds (roughly 2× slower than CES)\r\n* **SSARIMA (`auto.ssarima`):** 1.811 seconds (nearly 8× slower than CES)"
+   },
+   {
+    "answer": "7JN3H3",
+    "text": "The **CES paper itself does not report estimation times**. A separate `smooth`-package benchmark gives mean estimation-plus-forecasting time per series as:\r\n\r\n- **CES (`auto.ces`)**: **0.236 seconds**\r\n- **ETS (`forecast::ets`)**: **0.409 seconds**\r\n- **SSARIMA (`auto.ssarima`)**: **1.811 seconds** \r\n\r\nThus, CES was approximately **1.7× faster than ETS** and **7.7× faster than `auto.ssarima`**. These timings come from the separate benchmark and include forecast generation, not estimation alone."
+   },
+   {
+    "answer": "KNMMTD",
+    "text": "The supplied paper does not report estimation times per series for CES, ETS or `auto.ssarima`. Their computational speeds therefore cannot be compared from the available material."
+   },
+   {
+    "answer": "T7ATWF",
+    "text": "The paper doesn't report computation times. No timing comparison between CES (`auto.ces`), ETS (`es`) and `auto.ssarima` is given — the experiments report only accuracy measures (RMSSE, MASE, MSIS) and rank tests."
+   },
+   {
+    "answer": "MW49CX",
+    "text": "The paper **does not report per-series estimation times** for CES, ETS, or `auto.ssarima`, so it provides no numerical runtime comparison between them."
+   },
+   {
+    "answer": "XPJEQ9",
+    "text": "The paper doesn't report estimation times. It only gives accuracy results (RMSSE/MASE/MSIS) and software versions — no runtime comparison between `auto.ces`, `es` and `auto.ssarima`. You'd need to check the paper's text or run the benchmarks yourself for timing."
+   },
+   {
+    "answer": "FMJAYV",
+    "text": "The paper **does not report estimation times per series** for CES, ETS or `auto.ssarima`. Although CES simplifies model selection, the authors provide no empirical comparison of computational speed."
+   },
+   {
+    "answer": "JUY9ER",
+    "text": "The paper (and the provided paper) does not report estimation times or any computational-speed comparison of CES versus ETS or auto.ssarima."
+   },
+   {
+    "answer": "YYX3E4",
+    "text": "The paper does not report estimation times (or any computational comparison) for CES versus ETS or auto.ssarima.\r\n\r\n(The R package vignette shows individual example timings on the order of tenths of a second, but those are not results from the paper’s experiments.)"
+   },
+   {
+    "answer": "EAQVNN",
+    "text": "The provided paper of the paper does not report computation times or estimation speeds per series for CES, ETS, or `auto.ssarima`. \r\n\r\nHowever, separate documentation for the `smooth` package in R notes that `auto.ces` is very fast—typically taking around 0.05 seconds on a standard series—and runs slightly faster than `es` (ETS), while `auto.ssarima` is notably slower than both."
+   },
+   {
+    "answer": "4P49RH",
+    "text": "The paper does not report estimation times (or any computational-cost comparison) for CES versus ETS or `auto.ssarima`."
+   },
+   {
+    "answer": "4UQDDW",
+    "text": "The paper does not report estimation times. There is no timing comparison between CES, ETS and `auto.ssarima` anywhere in it — the empirical evaluation reports only accuracy measures (RMSSE, MASE, MSIS) plus Nemenyi tests.\n\nThe closest related remarks are qualitative: ML methods are described as computationally intensive to specify/tune, and [location] notes CES can be implemented in Excel with Solver, with simpler model selection than ARIMA or ETS. If you're thinking of a runtime figure, it may come from one of the other papers you're reading rather than this one."
+   },
+   {
+    "answer": "E97EWV",
+    "text": "The paper **does not report estimation times per series** for CES, ETS or `auto.ssarima`.\n\nAlthough CES simplifies model selection, the authors provide no computational runtime benchmarks to quantify its speed advantage."
+   },
+   {
+    "answer": "XDVDQF",
+    "text": "**Not reported in the supplied material.** No estimation times per series are given for CES, ETS or `auto.ssarima`, so their computational speeds cannot be compared quantitatively."
+   },
+   {
+    "answer": "TV4QRA",
+    "text": "The paper does not report computation times for CES, ETS, or auto.ssarima, so that comparison cannot be made from it."
+   }
+  ]
+ }
+]

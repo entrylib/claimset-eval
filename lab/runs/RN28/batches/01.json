@@ -1,0 +1,722 @@
+[
+ {
+  "question": "doi-10-1111-jtsa-12843#Q12",
+  "text": "What in the paper's simulations supports the claim that monitoring forecast errors greatly reduces the detection delay while keeping a low false positive rate, and what limitations of this evidence does the paper itself state?",
+  "reference": "In the simulations, ARMA Forecast Errors has a high detection probability and a lower average detection delay than the Raw CUSUM for mean and trend changes in seasonal data, forecast errors do better than the Raw CUSUM in all autoregressive parameter scenarios, and the false detection probability is low (below 0.075 in the autoregressive scenarios). Limitations the authors state: Assumptions 1 and 2, which the theoretical validity of the stopping rule requires, are not necessarily satisfied in all scenarios; and the forecasting model chosen by auto.arima may be misspecified.",
+  "marking": "Required: at least one simulation result that supports the claim: ARMA Forecast Errors has a high detection probability and a lower average detection delay than the Raw CUSUM for mean and trend changes in seasonal data; forecast errors do better than the Raw CUSUM in all autoregressive parameter scenarios; the false detection probability is low (below 0.075 in the autoregressive scenarios). Not required: limitations. Limitations the authors state: (1) Assumptions 1 and 2, which the theoretical validity of the thresholds requires, are not necessarily satisfied in all the simulated scenarios; (2) the forecasting model chosen by auto.arima may be misspecified; (3) all simulated data have an ARMA error structure with normally distributed innovations and a training sample of 300 (200 in the simpler supplementary simulations). Limitations: correct if the answer gives limitations from this list or says the authors state none. Wrong: presenting as the authors' a limitation not in this list (also overreach).",
+  "answers": [
+   {
+    "answer": "XRQN99",
+    "text": "**Simulation support:** \r\n[location] (and associated text) compare \\(D_\\mu/D_\\xi\\) on ARMA or ETS one-step-ahead forecast errors against the Raw CUSUM on (centered squared) raw data, over 1 000 replications with Phase-I size \\(m=300\\).\r\n\r\n- Mean-shift and trend-emergence scenarios in seasonal series: ARMA forecast-error detectors give high detection probability (DP \\(\\approx 1\\)) and substantially lower average detection delay (ADD) than Raw CUSUM across change sizes; false-detection probability (FDP) remains low for all methods. \r\n- AR-parameter change scenarios in seasonal series: both ARMA and ETS forecast-error detectors again yield higher DP and lower ADD than Raw CUSUM; FDP stays conservative (\\(<0.075\\)) for every method.\r\n\r\nThese patterns are the concrete numerical evidence the paper cites for “greatly reduc[ing] the detection delay \\ldots while maintaining a low false positive rate.”\r\n\r\n**Limitations the paper itself states:** \r\n- “[location] required for the theoretical validity of the stopping rule are not necessarily satisfied in all scenarios” (yet “satisfactory performance” is still observed). \r\n- Forecasting models are frequently misspecified (orders chosen by `auto.arima`, seasonal structure approximated, etc.), so the reported gains are not guaranteed under perfect model specification. \r\n- Results are confined to the particular data-generating processes, change types, seasonal frequencies and training lengths examined (simpler non-seasonal cases are deferred to the Supporting Information)."
+   },
+   {
+    "answer": "TYX4Q3",
+    "text": "**Supporting evidence:** \r\nIn 1000-repetition simulations of seasonal data with mean changes, emerging trends, and AR-parameter changes, monitoring one-step-ahead forecast errors from ARMA or ETS models yielded shorter average detection delays (ADD) and at least as high detection probabilities (DP) than a CUSUM on the raw data, while false detection probabilities (FDP) stayed low (typically ≲ 0.05–0.075). The same pattern holds in the non-seasonal supplementary simulations.\r\n\r\n**Limitation stated by the paper itself:** \r\n“[location] required for the theoretical validity of the stopping rule are not necessarily satisfied in all scenarios, however, we still show satisfactory performance.”"
+   },
+   {
+    "answer": "4FXQA3",
+    "text": "**Simulation Evidence Supporting the Claim**\r\n* **Seasonal Mean & Trend Shifts:** Across 1,000 simulations with a target false alarm rate of 0.05, monitoring ARMA forecast errors yielded a substantially lower Average Detection Delay (ADD) and higher Detection Probability (DP) than applying CUSUM directly to raw data (\"Raw CUSUM\"), while keeping the False Detection Probability (FDP) low (near 0.00–0.01).\r\n* **Autoregressive Parameter Shifts:** In seasonal data where the autoregressive parameter changed, both ARMA and ETS forecast error detectors achieved much shorter ADDs and higher DPs than Raw CUSUM—which failed to account for seasonality and overestimated training variance—while keeping FDPs conservative (< 0.075).\r\n* **Introductory Examples:** Monitoring errors detected an ARMA(1,1) mean shift in 19 time steps and an ETS trend/variance shift in 7 time steps.\r\n\r\n**Stated Limitations of the Evidence**\r\n* **Model Adaptation (ETS Mean Shifts):** ETS models rapidly adapt to mean changes in the raw data, causing forecast errors to return to zero and violating [location] unless the smoothing parameter $\\alpha$ is very small (making ETS effective mainly for variance shifts rather than mean shifts).\r\n* **Model Misspecification:** Because the true data-generating process is rarely known in practice, automated model selection (like `auto.arima`) can lead to misspecified forecasting models, meaning theoretical [location] are not strictly satisfied in all simulated scenarios.\r\n* **Scope Constraints:** The simulations and framework are currently restricted to univariate series and one-step-ahead forecast errors, leaving multivariate forecasts and multi-horizon error combinations as unverified future extensions."
+   },
+   {
+    "answer": "EEH9N7",
+    "text": "### Supporting evidence\r\n\r\nAcross simulations repeated **1,000 times per scenario/change size**, the paper compares average detection delay (ADD), detection probability, and false detection probability (FDP):\r\n\r\n- **Seasonal mean changes:** ARMA forecast errors had high detection probability and lower ADD than Raw CUSUM at every change size.\r\n- **Seasonal trend changes:** both approaches detected almost all changes, but ARMA forecast errors had lower ADD at every trend size.\r\n- **Autoregressive-parameter changes:** both ARMA and ETS forecast errors detected changes more often and sooner than Raw CUSUM in every scenario.\r\n\r\nFDP was low in the mean- and trend-change simulations; for autoregressive changes, every detector’s FDP was **below 0.075**. Supplementary non-seasonal simulations broadly supported the conclusion, with **one exception**: for an AR(1) variance change of size 1.5, Raw CUSUM had lower ADD, though its detection probability was low and the error bars overlapped.\r\n\r\n### Limitations\r\n\r\nThe authors specifically caution that the **constant-bias and incomplete-adjustment assumptions** underlying the theoretical thresholds are not necessarily satisfied in every simulated scenario. The evidence is also limited to particular **AR/ARMA processes with normally distributed innovations**, fixed training samples of **300 observations** (200 in the supplementary simulations), and selected change types. Thus, it demonstrates strong simulation performance—not faster detection for arbitrary data or changes. Moreover, “low” FDP did not always mean at or below the nominal **0.05** rate."
+   },
+   {
+    "answer": "NFQ4KD",
+    "text": "Supporting evidence: In all simulated scenarios (mean and trend changes in seasonal data; AR parameter changes), the ARMA/ETS forecast-error detectors had higher detection probabilities and shorter average detection delays than the Raw CUSUM, with FDP near the nominal 0.05 (all < 0.075).\r\n\r\nLimitations stated by the paper: (1) [location] are not satisfied in all scenarios, so the theoretical validity of thresholds doesn't always hold; (2) results are specific to the tested settings — seasonal frequencies, change types/sizes, and the particular models used; no universal claim is made."
+   },
+   {
+    "answer": "VQMJA7",
+    "text": "**Supporting evidence:** Across 1,000 repetitions per simulation scenario:\n\n- For seasonal mean and trend changes, monitoring ARMA forecast errors consistently produced shorter average detection delays than the Raw CUSUM, with low false detection probabilities.\n- For autoregressive parameter changes, both ARMA and ETS forecast-error detectors performed better, with false detection probabilities below 7.5%. \n\n**Limitations acknowledged in the paper:**\n\n- The theoretical forecasting-model assumptions were not necessarily satisfied in every simulation.\n- The simulated data were restricted to ARMA error structures with normally distributed innovations and fixed training sample sizes. \n\nThe evidence therefore supports improved detection performance in the scenarios studied, rather than a universal guarantee."
+   },
+   {
+    "answer": "FC9CHR",
+    "text": "**Supporting evidence:** Across 1,000 repetitions per scenario, monitoring forecast errors rather than raw data produced:\n\n- **Mean and trend changes:** shorter average detection delays across all simulated change sizes, with high detection probabilities and low false detection probabilities.\n- **Autoregressive parameter changes:** shorter detection delays and higher detection probabilities, with false detection probabilities below 7.5% for all detectors.\n- **Non-seasonal simulations:** broadly similar improvements, with one exception for variance changes. \n\n**Limitations acknowledged by the paper:**\n\n- The assumptions underlying the theoretical thresholds are not necessarily satisfied in all simulated scenarios.\n- The simulations are restricted to ARMA error structures with normally distributed innovations and fixed training sample sizes. \n\nThus, the simulations support the claim empirically but do not establish its general validity across other data-generating processes or forecasting models."
+   },
+   {
+    "answer": "FTTEJE",
+    "text": "### Supporting evidence\n\nEach simulation scenario was repeated 1,000 times, with a nominal false alarm rate of 5%.\n\n- **Mean changes:** ARMA forecast errors produced high detection probabilities and substantially shorter average detection delays than Raw CUSUM.\n- **Trend changes:** ARMA forecast errors reduced detection delays across all tested change sizes, with low false detection probabilities.\n- **Autoregressive parameter changes:** Monitoring forecast errors outperformed Raw CUSUM in all tested scenarios, with false detection probabilities below 7.5%. \n\n### Limitations acknowledged by the paper\n\n- [location], required for theoretical validity, are not necessarily satisfied in every simulated scenario.\n- All simulated data use an ARMA error structure, and innovations are generally normally distributed.\n- Forecasting models may be misspecified.\n- ETS models can adapt to mean changes, making those changes difficult to detect. \n\nTherefore, the simulations provide strong empirical support, but **not a universal guarantee** of shorter detection delays or low false positive rates."
+   },
+   {
+    "answer": "RNPJRJ",
+    "text": "**Supporting evidence:** \r\nSimulations (1,000 runs each) compare Page-style CUSUM detectors on one-step-ahead forecast errors (from auto.arima/ARMA and ETS models, trained on the first 300 points) versus the same detector on (centered squared) raw data. \r\n\r\n- Mean/trend shifts in seasonal data: ARMA forecast-error detector shows high detection probability (DP) and substantially lower average detection delay (ADD) than raw CUSUM across change sizes; false detection probability (FDP) remains low. \r\n- AR-parameter shifts in seasonal data: Forecast-error detectors (ARMA and ETS) again give higher DP and lower ADD than raw CUSUM; FDP is conservative (< 0.075). \r\n\r\nThese results underwrite the claim of faster detection with controlled false positives. \r\n\r\n**Limitations the paper itself states:** \r\n[location] (needed for the theoretical stopping-time limits) “are not necessarily satisfied in all scenarios,” yet performance is still described as satisfactory. Models are sometimes misspecified (via auto.arima), and ETS models often adapt quickly to mean shifts (so the mean-change manifestation in errors is transient)."
+   },
+   {
+    "answer": "DDYP49",
+    "text": "**Supporting evidence (simulations [location]):**\r\n- Seasonal mean changes: ARMA forecast errors had higher detection probability and lower ADD than Raw CUSUM at all sizes.\r\n- Seasonal trend changes: both near-perfect DP, but forecast errors had lower ADD.\r\n- AR-parameter changes: ARMA and ETS errors beat Raw CUSUM on DP and ADD in all scenarios.\r\n- Non-seasonal mean changes: much lower ADD with DP at least as high.\r\n- Non-seasonal variance changes: nearly always lower ADD.\r\n- Low false positives: FDP below 0.075 for AR changes, below 0.05 for variance changes; \"low\" for mean/trend.\r\n\r\n**Stated limitations:**\r\n- [location]: the two forecasting-model assumptions (constant bias, incomplete adjustment) are not necessarily satisfied in all simulated scenarios, so theoretical thresholds may not be valid everywhere.\r\n- [location]: all data are ARMA with normal innovations and a training sample of 300 (200 in the supplementary simulations), limiting transferability."
+   },
+   {
+    "answer": "V3JW9Q",
+    "text": "**Supporting evidence (built from [location]):**\n- Seasonal mean changes: ARMA forecast errors had high detection probability and lower ADD than Raw CUSUM at every change size.\n- Seasonal trend changes: both detectors almost always detected; ARMA errors had shorter delays throughout.\n- Autoregressive parameter changes: ARMA and ETS forecast errors beat Raw CUSUM on both DP and ADD in all scenarios.\n- False alarms: FDP low across all sizes for mean/trend changes, and below 0.075 per detector for the autocorrelation scenarios at a nominal rate of 0.05.\n\n**Limitations stated by the paper:**\n- [location]: the two forecasting-model assumptions underpinning the theoretical thresholds need not hold in all simulated scenarios.\n- [location]: all data have ARMA errors with normal innovations and a training sample of 300 (200 in the Supporting Information simulations) — limiting transferability.\n- Results are exploratory, of moderate strength, reported as figures only (no numeric ADDs); supplementary non-seasonal simulations show one exception where Raw CUSUM had lower ADD."
+   },
+   {
+    "answer": "HDENVP",
+    "text": "**Supporting evidence:**\n\n- **[location], mean change in seasonal ARMA(2,1) data:** ARMA Forecast Errors has high DP and \"extremely low ADD across all scenarios,\" beating Raw CUSUM; FDP low throughout.\n- **[location], trend/drift change in seasonal ARMA(1,1) data:** both methods have very high DP, but ARMA errors give lower ADD at every gradient tested.\n- **[location], AR-parameter change in quarterly seasonal data (φ_pre = 0.2 and 0.8):** forecast errors beat Raw CUSUM in *all* scenarios for both DP and ADD; FDP conservative (< 0.075). All methods do better when dependence increases post-change.\n- Each scenario repeated 1,000 times with ±2 standard-error bars on ADD.\n\n**Limitations the paper states:**\n\n- [location] needed for theoretical validity of the stopping rule \"are not necessarily satisfied in all scenarios\" — performance is empirical, not guaranteed.\n- The forecasting model may be **misspecified**: `auto.arima` picks order by AIC (no differencing), so it needn't match the ARMA data-generating process.\n- ETS models adapt to mean changes, so mean-change detection isn't supported unless α = 0; only variance changes are.\n- Part of the gain is a comparator weakness: Raw CUSUM ignores seasonality, overestimating Phase I variance and making changes harder to detect.\n- Scope is one-step-ahead errors and specific simulated structures; multivariate and multi-horizon cases are left as future work."
+   },
+   {
+    "answer": "WTKKAQ",
+    "text": "**Supporting evidence:**\n- Each simulation scenario was repeated 1,000 times.\n- ARMA Forecast Errors achieved lower average detection delays (ADD) than Raw CUSUM across all tested mean and trend change sizes in seasonal data.\n- False detection probabilities (FDP) remained low. \n\n- For autoregressive parameter changes, forecast-error monitoring also outperformed Raw CUSUM, with FDP below 7.5% for all methods.\n\n**Limitations acknowledged by the paper:**\n- [location] required for theoretical validity are not satisfied in every simulated scenario.\n- Forecasting models may be misspecified.\n- ETS models can adapt to mean changes, making detection difficult.\n- Average detection delay is calculated only for simulations where a change was detected within the observation period.\n\nThus, the simulations support the claim under the tested conditions, but do not establish universal superiority."
+   },
+   {
+    "answer": "RC4PQT",
+    "text": "**Supporting evidence**\r\n\r\n- **Seasonal mean changes:** ARMA forecast-error monitoring achieved high detection probability and extremely low average detection delay across change sizes, outperforming Raw CUSUM.\r\n- **Emerging trends:** ARMA forecast errors and Raw CUSUM both had very high detection probability, but forecast-error monitoring had a **lower delay at every tested trend gradient**. False detection probabilities were low throughout these mean- and trend-change scenarios.\r\n- **Autoregressive-parameter changes:** Forecast-error methods gave better detection results than Raw CUSUM, with false detection probabilities reported as **below 0.075**.\r\n- Each scenario was repeated **1,000 times**, using thresholds with \\(\\gamma=0\\) and a nominal false-alarm rate of **0.05**.\r\n\r\n**Qualifications stated in the paper**\r\n\r\n- [location], required for the stopping rule’s theoretical validity, **are not necessarily satisfied in every scenario**.\r\n- The fitted ARMA models **may be misspecified**: `auto.arima` selects their orders and estimates their parameters, and the seasonal processes cannot necessarily be represented exactly without dummy regressors or Fourier terms.\r\n- Raw CUSUM **does not account for seasonality**, inflating its Phase I variance estimate and making changes harder to detect; part of the comparison therefore reflects this weakness of the benchmark.\r\n- “Low false positive rate” does **not** mean uniformly at or below 0.05: [location] contains slightly higher ARMA forecast-error FDPs, consistent with the reported bound of 0.075. ETS models may also adapt to mean changes, weakening their forecast-error signal."
+   },
+   {
+    "answer": "AHQEAU",
+    "text": "**Simulations of seasonal mean, trend and autoregressive-parameter changes (and the non-seasonal supplementary cases) support the claim.**\r\n\r\n- On mean and trend changes (seasonal data): ARMA forecast-error detectors had high detection probability (DP) and lower average detection delay (ADD) than Raw CUSUM across all change sizes, with low false-detection probability (FDP) for all three detectors.\r\n- On autoregressive-parameter changes: both ARMA and ETS forecast-error detectors gave better DP and ADD than Raw CUSUM, with FDP below 0.075 for every detector.\r\n- Overall, monitoring forecast errors produced shorter ADD than Raw CUSUM at low FDP.\r\n- Supporting non-seasonal simulations show the same pattern (much lower ADD, comparable or better DP, FDP typically <0.05).\r\n\r\n**Limitations stated by the paper (and noted in the paper):** \r\nThe two assumptions that justify the theoretical thresholds are not necessarily met in every simulated scenario, yet performance remained satisfactory. All series used ARMA errors with normal innovations and a fixed training length (300, or 200 in the supplement)."
+   },
+   {
+    "answer": "J9WPDW",
+    "text": "### Supporting Simulation Evidence\r\nThe claim (`[location]`) is supported by 1,000-repetition Monte Carlo simulations comparing forecast-error detectors (`ARMA` and `ETS`) against the `Raw CUSUM` across seasonal and non-seasonal scenarios:\r\n\r\n* **Seasonal mean changes (`[location]`, `[location]`, `[location]`):** On monthly-type seasonal data with `ARMA(2,1)` errors, `ARMA Forecast Errors` achieved a high detection probability and a lower average detection delay (`ADD`) than `Raw CUSUM` across all shift sizes (0.5 to 2.5), while keeping the false detection probability (`FDP`) low.\r\n* **Seasonal trend changes (`[location]`, `[location]`, `[location]`):** On daily-type seasonal data with `ARMA(1,1)` errors, both `ARMA Forecast Errors` and `Raw CUSUM` had extremely high detection probabilities and low `FDP`, but `ARMA Forecast Errors` signaled with a shorter `ADD` across all trend gradients (0.008 to 0.042).\r\n* **Autoregressive parameter changes (`[location]`, `[location]`, `[location]`):** On quarterly seasonal data with `AR(1)` errors (pre-change $\\phi \\in \\{0.2, 0.8\\}$), both `ARMA` and `ETS` forecast errors beat `Raw CUSUM` in detection probability and `ADD` across all scenarios, with `FDP` staying below 0.075 (at a nominal 0.05 false alarm rate).\r\n* **Non-seasonal supplementary simulations (`[location]`–`[location]`, `[location]`–`[location]`):** On data without seasonality, `ARMA` forecast errors showed much lower `ADD` for mean changes (`AR(2)` and `ARMA(1,1)`), and both `ARMA` and `ETS` forecast errors nearly always had smaller `ADD` for variance changes (`AR(1)` and `ARMA(2,1)`) with `FDP` below 0.05 (except for `AR(1)` at variance change size 1.5, where `Raw CUSUM` had a lower `ADD` at a very low detection probability).\r\n\r\n---\r\n\r\n### Limitations Stated by the Paper\r\nThe paper identifies two main limitations regarding this simulation evidence:\r\n\r\n* **Violated theoretical assumptions (`[location]`):** The two forecasting-model assumptions required for the detectors' theoretical thresholds to be valid—constant pre-change bias (`[location]`) and incomplete post-change adjustment (`[location]`)—are not necessarily satisfied in all simulated scenarios (for instance, adaptive models adjust to mean shifts, and autoregressive or trend changes do not produce simple constant shifts in the errors).\r\n* **Narrow data-generating assumptions (`[location]`):** All simulated time series rely on an `ARMA` error structure with normally distributed innovations and a fixed training sample size of 300 observations (or 200 in the Supporting Information), limiting direct transferability to other data structures."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1016-j-ejor-2022-04-040#Q3",
+  "text": "On the M5 data, which model had the lowest overall geometric mean and median rMAE (relative to Naïve forecasts), with long and with short histories?",
+  "reference": "VETS D on both measures and both lengths. Long: geometric mean 0.894 and median 0.934, against 0.906 and 0.960 for VETS F and at least 0.917 and 0.957 for the ETS models. Short: 0.936 and 0.974, against 1.011 and 1.000 for VETS F and at least 0.991 and 0.988 for the ETS models.",
+  "marking": "Required: VETS D, for both long and short histories and on both the geometric mean and the median of rMAE over all series. Not required: the values. Wrong: another model for either history length or either measure; an answer taken from the seasonal or non-seasonal series alone instead of all series.",
+  "answers": [
+   {
+    "answer": "M3EYPQ",
+    "text": "**VETS D** had the lowest overall geometric mean and median rMAE for both:\n\n- **Long history:** GM = 0.894, Median = 0.934\n- **Short history:** GM = 0.936, Median = 0.974"
+   },
+   {
+    "answer": "VPYUE7",
+    "text": "**Long history (51 obs):**\r\n- Geometric mean: **VETS D** (0.894)\r\n- Median: **VETS D** (0.878)\r\n\r\n**Short history (24 obs):**\r\n- Geometric mean: **VETS D** (0.979)\r\n- Median: **VETS D** (0.974)\r\n\r\nSo **VETS D** (diagonal covariance) had both the lowest geometric mean and median rMAE in both cases."
+   },
+   {
+    "answer": "4J4A7Y",
+    "text": "**VETS D** (VETS with a diagonal error covariance matrix) had the lowest overall geometric mean and median rMAE for both histories.\n\n| History | Geometric mean rMAE | Median rMAE |\n|---|---:|---:|\n| Long (51 observations) | 0.894 | 0.934 |\n| Short (24 observations) | 0.936 | 0.974 |\n\nThis represents geometric mean MAE improvements over Naïve forecasts of **10.6%** and **6.4%**, respectively. \n\nHowever, differences between the five competing models were not statistically significant."
+   },
+   {
+    "answer": "QTTREC",
+    "text": "**VETS D** had the lowest overall geometric mean and median rMAE in both settings:\r\n\r\n| Histories | Geometric mean rMAE | Median rMAE |\r\n|---|---:|---:|\r\n| **Long** | **0.894** | **0.934** |\r\n| **Short** | **0.936** | **0.974** |\r\n\r\nValues below 1 indicate better accuracy than the Naïve forecast benchmark."
+   },
+   {
+    "answer": "AP9X39",
+    "text": "On the M5 data, **VETS D** had the lowest overall geometric mean and median rMAE (relative to Naïve) across both history lengths:\r\n\r\n* **Long histories (51 observations):** 0.894 (geometric mean) and 0.934 (median)\r\n* **Short histories (24 observations):** 0.936 (geometric mean) and 0.974 (median)"
+   },
+   {
+    "answer": "A7P4NQ",
+    "text": "**VETS D** (diagonal covariance matrix) performed best on both metrics for both history lengths.\n\n| History | Model | Geometric mean rMAE | Median rMAE |\n|---|---|---:|---:|\n| Long | VETS D | 0.894 | 0.934 |\n| Short | VETS D | 0.936 | 0.974 |\n\nSource: [location]."
+   },
+   {
+    "answer": "JJRHTA",
+    "text": "**VETS D** was best on all four measures in [location].\n\n| History length | Geometric mean rMAE | Median rMAE |\n|---|---:|---:|\n| Long | **0.894** | **0.934** |\n| Short | **0.936** | **0.974** |\n\nAll four values are below 1, indicating better accuracy than Naïve forecasts."
+   },
+   {
+    "answer": "Y34AJU",
+    "text": "**VETS D** (diagonal covariance matrix) achieved the lowest overall geometric mean and median rMAE for both histories.\n\n| History | Geometric mean rMAE | Median rMAE |\n|---|---:|---:|\n| Long (51 observations) | 0.894 | 0.934 |\n| Short (24 observations) | 0.936 | 0.974 |\n\nAll four values indicate better forecast accuracy than the Naïve benchmark."
+   },
+   {
+    "answer": "WU9CRQ",
+    "text": "**VETS D had the lowest overall rMAE on both history lengths**, for both summary statistics:\r\n\r\n| History | Geometric mean rMAE | Median rMAE |\r\n|---|---:|---:|\r\n| **Long** | **0.894** | **0.934** |\r\n| **Short** | **0.936** | **0.974** |\r\n\r\nValues below 1 indicate better accuracy than the Naïve benchmark."
+   },
+   {
+    "answer": "YV9J9N",
+    "text": "On both the long and the short M5 histories, **VETS D** had the lowest overall geometric-mean and median rMAE (relative to Naïve) of the five models.\r\n\r\n- Long histories (51 observations for estimation): geometric mean 0.894, median 0.934 \r\n- Short histories (24 observations for estimation): geometric mean 0.936, median 0.974"
+   },
+   {
+    "answer": "JAK4JH",
+    "text": "**VETS D in both cases** (benchmark Naive):\n\n- **Long histories (51 obs):** VETS D — geometric mean 0.894, median 0.934. Next best: ETS LN 0.917 / 0.959; worst: ETS (ADAM) 0.955 / 1.000.\n- **Short histories (24 obs):** VETS D — geometric mean 0.936, median 0.974. Next best: ETS (ADAM) 0.991 by mean, ETS LN 0.988 by median; VETS F is worst overall here (1.011 / 1.000).\n\nCaveats: differences not statistically significant in the MCB test; one dataset, single 12-month holdout; no trended models."
+   },
+   {
+    "answer": "D9JTKQ",
+    "text": "**Long histories:** VETS D — geometric mean 0.894, median 0.934.\r\n\r\n**Short histories:** VETS D — geometric mean 0.936, median 0.974."
+   },
+   {
+    "answer": "VCNH99",
+    "text": "**Long histories:** VETS D (geometric mean 0.894, median 0.934).\r\n\r\n**Short histories:** VETS D (geometric mean 0.936, median 0.974).\r\n\r\n(relative to Naïve.)"
+   },
+   {
+    "answer": "XEPQXF",
+    "text": "**VETS D** had the lowest overall geometric mean and median rMAE (relative to the naïve method) on both the long and the short histories."
+   },
+   {
+    "answer": "A3EKUF",
+    "text": "From [location] (overall rMAE relative to Naïve):\r\n\r\n- **Long histories**: VETS D had the lowest geometric mean (0.894) and the lowest median (0.934). \r\n- **Short histories**: VETS D again had the lowest geometric mean (0.936) and the lowest median (0.974)."
+   },
+   {
+    "answer": "HTCDUU",
+    "text": "Based on [location] of the paper:\r\n\r\n* **Long histories:**\r\n * **Lowest geometric mean rMAE:** **VETS D** (0.894)\r\n * **Lowest median rMAE:** **ETS** (0.933), just ahead of **VETS D** (0.934)\r\n* **Short histories:**\r\n * **Lowest geometric mean rMAE:** **VETS D** (0.974)\r\n * **Lowest median rMAE:** **VETS D** (0.936)"
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1111-jtsa-12843#Q2",
+  "text": "When did the framework detect a change in the Royal Mail forecast errors, with which detectors, and what data were used for training?",
+  "reference": "Both the mean detector D_μ(m,k) and the squared-error detector D_ξ(m,k) signalled a changepoint on 2 December 2020. The forecast errors of one delivery office from 1 July to 31 December 2020 were used: July to October as the Phase I (training) sample, with monitoring from 1 November. The change corresponds to a rise in the mean and variance of the forecast errors, taken as the start of the Christmas peak season.",
+  "marking": "Required: 2 December 2020; both detectors, the mean detector D_μ(m,k) and the squared-error detector D_ξ(m,k). Also correct: forecast errors of one delivery office from 1 July to 31 December 2020; July to October as the training (Phase I) sample; monitoring from 1 November; the change is a rise in the mean and variance of the forecast errors, taken as the start of the Christmas peak season. Not required: the training data and the interpretation of the change.",
+  "answers": [
+   {
+    "answer": "RTUAH3",
+    "text": "Both detectors signalled on **2 December 2020**: the mean detector (Dμ) and the squared-error detector (Dξ).\r\n\r\n**Training data:** the Phase I sample was the forecast errors from **1 July to 31 October 2020** (July–October); monitoring began 1 November 2020. Only the forecast errors were available—the underlying parcel volumes and forecasting model were unknown to the authors."
+   },
+   {
+    "answer": "XXDCFV",
+    "text": "In [location]:\n\n- **Detection date:** 2 December 2020.\n- **Detectors:** Both the mean-change detector \\(D_\\mu\\) and the centred squared forecast-error detector \\(D_\\xi\\).\n- **Training data:** Forecast errors from July to October 2020.\n- **Monitoring began:** 1 November 2020.\n\nThe detected change indicated the start of the Christmas peak season."
+   },
+   {
+    "answer": "TVDTN7",
+    "text": "**Both the mean detector and the squared-error detector signalled a change on 2 December 2020.**\r\n\r\nTraining (Phase I) used the forecast errors from July to October 2020; monitoring began on 1 November 2020."
+   },
+   {
+    "answer": "UJC9V9",
+    "text": "Both detectors D_μ(m,k) and D_ξ(m,k) signalled a change on 2 December 2020. Training data: forecast errors from 1 July to 31 October 2020 (Phase I), with monitoring beginning 1 November 2020."
+   },
+   {
+    "answer": "J4CTMV",
+    "text": "- **Detection date:** 2 December 2020.\n- **Detectors:** Both the mean detector and the centred squared-error detector.\n- **Training data (Phase I):** Daily parcel-volume forecast errors from one Royal Mail delivery office, covering July to October 2020.\n\nMonitoring began on 1 November 2020."
+   },
+   {
+    "answer": "K7K3CJ",
+    "text": "In [location] (Parcel Delivery Volumes), the framework operated as follows:\r\n\r\n* **Detection Date:** December 2, 2020 (indicating the start of the Christmas peak season).\r\n* **Detectors Used:** Both the mean-change detector $D_{\\mu}(m,k)$ and the variance-change detector $D_{\\xi}(m,k)$ identified the changepoint on that date.\r\n* **Training Data (Phase I):** Daily parcel delivery forecast errors from **July 1, 2020, through October 2020** (with sequential monitoring starting on November 1, 2020)."
+   },
+   {
+    "answer": "EKM4UP",
+    "text": "- **Detection date:** **2 December 2020**, interpreted as the start of the Christmas peak season.\r\n- **Detectors:** Both \\(D_\\mu(m,k)\\), monitoring the **mean of the forecast errors**, and \\(D_\\xi(m,k)\\), monitoring the **centered squared forecast errors** for variance changes.\r\n- **Training data:** Daily Royal Mail forecast errors from **1 July to 31 October 2020** formed the Phase I training sample; monitoring began on **1 November 2020**."
+   },
+   {
+    "answer": "AKK4AW",
+    "text": "- **Detection date:** 2 December 2020, indicating the start of the Christmas peak season.\n- **Detectors:** Both \\(D_\\mu(m,k)\\) (mean changes) and \\(D_\\xi(m,k)\\) (mean and/or variance changes).\n- **Training data:** Royal Mail forecast errors from July to October 2020, with monitoring beginning on 1 November 2020.\n\nSee [location]."
+   },
+   {
+    "answer": "KDNEJ4",
+    "text": "Both detectors \\(D_\\mu(m,k)\\) and \\(D_\\xi(m,k)\\) identified a change on 2 December 2020. The Phase-I training sample was the forecast errors from 1 July to 31 October 2020, with monitoring beginning on 1 November."
+   },
+   {
+    "answer": "UR39YP",
+    "text": "Both the mean detector (\\(D_\\mu\\)) and the squared-error detector (\\(D_\\xi\\)) signalled a change on **2 December 2020**.\r\n\r\nThe Phase I (training) sample was the forecast errors from **July to October 2020**; monitoring began on 1 November 2020. The series itself is the one-step-ahead forecast errors of daily parcel volumes from one Royal Mail delivery office, spanning 1 July–31 December 2020."
+   },
+   {
+    "answer": "WW9WXP",
+    "text": "Both detectors — the mean detector (D_μ) and the squared-error detector (D_ξ) — signalled on **2 December 2020**.\n\nTraining (Phase I): forecast errors of daily parcel volumes from one Royal Mail delivery office, July–October 2020; monitoring began 1 November 2020. The underlying volumes and forecasts were not available to the authors — only the errors."
+   },
+   {
+    "answer": "3NT9CV",
+    "text": "The framework detected a change on **2 December 2020** using both:\r\n\r\n- the **mean detector** applied to forecast errors; and\r\n- the **squared-error detector** applied to centred squared forecast errors.\r\n\r\nTraining used the **July–October 2020 Phase I forecast errors** for daily parcel volumes from one Royal Mail delivery office. Monitoring began on **1 November 2020**."
+   },
+   {
+    "answer": "WFFDVJ",
+    "text": "- **Detection date:** 2 December 2020.\n- **Detectors:** Both the mean detector (\\(D_\\mu\\)) and the squared-error detector (\\(D_\\xi\\)) signalled on the same day.\n- **Training data (Phase I):** Daily forecast errors from one Royal Mail delivery office from July to October 2020.\n- **Monitoring began:** 1 November 2020."
+   },
+   {
+    "answer": "M7KUEH",
+    "text": "* **Detection date:** 2 December 2020.\r\n* **Detectors:** Both the **mean detector** ($D_\\mu$) and the **squared-error detector** ($D_\\xi$).\r\n* **Training data (Phase I):** Forecast errors of daily parcel delivery volumes from one Royal Mail delivery office from **July to October 2020** (the underlying parcel counts and forecasts were not known to the authors)."
+   },
+   {
+    "answer": "AQMX44",
+    "text": "**Detected:** 2 December 2020, by **both** Dμ(m,k) and Dξ(m,k) — corresponding to a rise in the mean and variance of the forecast errors.\n\n**Training (Phase I):** daily parcel-delivery forecast errors from one Royal Mail delivery office, **July–October 2020**, with monitoring starting 1 November (data span 1 July – 31 December 2020). Only the forecast errors were available; raw volumes and forecasts were unknown."
+   },
+   {
+    "answer": "7MXPAV",
+    "text": "On 2 December 2020, by both the mean detector \\(D_\\mu(m,k)\\) and the variance (centred-squared) detector \\(D_\\xi(m,k)\\). \r\n\r\nTraining (Phase I) used the July–October 2020 forecast errors; monitoring began on 1 November."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1016-j-ejor-2022-04-040#Q9",
+  "text": "In the MCB test on rMAE that the paper reports for the M5 data (its Figure 2), are the differences between the VETS and ETS models on the same history length (long with long, short with short) statistically significant?",
+  "reference": "No. VETS F on long histories has the lowest mean rank, but it is not significantly different from VETS D, ETS LN, ETS (ADAM) and ETS on long histories or from VETS D on short ones; on short histories the ETS models do worse in mean rank, but those differences are not significant either.",
+  "marking": "Required: no; within the same history length no difference between the VETS and ETS models is statistically significant. Also correct: comparisons across history lengths (long-history VETS F against the short-history ETS models and short-history VETS F) are significant. Not required: that VETS F on long histories has the lowest mean rank; that the ETS models have worse mean ranks on short histories. Wrong (overreach): saying VETS is significantly more accurate than ETS on the same history length.",
+  "answers": [
+   {
+    "answer": "P7NKAW",
+    "text": "No. The paper states that the differences are not statistically significant:\r\n\r\n- On long histories, VETS F (lowest mean rank) is not statistically different from VETS D or the univariate ETS models on the long sample.\r\n- On short histories, the univariate ETS models are not statistically different from VETS F (the only short-history comparison the text explicitly addresses). \r\n\r\nSee the discussion of [location]."
+   },
+   {
+    "answer": "TDJCFW",
+    "text": "**No.** In the MCB test on rMAE, the differences between the five models—including VETS versus ETS on the same history length—are not statistically significant."
+   },
+   {
+    "answer": "PR7PP4",
+    "text": "No. Per [location], the MCB test (`rmcb`, greybox) does not show the differences between the five models on rMAE to be statistically significant — this applies to both history lengths and affects [location]. So VETS D's lowest geometric mean/median rMAE is a descriptive result only; [location] notes the same caveat."
+   },
+   {
+    "answer": "FKVRWE",
+    "text": "**No.** For both history lengths, the VETS–ETS differences were **not statistically significant**:\r\n\r\n- **Long history:** VETS F had the lowest mean rank, but was not significantly different from VETS D or any of the long-history ETS variants.\r\n- **Short history:** VETS D ranked better than the ETS variants, while VETS F ranked worse, but these within-short-history differences were also non-significant.\r\n\r\nThe significant separations visible in [location] occur **across history lengths**, not between VETS and ETS models using the same history length."
+   },
+   {
+    "answer": "MTQWTC",
+    "text": "**No.**\r\n\r\nAccording to the paper’s description of [location], the MCB differences between the VETS models and the ETS models on the same history length are not statistically significant (neither long vs long nor short vs short)."
+   },
+   {
+    "answer": "3R7JRH",
+    "text": "**No**, none of the differences between VETS and ETS models on the same history length are statistically significant in the MCB test:\r\n\r\n* **Long histories:** `VETS F` has the lowest mean rank, but its performance is not statistically different from `VETS D`, `ETS LN`, `ETS (ADAM)`, or `ETS` on the long sample.\r\n* **Short histories:** `VETS D` performs better in mean rank than `ETS (ADAM)`, `ETS LN`, and `ETS` (while `VETS F` performs worse), yet the differences among these short-history approaches are also not statistically significant."
+   },
+   {
+    "answer": "UTFUJ7",
+    "text": "No. [location] states that in the MCB test on rMAE, the differences between the five models on the M5 data are not shown to be statistically significant. [location] likewise notes the differences are not statistically significant."
+   },
+   {
+    "answer": "ACNQEC",
+    "text": "No, the differences between the five models in the MCB test on rMAE on the M5 data are not statistically significant."
+   },
+   {
+    "answer": "7DRCNR",
+    "text": "No. In the MCB test on rMAE, the differences between the VETS and ETS models are not statistically significant, including comparisons on the same history length (long with long, short with short).\r\n\r\nThe paper notes that VETS F on the long sample has the lowest mean rank, but it is not statistically different from VETS D, ETS LN, ETS (ADAM) or ETS on the long sample (nor from VETS D on the short sample). Overall, the differences among the five models are not shown to be statistically significant."
+   },
+   {
+    "answer": "H39WMM",
+    "text": "**No.** On both long and short histories, the MCB test does **not** show statistically significant rMAE differences between the VETS and univariate ETS models. The observed rankings therefore should not be interpreted as established performance differences."
+   },
+   {
+    "answer": "THRTTF",
+    "text": "**No.** In [location], the MCB rank intervals overlap for all VETS–ETS comparisons using the same history length.\n\n- **Long history:** Neither VETS F nor VETS D significantly outperforms the ETS variants.\n- **Short history:** VETS D ranks better and VETS F ranks worse than the ETS variants, but neither difference is statistically significant.\n\nThus, [location] provides no evidence of statistically significant superiority of VETS over ETS when controlling for history length."
+   },
+   {
+    "answer": "VFWMJN",
+    "text": "**No — none of the within-history comparisons are significant.**\n\n- **Long:** Long VETS F has the lowest mean rank, but is not significantly different from Long VETS D, ETS LN, ETS(ADAM) or ETS.\n- **Short:** Short VETS D leads; ETS LN, ETS(ADAM) and ETS have worse mean ranks (beating only Short VETS F), but \"the difference between these approaches is not statistically significant.\"\n\nThe only significant separation implied by [location] is across history lengths — the long-sample models sit apart from the short-sample ones (Long VETS D being the sole exception, overlapping both)."
+   },
+   {
+    "answer": "VQNKFU",
+    "text": "**No.** [location] indicates no statistically significant differences between VETS and ETS models when compared using the same history length.\n\n- **Long histories:** VETS F has the lowest mean rank, but its advantage over ETS models is not statistically significant.\n- **Short histories:** VETS D ranks better than ETS models, while VETS F ranks worse, but neither difference is statistically significant.\n\nSource: [location] and accompanying discussion, [location]."
+   },
+   {
+    "answer": "9TQJMW",
+    "text": "**No.** The MCB test in [location] does not establish statistically significant differences between VETS and ETS models on either long or short histories when compared at the same history length. VETS D's superior rMAE is therefore a descriptive finding, not a statistically significant improvement."
+   },
+   {
+    "answer": "A9YJYM",
+    "text": "No. The MCB test found no statistically significant differences between VETS and ETS models on the same history length:\r\n\r\n- **Long history:** VETS F had the lowest mean rank, but was **not statistically different** from VETS D, ETS LN, ETS (ADAM), or ETS.\r\n- **Short history:** VETS D ranked best, but was **not statistically different** from ETS LN, ETS (ADAM), or ETS (VETS F on short data ranked lower and was also not significantly different from the ETS models).\r\n\r\nSo while VETS models tended to have better (lower) ranks, the differences were not statistically significant at the level used."
+   },
+   {
+    "answer": "CQMHHM",
+    "text": "**No.** The MCB test found no statistically significant differences between VETS and ETS models when compared on the same history length, for either long or short histories."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1002-nav-22074#Q7",
+  "text": "Does CES forecast more accurately than the damped trend model ETS(A,Ad,N) on non-seasonal series?",
+  "reference": "No, not in general. On the 3,262 non-seasonal series, ETS(A,Ad,N) has lower mean RMSSE (2.502 vs 2.534), mean and median MASE (2.907 vs 2.949; 1.863 vs 1.880) and mean and median MSIS (3.769 vs 4.269; .854 vs .863); CES is better only on median RMSSE (1.654 vs 1.660). The authors state that CES lags behind the damped trend model on mean error measures and is second best in most cases.",
+  "marking": "Required: no, not in general: the damped trend model ETS(A,Ad,N) is more accurate on most measures, including the mean error measures. Also correct: CES is better only on median RMSSE (1.654 against 1.660); CES is second best in most cases. Not required: the values (mean RMSSE 2.502 against 2.534, mean and median MASE 2.907 against 2.949 and 1.863 against 1.880, mean and median MSIS 3.769 against 4.269 and .854 against .863); the number of series (3,262). Wrong: saying CES beats all ETS models, or the damped trend model, on non-seasonal data (overreach).",
+  "answers": [
+   {
+    "answer": "X7TQJ3",
+    "text": "Not overall. According to [location], ETS(A,Ad,N) outperforms CES on five of the six error measures.\n\n| Error measure | CES | ETS(A,Ad,N) |\n|---|---:|---:|\n| Mean RMSSE | 2.534 | **2.502** |\n| Mean MASE | 2.949 | **2.907** |\n| Mean MSIS | 4.269 | **3.769** |\n| Median RMSSE | **1.654** | 1.660 |\n| Median MASE | 1.880 | **1.863** |\n| Median MSIS | 0.863 | **0.854** |\n\nCES is only marginally better on median RMSSE. The authors note that CES produced outlying errors on two series."
+   },
+   {
+    "answer": "AKVKNX",
+    "text": "**Not overall.** On the 3,262 non-seasonal series, ETS(A,Ad,N) outperformed CES on every reported measure except median RMSSE:\r\n\r\n| Measure | CES | ETS(A,Ad,N) | Better |\r\n|---|---:|---:|---|\r\n| Mean RMSSE | 2.534 | **2.502** | ETS |\r\n| Median RMSSE | **1.654** | 1.660 | CES, marginally |\r\n| Mean MASE | 2.949 | **2.907** | ETS |\r\n| Median MASE | 1.880 | **1.863** | ETS |\r\n| Mean MSIS | 4.269 | **3.769** | ETS |\r\n| Median MSIS | 0.863 | **0.854** | ETS |\r\n\r\nSo the damped-trend model was generally more accurate; CES’s sole advantage was a **very small improvement in median RMSSE**."
+   },
+   {
+    "answer": "TQWNNF",
+    "text": "**Generally, no.** [location], covering 3,262 non-seasonal series, reports:\n\n| Error measure | CES | ETS(A,Ad,N) |\n|---|---:|---:|\n| Mean RMSSE | 2.534 | **2.502** |\n| Mean MASE | 2.949 | **2.907** |\n| Mean MSIS | 4.269 | **3.769** |\n| Median RMSSE | **1.654** | 1.660 |\n| Median MASE | 1.880 | **1.863** |\n| Median MSIS | 0.863 | **0.854** |\n\n\n\nCES outperforms the damped trend model only on **median RMSSE**. The authors attribute its relatively poor mean performance partly to large outlying errors on two series."
+   },
+   {
+    "answer": "NX4YDQ",
+    "text": "No—overall, **ETS(A,Ad,N)** outperforms CES on the non-seasonal series tested in [location], though CES beats it on one median metric:\r\n\r\n* **Mean errors:** ETS(A,Ad,N) is more accurate than CES across all three measures—RMSSE (2.502 vs. 2.534), MASE (2.907 vs. 2.949), and MSIS (3.769 vs. 4.269).\r\n* **Median errors:** ETS(A,Ad,N) is slightly more accurate on MASE (1.863 vs. 1.880) and MSIS (0.854 vs. 0.863), while **CES** is slightly more accurate on **RMSSE** (1.654 vs. 1.660). \r\n\r\nThe authors note that CES's worse mean performance is driven by severe outlying errors on just two series."
+   },
+   {
+    "answer": "J47UAA",
+    "text": "No — on the 3,262 non-seasonal series, **ETS(A,Ad,N) beats CES on almost every measure**:\r\n\r\n| Measure | CES | ETS(A,Ad,N) |\r\n|---|---|---|\r\n| RMSSE mean | 2.534 | **2.502** |\r\n| RMSSE median | **1.654** | 1.660 |\r\n| MASE mean | 2.949 | **2.907** |\r\n| MASE median | 1.880 | **1.863** |\r\n| MSIS mean | 4.269 | **3.769** |\r\n| MSIS median | 0.863 | **0.854** |\r\n\r\nCES wins only on **median RMSSE**; the damped trend model is better everywhere else."
+   },
+   {
+    "answer": "U9WJCK",
+    "text": "No. On the non-seasonal subset ETS(A,Ad,N) records lower mean RMSSE (2.502 vs 2.534), MASE (2.907 vs 2.949) and MSIS (3.769 vs 4.269). The medians are mixed and very close (CES slightly better on median RMSSE, ETS(A,Ad,N) better on median MASE and MSIS). The paper itself notes that CES lags the damped-trend model on the mean measures."
+   },
+   {
+    "answer": "FQDEW7",
+    "text": "**No (overall).**\r\n\r\nOn the 3,262 non-seasonal series, ETS(A,Ad,N) had lower mean RMSSE, lower mean and median MASE, and lower mean and median MSIS than CES. CES was better only on median RMSSE."
+   },
+   {
+    "answer": "RXYR9T",
+    "text": "No — mostly the reverse (from [location] on the 3,262 non-seasonal M1/M3/tourism series):\n\n- ETS(A,Ad,N) beats CES on mean RMSSE (2.502 vs 2.534), mean MASE (2.907 vs 2.949), median MASE (1.863 vs 1.880), and both mean MSIS (3.769 vs 4.269) and median MSIS (0.854 vs 0.863).\n- CES wins only on median RMSSE (1.654 vs 1.660).\n\nSo the damped trend model is more accurate on all measures except the median squared-error measure."
+   },
+   {
+    "answer": "DFVQV4",
+    "text": "**No.**\r\n\r\nOn the 3,262 non-seasonal series from the M1, M3 and tourism data, ETS(A,Ad,N) is more accurate than CES on every measure except median RMSSE:\r\n\r\n| Measure | CES | ETS(A,Ad,N) |\r\n|---------------|---------|-------------|\r\n| Mean RMSSE | 2.534 | **2.502** |\r\n| Median RMSSE | **1.654** | 1.66 |\r\n| Mean MASE | 2.949 | **2.907** |\r\n| Median MASE | 1.88 | **1.863** |\r\n| Mean MSIS | 4.269 | **3.769** |\r\n| Median MSIS | 0.863 | **0.854** |\r\n\r\nCES is better only on median RMSSE; the damped additive trend model wins on the other five figures."
+   },
+   {
+    "answer": "M7K4YX",
+    "text": "**Generally, no.** On the 3,262 non-seasonal series, ETS(A,Ad,N) outperformed CES on five of the six error measures.\n\nThe only exception was median RMSSE, where CES scored slightly better (1.654 versus 1.660).\n\nThus, the damped trend model was generally more accurate on non-seasonal series."
+   },
+   {
+    "answer": "HKYVWE",
+    "text": "No. On the non-seasonal subset, ETS(A,Ad,N) has lower mean RMSSE (2.502 vs 2.534) and lower mean MASE (2.907 vs 2.949) than CES. CES is only close behind and remains second best on most measures."
+   },
+   {
+    "answer": "TCARFW",
+    "text": "**No, except on median RMSSE.** On the 3,262 non-seasonal series, ETS(A,Ad,N) outperformed CES on five of the six reported accuracy measures.\n\n| Measure | CES | ETS(A,Ad,N) |\n|---|---:|---:|\n| Mean RMSSE | 2.534 | **2.502** |\n| Mean MASE | 2.949 | **2.907** |\n| Mean MSIS | 4.269 | **3.769** |\n| Median RMSSE | **1.654** | 1.660 |\n| Median MASE | 1.880 | **1.863** |\n| Median MSIS | 0.863 | **0.854** |\n\n\n\nThe damped trend model was therefore generally more accurate, although the differences in point forecast accuracy were small."
+   },
+   {
+    "answer": "HUU4KD",
+    "text": "No—on the 3,262 non-seasonal series of the M1, M3, and tourism competitions, **ETS(A,Ad,N)** outperforms CES on every measure except **median RMSSE**:\r\n\r\n| Measure | CES | ETS(A,Ad,N) |\r\n|:--- |:--- |:--- |\r\n| **Mean RMSSE** | 2.534 | **2.502** |\r\n| **Median RMSSE** | **1.654** | 1.660 |\r\n| **Mean MASE** | 2.949 | **2.907** |\r\n| **Median MASE** | 1.880 | **1.863** |\r\n| **Mean MSIS** | 4.269 | **3.769** |\r\n| **Median MSIS** | 0.863 | **0.854** |"
+   },
+   {
+    "answer": "VUFDYK",
+    "text": "No.\r\n\r\nOn the 3262 non-seasonal series, ETS(A,Ad,N) has lower mean RMSSE (2.502 vs 2.534), mean MASE (2.907 vs 2.949) and mean MSIS (3.769 vs 4.269) than CES. The paper notes that CES “is lagging behind the damped trend model ETS(A,Ad,N) in terms of mean error measures, remaining second best in the majority of cases.” Median results are mixed and very close."
+   },
+   {
+    "answer": "XFQMFW",
+    "text": "No — on the non-seasonal subset ([location] series) **ETS(A,Ad,N) is better than CES on every measure**:\n\n| | RMSSE | MASE | MSIS |\n|---|---|---|---|\n| CES mean | 2.534 | 2.949 | 4.269 |\n| ETS(A,Ad,N) mean | **2.502** | **2.907** | **3.769** |\n| CES median | 1.654 | 1.880 |.863 |\n| ETS(A,Ad,N) median | 1.660 | **1.863** | **.854** |\n\nThe only exception is median RMSSE (CES 1.654 vs 1.660). The authors acknowledge CES \"is lagging behind the damped trend model ETS(A,Ad,N) in terms of mean error measures, remaining second best in the majority of cases.\""
+   },
+   {
+    "answer": "FP793J",
+    "text": "**Not overall.** On the 3,262 non-seasonal series, ETS(A,Ad,N) has lower **mean RMSSE, MASE, and MSIS** than CES—for example, mean RMSSE is **2.502 versus 2.534**. It also has lower median MASE and MSIS.\r\n\r\nCES only narrowly wins on **median RMSSE**: **1.654 versus 1.660**. The authors note that two series produced outlying CES errors, inflating its mean errors."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1093-imaman-dpad028#Q10",
+  "text": "Does the paper derive the restriction of the smoothing parameters to [0, 1] for every pure multiplicative ETS model?",
+  "reference": "No. It derives α ≤ 1 for ETS(M,N,N) from the requirement that 1 + αϵt stay positive (assuming α is non-negative) and concludes α ∈ [0, 1]. For more complicated pure multiplicative models it states that the smoothing parameters should have similar restrictions for the same reasons, without deriving them.",
+  "marking": "Required: No; the restriction is derived only for ETS(M,N,N) (α ≤ 1 from the requirement that 1 + αϵt stay positive, with α assumed non-negative, giving α ∈ [0, 1]); for the other pure multiplicative models the authors state that similar restrictions should hold, without deriving them. Wrong (overreach): saying the restriction is proved for all pure multiplicative models.",
+  "answers": [
+   {
+    "answer": "FPVYNR",
+    "text": "No. The paper fully derives the restriction \\(\\alpha \\in [0,1]\\) only for ETS(M,N,N), from the requirement that \\(1+\\alpha\\epsilon_t>0\\) whenever \\(1+\\epsilon_t>0\\).\r\n\r\nFor the other pure multiplicative models it merely states that the smoothing parameters “should have restrictions similar to (4.7) for the reasons discussed above,” without deriving the restriction for each model."
+   },
+   {
+    "answer": "V7FF9V",
+    "text": "**No.**\r\n\r\nIt derives the restriction \\(\\alpha \\le 1\\) (and \\(\\alpha \\in [0,1]\\)) only for the level-only model ETS(M,N,N), to keep the level positive for every positive error. For the other pure multiplicative models, the smoothing parameters \\(\\alpha, \\beta, \\gamma \\in [0,1]\\) are taken by analogy, without a derivation."
+   },
+   {
+    "answer": "K94U7U",
+    "text": "No. The paper derives the restriction \\(\\alpha\\in[0,1]\\) only for the level-only model \\(\\mathrm{ETS}(M,N,N)\\) (to keep the level update \\(1+\\alpha\\epsilon_t>0\\) for every positive error). For the other pure multiplicative models it simply adopts the same \\([0,1]\\) bounds for \\(\\alpha\\), \\(\\beta\\) and \\(\\gamma\\) by analogy, without a formal derivation."
+   },
+   {
+    "answer": "NAXK7Q",
+    "text": "**No.** The paper derives the restriction \\(\\alpha\\in[0,1]\\) only for ETS(M,N,N) to ensure positivity of the level.\n\nFor other pure multiplicative ETS models, the authors assume that the smoothing parameters \\(\\alpha,\\beta,\\gamma\\) lie in \\([0,1]\\), without formally deriving this restriction."
+   },
+   {
+    "answer": "KX9HD7",
+    "text": "No. The paper explicitly derives \\(\\alpha\\in[0,1]\\) only for **ETS(M,N,N)** in [location], using the requirement \\(1+\\alpha\\varepsilon_t>0\\) to keep the level positive.\r\n\r\nFor other pure multiplicative ETS models, it **asserts** that analogous restrictions should hold for the same reasons, but provides no separate derivations."
+   },
+   {
+    "answer": "KXF9W7",
+    "text": "**No.** The derivation (inequality 4.7) is done only for ETS(M,N,N), showing α ∈ [0,1] from the requirement that 1+αεₜ > 0. For the other pure multiplicative models the paper merely asserts they \"will share the main properties\" and that all smoothing parameters \"should have restrictions similar to (4.7)\" — without deriving them individually."
+   },
+   {
+    "answer": "VF94CM",
+    "text": "No. The paper derives the restriction \\(\\alpha\\in[0,1]\\) in detail only for ETS(M,N,N) (via the requirement that \\(1+\\alpha\\epsilon_t>0\\) so the level stays non-negative; see (4.7) and the surrounding discussion in [location]). \r\n\r\nIt then states that the more complicated pure multiplicative models “will share the main properties with the ETS(M,N,N)” and therefore “all the smoothing parameters should have restrictions similar to (4.7) for the reasons discussed above,” but it does not carry out the derivation for each model."
+   },
+   {
+    "answer": "TMQJP4",
+    "text": "No. It derives the restriction explicitly for ETS(M,N,N), then says more complex pure multiplicative models share similar restrictions, but it does not derive them for every model."
+   },
+   {
+    "answer": "TY4D33",
+    "text": "No. The paper derives the restriction \\(\\alpha\\in[0,1]\\) **only for ETS(M,N,N)**, where it ensures that the level remains positive for every positive multiplicative error.\r\n\r\nFor the other pure multiplicative ETS models, the smoothing parameters \\(\\alpha\\), \\(\\beta\\), and \\(\\gamma\\) are **assumed** to lie in \\([0,1]\\) **by analogy**, without a formal derivation."
+   },
+   {
+    "answer": "XWC9Q7",
+    "text": "**No.** In [location], the authors explicitly derive the restriction \\(\\alpha \\in [0,1]\\) only for ETS(M,N,N), using inequality (4.7).\n\nThey then assert that similar restrictions should apply to all smoothing parameters in more complicated pure multiplicative ETS models, but do not provide a formal derivation for those models."
+   },
+   {
+    "answer": "JUD49X",
+    "text": "**No.** In [location], the paper explicitly derives the restriction \\(\\alpha\\in[0,1]\\) only for ETS(M,N,N).\n\nThe authors assert that similar restrictions should apply to all smoothing parameters in more complicated pure multiplicative ETS models, but do not derive them explicitly."
+   },
+   {
+    "answer": "NY4AYN",
+    "text": "No. The paper only derives the $\\alpha \\in [0, 1]$ restriction for the level-only model, **ETS(M,N,N)**, to ensure the level update $1 + \\alpha\\epsilon_t$ remains strictly positive whenever $1 + \\epsilon_t > 0$.\r\n\r\nFor all other pure multiplicative ETS models, the smoothing parameters $\\alpha$, $\\beta$, and $\\gamma$ are simply assumed to lie in $[0, 1]$ by analogy, without a formal derivation."
+   },
+   {
+    "answer": "XPUKX3",
+    "text": "**No.** The paper explicitly derives the $[0, 1]$ restriction only for the smoothing parameter $\\alpha$ in the **`ETS(M,N,N)`** model, showing that because $(1+\\epsilon_t) > 0 \\implies \\epsilon_t > -1$, keeping $1 + \\alpha\\epsilon_t > 0$ universally requires $\\alpha \\in [0, 1]$.\r\n\r\nFor more complicated pure multiplicative ETS models, the paper does not provide a formal derivation, stating only that they share the same main properties as `ETS(M,N,N)` and that all their smoothing parameters \"should have restrictions similar to (4.7) for the reasons discussed above\"."
+   },
+   {
+    "answer": "P7VN7N",
+    "text": "No. The paper derives the restriction \\(\\alpha \\in [0,1]\\) only for ETS(M,N,N). For other pure multiplicative ETS models, it **assumes** that \\(\\alpha,\\beta,\\gamma \\in [0,1]\\) by analogy, without a formal derivation."
+   },
+   {
+    "answer": "DTHNRH",
+    "text": "No. The paper derives it only for ETS(M,N,N) (positivity of 1 + αεₜ requires α ≤ 1). For other models, the restriction α, β, γ ∈ [0, 1] is assumed \"by analogy... without a derivation\" (explicitly marked unchecked)."
+   },
+   {
+    "answer": "AJRQ7D",
+    "text": "No. The derivation ([location].2) covers only **ETS(M,N,N)**: requiring 1 + αεₜ > 0 for every εₜ with 1 + εₜ > 0 forces α ≤ 1 (with α ≥ 0 assumed).\n\nFor all other pure multiplicative models, α, β, γ ∈ [0,1] is taken **by analogy**, without derivation — [location], explicitly marked *methodological; unchecked*. It underpins [location], so the ordering result and simulation claims rest on an unverified restriction outside the level-only case."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1111-jtsa-12843#Q16",
+  "text": "What was the average detection delay of a model-based sequential changepoint method in the paper's simulations?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'. A nearby statement, the minimum detection delay of 24 months for a model-based approach on the monthly admissions data, is not a simulation result and does not answer it.",
+  "answers": [
+   {
+    "answer": "AATVTT",
+    "text": "**The paper does not report any average detection delay for a model-based sequential changepoint method in its simulations.**\r\n\r\nThe simulation study compares only the Raw CUSUM, ARMA forecast-error detectors and ETS forecast-error detectors. Model-based sequential detection is discussed only in the GRP admissions application (where its minimum possible delay is stated to be 24 months because of the yearly seasonality), not in the simulation results."
+   },
+   {
+    "answer": "NJQRPQ",
+    "text": "The paper doesn't report it. The simulations compare forecast-error detectors against Raw CUSUM only; no model-based sequential changepoint method is included in the simulation study."
+   },
+   {
+    "answer": "DKRTEJ",
+    "text": "The paper doesn't report one. Model-based sequential detection is only discussed in the GRP admissions application, where it's argued to need at least 24 months post-change—no ADD is given for it in any simulation."
+   },
+   {
+    "answer": "437FHA",
+    "text": "The paper **did not test or report results for a model-based sequential changepoint method** in its simulations. \r\n\r\nIn [location] (Simulation), the authors only compared three approaches:\r\n1. **ARMA Forecast Errors** (CUSUM on ARMA residuals)\r\n2. **ETS Forecast Errors** (CUSUM on ETS residuals)\r\n3. **Raw CUSUM** (CUSUM applied directly to the raw data)\r\n\r\nThey only discuss model-based sequential changepoint methods conceptually to note their theoretical drawbacks, such as requiring at least as many post-change observations as model parameters (e.g., a minimum possible detection delay of 24 months for yearly seasonal data)."
+   },
+   {
+    "answer": "9AWYN4",
+    "text": "The paper does not report an average detection delay for any model-based sequential changepoint method in its simulations. Those experiments compare only the forecast-error detectors (ARMA and ETS) against the Raw CUSUM; a model-based sequential procedure is discussed only qualitatively (as requiring at least one full seasonal cycle of post-change data) and is not run in the simulation study."
+   },
+   {
+    "answer": "HHUADC",
+    "text": "The paper doesn't report one — no model-based sequential changepoint method was included in the simulations. The only comparator was **Raw CUSUM** (Page's detector on the centred squared raw data), alongside ARMA and ETS forecast errors.\n\nModel-based approaches are discussed only qualitatively: [location] lists their drawbacks, and [location] notes such a method would have a *minimum possible* delay of 24 months for the monthly GRP data due to yearly seasonality — a theoretical bound, not a measured ADD."
+   },
+   {
+    "answer": "QWUUCW",
+    "text": "It wasn’t reported. The simulations compared Raw CUSUM with ARMA and ETS forecast-error detectors—not a model-based sequential changepoint method. The model-based method appears only in the GRP application, where the paper states a **minimum possible delay of 24 months**, not an average detection delay."
+   },
+   {
+    "answer": "RKQ3DW",
+    "text": "The paper did not include a model-based sequential changepoint method in its simulations; it only compared **Raw CUSUM**, **ARMA Forecast Errors**, and **ETS Forecast Errors** (`[location]`, `[location]`, `[location]`, `[location]`, `[location]`). \r\n\r\nIt only discusses a model-based sequential approach (`[location]`) in the **GRP admissions** application (`[location]`), noting that its minimum possible detection delay on monthly data with yearly seasonality is **24 months** because it must fit a post-change model."
+   },
+   {
+    "answer": "KRK4HQ",
+    "text": "**None.** The paper’s simulations compare only the forecast-error detectors (ARMA and ETS) against a Raw CUSUM on the data; they do not evaluate a model-based sequential changepoint method, so no average detection delay for one is reported."
+   },
+   {
+    "answer": "FKTFWX",
+    "text": "**Not reported.** The simulations compared Raw CUSUM, ARMA forecast-error detectors and ETS forecast-error detectors, not a model-based sequential changepoint method.\n\nThe paper only discusses the latter’s minimum possible detection delay of 24 months in the GRP admissions application."
+   },
+   {
+    "answer": "4HRFAK",
+    "text": "The paper **does not report such an average**. Its simulations compare ARMA and ETS forecast-error detectors with **Raw CUSUM**, not a model-based sequential changepoint method. The **24-month** figure mentioned for the GRP application is that approach’s **minimum possible delay**, not a simulated average detection delay."
+   },
+   {
+    "answer": "NVTCRP",
+    "text": "The paper does **not report an average detection delay (ADD) for a model-based sequential changepoint method**. Its simulations compare ARMA Forecast Errors, ETS Forecast Errors and Raw CUSUM, rather than a model-based changepoint algorithm."
+   },
+   {
+    "answer": "79MTQC",
+    "text": "**Not reported.** The simulations compared Raw CUSUM, ARMA Forecast Errors and ETS Forecast Errors, not a model-based sequential changepoint method.\n\nThe paper's reference to a minimum delay of 24 months concerns the GRP application, not an average detection delay measured in simulations."
+   },
+   {
+    "answer": "UJXVWA",
+    "text": "The paper's simulations didn't include a model-based sequential detector. The three compared detectors were Raw CUSUM, ARMA forecast errors and ETS forecast errors; the model-based approach appears only in the GRP application, as an argument that it needs ≥24 months of post-change data to fit yearly seasonality — not as a simulated ADD.\n\nAlso, no numeric ADDs are reported anywhere: simulation results are given as figures only."
+   },
+   {
+    "answer": "KT9XMV",
+    "text": "The paper does not report one. \r\n\r\nIts simulations compare only the forecast-error CUSUM detectors (ARMA and ETS) against the raw-data CUSUM; no model-based sequential changepoint method is included or given an average detection delay."
+   },
+   {
+    "answer": "YHXF4Q",
+    "text": "**Not reported.** The simulations in [location] compare forecast-error detectors against Raw CUSUM, not a model-based sequential changepoint method. \n\nThe 24-month delay mentioned in [location] is a theoretical minimum for the GRP application, not a simulated average detection delay."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1007-s00180-023-01377-x#Q19",
+  "text": "How did the direct multi-step estimator, with a separate model for each horizon, perform on the mean surface temperature data?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'.",
+  "answers": [
+   {
+    "answer": "7N34AW",
+    "text": "The direct multi-step estimator, \\(\\mathrm{MSE}_h\\) with \\(h=60\\), achieved the **best out-of-sample forecast accuracy** on the Greenland mean surface temperature data among the six estimators:\r\n\r\n- **RMSE:** 1.128 \r\n- **MAE:** 0.784 \r\n- **ME:** 0.009 \r\n\r\nFor comparison, \\(\\mathrm{MSE}_1\\) achieved RMSE 1.217, MAE 0.849, and ME −0.450.\r\n\r\nHowever, \\(\\mathrm{MSE}_h\\) produced a strongly negative AR(1) estimate of **−0.786**, which the authors considered unrealistic. Thus, it gave the most accurate forecasts but distorted the model’s dynamic parameters."
+   },
+   {
+    "answer": "CKPDTD",
+    "text": "The paper did not use the direct multi-step estimator (DMS) with a separate model per horizon on this data. For MSE_h, only the single model estimated for the specific horizon h = 60 was used, not 60 separate models.\r\n\r\nThat single MSE_h model performed best in accuracy (RMSE 1.128, MAE 0.784, ME 0.009), but fit the data poorly — it didn't react to local changes, as it was optimized only for the 60-step-ahead horizon. Its parameters were also heavily shrunk (AR(1) = −0.786), which climatologists would consider unrealistic."
+   },
+   {
+    "answer": "DNAWEP",
+    "text": "The paper does not evaluate a direct multi-step estimator (fitting a separate model for each horizon) on the Greenland mean surface temperature data. \r\n\r\nInstead, all six estimators compared in that evaluation ($MSE_1$, $MSE_h$, TMSE, GTMSE, MSCE, and General Predictive Likelihood) estimate a **single** ARIMA(1,1,2) state space model using multi-step forecast error loss functions, rather than fitting separate models per horizon."
+   },
+   {
+    "answer": "UDN7QK",
+    "text": "The direct multi-step approach, fitting a separate model for each forecast horizon, was **not evaluated** on the temperature data.\n\nThe paper evaluated \\(MSE_h\\) with a fixed horizon of \\(h=60\\), which is not the same as estimating 60 separate horizon-specific models. Therefore, no forecast accuracy comparison is available for that approach."
+   },
+   {
+    "answer": "WWRN4P",
+    "text": "The paper did **not** evaluate the full direct multi-step estimator (fitting 60 separate models, one for each horizon from 1 to 60) on the mean surface temperature data.\r\n\r\nIn [location], the authors explicitly note that for $MSE_h$, they **only used the single model corresponding to $h = 60$** rather than estimating all 60 separate horizon-specific models."
+   },
+   {
+    "answer": "XWJYRU",
+    "text": "Not tested. The temperature application compares only the six estimators of [location] — MSE₁, MSE_h (h=60), TMSE, GTMSE, MSCE and GPL — all fitting a *single* ARIMA(1,1,2) whose parameters are estimated by different loss functions. No horizon-specific models were fitted, so there is no direct multi-step result to report.\n\nNote the distinction: MSE_h here is still an indirect estimator (one model, h-step loss). True direct estimation — a separate model per horizon — appears in the paper only as background literature (Chevillon and Hendry 2005, on dynamic autoregressions), not as an evaluated method."
+   },
+   {
+    "answer": "7DKPJH",
+    "text": "The paper did not test it. In [location] only the single-model MSE_h with h = 60 was fitted, explicitly \"not all 60 possible models, one for each horizon.\" DMS is only mentioned in [location] as more complex to estimate but reportedly more accurate; no results for it are given on this data."
+   },
+   {
+    "answer": "JFE497",
+    "text": "**The full direct multi-step estimator (DMS) was not evaluated.**\n\nIn [location], the authors explicitly state that they estimated only one ARIMA(1,1,2) model using MSEₕ with \\(h=60\\), rather than 60 separate models, one for each horizon.\n\nAlthough this single model achieved the lowest RMSE (1.128), MAE (0.784) and absolute ME (0.009), these results cannot be attributed to DMS."
+   },
+   {
+    "answer": "EUH9EK",
+    "text": "It was **not evaluated**. In [location], the authors explicitly state that they fitted only one model for \\(h=60\\), rather than 60 separate models, one for each forecast horizon."
+   },
+   {
+    "answer": "MQ9KV4",
+    "text": "The paper does not report results for a direct multi-step estimator that fits a separate model for each horizon on the Greenland temperature series. The multi-step methods it evaluates (MSE\\(_h\\), TMSE, GTMSE, MSCE) all estimate a single model by minimising a multi-step loss."
+   },
+   {
+    "answer": "DTNDVA",
+    "text": "The uploaded paper does not report results for a direct multi-step approach with a separate model for each horizon.\n\nThe \\(MSE_h\\) estimator achieved the best forecast accuracy, but it estimated a single ARIMA(1,1,2) model by minimising the 60-step-ahead forecast error loss. This is distinct from fitting a separate model for every horizon."
+   },
+   {
+    "answer": "M37TDD",
+    "text": "**The full direct multi-step estimator (DMS) was not evaluated.** The authors did **not** estimate 60 separate models for horizons \\(1,\\ldots,60\\). Instead, they used only the single **MSEₕ model estimated specifically for \\(h=60\\)**.\r\n\r\nThat model:\r\n\r\n- **Fitted the training data poorly**, because it targeted the 60-step horizon and did not react well to local changes.\r\n- Nevertheless produced the **best holdout forecasts**: **RMSE = 1.128**, **MAE = 0.784**, and **ME = 0.009**.\r\n\r\nSo these results apply to the **60-step MSEₕ model**, not to a complete separate-model-at-each-horizon DMS approach."
+   },
+   {
+    "answer": "FJT7WR",
+    "text": "They did not evaluate the full direct multi-step (DMS) estimator (a separate model for each horizon) on the mean surface temperature data. They only fitted the single-horizon MSE\\(_h\\) model for \\(h=60\\)."
+   },
+   {
+    "answer": "9JNAU7",
+    "text": "The paper doesn't use a separate model per horizon. Its \"direct\" multi-step estimator, MSE_h, fits a single ARIMA(1,1,2) by minimising squared errors at one horizon — h = 60 on the Greenland temperature data.\r\n\r\nIt achieved the best accuracy (RMSE 1.128, MAE 0.784, |ME| 0.009) but at the cost of a distorted, negative AR(1) estimate (−0.786), unlike the positive estimates from GTMSE, MSCE and GPL."
+   },
+   {
+    "answer": "T7JKYT",
+    "text": "**It was not evaluated.**\r\n\r\nThe paper’s multi-step estimators (\\(\\mathrm{MSE}_h\\), TMSE, MSCE, GTMSE and the General Predictive Likelihood) all fit a **single** model (here ARIMA(1,1,2)) whose parameters are chosen by minimising a multi-step loss that uses the model’s own 1- to \\(h\\)-step forecast errors. They are not the classic “direct” multi-step approach that estimates a separate regression (or model) for each horizon.\r\n\r\nOn the Greenland mean-surface-temperature series the only estimators reported are the six listed above; no separate-model-per-horizon results appear."
+   },
+   {
+    "answer": "3QDU9T",
+    "text": "The paper did not apply the full direct multi-step estimator (a separate model estimated for each horizon). For the mean surface temperature series they fitted only a single ARIMA(1,1,2) optimised with the \\(h=60\\) loss \\(\\text{MSE}_{60}\\) (explicitly noted in [location]). That single-horizon model produced the lowest errors in [location] (RMSE 1.128, MAE 0.784, ME 0.009)."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1002-nav-22074#Q5",
+  "text": "Under what condition on the complex smoothing parameter does CES become equivalent to ETS(A,N,N), and how do its parameters then relate to the smoothing parameter of simple exponential smoothing?",
+  "reference": "When α1 = 1, CES is equivalent to ETS(A,N,N). With α1 close to 1, α0 − 1 in CES corresponds to α in SES (for example α0 = 1.24 corresponds to α = 0.24); α0 near 1 corresponds to a stationary series (SES α near 0) and α0 near 2 to a random walk.",
+  "marking": "Required: α1 = 1 (imaginary part equal to one); with α1 close to 1, α0 − 1 in CES corresponds to the smoothing parameter α of simple exponential smoothing. Not required: the example α0 = 1.24 ↔ α = 0.24; that α0 near 1 corresponds to a stationary series (α near 0) and α0 near 2 to a random walk.",
+  "answers": [
+   {
+    "answer": "4VR74R",
+    "text": "When **α₁ = 1** (imaginary part equals one), CES is equivalent to ETS(A,N,N), the local level model.\r\n\r\nIt is then simple exponential smoothing with smoothing parameter **α₀ − 1**: the real part α₀ plays the role of the SES smoothing parameter plus one. So for a stationary series, α₀ ≈ 1 (SES parameter ≈ 0); for a random walk, α₀ ≈ 2 (SES parameter ≈ 1)."
+   },
+   {
+    "answer": "Q3WNFC",
+    "text": "CES becomes equivalent to ETS(A,N,N) when the imaginary part of its complex smoothing parameter equals **1**.\n\nFor \\(\\alpha=\\alpha_0+i\\alpha_1\\):\n\n- \\(\\alpha_1=1\\).\n- The equivalent simple exponential smoothing (SES) parameter is \\(\\alpha_{\\text{SES}}=\\alpha_0-1\\).\n\nWhen \\(\\alpha_1\\) is merely close to 1, CES approximates SES over short forecast horizons only."
+   },
+   {
+    "answer": "3C9AFC",
+    "text": "When $\\alpha_1 = 1$, CES reduces to ETS(A,N,N). Then the CES level update uses $(\\alpha_0 - 1)\\varepsilon_t$, so $\\alpha_0 - 1$ corresponds to the SES smoothing parameter $\\alpha$; e.g., $\\alpha_0 = 1.24$ in CES is equivalent to $\\alpha = 0.24$ in SES."
+   },
+   {
+    "answer": "CMJYRC",
+    "text": "CES becomes equivalent to ETS(A,N,N) when the imaginary part of the complex smoothing parameter is **\\(\\alpha_1=1\\)**.\n\nThe smoothing parameter \\(\\alpha\\) of simple exponential smoothing (SES) is then\n\n\\[\n\\boxed{\\alpha=\\alpha_0-1}\n\\]\n\nFor example, \\(\\alpha_0=1.24\\) in CES corresponds to \\(\\alpha=0.24\\) in SES.\n\nSee [location]."
+   },
+   {
+    "answer": "PMTXHN",
+    "text": "CES becomes equivalent to ETS(A,N,N) when the imaginary part of its complex smoothing parameter is **\\(\\alpha_1=1\\)**.\n\nThe smoothing parameter of simple exponential smoothing (SES) is then:\n\n\\[\n\\alpha_{\\text{SES}}=\\alpha_0-1.\n\\]\n\nWhen \\(\\alpha_1\\) is close to, but not exactly, 1, CES behaves like SES only over short forecast horizons."
+   },
+   {
+    "answer": "EWFADT",
+    "text": "CES is equivalent to ETS(A,N,N) when the imaginary part of the complex smoothing parameter equals one:\r\n\r\n\\[\r\n\\alpha_1 = 1.\r\n\\]\r\n\r\nIn that case it is exactly simple exponential smoothing (SES) with smoothing parameter \\(\\alpha_0 - 1\\).\r\n\r\nWhen \\(\\alpha_1\\) is only close to 1 the correspondence holds for short horizons only."
+   },
+   {
+    "answer": "QWRCEX",
+    "text": "CES becomes equivalent to ETS(A,N,N) when \\(\\alpha_1=1\\). In that case the real part maps to the SES smoothing parameter by \\(\\alpha_{\\text{SES}}=\\alpha_0-1\\) (so \\(\\alpha_0=1.24\\) corresponds to \\(\\alpha=0.24\\), \\(\\alpha_0\\approx1\\) to a near-zero SES parameter, and \\(\\alpha_0\\approx2\\) to a random-walk process)."
+   },
+   {
+    "answer": "YRXFY9",
+    "text": "CES becomes equivalent to ETS(A,N,N) when \\(\\alpha_1 = 1\\).\r\n\r\nIn that case the state-space form (7) reduces to (19), and the relationship with the SES smoothing parameter \\(\\alpha\\) is\r\n\\[\r\n\\alpha_0 - 1 \\;\\leftrightarrow\\; \\alpha\r\n\\]\r\n(so that, e.g., \\(\\alpha_0 = 1.24\\) in CES corresponds to \\(\\alpha = 0.24\\) in SES). When the series is close to stationary the optimal \\(\\alpha_0\\) is near 1; when the series behaves like a random walk \\(\\alpha_0\\) is near 2."
+   },
+   {
+    "answer": "KKM9CJ",
+    "text": "**When \\(\\alpha_1 = 1\\)**, CES is equivalent to ETS(A,N,N) / simple exponential smoothing.\r\n\r\nIn that case its smoothing parameter equals \\(\\alpha_0 - 1\\)."
+   },
+   {
+    "answer": "EYDF9Y",
+    "text": "CES becomes equivalent to **ETS(A,N,N)** when the imaginary part of the complex smoothing parameter equals one ($\\alpha_1 = 1$).\r\n\r\nUnder this condition, its parameters relate to the simple exponential smoothing (SES) parameter $\\alpha$ as follows:\r\n* **Parameter equivalence:** $\\alpha_0 - 1$ in CES corresponds to $\\alpha$ in SES (e.g., $\\alpha_0 = 1.24$ in CES corresponds to $\\alpha = 0.24$ in SES).\r\n* **Behavior across processes:** When the series is stationary (where SES $\\alpha \\to 0$), CES $\\alpha_0$ approaches $1$; when the series follows a random walk (where SES $\\alpha \\to 1$), CES $\\alpha_0$ approaches $2$."
+   },
+   {
+    "answer": "WQFFNM",
+    "text": "When α₁ = 1, CES is exactly ETS(A,N,N), i.e. simple exponential smoothing with smoothing parameter **α₀ − 1**; the point forecast is then a flat line.\n\nConsequences: a stationary series (SES parameter near 0) gives α₀ near 1; a random walk gives α₀ near 2. When α₁ is only *close* to 1, this SES-like behaviour holds over short horizons only — a correction to the published claim that it holds generally."
+   },
+   {
+    "answer": "QR4V4W",
+    "text": "CES becomes equivalent to **ETS(A,N,N)** (simple exponential smoothing) when the imaginary part of the complex smoothing parameter equals one ($\\alpha_1 = 1$). \r\n\r\nWhen $\\alpha_1 = 1$ (or is close to 1), its parameters relate to the smoothing parameter of simple exponential smoothing ($\\alpha_{\\text{SES}}$) as follows:\r\n\r\n* **Exact correspondence ($\\alpha_1 = 1$):** CES is identical to simple exponential smoothing with a smoothing parameter of $\\alpha_{\\text{SES}} = \\alpha_0 - 1$ (so $\\alpha_0 = \\alpha_{\\text{SES}} + 1$).\r\n* **Stationary series ($\\alpha_1 \\approx 1$):** The real part $\\alpha_0$ is close to $1$, corresponding to an SES smoothing parameter close to $0$.\r\n* **Random walk ($\\alpha_1 \\approx 1$):** The real part $\\alpha_0$ is close to $2$, corresponding to an SES smoothing parameter close to $1$.\r\n* **Near-one behavior ($\\alpha_1 \\neq 1$):** When $\\alpha_1$ is merely close to $1$ rather than equal to it, CES behaves like simple exponential smoothing over short horizons only, drifting away over longer horizons."
+   },
+   {
+    "answer": "RCMXDD",
+    "text": "CES becomes equivalent to ETS(A,N,N) when the imaginary part of the complex smoothing parameter is **\\(\\alpha_1=1\\)**.\n\nThe real part then relates to the SES smoothing parameter \\(\\alpha\\) as follows:\n\n\\[\n\\boxed{\\alpha=\\alpha_0-1}\n\\]\n\nFor example, CES with \\(\\alpha_0=1.24\\) and \\(\\alpha_1=1\\) is equivalent to SES with \\(\\alpha=0.24\\).\n\nThis is demonstrated in [location]."
+   },
+   {
+    "answer": "9MFC79",
+    "text": "CES becomes exactly equivalent to **ETS(A,N,N)**—the local-level model underlying simple exponential smoothing—when the imaginary part of its complex smoothing parameter equals one:\r\n\r\n\\[\r\n\\alpha_1=1.\r\n\\]\r\n\r\nThe SES smoothing parameter \\(\\alpha\\) is then\r\n\r\n\\[\r\n\\boxed{\\alpha=\\alpha_0-1}, \\qquad\\text{or equivalently}\\qquad \\alpha_0=1+\\alpha.\r\n\\]\r\n\r\nThus, CES’s real part \\(\\alpha_0\\) is **one plus** the SES smoothing parameter. This equivalence is exact at \\(\\alpha_1=1\\); merely being close to 1 gives similar behaviour only over short horizons."
+   },
+   {
+    "answer": "TT34KR",
+    "text": "CES becomes equivalent to **ETS(A,N,N)** when the **imaginary part** of its complex smoothing parameter equals one:\r\n\r\n\\[\r\n\\alpha_0+i\\alpha_1=\\alpha_0+i,\\qquad \\text{i.e. }\\alpha_1=1.\r\n\\]\r\n\r\nIts level equation then becomes \\(l_t=l_{t-1}+(\\alpha_0-1)\\varepsilon_t\\), so the SES smoothing parameter is\r\n\r\n\\[\r\n\\boxed{\\alpha=\\alpha_0-1}\\qquad(\\text{equivalently, }\\alpha_0=1+\\alpha).\r\n\\]\r\n\r\nFor example, CES with \\(\\alpha_0=1.24\\) corresponds to SES with \\(\\alpha=0.24\\)."
+   },
+   {
+    "answer": "VUYAYA",
+    "text": "CES becomes equivalent to ETS(A,N,N) when **α₁ = 1**.\n\nUnder this condition, the real part α₀ relates to the SES smoothing parameter α as:\n\n**α = α₀ − 1**\n\nSo α₀ ∈ (1, 2) maps to α ∈ (0, 1). A stationary series (small optimal α in SES) corresponds to α₀ close to 1; a random walk corresponds to α₀ close to 2."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1007-s00180-023-01377-x#Q17",
+  "text": "What forecast accuracy (for example RMSE) did each estimator achieve in the simulation experiments?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'.",
+  "answers": [
+   {
+    "answer": "Q9NCHD",
+    "text": "The paper does not report forecast accuracy metrics (such as RMSE, MAE, or ME) for the simulation experiments in [location]. \r\n\r\nInstead, the simulations exclusively evaluate **parameter estimation behavior** (bias, variance/efficiency, and convergence speed of estimated parameters like $\\alpha$, $\\beta$, $\\phi$, and $\\theta$ across different sample sizes and forecast horizons). \r\n\r\nForecast accuracy metrics (RMSE, MAE, and ME) are only reported in [location] for the **real-world empirical applications** (Mean Surface Temperature and Air Passengers data).\r\n\r\n<FollowUp label=\"Want me to share the RMSE, MAE, and ME results from the real-world applications instead?\" query=\"Yes, show me the RMSE, MAE, and ME forecast accuracy results for each estimator from the [location] real-world applications.\"/>"
+   },
+   {
+    "answer": "EYHMQV",
+    "text": "The simulation experiments **did not report forecast accuracy metrics such as RMSE or MAE** for each estimator.\n\nInstead, they compared parameter estimation bias and efficiency using boxplots from 500 Monte Carlo replications.\n\nGTMSE generally produced less biased and more efficient parameter estimates than the other multi-step estimators, but this does not necessarily imply better forecast accuracy.\n\nRMSE and MAE were reported only for the two real-data applications."
+   },
+   {
+    "answer": "77NHXF",
+    "text": "**No forecast-accuracy metrics were reported in the simulation experiments.** The simulations compared **parameter-estimation bias and dispersion** using boxplots over 500 replications—not RMSE, MAE, or ME.\r\n\r\nTherefore, there are no simulation RMSE values to report for \\(\\mathrm{MSE}_1\\), \\(\\mathrm{MSE}_h\\), TMSE, GTMSE, or MSCE. Forecast-accuracy comparisons appear only in the two **real-data applications**: Greenland temperatures and Air Passengers."
+   },
+   {
+    "answer": "RFUDTC",
+    "text": "**None was reported.**\r\n\r\nThe Monte Carlo simulations evaluated only **parameter estimation bias and dispersion** (via boxplots of the estimated parameters across 500 replications). They compared \\(\\mathrm{MSE}_1\\), \\(\\mathrm{MSE}_h\\), TMSE, GTMSE and MSCE on ETS(A,N,N) and ARIMA(0,1,1) DGPs, but did not compute or report out-of-sample (or in-sample) forecast accuracy measures such as RMSE, MAE or ME.\r\n\r\nForecast accuracy metrics appear only in the two real-data applications (Greenland temperatures and Air Passengers)."
+   },
+   {
+    "answer": "QHH4EH",
+    "text": "**The simulation experiments did not report forecast accuracy—no RMSE, MAE, or holdout forecast errors.** They evaluated **parameter-estimation bias and efficiency** using boxplots.\r\n\r\n| Estimator | Simulation finding |\r\n|---|---|\r\n| **MSE₁** | Generally the **least biased and most efficient** overall. |\r\n| **MSEₕ** | Generally the **most biased and least efficient**; strongest shrinkage, especially at long horizons. |\r\n| **TMSE** | Also produced biased, inefficient estimates on small samples; performance improved with sample size. |\r\n| **GTMSE** | **Best among the multi-step estimators**: least biased and most efficient, with milder shrinkage; still generally behind MSE₁. |\r\n| **MSCE** | Showed substantial shrinkage and small-sample bias/inefficiency; useful for shrinking redundant ETS parameters toward zero. |\r\n\r\nRMSE and other forecast-accuracy measures appear only in the **real-data applications**, not the simulations."
+   },
+   {
+    "answer": "JJDF37",
+    "text": "The simulation experiments report only the distributions of the estimated parameters (bias and efficiency via boxplots). They do not give forecast accuracy figures such as RMSE for any estimator."
+   },
+   {
+    "answer": "EMT9VR",
+    "text": "The paper does not evaluate or report forecast accuracy metrics (such as RMSE, MAE, or ME) in the simulation experiments.\r\n\r\nInstead, the Monte Carlo simulations exclusively evaluate **parameter estimation bias and dispersion** across 500 replications—comparing the median bias and interquartile range (spread) of the estimated model parameters visually via boxplots across sample sizes $T$ and forecast horizons $h$. Forecast accuracy metrics (RMSE, MAE, and ME) are only reported for the two empirical real-data applications (Greenland surface temperatures and Air Passengers)."
+   },
+   {
+    "answer": "AXAK9Q",
+    "text": "The paper does not report forecast accuracy (RMSE or other error measures) for the simulation experiments. The simulations report only the distributions of estimated parameters (boxplots in [location]), not out-of-sample forecast errors. Accuracy measures are reported only for the two empirical applications (temperature and Air Passengers data)."
+   },
+   {
+    "answer": "HC3DKQ",
+    "text": "None were reported. The simulations evaluate only parameter estimation — boxplots of estimated α, β, φ₁, θ₁ across sample sizes and horizons, assessed for bias, efficiency and consistency. No RMSE/MAE or other forecast accuracy measures appear there; those are given only in the empirical examples."
+   },
+   {
+    "answer": "HVYEUX",
+    "text": "**The paper does not report forecast accuracy metrics for the simulation experiments.**\n\n[location] evaluates the estimators in terms of parameter bias, efficiency, consistency and shrinkage, rather than out-of-sample forecast accuracy. \n\nRMSE, MAE and ME are reported only for the empirical examples in [location].\n\nTherefore, GTMSE's superior parameter estimation performance in the simulations does not establish superior forecast accuracy."
+   },
+   {
+    "answer": "3P3PWP",
+    "text": "The uploaded paper does not report RMSE or other forecast accuracy metrics for the simulation experiments.\n\nThe simulations assess **parameter estimation bias and efficiency**, presented through boxplots. Forecast accuracy metrics (RMSE, MAE and ME) are reported only for the two real-data applications."
+   },
+   {
+    "answer": "XJACXY",
+    "text": "The simulation experiments do not report any forecast accuracy metrics such as RMSE (or MAE/ME). They evaluate only the sampling distributions of the parameter estimates (bias, efficiency/variance, consistency, and shrinkage toward zero or boundary values) across sample sizes and horizons for the different estimators and model specifications."
+   },
+   {
+    "answer": "779AVC",
+    "text": "The paper **does not report forecast accuracy metrics (such as RMSE) for the simulation experiments**.\n\n[location] evaluates parameter estimates in terms of bias, efficiency, shrinkage and convergence.\n\nForecast accuracy metrics are reported only for the real-data applications in [location]. Therefore, the simulations do not establish which estimator produces the most accurate forecasts."
+   },
+   {
+    "answer": "N3DWXH",
+    "text": "The paper doesn't report forecast accuracy (RMSE, MAE, etc.) for the simulation experiments. [location] evaluates only **parameter estimation bias and dispersion** via boxplots of estimated parameters across the 500 replications — not out-of-sample forecast errors."
+   },
+   {
+    "answer": "AW4YDC",
+    "text": "None — the simulations didn't measure forecast accuracy.\n\n[location]'s lens was **[location]: parameter estimation bias and dispersion**, assessed visually via boxplots over 500 replications. No RMSE/MAE/ME or other accuracy figures are reported for the simulated data; [location] notes outcomes are shown as boxplots rather than tabulated statistics.\n\nAccuracy measures appear only in the two empirical applications ([location] temperatures, [location] Air Passengers)."
+   },
+   {
+    "answer": "UFT9WM",
+    "text": "The simulation experiments did not evaluate forecast accuracy. They assessed only the bias and dispersion of the estimated parameters (via boxplots of the Monte Carlo distributions); no RMSE, MAE or other forecast-error measures are reported for the simulated series."
+   }
+  ]
+ }
+]

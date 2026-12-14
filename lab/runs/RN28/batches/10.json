@@ -1,0 +1,722 @@
+[
+ {
+  "question": "doi-10-1002-nav-22074#Q14",
+  "text": "On what results does the paper base its statement that an information criterion can choose between seasonal and non-seasonal CES, and what limitations of this evidence does the paper itself state?",
+  "reference": "On the results for the seasonal subset (2,053 series): CES, with its seasonal or non-seasonal form chosen automatically by the criterion, beats every seasonal ETS model on RMSSE and MASE. The authors note that the split into seasonal and non-seasonal series was made by ETS model selection, and no experiment compares the criterion with another way of choosing.",
+  "marking": "Required: the results on the seasonal series: CES, with its seasonal or non-seasonal form chosen automatically by the criterion, is more accurate than every seasonal ETS model on RMSSE and MASE. Also correct: calling the criterion AIC or AICc. Not required: the values; the number of series (2,053); giving limitations. Wrong: explaining only why an information criterion can be computed for CES (its likelihood) instead of giving the results. Limitations the authors state: (1) the split into seasonal and non-seasonal series was made by ETS model selection; (2) no experiment compares selection by an information criterion with another way of choosing between seasonal and non-seasonal CES. Limitations: correct if the answer gives limitations from this list or says the authors state none. Wrong: presenting as the authors' a limitation not in this list (also overreach).",
+  "answers": [
+   {
+    "answer": "PXDXKU",
+    "text": "The paper bases the claim on the accuracy results for the seasonal subset of the M1, M3 and tourism data. On those series, CES with the seasonal/non-seasonal form chosen by AICc records lower RMSSE and MASE than every seasonal ETS model. The authors interpret this as evidence that the information criterion selects the seasonal form when it is needed.\r\n\r\nThe paper itself notes the limitation of this evidence: the argument rests solely on those accuracy figures. No experiment directly compares selection by information criteria with other ways of deciding between seasonal and non-seasonal CES."
+   },
+   {
+    "answer": "CYKDT3",
+    "text": "The paper bases this statement on the **subset analysis in [location]**, where `auto.ces` automatically selected between seasonal and non-seasonal CES using **AICc** across 5,315 series from the M1, M3, and tourism datasets:\r\n* **Non-seasonal subset (3,262 series):** Automatically selected CES outperformed standard non-seasonal benchmarks—specifically local level `ETS(A,N,N)`, local linear trend `ETS(A,A,N)`, and multiplicative trend `ETS(M,M,N)`—on both mean and median RMSSE and MASE (finishing second only to the damped trend `ETS(A,Ad,N)` on most measures).\r\n* **Seasonal subset (2,053 series):** Automatically selected CES outperformed all seasonal ETS variants (`ETS(A,N,A)`, `ETS(A,A,A)`, `ETS(A,Ad,A)`, `ETS(M,M,M)`, and `ETS(M,Md,M)`) on mean and median RMSSE and MASE, as well as median MSIS.\r\n\r\n**Stated limitations of this evidence:**\r\n* **Circular/ETS-dependent ground truth:** The paper notes that the split into \"non-seasonal\" and \"seasonal\" subsets was determined by **ETS's own model selection** (`es`), rather than an independent, objective classification of seasonality.\r\n* **Outlying failures:** On the non-seasonal subset, a large gap between CES's mean and median errors showed that it failed badly on **two specific series**, producing severe outlying errors."
+   },
+   {
+    "answer": "UQUCQK",
+    "text": "The evidence is **indirect and empirical**:\r\n\r\n- `auto.ces` used **AICc** to choose between seasonal and non-seasonal CES.\r\n- On the **2,053 series classified as seasonal by ETS**, automatically selected CES achieved lower mean and median **RMSSE and MASE** than every fixed seasonal ETS model tested. For CES, these were:\r\n - RMSSE: **1.044 mean, 0.756 median**\r\n - MASE: **1.196 mean, 0.844 median**\r\n- The authors interpret this superior holdout accuracy as evidence that AICc selects the seasonal form when needed.\r\n\r\n**Limitations:** this is an argument from **forecast accuracy alone**. The experiment does **not** directly establish that AICc chose the correct model, nor compare AICc-based selection with alternative ways of choosing between seasonal and non-seasonal CES. Moreover, the seasonal subset itself depends on the **unchecked assumption that ETS identified seasonal series correctly**. Thus, the aggregate results do not guarantee correct selection on every series."
+   },
+   {
+    "answer": "JXTD3J",
+    "text": "**Evidence:** On the seasonal subset (2,053 series), CES with seasonal/non-seasonal form chosen by AICc had lower RMSSE and MASE than every seasonal ETS model. The authors take this as showing the criterion picks the seasonal form when needed.\r\n\r\n**Limitations the paper itself states:**\r\n- The argument is from accuracy results only — no experiment compares AICc selection against other ways of choosing between seasonal and non-seasonal CES.\r\n- The parameter restrictions for seasonal CES stability are not derived (affecting [location]).\r\n- It assumes ETS model selection correctly identifies which series are seasonal (unchecked)."
+   },
+   {
+    "answer": "TVKM3W",
+    "text": "**Basis for the claim**\n\n- **[location] (seasonal subset, 2053 series):** CES — fitted with `auto.ces`, i.e. AICc-based choice between seasonal and non-seasonal forms — beat all five restricted ETS models on mean/median RMSSE and MASE (mean RMSSE 1.044 vs 1.094–1.171), and was best on median MSIS. The authors write that this \"shows that the proposed use of information criteria can effectively identify when to switch between seasonal and non-seasonal CES.\"\n- Supporting context: [location] (non-seasonal subset, 3262 series) where CES also does well, and the parameter-count argument in [location] (k = 5 non-seasonal vs k = 4 + 2m + 2 + 1 seasonal), which is what makes an AIC penalty meaningful; plus the overall [location] results.\n\n**Limitations acknowledged in the paper**\n\n- The seasonal/non-seasonal split was made *by ETS's own selection*, so the ETS comparators are \"the optimally selected models\" for each subset — the partition is not neutral, and there is no ground-truth check on whether the criterion picked the right CES variant.\n- On mean MSIS in the seasonal subset CES loses to ETS(M,Md,M); it wins only on the median.\n- Large mean–median gaps throughout indicate outlying failures (e.g. M1 series 47, MSIS 523.034 vs ETS 25.590; two failures in the non-seasonal subset).\n- [location]: stability restrictions for seasonal CES \"become more complicated… and cannot be easily analyzed,\" and the flexibility comes at the cost of many more parameters.\n- Conclusions: \"We do not claim that CES is appropriate for every single forecasting scenario\"; the study is confined to the additive-error model, and the effect of sample size on CES performance is left to future research."
+   },
+   {
+    "answer": "FFC9JX",
+    "text": "The paper bases this on the M1/M3/tourism and M4 experiments, where auto.ces uses AIC to select between seasonal and non-seasonal CES and still performs well overall.\r\n\r\nThe paper does not state explicit limitations of that evidence, but it notes the seasonal model has many more parameters ($k = 4 + 2m + 3$), so AIC is needed to tell whether the added flexibility is worthwhile."
+   },
+   {
+    "answer": "EVUKCQ",
+    "text": "**Basis for the claim:** In the subset analysis, CES was automatically selected between seasonal and non-seasonal forms using **AICc**. The authors then examined forecast accuracy on:\r\n\r\n- **3,262 non-seasonal series:** CES beat several ETS alternatives but generally ranked behind damped-trend ETS on mean errors.\r\n- **2,053 seasonal series:** CES had the best mean and median **RMSSE and MASE**, and the best **median MSIS**.\r\n\r\nFrom these forecasting results, the authors infer that information criteria can effectively decide when to use seasonal CES.\r\n\r\n**Limitations:**\r\n\r\n- The subsets were defined according to **ETS’s own model selection**, giving the ETS benchmarks optimal selections within the imposed restrictions.\r\n- CES was **not uniformly superior**: it lagged ETS(A,Ad,N) on non-seasonal mean errors, while ETS(M,Md,M) had the best seasonal **mean MSIS**.\r\n- Two non-seasonal series produced outlying CES errors, substantially affecting its means.\r\n- The paper does **not report direct AICc selection-classification accuracy**—for example, how often it chose seasonal CES appropriately. The conclusion is therefore inferred from aggregate forecast performance, and the authors explicitly do not claim CES is suitable for every scenario."
+   },
+   {
+    "answer": "QFEFXA",
+    "text": "**Results supporting the claim:**\r\n\r\nIn [location] the authors apply `auto.ces` (AIC/AICc selection between seasonal and non-seasonal CES) to subsets pre-classified by ETS:\r\n- Non-seasonal series (3,262 series identified by ETS `es`): [location] shows CES competitive with or better than specialised ETS forms (ANN, AAN, AAdN, MMN, MMdN) on RMSSE/MASE.\r\n- Seasonal series (2,053 series identified by ETS): [location] shows CES outperforming seasonal ETS forms (ANA, AAA, AAdA, MMM, MMdM) on RMSSE and MASE (and competitive on MSIS).\r\n\r\nThey explicitly state that these results “show that the proposed use of information criteria can effectively identify when to switch between seasonal and non-seasonal CES.” (The parameter-count difference that makes AIC penalise the seasonal form is given in [location]: \\(k=5\\) non-seasonal vs \\(k=4+2m+3\\) seasonal.)\r\n\r\n**Limitations the paper itself notes for this evidence:**\r\n\r\nThe subsets are defined by ETS model selection, not by an independent seasonal/non-seasonal ground truth, so the comparison is conditional on ETS’s own classification. No separate diagnostic or simulation study of the AIC decision rule itself is reported, and the broader caveats of [location] still apply (additive-error only; not claimed to be universally appropriate)."
+   },
+   {
+    "answer": "X3FFUA",
+    "text": "The claim is based on, where CES automatically selects between seasonal and non-seasonal forms using AICc.\n\n- **Non-seasonal data (3,262 series):** CES performed competitively, although damped-trend ETS performed better on several measures.\n- **Seasonal data (2,053 series):** CES outperformed all tested ETS variants on MASE and RMSSE.\n\nThe authors acknowledge two limitations:\n\n- The division into seasonal and non-seasonal series was determined by ETS model selection, not independently.\n- CES produced outlying errors on two non-seasonal series.\n\nThe evidence is therefore indirect: it demonstrates good forecasting performance rather than directly verifying correct seasonality selection."
+   },
+   {
+    "answer": "KY4XWE",
+    "text": "**Evidence:** On the 2,053 seasonal series from M1, M3 and tourism, CES with AICc-based model selection achieved lower mean and median RMSSE and MASE than all five seasonal ETS models. \n\n**Limitations:**\n- The evidence is indirect: forecast accuracy does not prove correct seasonal model selection.\n- No alternative selection strategies were tested.\n- The classification of seasonal series relies on ETS model selection, whose correctness is assumed.\n- The stability conditions for seasonal CES were not derived.\n\nThe first three are methodological limitations identified in the supplied paper, rather than necessarily explicitly acknowledged by the authors."
+   },
+   {
+    "answer": "KD4KQJ",
+    "text": "**Basis for the claim:**\r\n* **Accuracy on the seasonal subset:** On the 2,053 series of the M1, M3, and tourism competitions classified as seasonal by ETS, CES (with seasonal vs. non-seasonal form selected automatically by AICc via `auto.ces`) achieves lower mean and median **RMSSE** (1.044 and 0.756) and **MASE** (1.196 and 0.844), as well as lower median **MSIS** (0.877), than every individual seasonal ETS model (`ETS(A,N,A)`, `ETS(A,A,A)`, `ETS(A,Ad,A)`, `ETS(M,M,M)`, and `ETS(M,Md,M)`).\r\n* **Inductive reasoning:** The authors argue that outperforming every seasonal ETS benchmark on point accuracy demonstrates that the information criterion selects the seasonal CES form when needed.\r\n\r\n**Stated limitations and caveats of this evidence:**\r\n* **No direct comparison of selection methods:** The argument relies solely on downstream forecast accuracy; no experiment directly compares AICc selection against alternative ways of choosing between seasonal and non-seasonal CES.\r\n* **Unchecked classification assumption:** The definition of the 2,053-series \"seasonal subset\" assumes that ETS model selection (`es`) correctly identifies which series are truly seasonal in the first place.\r\n* **Higher mean MSIS on the seasonal subset:** While CES wins on median MSIS, its mean MSIS on the seasonal subset (2.188) is higher than four of the five seasonal ETS models (`ETS(M,Md,M)` at 1.934, `ETS(A,N,A)` at 2.037, `ETS(M,M,M)` at 2.153, and `ETS(A,Ad,A)` at 2.155)."
+   },
+   {
+    "answer": "49CAW7",
+    "text": "**Evidence:** The claim is based on [location], where CES automatically selects between seasonal and non-seasonal forms using AICc.\n\n- On 3,262 non-seasonal series, CES performs competitively, although it generally trails damped-trend ETS.\n- On 2,053 seasonal series, CES outperforms all tested seasonal ETS models on RMSSE and MASE.\n\n**Limitations acknowledged by the authors:**\n\n- The classification of series as seasonal or non-seasonal was based on ETS model selection.\n- CES produced large outlying errors on two non-seasonal series.\n- CES did not achieve the best mean MSIS on seasonal series.\n- The impact of sample size remains unexplored. \n\nThe evidence is therefore indirect: the paper demonstrates good forecasting performance with automatic selection, but does not directly measure how often AICc selects the correct CES variant."
+   },
+   {
+    "answer": "D9HXDJ",
+    "text": "**Basis:** purely the accuracy results of [location] — on the 2,053 seasonal series, CES with its form chosen by AICc has lower mean and median RMSSE and MASE than all five seasonal ETS models. The authors read this as showing the criterion picks the seasonal form when needed. It is an inductive argument from accuracy only: no experiment compares information-criterion selection with any other way of choosing between seasonal and non-seasonal CES.\n\n**Stated limitations:**\n- [location] is inherited and unchecked: the split into seasonal/non-seasonal subsets relies on `es` identifying seasonality correctly, so the \"seasonal\" set is defined by another method's selection.\n- [location]: stability restrictions for seasonal CES are not derived, which affects [location] (selection reduces to two models).\n- Mean MSIS is worse than four of the five seasonal ETS models, so the result does not hold on every measure."
+   },
+   {
+    "answer": "WWEU4K",
+    "text": "**Basis of the claim**\r\n\r\nThe paper uses AICc to choose between seasonal and non-seasonal CES (via `auto.ces`). Support comes from the subset experiments in [location]:\r\n\r\n- On the 3262 series that ETS classified as non-seasonal, AICc-selected CES outperforms the pure level and trend ETS models on most measures. \r\n- On the 2053 series that ETS classified as seasonal, AICc-selected CES has the lowest RMSSE and MASE of all the seasonal ETS variants examined.\r\n\r\nFrom these results the authors conclude that “the proposed use of information criteria can effectively identify when to switch between seasonal and non-seasonal CES.”\r\n\r\n**Limitations the paper itself notes**\r\n\r\n- The seasonal / non-seasonal split of the series was performed by ETS, not by CES, so the subsets are defined by the benchmark rather than by an independent criterion. \r\n- The experiments (and all other results) cover only the additive-error form of CES. \r\n- The authors explicitly refrain from claiming that CES (or its model-selection rule) is appropriate for every forecasting scenario."
+   },
+   {
+    "answer": "YQWHMF",
+    "text": "**Basis:** On the seasonal subset of the M1/M3/tourism data, CES with seasonal vs non-seasonal form chosen by AICc produced lower RMSSE and MASE than every seasonal ETS model. The authors take this accuracy result as evidence that the criterion selects the seasonal form when it is needed.\r\n\r\n**Limitations the paper itself states (via [location]):** The argument rests only on those accuracy comparisons. No experiment directly compares information-criterion selection against any other way of choosing between seasonal and non-seasonal CES. It also inherits the unchecked assumption that ETS model selection correctly identifies the seasonal series."
+   },
+   {
+    "answer": "FUDWFV",
+    "text": "The statement is based on the results for the **2,053 seasonal series**. CES, with its seasonal or non-seasonal form selected by AICc, achieved lower mean and median RMSSE and MASE than all five seasonal ETS models. \n\nThe limitations are:\n\n- Seasonality was identified using ETS model selection, rather than independently established.\n- The evidence is indirect: no experiment compares AICc with alternative selection procedures.\n- CES performs worse than four seasonal ETS models on mean MSIS.\n\nThe first two are methodological limitations identified in the supplied paper, not necessarily explicitly acknowledged by the authors. The results support effective model selection but do not prove that AICc consistently selects the correct CES form."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1002-nav-22074#Q9",
+  "text": "Of CES, ETS, ARIMA and the Theta method, does CES have the lowest MSIS (the scaled interval score of the 95% prediction intervals) on the M1, M3 and tourism data and on the M4 data?",
+  "reference": "Only by the median. On the M1, M3 and tourism data CES has the lowest median MSIS of the univariate models (.869) but the highest mean MSIS (3.465, against 2.258 for ETS). On M4 it again has the lowest median MSIS (.592) but not the lowest mean (2.379, against 2.130 for Theta and 2.272 for ARIMA).",
+  "marking": "Required: only by the median. On the M1, M3 and tourism data CES has the lowest median MSIS (.869) but the highest mean MSIS (3.465, against 2.258 for ETS); on the M4 data it has the lowest median MSIS (.592) but not the lowest mean (2.379, against 2.130 for Theta and 2.272 for ARIMA). Not required: the values; explaining what MSIS measures (interval width plus a penalty for observations outside the interval; it is not a coverage measure). Wrong: saying CES has the lowest MSIS without distinguishing mean and median (overreach).",
+  "answers": [
+   {
+    "answer": "NF7WK3",
+    "text": "**Only for median MSIS, not mean MSIS.**\n\n- **M1, M3 and tourism data:** CES has the lowest median MSIS but the highest mean MSIS.\n- **M4 data:** CES has the lowest median MSIS but not the lowest mean MSIS.\n\nThus, CES produces better prediction intervals in terms of median scores, but not mean scores."
+   },
+   {
+    "answer": "V3JUC3",
+    "text": "**Only for median MSIS—not mean MSIS.**\r\n\r\n| Dataset | CES mean MSIS | Lowest mean MSIS | CES median MSIS |\r\n|---|---:|---:|---:|\r\n| M1, M3 and tourism | 3.465 | **ETS: 2.258** | **0.869 — lowest** |\r\n| M4 | 2.379 | **Theta: 2.130** | **0.592 — lowest** |\r\n\r\nOn M1/M3/tourism, CES actually has the **highest mean MSIS** of the four methods. On M4, Theta and ARIMA (**2.272**) also beat its mean. CES’s median wins are narrow over Theta: **0.869 versus 0.895** and **0.592 versus 0.597**, respectively."
+   },
+   {
+    "answer": "JNNYRX",
+    "text": "Only for the **median** values, not the mean values. Among the four individual models (CES, ETS, ARIMA, and Theta):\r\n\r\n* **M1, M3, and Tourism data:**\r\n * **Median MSIS:** **Yes** — CES has the lowest (0.869 vs. 0.895 for Theta, 0.925 for ETS, and 0.988 for ARIMA).\r\n * **Mean MSIS:** **No** — CES has the highest/worst (3.465 vs. 2.258 for ETS, 2.531 for Theta, and 3.335 for ARIMA), skewed by an extreme outlier on M1 series 47.\r\n* **M4 data:**\r\n * **Median MSIS:** **Yes** — CES has the lowest (0.592 vs. 0.597 for Theta, 0.617 for ARIMA, and 0.632 for ETS).\r\n * **Mean MSIS:** **No** — CES is third (2.379 vs. 2.130 for Theta, 2.272 for ARIMA, and 4.751 for ETS)."
+   },
+   {
+    "answer": "YJFEMX",
+    "text": "**No.**\r\n\r\n- **M1/M3/tourism**: CES has the *highest* mean MSIS (3.465) of the four, though the lowest median (0.869). \r\n- **M4**: CES has the lowest median MSIS (0.592), but not the lowest mean (2.379; Theta 2.13 and ARIMA 2.272 are lower).\r\n\r\nIn short, CES is best only on the median MSIS in both cases; it is not best on the mean."
+   },
+   {
+    "answer": "7TTMMA",
+    "text": "No—it has the lowest **median** MSIS on both datasets, but **not** the lowest **mean** MSIS.\r\n\r\n* **M1, M3 and tourism data:** CES achieves the lowest median MSIS (0.869 vs. 0.895 for Theta, 0.925 for ETS, and 0.988 for ARIMA), but has the **highest** mean MSIS (3.465 vs. 2.258 for ETS, 2.531 for Theta, and 3.335 for ARIMA) due to extreme errors on a few series (such as M1 series 47).\r\n* **M4 data (excluding 10 series):** CES achieves the lowest median MSIS (0.592 vs. 0.597 for Theta, 0.617 for ARIMA, and 0.632 for ETS), but ranks third on mean MSIS (2.379 vs. 2.130 for Theta, 2.272 for ARIMA, and 4.751 for ETS)."
+   },
+   {
+    "answer": "CRMJJJ",
+    "text": "**Yes for median MSIS, but no for mean MSIS.**\n\n| Dataset | CES mean MSIS | CES median MSIS |\n|---|---:|---:|\n| M1, M3 and tourism | 3.465 (worst) | 0.869 (best) |\n| M4 | 2.379 (third best) | 0.592 (best) |\n\nCES therefore produces the best typical interval scores, but not the best average scores, on both datasets."
+   },
+   {
+    "answer": "P3FWJ4",
+    "text": "Only on the median, not the mean.\n\n**M1/M3/tourism:** CES has the lowest median MSIS (0.869 vs Theta 0.895, ETS 0.925, ARIMA 0.988) but the *highest* mean MSIS (3.465 vs ETS 2.258, Theta 2.531, ARIMA 3.335) — [location]. The mean is inflated by a few failures, e.g. M1 series 47: MSIS 523.034 for CES vs 25.590 for ETS(M,N,N).\n\n**M4:** same pattern — lowest median MSIS (0.592 vs Theta 0.597, ARIMA 0.617, ETS 0.632), but not the lowest mean (CES 2.379 vs Theta 2.130, ARIMA 2.272) — [location]."
+   },
+   {
+    "answer": "VNHQ9R",
+    "text": "**It has the lowest median MSIS on both datasets, but not the lowest mean MSIS.**\r\n\r\n- **M1, M3 and tourism:** CES’s median MSIS was **0.869**, the lowest of the four methods. Its mean MSIS was **3.465**, actually the **highest**; ETS had the lowest mean at **2.258**.\r\n- **M4:** CES’s median MSIS was **0.592**, again the lowest. Its mean was **2.379**, while the Theta method had the lowest mean at **2.130**.\r\n\r\nSo CES performed best on **typical (median) interval scores**, but not on the **mean**, which is affected by some very large CES interval scores."
+   },
+   {
+    "answer": "CNMV7R",
+    "text": "**Only for median MSIS, not mean MSIS**, on both datasets.\n\n| Model | M1, M3, tourism mean | Median | M4 mean | Median |\n|---|---:|---:|---:|---:|\n| CES | 3.465 | **0.869** | 2.379 | **0.592** |\n| ETS | **2.258** | 0.925 | 4.751 | 0.632 |\n| ARIMA | 3.335 | 0.988 | 2.272 | 0.617 |\n| Theta | 2.531 | 0.895 | **2.130** | 0.597 |\n\nSources: [location]. \n\nCES has the lowest median MSIS on both datasets, but the lowest mean MSIS is achieved by ETS on M1, M3 and tourism data, and Theta on M4 data.\n\nThis suggests that CES performs well on typical series but is susceptible to large interval forecast errors on some series."
+   },
+   {
+    "answer": "4ECHWT",
+    "text": "No.\r\n\r\n- **M1/M3/tourism:** CES has the *highest* mean MSIS (3.465 vs ETS 2.258, Theta 2.531, ARIMA 3.335) but the lowest median MSIS (0.869). \r\n- **M4:** CES’s mean MSIS (2.379) is worse than Theta (2.130) and ARIMA (2.272); its median MSIS (0.592) is the best of the four."
+   },
+   {
+    "answer": "XW7PMU",
+    "text": "No.\r\n\r\n**M1, M3 and tourism** \r\n- Mean MSIS: CES 3.465 (worst of the four); ETS 2.258, Theta 2.531, ARIMA 3.335. \r\n- Median MSIS: CES 0.869 (best of the four).\r\n\r\n**M4** \r\n- Mean MSIS: Theta 2.130 (best), ARIMA 2.272, CES 2.379, ETS 4.751. \r\n- Median MSIS: CES 0.592 (best of the four).\r\n\r\nCES therefore has the lowest median MSIS on both collections but not the lowest mean MSIS on either."
+   },
+   {
+    "answer": "TQYM3P",
+    "text": "**No.**\r\n\r\nCES has the **lowest median** MSIS on both sets of data, but not the lowest mean.\r\n\r\n**M1, M3 and tourism**\r\n| Method | Mean MSIS | Median MSIS |\r\n|--------|-----------|-------------|\r\n| CES | 3.465 (worst) | **0.869** |\r\n| ETS | **2.258** | 0.925 |\r\n| Theta | 2.531 | 0.895 |\r\n| ARIMA | 3.335 | 0.988 |\r\n\r\n**M4** (excluding 10 series)\r\n| Method | Mean MSIS | Median MSIS |\r\n|--------|-----------|-------------|\r\n| CES | 2.379 | **0.592** |\r\n| Theta | **2.13** | 0.597 |\r\n| ARIMA | 2.272 | 0.617 |\r\n| ETS | 4.751 | 0.632 |\r\n\r\nOn both datasets CES is best on the median interval score but not on the mean."
+   },
+   {
+    "answer": "DNTKU4",
+    "text": "**M1/M3/tourism:** No. CES has the lowest **median** MSIS (0.869) but the **highest mean** MSIS (3.465) of the four — worse than ETS (2.258), ARIMA (3.335) and Theta (2.531). The high mean is driven by the failure on M1 series 47 (MSIS 523.034).\r\n\r\n**M4:** No. CES has the lowest **median** MSIS (0.592) but not the lowest **mean** — ARIMA is lower (2.272 vs CES's 2.379)."
+   },
+   {
+    "answer": "T7CHXU",
+    "text": "No.\r\n\r\n- M1/M3/tourism: Theta has the lowest mean MSIS (2.252... wait, MSIS column: Theta 2.531 vs CES 3.465), so Theta is lower than CES.\r\n- M4: Theta also has lower mean MSIS than CES (2.130 vs 2.379).\r\n\r\nSo CES does not have the lowest MSIS among those four on either dataset."
+   },
+   {
+    "answer": "X9FJ3N",
+    "text": "**No, on neither dataset.**\n\n**M1/M3/tourism:** CES has the worst mean MSIS of the four — **3.465**, vs ARIMA 3.335, Theta 2.531 and ETS **2.258**. It does have the lowest *median* (.869 vs.895/.925/.988), which is why it ranks second overall in the Nemenyi test on MSIS; the mean is wrecked by M1 series 47 (MSIS 523.034).\n\n**M4:** CES mean MSIS **2.379** is worse than ARIMA 2.272 and Theta **2.130**, though better than ETS 4.751. Median MSIS **.592** is again the lowest of the four (Theta.597, ARIMA.617, ETS.632).\n\nSo CES wins on median interval score in both experiments but not on the mean."
+   },
+   {
+    "answer": "EQ4JPE",
+    "text": "**Yes for median MSIS, but no for mean MSIS**, on both sets of data.\n\n| Dataset | Lowest mean MSIS | Lowest median MSIS |\n|---|---|---|\n| M1, M3 and tourism | ETS (2.258) | **CES (0.869)** |\n| M4 | Theta (2.130) | **CES (0.592)** |\n\nCES performs well across typical series but suffers from some large errors that worsen its mean MSIS. Note that the M4 results exclude ten problematic series."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1002-nav-22074#Q11",
+  "text": "On seasonal series, does CES outperform every seasonal ETS model on every error measure?",
+  "reference": "No. On the 2,053 seasonal series CES has the lowest mean and median RMSSE and MASE and the lowest median MSIS, but not the lowest mean MSIS: ETS(M,Md,M) ranks first (1.934 against 2.188 for CES), and ETS(A,N,A), ETS(A,Ad,A) and ETS(M,M,M) are also below CES on mean MSIS.",
+  "marking": "Required: no; CES does not have the lowest mean MSIS. Not required: which models are lower on mean MSIS (ETS(M,Md,M) lowest at 1.934 against 2.188 for CES; ETS(A,N,A), ETS(A,Ad,A) and ETS(M,M,M) also lower); that CES has the lowest mean and median RMSSE and MASE and the lowest median MSIS; the number of series (2,053). Wrong: saying CES outperforms every seasonal ETS model on every measure (overreach).",
+  "answers": [
+   {
+    "answer": "MPRX7D",
+    "text": "No — mean MSIS is the exception for all five (2,053 seasonal series).\n\nCES beats ETS(A,N,A), (A,A,A), (A,Ad,A), (M,M,M) and (M,Md,M) on mean and median RMSSE and MASE and median MSIS, but its mean MSIS of 2.188 exceeds every one of theirs: 2.037, 2.247, 2.155, 2.153, 1.934. So it loses to four of the five on that measure — only ETS(A,A,A) at 2.247 is worse."
+   },
+   {
+    "answer": "7FFXPM",
+    "text": "**No.** On the 2,053 seasonal series, CES has the best **mean and median RMSSE and MASE**, and the best **median MSIS**.\r\n\r\nIt does **not** win on **mean MSIS**: CES scores **2.188**, while **ETS(M,Md,M)** scores **1.934**. ETS(A,N,A), ETS(A,Ad,A), and ETS(M,M,M) also achieve lower mean MSIS than CES."
+   },
+   {
+    "answer": "WMH4QX",
+    "text": "No — not on **every** measure. On the 2,053 seasonal series, CES beats each seasonal ETS model on mean and median RMSSE and MASE, and on median MSIS — but **not on mean MSIS**, where it is worse than every seasonal ETS model:\r\n\r\n| Comparison model | CES mean MSIS | Model mean MSIS |\r\n|---|---|---|\r\n| ETS(A,N,A) | 2.188 | 2.037 |\r\n| ETS(A,Ad,A) | 2.188 | 2.155 |\r\n| ETS(M,M,M) | 2.188 | 2.153 |\r\n| ETS(M,Md,M) | 2.188 | 1.934 |\r\n\r\nSo CES wins on 5 of 6 measures against each seasonal ETS model; mean MSIS is the consistent exception."
+   },
+   {
+    "answer": "J3F7YE",
+    "text": "No—on the 2,053 seasonal series of the M1, M3, and tourism datasets, CES outperforms all five compared seasonal ETS models (`ETS(A,N,A)`, `ETS(A,A,A)`, `ETS(A,Ad,A)`, `ETS(M,M,M)`, and `ETS(M,Md,M)`) on **mean and median RMSSE**, **mean and median MASE**, and **median MSIS**, but **not on mean MSIS**.\r\n\r\nSpecifically, on **mean MSIS**, CES (2.188) is beaten by four of the five seasonal ETS models (`ETS(M,Md,M)` at 1.934, `ETS(A,N,A)` at 2.037, `ETS(M,M,M)` at 2.153, and `ETS(A,Ad,A)` at 2.155), beating only `ETS(A,A,A)` (2.247)."
+   },
+   {
+    "answer": "EPCV9H",
+    "text": "No. On the seasonal subset, CES has the best RMSSE and MASE, but not the best MSIS: ETS(M,Md,M) has lower mean MSIS (1.934 vs 2.188), while CES has the best median MSIS."
+   },
+   {
+    "answer": "KEXRHW",
+    "text": "**No.** On the seasonal series subset (2,053 series from M1, M3, and tourism in [location]), CES outperforms every seasonal ETS model (`ETS(A,N,A)`, `ETS(A,A,A)`, `ETS(A,Ad,A)`, `ETS(M,M,M)`, and `ETS(M,Md,M)`) on **5 out of the 6** reported error measures, falling behind only on **mean MSIS**:\r\n\r\n* **Where CES outperforms all seasonal ETS models:**\r\n * **Mean RMSSE:** 1.044 (next best: `ETS(A,Ad,A)` at 1.094)\r\n * **Mean MASE:** 1.196 (next best: `ETS(A,Ad,A)` at 1.245)\r\n * **Median RMSSE:** 0.756 (next best: `ETS(M,Md,M)` at 0.789)\r\n * **Median MASE:** 0.844 (next best: `ETS(M,M,M)` and `ETS(M,Md,M)` at 0.875)\r\n * **Median MSIS:** 0.877 (next best: `ETS(A,N,A)` at 0.920)\r\n* **Where CES does not:**\r\n * **Mean MSIS:** CES scores **2.188**, ranking fourth behind `ETS(M,Md,M)` (1.934), `ETS(A,N,A)` (2.037), `ETS(M,M,M)` (2.153), and `ETS(A,Ad,A)` (2.155)."
+   },
+   {
+    "answer": "X9YVYV",
+    "text": "No.\r\n\r\nOn the 2053 seasonal series, CES has the lowest mean and median RMSSE and MASE of all the seasonal ETS models examined. It does **not** have the lowest mean MSIS: ETS(M,Md,M) is better (1.934 vs CES 2.188). CES does have the lowest median MSIS."
+   },
+   {
+    "answer": "XDETKA",
+    "text": "**No.**\r\n\r\nOn the 2,053 seasonal series (from M1/M3/tourism data), CES has lower mean/median RMSSE and MASE, and lower median MSIS, than each of the seasonal ETS models (ETS(A,N,A), ETS(A,A,A), ETS(A,Ad,A), ETS(M,M,M), ETS(M,Md,M)). However, it has a higher mean MSIS than most of them."
+   },
+   {
+    "answer": "Y4A9HH",
+    "text": "**No.** On the 2,053 seasonal series, CES outperforms all five seasonal ETS models on:\n\n- Mean and median RMSSE.\n- Mean and median MASE.\n- Median MSIS.\n\nHowever, CES has a higher (worse) **mean MSIS** than four of the five seasonal ETS models. The only exception is ETS(A,A,A)."
+   },
+   {
+    "answer": "UUCWKJ",
+    "text": "**No.**\r\n\r\nOn the 2,053 seasonal series, CES has lower mean and median RMSSE and MASE, and lower median MSIS, than every seasonal ETS model tested (ETS(A,N,A), ETS(A,A,A), ETS(A,Ad,A), ETS(M,M,M), ETS(M,Md,M)).\r\n\r\nIt does **not** have the lowest mean MSIS: several of the seasonal ETS models beat it on that measure."
+   },
+   {
+    "answer": "QH3QNY",
+    "text": "No. On the seasonal subset, CES beats all ETS models on mean and median RMSSE, mean and median MASE, and median MSIS — but **ETS(M,Md,M) has a lower mean MSIS** (1.934 vs CES's 2.188)."
+   },
+   {
+    "answer": "Y77TEV",
+    "text": "**No.** According to [location], CES outperforms every tested seasonal ETS model on five of the six error measures.\n\nThe exception is **mean MSIS**:\n\n- CES: 2.188\n- ETS(M,Md,M): 1.934 (best)\n\nCES performs best on both mean and median RMSSE and MASE, and on median MSIS."
+   },
+   {
+    "answer": "HJUMYH",
+    "text": "**No.** On the 2,053 seasonal series, CES outperformed all five seasonal ETS models on mean and median RMSSE and MASE, and median MSIS.\n\nHowever, CES had a higher **mean MSIS** (2.188) than four of the five seasonal ETS models. The exception was ETS(A,A,A), whose mean MSIS was 2.247."
+   },
+   {
+    "answer": "V4TRTN",
+    "text": "**No.** On the 2,053 seasonal series, CES had lower **mean and median RMSSE and MASE**, and lower **median MSIS**, than all five seasonal ETS models. The exception was **mean MSIS**:\r\n\r\n| Seasonal ETS model | Mean MSIS | Comparison with CES’s 2.188 |\r\n|---|---:|---|\r\n| ETS(A,N,A) | **2.037** | ETS better |\r\n| ETS(A,A,A) | 2.247 | CES better |\r\n| ETS(A,Ad,A) | **2.155** | ETS better |\r\n| ETS(M,M,M) | **2.157** | ETS better |\r\n| ETS(M,Md,M) | **1.934** | ETS better |\r\n\r\nThus, CES outperformed every seasonal ETS model on the point-forecast measures, but **four of the five ETS models had better mean prediction-interval scores**."
+   },
+   {
+    "answer": "9RU3PQ",
+    "text": "No. On the seasonal subset CES beats every listed seasonal ETS model on both mean and median RMSSE and MASE, and on median MSIS. On mean MSIS, however, ETS(M,Md,M) is better (1.934 versus CES’s 2.188)."
+   },
+   {
+    "answer": "NUTFP7",
+    "text": "**No.** [location], covering 2,053 seasonal series, shows that CES achieves:\n\n- **RMSSE:** best mean and median.\n- **MASE:** best mean and median.\n- **MSIS:** best median, but not best mean.\n\nFor mean MSIS, ETS(M,Md,M) performs best, scoring **1.934** compared with **2.188** for CES. \n\nThus, CES dominates in point forecast accuracy but not in prediction interval accuracy."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1111-jtsa-12843#Q15",
+  "text": "What limitations does the paper itself state of the evidence that the change signalled in the Royal Mail forecast errors marks the start of the Christmas peak season?",
+  "reference": "Only the forecast errors were available: the underlying parcel volumes and the forecasts are unknown to the authors, so the start of the peak season is inferred from the rise in the mean and variance of the forecast errors.",
+  "marking": "Required: at least one limitation from the list below. Limitations the authors state: (1) only the forecast errors were available: the underlying parcel volumes and the forecasts are unknown to the authors; (2) the start of the peak season is inferred from the rise in the mean and variance of the forecast errors; (3) the data are not available. Wrong: saying the authors state no limitations; presenting as the authors' a limitation not in this list (also overreach).",
+  "answers": [
+   {
+    "answer": "4T3XWV",
+    "text": "**[location] (measurement limitation, no mitigation):** the start of the Christmas peak is only *inferred* from the rise in the mean and variance of the forecast errors — the underlying parcel volumes and forecasts are not known to the authors, so the signal cannot be checked against an actual operational change.\n\nRelated caveats the paper attaches to this application:\n- [location] is rated **low strength**, exploratory, and **unverifiable**.\n- It covers a single delivery office over 1 July–31 December 2020; no ground-truth changepoint date exists, so no detection delay can be measured."
+   },
+   {
+    "answer": "F3XU99",
+    "text": "The paper notes that only the forecast errors are known (the underlying parcel volumes and forecasts are unknown to the authors), and that the 2 December 2020 signal is taken to mark the start of the Christmas peak solely because it coincides with a rise in the mean and variance of those errors."
+   },
+   {
+    "answer": "33KN3W",
+    "text": "The authors had access **only to the forecast errors**, not the underlying parcel volumes, forecasts or forecasting model.\n\nConsequently, the start of the Christmas peak season was inferred from the increase in the mean and variance of forecast errors, rather than independently confirmed using actual parcel volumes."
+   },
+   {
+    "answer": "CYADEP",
+    "text": "The authors do not have access to the underlying parcel volumes or the forecasts themselves, only the forecast errors.\n\nThey therefore infer the start of the Christmas peak season from the observed increase in the mean and variance of the forecast errors, rather than independently verifying it.\n\nThe interpretation is plausible but **not independently confirmed**."
+   },
+   {
+    "answer": "KUY3AR",
+    "text": "The paper's stated limitation is [location]: the start of the Christmas peak is only *inferred* from the rise in the mean and variance of the forecast errors—the underlying parcel volumes and forecasts are not known to the authors, so the evidence is indirect (reduces precision, no mitigation)."
+   },
+   {
+    "answer": "AAX9CA",
+    "text": "The paper **does not state any explicit limitations** regarding the evidence that the December 2, 2020 changepoint marks the start of the Christmas peak season. \r\n\r\nIn [location], the authors present the detection straightforwardly as a successful application:\r\n* They note that the exact start date of the Christmas peak varies by year and delivery office, but can begin anytime from November.\r\n* Both detectors ($D_{\\mu}(m,k)$ and $D_{\\xi}(m,k)$) signaled a change on December 2, 2020, which visually aligns with a clear rise in the mean and variance of the forecast errors.\r\n* The only caveat mentioned anywhere in [location] is a general methodological note that **the underlying raw data and forecasts were unknown** to the authors (they were only provided the forecast errors), alongside a note in the Data Availability Statement that the Royal Mail dataset is proprietary and unavailable."
+   },
+   {
+    "answer": "V77TYW",
+    "text": "The paper states essentially none — it offers no validation of the interpretation. What it does acknowledge, implicitly:\n\n- **Only forecast errors are available:** \"This is an example where only the forecast errors are known, and the underlying data and forecasts are unknown to us\". So the rise in mean/variance cannot be checked against actual parcel volumes or Royal Mail's own peak-season records.\n- **No ground truth changepoint:** unlike the GRP application (compared with Taib et al. 2021), there is no independently identified date to compare 2 December against; the link to Christmas is inferred from the timing and the general statement that the peak \"can start anytime from the start of November.\"\n- **Single office, single year:** one delivery office, July–December 2020 only — no replication across offices or years, despite the paper noting the start date varies between them.\n- **Data not available** for independent checking (Data Availability Statement).\n\nThe staffing benefit (\"avoiding staff shortages\") is likewise asserted qualitatively, not measured."
+   },
+   {
+    "answer": "WQA9HE",
+    "text": "The paper **does not explicitly state any limitations** of that interpretation. It notes that the authors had **only the forecast errors**, with the underlying delivery volumes and forecasts unavailable, but it does not discuss independent confirmation of the actual Christmas peak start date or alternative causes of the detected mean and variance changes. It simply interprets the **2 December 2020** signal as indicating the peak season’s start."
+   },
+   {
+    "answer": "FJ3DTV",
+    "text": "The paper states two main limitations regarding this evidence:\r\n\r\n* **Unknown underlying data and forecasts:** The authors only had access to the forecast errors, not the actual daily parcel volumes or the forecasting model's predictions.\r\n* **Inferred timing:** Because the underlying parcel counts were unknown, the start of the Christmas peak season is purely inferred from the rise in the mean and variance of the forecast errors rather than verified against actual delivery volume records."
+   },
+   {
+    "answer": "KPMVM4",
+    "text": "The paper doesn't explicitly state limitations for that evidence. It only reports that both detectors signalled on 2 December and that this \"corresponds to a rise in the mean and variance,\" without caveats about alternative explanations or validation."
+   },
+   {
+    "answer": "9WT37V",
+    "text": "The paper acknowledges that:\n\n- The authors only had access to the forecast errors, not the underlying parcel delivery data or forecasts.\n- The analysis concerned only one specific Royal Mail delivery office.\n- The start of the Christmas peak season varies between years and delivery offices.\n\nBoth detectors signalled a change on 2 December 2020, accompanied by an increase in the mean and variance of forecast errors. However, the paper does not report independent confirmation that this date was the actual start of the Christmas peak season.\n\nSee [location]."
+   },
+   {
+    "answer": "JK4T9K",
+    "text": "The paper acknowledges that:\n\n- Only forecast errors were available; the underlying data and forecasts were unknown to the authors.\n- The analysis concerns a single Royal Mail delivery office.\n- The Christmas peak season can begin at different times across years and delivery offices. \n\nThus, the rise in forecast-error mean and variance **indicates**, but does not independently confirm, the start of the Christmas peak season."
+   },
+   {
+    "answer": "77KETD",
+    "text": "The interpretation is **inferential rather than directly verified**. The authors inferred the start of the Christmas peak from the rise in the mean and variance of the forecast errors, but they **did not have access to the underlying parcel-volume data or Royal Mail’s forecasts**. They therefore could not independently confirm from those data that the signalled change actually marked the peak season’s onset."
+   },
+   {
+    "answer": "YHK9WY",
+    "text": "The paper states none. \r\n\r\nIn [location] it simply reports that both detectors flag a change on 2 December 2020 that coincides with a visible rise in the mean and variance of the (Royal-Mail-supplied) forecast errors, and interprets this as the start of the Christmas peak. The only related remark is that the authors possess only the forecast errors (not the underlying volumes or the original forecasts). No further caveats on the identification are given."
+   },
+   {
+    "answer": "RWXPMV",
+    "text": "The paper states that only the forecast errors (not the underlying parcel volumes or the forecasts themselves) are available. It therefore cannot independently verify that the detected change on 2 December corresponds to a genuine rise in volumes rather than some other factor, and relies solely on the timing plus a visual rise in the mean and variance of those errors to infer the start of the Christmas peak."
+   },
+   {
+    "answer": "WYU34P",
+    "text": "**The paper states that the Christmas-peak interpretation is only an inference.**\r\n\r\nThe start of the peak is inferred solely from the simultaneous rise in the mean and variance of the forecast errors; the underlying parcel volumes and the forecasts themselves were not available to the authors."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1111-jtsa-12843#Q9",
+  "text": "Does the paper show that monitoring forecast errors detects changes faster than the Raw CUSUM for any kind of data and change?",
+  "reference": "No. It shows this in simulations of specific scenarios: a mean change and a trend change in seasonal data with ARMA errors, and a change in the autoregressive parameter of AR(1) errors in quarterly seasonal data (with simpler structures in supplementary simulations). All simulated data have an ARMA error structure, normal innovations unless otherwise specified, and a training sample of 300 in the principal simulations. The applications have no Raw CUSUM comparison.",
+  "marking": "Required: no; the result is shown only for the simulated scenarios. Also correct: the scenarios are a mean change and a trend change in seasonal data with ARMA errors, and a change in the autoregressive parameter of AR(1) errors in quarterly seasonal data, with simpler structures in supplementary simulations; all simulated data have an ARMA error structure and normal innovations unless otherwise specified; a training sample of 300, or 300 and 200; the applications have no Raw CUSUM comparison. Not required: the list of scenarios and conditions. Wrong: generalising beyond the simulated scenarios.",
+  "answers": [
+   {
+    "answer": "37TUQX",
+    "text": "**No.** The results are limited to the simulated scenarios studied, which used ARMA error structures with normally distributed innovations.\n\nFurthermore, in one non-seasonal variance-change scenario, the Raw CUSUM had a shorter average detection delay, although its detection probability was low. \n\nThe paper therefore demonstrates an advantage in most tested scenarios, not universal superiority."
+   },
+   {
+    "answer": "M4NNEA",
+    "text": "No. The paper shows shorter delays in its main seasonal simulations and **nearly all** supplementary non-seasonal simulations—not universally.\r\n\r\nOne exception was the supplementary **AR(1) variance-change scenario with change size 1.5**: Raw CUSUM had a lower average delay than ARMA forecast-error monitoring, although its detection probability was low and the error bars overlapped. The results are also limited to the specific simulated AR/ARMA processes with normal innovations; for example, ETS(A,N,N) can adapt to mean shifts so that they disappear from its forecast errors."
+   },
+   {
+    "answer": "TVPFU4",
+    "text": "**No.** The paper does not show faster detection for *any* kind of data and change; its evidence is subject to specific structural, model, and simulation boundaries:\r\n\r\n* **Faster Only in Structured/Complex Data:** The authors state that Raw CUSUM works well for simple, independent data, whereas forecast error monitoring outperforms it specifically when the raw data exhibits complex structures like seasonality, trends, or temporal dependence (where Raw CUSUM struggles or overestimates variance).\r\n* **Model-Dependent Exceptions:** Even within the paper's simulations, monitoring forecast errors was not always faster—for example, in the seasonal trend-change scenario, **ETS Forecast Errors had a longer Average Detection Delay (ADD) than Raw CUSUM** for larger trend gradients ($\\beta \\ge 0.025$), and ETS models generally fail to maintain persistent error shifts during mean changes unless the smoothing parameter $\\alpha$ is very small.\r\n* **Limited Scope Tested:** The paper only tests univariate series, one-step-ahead errors, and specific simulated structures (ARMA/ETS processes with mean, trend, or autoregressive parameter shifts), leaving multivariate data and other change types untested."
+   },
+   {
+    "answer": "M74MYW",
+    "text": "**No, not universally.** The paper demonstrates faster detection in several simulated scenarios, particularly for seasonal and temporally dependent data.\n\nHowever, performance depends on the forecasting model and the type of change. For example, ETS models can adapt to mean changes, making them difficult to detect through forecast errors.\n\nThe paper demonstrates a general advantage, not a guarantee of faster detection in every scenario."
+   },
+   {
+    "answer": "T949U9",
+    "text": "**No.** The simulations demonstrate improved performance in specific scenarios involving mean, trend and autoregressive parameter changes in seasonal data with ARMA error structures.\n\nThe advantage depends on the forecasting model and the nature of the change. For example, ETS models can adapt to mean changes, making them difficult to detect through forecast errors. \n\nThe paper provides empirical evidence of improved performance, not a universal guarantee of faster detection than Raw CUSUM."
+   },
+   {
+    "answer": "TQDMNR",
+    "text": "No — the claim is narrower than that:\n\n- **Scope of evidence:** simulations cover specific settings (seasonal data with mean, trend/drift, or AR-parameter changes; simpler structures in the Supporting Information), not arbitrary data. The comparison is against Raw CUSUM only, and the paper explicitly notes [location] aren't satisfied in every scenario tested.\n- **A clear counterexample:** ETS models adapt to mean changes, so their errors revert to zero bias — [location] fails unless α = 0. Mean-change detection via ETS errors therefore isn't supported; only variance changes are reliably detectable there.\n- **Theory is conditional:** faster detection is argued for models satisfying the assumptions (e.g. ARMA), where post-change modelling complexity is removed; it isn't a universal guarantee."
+   },
+   {
+    "answer": "9FHRHF",
+    "text": "**No.**\r\n\r\nThe paper shows shorter average detection delays for forecast-error monitoring than for the Raw CUSUM only in the specific scenarios it simulated (seasonal mean, trend and autoregressive-parameter changes, plus the non-seasonal mean and variance cases in the supplement). All series used ARMA-type errors with normal innovations and fixed training lengths. It does not claim, and does not demonstrate, the result for arbitrary data or change types."
+   },
+   {
+    "answer": "UJKMTW",
+    "text": "No—not universally. The paper demonstrates shorter delays than Raw CUSUM in **selected simulations** involving seasonal data with mean, trend, and autoregressive-parameter changes. It does not prove superiority for arbitrary data-generating processes or change types.\r\n\r\nImportant qualifications include:\r\n\r\n- The stopping rule’s theoretical assumptions are **not necessarily satisfied in every scenario**.\r\n- ETS models can adapt to mean changes, causing the forecast-error signal to disappear; detection may then work only when adaptation is slow.\r\n- Raw CUSUM’s poorer performance partly reflects its **failure to account for seasonality**, which inflates its variance estimate.\r\n\r\nThus, the results support the approach in the studied settings, not universal dominance over Raw CUSUM."
+   },
+   {
+    "answer": "3DVKYK",
+    "text": "**No.** The paper only shows shorter detection delays for the specific simulated scenarios it studies (seasonal mean, trend and AR-parameter changes, plus non-seasonal mean and variance changes in AR/ARMA series with normal innovations). It does not claim or demonstrate this for arbitrary data or changes."
+   },
+   {
+    "answer": "WWFF7D",
+    "text": "No. The paper only demonstrates faster detection (lower average detection delay with comparable or better detection probability and low false-detection probability) than the Raw CUSUM in the specific simulation settings of [location] (seasonal series with mean, trend or autoregressive-parameter changes, using ARMA or ETS forecast errors). It does not claim or show this for arbitrary data-generating processes or change types; the theoretical results require the forecasting model to satisfy [location] (which fail, for example, for many ETS models under mean shifts), and the authors note that those assumptions are not met in all of the scenarios they examine."
+   },
+   {
+    "answer": "QMT74J",
+    "text": "No. The claim is scoped to simulated seasonal series with ARMA errors and normal innovations, a training sample of 300, at false alarm rate 0.05 — not \"any data or change\".\n\nBoundaries the paper itself marks:\n- **Counterexample:** in the supplementary variance scenarios, Raw CUSUM had lower ADD in the AR(1) case at change size 1.5 — though at low DP, with overlapping error bars.\n- **Adaptive models:** ETS(A,N,N) absorbs mean changes, so no persistent signal remains there; only variance changes stay visible.\n- **Transferability limits:** [location] (all simulations ARMA errors, normal innovations, m = 300/200); [location] (the assumptions validating the thresholds need not hold in every scenario).\n- Results are exploratory, moderate strength, reported as figures only."
+   },
+   {
+    "answer": "E3KX99",
+    "text": "No. \r\n\r\n[location] shows lower average detection delay (and higher detection probability) for the forecast-error CUSUM versus Raw CUSUM only in the specific seasonal scenarios examined (mean/trend shifts and AR-parameter shifts). The paper does not claim or demonstrate the result for arbitrary data-generating processes or change types; it notes that sophisticated structure (e.g., seasonality) is precisely where the advantage appears, and that ETS models often adapt away mean shifts so they are not persistently visible in the errors."
+   },
+   {
+    "answer": "PXFDMC",
+    "text": "**No.** The paper provides empirical evidence for specific simulated scenarios involving changes in mean, trend, variance and autoregressive parameters, using ARMA error structures with normally distributed innovations.\n\nEven within these simulations, there is an exception where Raw CUSUM has a shorter average detection delay. \n\nFurthermore, the theoretical assumptions are not necessarily satisfied in all scenarios.\n\nThe paper therefore demonstrates the potential advantages of monitoring forecast errors, but **does not establish universal superiority over Raw CUSUM.**"
+   },
+   {
+    "answer": "AYVEKK",
+    "text": "No. The paper shows faster detection for the specific scenarios tested (mean/trend changes in seasonal data, AR parameter changes), but does not claim universality. The theory requires assumptions on the forecasting model, which don't always hold — ETS(A,N,N) adapting to mean changes is one counterexample."
+   },
+   {
+    "answer": "33Y73F",
+    "text": "**No.** The paper only tests specific simulated structures and notes key exceptions and limitations:\r\n\r\n* **Tested scope:** All simulations use univariate series with ARMA error structures and normally distributed innovations (covering seasonal mean, trend, and autoregressive parameter changes, plus non-seasonal mean and variance changes).\r\n* **Model adaptation exception:** Adaptive models like exponential smoothing (`ETS`) adjust to mean shifts, so the change fades from their forecast errors and cannot be detected by the mean detector (though variance shifts remain visible in their squared errors).\r\n* **Simulation exception:** In the non-seasonal `AR(1)` variance-change scenario at a small change size (1.5), the Raw CUSUM had a lower average detection delay than the forecast-error detectors—though it rarely detected the change at all, and its error bars overlapped with ARMA forecast errors."
+   },
+   {
+    "answer": "UMVWWY",
+    "text": "No. The evidence is simulation-based and limited to specific cases: seasonal ARMA data with mean, trend, or AR-parameter changes, and non-seasonal AR/ARMA data with mean or variance changes. There is one exception even there—an AR(1) variance change where Raw CUSUM had lower ADD. The paper does not establish the claim for arbitrary data or change types."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1016-j-ejor-2022-04-040#Q15",
+  "text": "What covariance matrix does the paper recommend estimating VETS with, and for what reasons?",
+  "reference": "A diagonal covariance matrix (VETS D, assuming the errors of different series are uncorrelated) rather than a full one (VETS F). The authors' stated reason: it is easier to estimate, with far fewer parameters (n variances instead of n(n+1)/2 variances and covariances), especially on small samples. Supporting results on the M5 data: VETS D is more accurate than VETS F on both long and short histories, its coverage is closest to 95% on long data, and it has lower relative pinball values; VETS F gives intervals that are a little too wide and the highest pinball values, which the authors attribute to estimation difficulties. VETS F, however, had the lowest mean rank on long histories in the MCB test (not significant) and the best coverage in the space-planning evaluation on short histories.",
+  "marking": "Required: a diagonal covariance matrix (VETS D) rather than a full one (VETS F), and the reason that it is easier to estimate, with fewer parameters (n variances rather than n(n+1)/2 variances and covariances), especially on small samples. Also correct: the supporting results on the M5 data (VETS D more accurate than VETS F on both history lengths, coverage closest to 95% on long histories, lower relative pinball values; VETS F intervals a little too wide, with the highest pinball values, attributed to estimation difficulties). Not required: the M5 results; that VETS F had the lowest mean rank on long histories in the MCB test (not significant) or the best coverage in the space-planning evaluation on short histories.",
+  "answers": [
+   {
+    "answer": "VKKVX4",
+    "text": "The paper recommends a **diagonal covariance matrix (VETS D)**, assuming that errors across time series are uncorrelated.\n\nThe reasons are:\n- Fewer parameters to estimate, making estimation easier, especially with short histories.\n- Generally better point forecast accuracy than VETS F (full covariance matrix).\n- Prediction interval coverage closer to the nominal 95%.\n- Lower pinball loss than VETS F on short histories.\n\nThe exception is when pinball loss is the primary criterion and histories are short: the authors then do not recommend VETS over univariate ETS."
+   },
+   {
+    "answer": "H39FEV",
+    "text": "The paper recommends the **diagonal** covariance matrix (VETS D), which assumes independent errors across series.\r\n\r\nReasons given:\r\n\r\n- It is easier to estimate than the full covariance matrix (far fewer parameters), especially on short samples.\r\n- On the M5 data, VETS D was more accurate in rMAE than VETS F and more robust overall.\r\n- Full-covariance estimation (VETS F) suffers from the large number of parameters, producing overly wide prediction intervals and high pinball values.\r\n- The sole exception noted is when the pinball measure is the primary criterion *and* the history is short, in which case univariate ETS can be preferable."
+   },
+   {
+    "answer": "QKJDFA",
+    "text": "The paper recommends estimating VETS by likelihood with a **diagonal error covariance matrix**—**VETS D**—which assumes that errors are uncorrelated across series.\r\n\r\n**Reasons:**\r\n\r\n- **Far fewer parameters:** a diagonal matrix requires \\(n\\) variance parameters, whereas a full matrix requires \\(n(n+1)/2\\). For 50 series, that is **50 versus 1,275 parameters**.\r\n- **Easier, more feasible estimation:** this is especially important with short histories or large groups, where a full covariance matrix can have more parameters than the data support.\r\n- **Better empirical performance:** on M5, VETS D generally forecast more accurately than VETS F and had better pinball losses on short histories; VETS F’s many covariance parameters appeared to cause estimation difficulties and excessively wide intervals.\r\n\r\nThe stated exception is when **pinball loss is the primary concern and histories are short**, where the paper does not recommend VETS over ETS."
+   },
+   {
+    "answer": "XN3HAP",
+    "text": "The paper recommends estimating VETS with a **diagonal covariance matrix** (VETS D), i.e. assuming errors across series are uncorrelated.\r\n\r\nReasons given:\r\n- **Easier to estimate**, especially on small samples — the full matrix (VETS F) requires estimating $n(n+1)/2$ variance-covariance terms, which quickly exceeds the number of observations (e.g. 1275 parameters for 50 series).\r\n- **Better empirical performance on M5:** VETS D outperformed VETS F on both long and short samples in terms of rMAE and prediction-interval coverage (VETS F produced intervals that were too wide, with high pinball values, due to estimation difficulties).\r\n- **More robust:** the simulation findings (common parameters/initials, e.g. PIC(LS,S,N)) carry over to the diagonal case, and the diagonal assumption avoids overfitting.\r\n\r\nThe only exception noted: if the **pinball measure** is the primary concern and the history is short, VETS D may not be preferred (ETS models had better relative pinball values on short data)."
+   },
+   {
+    "answer": "AWCAR9",
+    "text": "**Diagonal covariance matrix (VETS D).**\r\n\r\nReasons given in the paper:\r\n- Far fewer parameters to estimate than the full matrix (\\(n\\) variances instead of \\(n(n+1)/2\\)), so easier and more feasible especially with short histories or larger groups.\r\n- Empirically better (or at least no worse) than the full-covariance VETS F on the M5 data for both long and short samples, in both point-forecast accuracy and coverage.\r\n- The only exception noted is when pinball loss is the main criterion *and* the history is short."
+   },
+   {
+    "answer": "HFJMVY",
+    "text": "The paper recommends estimating VETS with a **diagonal covariance matrix** (assuming errors across series are uncorrelated), for the following reasons:\r\n\r\n* **Fewer parameters & easier estimation:** Estimating a full covariance matrix requires $\\frac{n(n+1)}{2}$ parameters (which can easily outnumber observations on short histories or large groups), whereas a diagonal matrix reduces this to $n$ parameters, making estimation much easier and less prone to overfitting.\r\n* **Superior point forecast accuracy:** In the M5 empirical analysis, `VETS D` (diagonal) outperformed `VETS F` (full) on both long and short data samples.\r\n* **Better prediction interval performance:** `VETS D` achieved coverage closest to the nominal 95% target on long data without producing overly wide intervals, and yielded better relative pinball values than `VETS F`."
+   },
+   {
+    "answer": "773WJQ",
+    "text": "**Recommendation:** A **diagonal** covariance matrix — i.e., VETS D, with errors uncorrelated across series — is recommended over the full covariance matrix (VETS F).\r\n\r\n**Reasons:**\r\n- **Accuracy:** VETS D has the lowest geometric mean and median rMAE of the five models on both long and short M5 histories.\r\n- **Interval calibration:** Its 95% prediction intervals have coverage closest to the nominal level on long histories.\r\n- **Estimability:** A diagonal covariance needs only n variance terms instead of n(n+1)/2, so it is easier to estimate — important with short histories and many series.\r\n- **VETS F's problems:** It over-covers (intervals too wide) and has the highest pinball losses of all five models on both histories, plausibly because its many more parameters are hard to estimate."
+   },
+   {
+    "answer": "FQEFVU",
+    "text": "The paper recommends estimating VETS with a **diagonal covariance matrix** of the errors (**VETS D**, where errors are treated as uncorrelated across series) rather than a full covariance matrix (**VETS F**), for the following reasons:\r\n\r\n* **Higher point-forecast accuracy:** On the M5 data, VETS D achieved the lowest overall geometric mean and median rMAE among all compared models on both long histories (0.894 / 0.934 vs. 0.906 / 0.960 for VETS F) and short histories (0.936 / 0.974 vs. 1.011 / 1.000 for VETS F).\r\n* **Better prediction interval calibration and pinball loss:** VETS D's 95% prediction interval coverage on long M5 histories (0.947) was the closest to the nominal 95% level among all five models, whereas VETS F consistently over-covered (0.982 on long histories, 0.972 on short) and produced the worst upper and lower pinball losses (`rPinballU` and `rPinballL`) across all models.\r\n* **Easier estimation & fewer parameters:** A diagonal covariance matrix requires estimating only $n$ error variance terms instead of $n(n+1)/2$ variance and covariance terms, avoiding the estimation difficulties caused by VETS F's much larger parameter count (which makes VETS F harder to estimate and likely contributes to its overly wide intervals)."
+   },
+   {
+    "answer": "VPMYJU",
+    "text": "The paper recommends estimating VETS with a **diagonal** covariance matrix (VETS D) rather than a full one (VETS F).\r\n\r\nReasons given:\r\n- Higher point-forecast accuracy (lowest overall rMAE on both long and short M5 histories).\r\n- Prediction-interval coverage closest to the nominal 95% level on long histories.\r\n- Far fewer parameters, making estimation more stable and feasible."
+   },
+   {
+    "answer": "FJNKYR",
+    "text": "The paper recommends estimating VETS with a **diagonal covariance matrix** (VETS D) rather than a full covariance matrix (VETS F).\r\n\r\n**Reasons given:**\r\n\r\n- On the M5 data, VETS D is more accurate in rMAE than VETS F on both long and short histories. \r\n- On long histories it also has 95% prediction-interval coverage closest to the nominal level among the five models. \r\n- It is far easier to estimate: a diagonal matrix requires only \\(n\\) variance parameters instead of \\(n(n+1)/2\\). \r\n- On real data the authors therefore prefer VETS D over VETS F.\r\n\r\n(The recommendation is qualified for short histories when pinball loss is the priority, where VETS D is worse than univariate ETS.)"
+   },
+   {
+    "answer": "QDQNJV",
+    "text": "The paper recommends a **diagonal error covariance matrix (VETS D)** rather than a full covariance matrix (VETS F), because:\n\n- **Easier estimation:** Only \\(n\\) variance parameters instead of \\(n(n+1)/2\\) variance and covariance parameters.\n- **Better point forecast accuracy:** Lower overall rMAE on both long and short M5 histories.\n- **Better prediction intervals:** Lower pinball losses than VETS F and coverage closer to the nominal 95%.\n\nThe trade-off is that a diagonal covariance matrix assumes errors are uncorrelated across series."
+   },
+   {
+    "answer": "PUTVDY",
+    "text": "The paper recommends estimating VETS with a **diagonal covariance matrix (VETS D)** rather than a full covariance matrix because it:\n\n- Requires fewer parameters to be estimated.\n- Produces more accurate point forecasts on the M5 data.\n- Provides prediction interval coverage closer to the nominal 95% on long histories.\n- Achieves better pinball loss values than VETS F.\n\nThe diagonal covariance matrix assumes that errors across series are uncorrelated."
+   },
+   {
+    "answer": "K3FAJK",
+    "text": "The paper recommends estimating VETS via maximum likelihood with a **diagonal covariance matrix (VETS D)**, assuming uncorrelated errors across time series.\n\nThe reasons are:\n- **Fewer parameters:** \\(n\\) rather than \\(n(n+1)/2\\) covariance matrix parameters.\n- **Easier estimation:** particularly for small samples.\n- **Better forecasting accuracy:** VETS D outperformed VETS F and univariate ETS in overall rMAE on both long and short M5 histories.\n\n**Exception:** VETS is not recommended when the pinball measure is the primary concern and data histories are short.\n\nSource: [location]."
+   },
+   {
+    "answer": "MW49WX",
+    "text": "The paper recommends a **diagonal covariance matrix** (VETS D), assuming errors across series are uncorrelated.\n\nReasons:\n- **Easier to estimate**, especially on small samples — the full matrix requires estimating n(n+1)/2 parameters (e.g., 1,275 for 50 series).\n- **Performs better empirically**: VETS D beat VETS F on both long and short M5 samples in rMAE and pinball values.\n- VETS F produced intervals that were too wide (high pinball), likely due to estimation difficulties from the extra parameters."
+   },
+   {
+    "answer": "KMMEHD",
+    "text": "The paper recommends a **diagonal error covariance matrix**—**VETS D**, assuming errors are uncorrelated across series—over a full covariance matrix.\r\n\r\nReasons:\r\n- It was **more accurate** on the M5 data.\r\n- Its interval coverage was **closest to 95% on long histories**.\r\n- It is **easier to estimate** than VETS F, which over-covered and had the worst pinball losses.\r\n\r\n**Caveat:** on short histories, VETS D’s pinball losses were worse than those of the univariate ETS models."
+   },
+   {
+    "answer": "YDQAEC",
+    "text": "**Recommendation: the diagonal covariance matrix — i.e. VETS D.**\n\nReasons given:\n- **Accuracy:** lowest geometric mean and median rMAE of the five models on both long (51 obs) and short (24 obs) M5 histories.\n- **Intervals:** coverage closest to nominal 95% on long histories (0.947 vs 0.982 for VETS F); VETS F over-covers and has by far the worst pinball values.\n- **Parsimony/estimability:** diagonal cuts the error parameters from n(n+1)/2 to n, making it easier to estimate; VETS F's wide intervals are suspected to come from estimating many more parameters (unestablished).\n\nCaveats: on short histories VETS D's pinball losses exceed all three ETS models, so ETS is preferred there if intervals matter most; differences in rMAE were not statistically significant, and the evidence is one dataset with a single holdout."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1002-nav-22074#Q20",
+  "text": "What share of the holdout observations fell inside the 95% prediction intervals of CES across the M1, M3 and tourism series?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'. The statement that all holdout observations of one M3 series lay inside its 95% prediction interval does not answer it; MSIS is not a coverage measure.",
+  "answers": [
+   {
+    "answer": "R9YDWH",
+    "text": "The empirical coverage rate is **not reported** in the supplied material. The paper evaluates the 95% prediction intervals using MSIS, but this does not establish what percentage of holdout observations actually fell inside them."
+   },
+   {
+    "answer": "TRFMK9",
+    "text": "The paper does not report the share (empirical coverage) of holdout observations that fell inside the 95% prediction intervals of CES (or of the other methods) on the M1, M3 and tourism series.\r\n\r\nIt evaluates the intervals only through the mean scaled interval score (MSIS)."
+   },
+   {
+    "answer": "YKVKVW",
+    "text": "**Not reported.** The paper gives MSIS values for CES’s 95% prediction intervals, but not their empirical coverage across the M1, M3 and tourism holdouts. The **95% is the nominal level**, not the observed share of observations covered."
+   },
+   {
+    "answer": "VW4HN7",
+    "text": "The paper does not report that percentage. It only states for one M3 example (series 1664) that all holdout observations fell inside the 95% interval, and gives aggregate error measures (e.g., MSIS) across M1/M3/tourism — not coverage rates."
+   },
+   {
+    "answer": "QYH3NW",
+    "text": "The paper **does not report an aggregate coverage percentage** for CES across the M1, M3, and tourism holdouts. It evaluates the 95% intervals using **MSIS**, not empirical coverage. It only notes that all holdout points fell inside the interval for the individual example series 1664."
+   },
+   {
+    "answer": "YXERKY",
+    "text": "The paper **does not report the empirical coverage rate** across the M1, M3 and tourism datasets.\n\nIt reports MSIS instead, which measures interval width and penalises observations falling outside the intervals. The nominal 95% coverage does not necessarily imply 95% actual coverage."
+   },
+   {
+    "answer": "AK4YA9",
+    "text": "The paper does not report empirical coverage rates (the share of holdout observations falling inside the 95% prediction intervals)—it evaluates prediction intervals only using the mean and median **MSIS** (Mean Scaled Interval Score)."
+   },
+   {
+    "answer": "YXU73D",
+    "text": "The paper does not report the empirical coverage rate (share of holdout observations inside the 95% prediction intervals) for CES on the M1, M3 or tourism series. It only gives the mean scaled interval score (MSIS) in [location] and notes full coverage for the two illustrative examples in [location]."
+   },
+   {
+    "answer": "MUKT4F",
+    "text": "The paper doesn't report coverage rates. It only reports MSIS (mean scaled interval score) for the 95% intervals — CES mean 3.465, median.869 in [location] — not the proportion of holdout points inside them.\n\nThe only coverage statement is qualitative and series-specific: all holdout observations of M3 #1664 fell inside its 95% interval."
+   },
+   {
+    "answer": "MCWMKH",
+    "text": "The paper does not report this.\r\n\r\nIt only states that, for one illustrative M3 series (number 1664), all holdout observations fell inside the 95% prediction intervals of CES. For the full set of M1, M3, and tourism series it reports only the mean scaled interval score (MSIS) of those intervals (mean 3.465, median 0.869 for CES; see [location]), not the empirical coverage rate."
+   },
+   {
+    "answer": "YWFUQD",
+    "text": "The paper does not report that figure. It evaluates prediction intervals using MSIS (mean scaled interval score), not coverage rates, so the share of holdout observations inside CES's 95% intervals is not provided."
+   },
+   {
+    "answer": "43ANJP",
+    "text": "The paper does not report the empirical coverage (share of holdout observations inside the 95% prediction intervals) for CES, or for any of the other methods, on the M1, M3 or tourism series. It only reports the scaled interval score (MSIS)."
+   },
+   {
+    "answer": "PFY97V",
+    "text": "The paper doesn't report coverage rates (the share of holdout observations inside the 95% intervals). It reports only the MSIS interval scores, not empirical coverage."
+   },
+   {
+    "answer": "D97MKR",
+    "text": "The paper does **not** report the empirical coverage rate (the share of holdout observations falling inside the 95% prediction intervals) across the M1, M3, and tourism datasets. \r\n\r\nInstead, prediction interval performance is evaluated exclusively using the **Mean Scaled Interval Score (MSIS)** (where CES achieved a mean of 3.465 and a median of 0.869 in [location]). The paper only mentions prediction interval coverage for the single illustrative M3 example series 1664, noting that all of its holdout observations fell inside the 95% prediction interval."
+   },
+   {
+    "answer": "JATEVT",
+    "text": "**Not reported.** The supplied material reports mean and median MSIS, but not empirical prediction interval coverage. \n\nThe actual proportion of holdout observations falling inside the intervals cannot be inferred from MSIS alone. The 95% is the nominal coverage, not the observed coverage."
+   },
+   {
+    "answer": "JD3R3D",
+    "text": "**The paper does not report empirical coverage rates** across the M1, M3 and tourism datasets. It reports MSIS instead, from which coverage cannot be determined. \n\nThe authors report 100% holdout coverage for M3 series 1664, but this is only an individual example, not an aggregate result."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1007-s00180-023-01377-x#Q3",
+  "text": "On the Air Passengers data, which model and horizon were used, and which estimator gave the most accurate forecasts?",
+  "reference": "A misspecified ETS(A,A,A) model with a 12-month horizon. GTMSE had the lowest RMSE (18.672), MAE (15.005) and ME (8.369); MSE_h was the worst (RMSE 77.194) and the conventional MSE also poor (RMSE 49.423).",
+  "marking": "Required: names GTMSE as the most accurate. Not required: the other details of the reference answer.",
+  "answers": [
+   {
+    "answer": "3X3KCH",
+    "text": "A misspecified pure additive ETS(A,A,A) model was fitted, with a 12-month forecast horizon. Among the six estimators compared, GTMSE produced the most accurate out-of-sample forecasts (lowest RMSE, MAE and ME)."
+   },
+   {
+    "answer": "JHQNTV",
+    "text": "A misspecified pure additive **ETS(A,A,A)** model (local trend with additive seasonality) was fitted over a **12-month forecast horizon** (12-month holdout).\r\n\r\n**GTMSE** gave the most accurate forecasts: lowest RMSE (18.672), MAE (15.005) and ME (8.369) of the six estimators."
+   },
+   {
+    "answer": "UWFTTP",
+    "text": "**Model/horizon:** ETS(A,A,A) (additive error, trend, seasonality — deliberately misspecified since the series is multiplicative), horizon h = 12 (one year).\r\n\r\n**Most accurate:** GTMSE — RMSE 18.672, MAE 15.005, ME 8.369 (all lowest). MSCE was worst among the multi-step estimators (RMSE 22.601); MSE_h was far worse (77.194)."
+   },
+   {
+    "answer": "MC3ARX",
+    "text": "**Setup:** ETS(A,A,A) — additive error, trend and seasonality — fitted to the monthly Air Passengers series from Box & Jenkins (1976), deliberately misspecified since the series is known to be multiplicative. Horizon h = 12 (one year). Fitted with `es` from `smooth`. Six losses compared: MSE₁, MSE_h, TMSE, GTMSE, MSCE, GPL.\n\n**Most accurate: GTMSE**, best on all three measures — RMSE 18.672, MAE 15.005, ME 8.369. Followed by TMSE (19.266 / 15.616 / 9.739), GPL (20.014 / 16.426 / 11.128) and MSCE (22.601 / 18.736 / 13.922). Conventional MSE was much worse (49.423 / 37.115 / 28.369) and MSE_h worst of all (77.194 / 57.983 / 54.619), fitting only the single point 12 steps ahead.\n\nOn parameters, GTMSE avoided over-shrinking α (0.145 vs 1.000 for MSE and 0.806 for MSE_h) while still shrinking β; γ was driven to zero by MSE and MSE_h but retained by the other estimators."
+   },
+   {
+    "answer": "EAY49J",
+    "text": "- **Model:** ETS(A,A,A), deliberately misspecified as additive.\n- **Forecast horizon:** \\(h=12\\) (one year).\n- **Best estimator:** GTMSE, achieving the lowest RMSE (18.672), MAE (15.005) and absolute mean error (8.369).\n\nSee [location]."
+   },
+   {
+    "answer": "QQNMAF",
+    "text": "A misspecified pure additive **ETS(A,A,A)** model, evaluated over a **12-month** holdout horizon (h = 12).\n\n**GTMSE** was most accurate — lowest RMSE (18.672), MAE (15.005) and ME (8.369) of the six estimators, ahead of TMSE (19.266 / 15.616 / 9.739) and GPL (20.014). MSE₁ was much worse (RMSE 49.423)."
+   },
+   {
+    "answer": "3CEVRW",
+    "text": "* **Model:** **ETS(A,A,A)** (chosen specifically to test model misspecification, as the Air Passengers series is known to have multiplicative components).\r\n* **Forecast Horizon:** **$h = 12$** (12 steps ahead / one year).\r\n* **Most Accurate Estimator:** **GTMSE** achieved the lowest errors across all three evaluation metrics:\r\n * **RMSE:** 18.672\r\n * **MAE:** 15.005\r\n * **ME:** 8.369"
+   },
+   {
+    "answer": "NQTARQ",
+    "text": "**Model and horizon:** a misspecified pure additive ETS(A,A,A) (local level + trend + additive seasonality), evaluated on a 12-month holdout.\r\n\r\n**Most accurate estimator:** GTMSE:\r\n\r\n| Estimator | RMSE | MAE | ME |\r\n|-----------|------|-----|----|\r\n| **GTMSE** | **18.672** | **15.005** | **8.369** |\r\n| TMSE | 19.266 | 15.616 | 9.739 |\r\n| GPL | 20.014 | 16.426 | 11.128 |\r\n| MSCE | 22.601 | 18.736 | 13.922 |\r\n| \\(\\mathrm{MSE}_1\\) | 49.423 | 37.115 | 28.369 |\r\n| \\(\\mathrm{MSE}_h\\) (h=12) | 77.194 | 57.983 | 54.619 |\r\n\r\nGTMSE gave the lowest RMSE, MAE and ME of the six estimators compared."
+   },
+   {
+    "answer": "9JTHFT",
+    "text": "In [location], the authors used:\n\n- **Model:** ETS(A,A,A) — additive error, trend and seasonality, despite the data having multiplicative components.\n- **Forecast horizon:** \\(h=12\\) months (one year).\n- **Best estimator:** GTMSE, achieving the lowest RMSE (18.672), MAE (15.005) and ME (8.369) among all six estimators. \n\nThis example demonstrates the potential benefits of GTMSE under model misspecification."
+   },
+   {
+    "answer": "DVHHTW",
+    "text": "They used an ETS(A,A,A) model with horizon \\(h=12\\).\r\n\r\nGTMSE produced the most accurate forecasts (lowest RMSE, MAE and ME in [location])."
+   },
+   {
+    "answer": "NY97VV",
+    "text": "* **Model:** A misspecified pure additive **ETS(A,A,A)** model (additive error, additive trend, additive seasonality).\r\n* **Horizon:** A **12-month** forecast horizon ($h = 12$).\r\n* **Most accurate estimator:** **GTMSE** (Geometric Trace Mean Squared Error), which achieved the lowest out-of-sample RMSE (18.672), MAE (15.005), and ME (8.369) among all six compared estimators."
+   },
+   {
+    "answer": "VNVC74",
+    "text": "- **Model:** ETS(A,A,A), deliberately misspecified by assuming additive seasonality.\n- **Forecast horizon:** 12 months.\n- **Best estimator:** GTMSE, achieving the lowest RMSE (18.672), MAE (15.005) and ME (8.369) among all six estimators.\n\nSee [location]."
+   },
+   {
+    "answer": "YNYUTF",
+    "text": "The Air Passengers experiment used:\n\n- **Model:** ETS(A,A,A), a misspecified additive seasonal model.\n- **Forecast horizon:** 12 months.\n- **Best estimator:** GTMSE, achieving the lowest RMSE (18.672), MAE (15.005) and ME (8.369)."
+   },
+   {
+    "answer": "TFFUXF",
+    "text": "- **Model:** Additive **ETS(A,A,A)**—additive error, trend, and seasonality—deliberately fitted to the multiplicative Air Passengers series to demonstrate model misspecification.\r\n- **Forecast horizon:** **12 months** (one year).\r\n- **Best estimator:** **GTMSE**, with **RMSE = 18.672**, **MAE = 15.005**, and **ME = 8.369**, the lowest values among all six estimators."
+   },
+   {
+    "answer": "TD4TNT",
+    "text": "**Model and horizon:** ETS(A,A,A) estimated on the classical monthly Air Passengers series, with forecast horizon \\(h=12\\).\r\n\r\n**Most accurate estimator:** GTMSE (RMSE 18.672, MAE 15.005, ME 8.369), outperforming TMSE, MSCE, GPL, MSE and MSE\\(_h\\)."
+   },
+   {
+    "answer": "PPJQPH",
+    "text": "The analysis used a **misspecified pure additive ETS(A,A,A)** model—additive error, additive trend, and additive seasonality—with a **12-month forecast horizon** and a 12-month holdout.\r\n\r\n**GTMSE gave the most accurate forecasts**, achieving the lowest reported errors:\r\n\r\n- **RMSE:** 18.672 \r\n- **MAE:** 15.005 \r\n- **ME:** 8.369 \r\n\r\nIt outperformed \\(\\mathrm{MSE}_1\\), \\(\\mathrm{MSE}_{12}\\), TMSE, MSCE, and GPL on all three measures."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1007-s00180-023-01377-x#Q1",
+  "text": "How were the simulation experiments designed?",
+  "reference": "Two data generating processes, ETS(A,N,N) with α = 0.2 and ARIMA(0,1,1) with θ = 0.6, each giving 500 series of 5,000 observations, of which sub-samples of 20, 50, 100, 200, 500, 1,000 and 5,000 observations were used. Four models were fitted (ETS(A,N,N), ETS(A,A,N), ARIMA(0,1,1), ARIMA(1,1,1)) with MSE_h, TMSE, GTMSE, MSCE and the conventional MSE_1, for horizons 10, 20, 50, 100 and 200, skipping cases where the sample was not longer than the horizon (smooth package v2.5.3). GPL was not included.",
+  "marking": "Required: the two data generating processes (ETS(A,N,N) with α = 0.2 and ARIMA(0,1,1) with θ = 0.6), the sample sizes (20, 50, 100, 200, 500, 1,000 and 5,000) and the horizons (10, 20, 50, 100 and 200). Not required: the other details of the reference answer.",
+  "answers": [
+   {
+    "answer": "4TUDTD",
+    "text": "Two Monte Carlo experiments were run, each generating 500 series of length 5 000.\r\n\r\n- DGP 1: ETS(A,N,N) with \\(\\alpha=0.2\\).\r\n- DGP 2: ARIMA(0,1,1) with \\(\\theta=0.6\\).\r\n\r\nSub-samples of size \\(T\\in\\{20,50,100,200,500,1\\,000,5\\,000\\}\\) were taken. Four models were fitted to each: ETS(A,N,N), ETS(A,A,N), ARIMA(0,1,1) and ARIMA(1,1,1), covering correctly specified, analogous, misspecified and wrong cases. Parameters were estimated by MSE\\(_1\\), MSE\\(_h\\), TMSE, GTMSE and MSCE (GPL omitted because it is equivalent to MSE\\(_1\\)). Horizons \\(h\\in\\{10,20,50,100,200\\}\\) were used; estimation was skipped whenever \\(T\\le h\\). All work was done with the `smooth` package in R."
+   },
+   {
+    "answer": "PAAWRA",
+    "text": "**Design:**\r\n- **Data-generating processes:** 500 series of length 5,000 each from ETS(A,N,N) (α = 0.2) and ARIMA(0,1,1) (θ = 0.6).\r\n- **Sample sizes:** sub-samples T ∈ {20, 50, 100, 200, 500, 1000, 5000}.\r\n- **Horizons:** h ∈ {10, 20, 50, 100, 200}.\r\n- **Fitted models:** four — ETS(A,N,N), ETS(A,A,N), ARIMA(0,1,1), ARIMA(1,1,1) (the latter two cases fitting over-parameterised/misspecified models to the DGPs).\r\n- **Estimators:** five — MSE₁, MSE_h, TMSE, GTMSE, MSCE.\r\n- **Software:** R package smooth v2.5.3 (sim.es, sim.ssarima, es, ssarima).\r\n- **Evaluation:** parameter estimation bias and dispersion via boxplots over the 500 replications.\r\n\r\n**Limitation:** only two univariate DGPs and pure additive linear models; results reported visually, not as tabulated statistics."
+   },
+   {
+    "answer": "UXT99M",
+    "text": "The simulation experiments were Monte Carlo studies with 500 replications.\r\n\r\n\r\nSeries of length 5,000 were generated from two DGPs:\r\n- ETS(A,N,N) with \\(\\alpha = 0.2\\)\r\n- ARIMA(0,1,1) with \\(\\theta = 0.6\\)\r\n\r\nThese were evaluated on sub-samples of sizes \\(T \\in \\{20, 50, 100, 200, 500, 1000, 5000\\}\\) (with \\(T > h\\)) and horizons \\(h \\in \\{10, 20, 50, 100, 200\\}\\).\r\n\r\n\r\nFour models were fitted to each series: ETS(A,N,N), ETS(A,A,N), ARIMA(0,1,1), and ARIMA(1,1,1). Five estimators were compared: \\(\\mathrm{MSE}_1\\), \\(\\mathrm{MSE}_h\\), TMSE, GTMSE, and MSCE. Results (parameter bias and dispersion) were assessed via boxplots. All work used the R package `smooth` v2.5.3."
+   },
+   {
+    "answer": "HENAUQ",
+    "text": "**Two experiments:**\n\n- **DGPs:** ETS(A,N,N) with α = 0.2, and ARIMA(0,1,1) with θ = 0.6 (related via α = θ − 1).\n- **Data:** 500 series per DGP, each 5000 observations; sub-samples of 20, 50, 100, 200, 500, 1000, 5000 used to vary sample size. Estimation skipped if T ≤ h.\n- **Fitted models:** ETS(A,N,N), ETS(A,A,N), ARIMA(0,1,1), ARIMA(1,1,1) — covering four cases: correctly specified, analogous to the true model, misspecified, and wrong.\n- **Estimators:** MSE₁, MSE_h, TMSE, GTMSE, MSCE. GPL excluded because [location] shows it behaves like MSE₁.\n- **Horizons:** h = 10, 20, 50, 100, 200.\n- **Software:** R, `smooth` v2.5.3 (`sim.es`, `sim.ssarima`, `es`, `ssarima`). Results shown as boxplots of parameter estimates by sample size, mostly illustrated at h = 50."
+   },
+   {
+    "answer": "QJJX3X",
+    "text": "The Monte Carlo simulation experiments were designed as follows:\r\n\r\n* **Data-generating processes (DGPs):** 500 time series replications of length 5,000 each were generated from two univariate processes: `ETS(A,N,N)` with $\\alpha = 0.2$ and `ARIMA(0,1,1)` with $\\theta = 0.6$.\r\n* **Sample sizes & horizons:** Models were evaluated across sub-sample sizes $T \\in \\{20, 50, 100, 200, 500, 1000, 5000\\}$ and forecast horizons $h \\in \\{10, 20, 50, 100, 200\\}$ (with $T > h$).\r\n* **Fitted models:** Four models were estimated on the simulated series: `ETS(A,N,N)`, `ETS(A,A,N)`, `ARIMA(0,1,1)`, and `ARIMA(1,1,1)`.\r\n* **Compared estimators:** Five parameter estimators were compared: $MSE_1$, $MSE_h$, TMSE, GTMSE, and MSCE.\r\n* **Software & evaluation:** Data generation (`sim.es`, `sim.ssarima`) and estimation (`es`, `ssarima`) were run using the R package `smooth` v2.5.3, evaluating parameter estimation bias and dispersion visually via boxplots across [location]."
+   },
+   {
+    "answer": "QQA3PM",
+    "text": "**[location] — Monte Carlo, 500 replications:**\n\n- **DGPs (2):** ETS(A,N,N), α = 0.2; ARIMA(0,1,1), θ = 0.6. Series of length 5,000 generated, then evaluated on sub-samples T ∈ {20, 50, 100, 200, 500, 1000, 5000}.\n- **Fitted models (4):** ETS(A,N,N), ETS(A,A,N), ARIMA(0,1,1), ARIMA(1,1,1) — i.e. correct/analogous plus over-parameterised cases.\n- **Estimators (5):** MSE₁, MSE_h, TMSE, GTMSE, MSCE (no GPL).\n- **Horizons:** h ∈ {10, 20, 50, 100, 200}, with T > h.\n- **Software:** R, `smooth` v2.5.3 (`sim.es`, `sim.ssarima`; `es`, `ssarima`). Note [location]: the reference list cites v3.2.1 for the same package.\n- **Outcome measure:** parameter bias and dispersion only, read off boxplots in [location] — no tabulated statistics or forecast accuracy metrics."
+   },
+   {
+    "answer": "UKNDJN",
+    "text": "The paper used a **Monte Carlo simulation experiment** with the following design:\n\n| Component | Specification |\n|---|---|\n| Replications | 500 series of 5,000 observations each |\n| Data-generating processes | ETS(A,N,N) with \\(\\alpha=0.2\\); ARIMA(0,1,1) with \\(\\theta=0.6\\) |\n| Sample sizes (\\(T\\)) | 20, 50, 100, 200, 500, 1,000, 5,000 |\n| Forecast horizons (\\(h\\)) | 10, 20, 50, 100, 200, with \\(T>h\\) |\n| Fitted models | ETS(A,N,N), ETS(A,A,N), ARIMA(0,1,1), ARIMA(1,1,1) |\n| Estimators | \\(MSE_1\\), \\(MSE_h\\), TMSE, GTMSE, MSCE |\n| Software | R package `smooth` v2.5.3 |\n\nThe design examined both correctly specified and over-parameterised models.\n\nParameter estimation bias and efficiency were assessed using boxplots. Forecast accuracy was not evaluated in the simulations."
+   },
+   {
+    "answer": "E3RQAK",
+    "text": "**Monte Carlo design:**\r\n\r\n- **DGPs:** 500 series of length 5,000 from ETS(A,N,N) with \\(\\alpha=0.2\\), and from ARIMA(0,1,1) with \\(\\theta=0.6\\).\r\n- **Sample sizes:** sub-samples \\(T\\in\\{20,50,100,200,500,1000,5000\\}\\) (with \\(T>h\\)).\r\n- **Horizons:** \\(h\\in\\{10,20,50,100,200\\}\\).\r\n- **Fitted models:** ETS(A,N,N), ETS(A,A,N), ARIMA(0,1,1), ARIMA(1,1,1).\r\n- **Estimators:** \\(\\mathrm{MSE}_1\\), \\(\\mathrm{MSE}_h\\), TMSE, GTMSE, MSCE.\r\n- **Implementation:** R package `smooth` v2.5.3 (`sim.es`, `sim.ssarima`, `es`, `ssarima`).\r\n- **Evaluation:** distribution of parameter estimates across the 500 replications (boxplots for median bias and interquartile range)."
+   },
+   {
+    "answer": "RJVDKF",
+    "text": "The simulation experiments in [location] were designed as follows:\r\n\r\n* **Data Generating Processes (DGPs):** Two experiments were run—one generating data from **ETS(A,N,N)** ($\\alpha = 0.2$) and another from **ARIMA(0,1,1)** ($\\theta = 0.6$).\r\n* **Data Volume & Sub-samples:** 500 time series of 5,000 observations were generated per DGP, evaluated across sub-sample sizes of **20, 50, 100, 200, 500, 1,000, and 5,000**.\r\n* **Fitted Models:** Four models—**ETS(A,N,N)**, **ETS(A,A,N)**, **ARIMA(0,1,1)**, and **ARIMA(1,1,1)**—were fitted to test four specification scenarios (correctly specified, analogous, misspecified, and wrong).\r\n* **Estimators Tested:** **$MSE_1$**, **$MSE_h$**, **TMSE**, **GTMSE**, and **MSCE** (GPL was omitted because it behaves like $MSE_1$).\r\n* **Forecast Horizons ($h$):** **10, 20, 50, 100, and 200** steps ahead (estimation was skipped whenever sample size $\\le h$).\r\n* **Implementation:** Conducted in R using the `smooth` package (`sim.es`, `sim.ssarima`, `es`, and `ssarima`)."
+   },
+   {
+    "answer": "AVEJTH",
+    "text": "Two simulation experiments:\r\n\r\n**Design common to both:**\r\n- 500 time series of 5000 observations each\r\n- Sub-samples of 20, 50, 100, 200, 500, 1000, 5000 observations to assess sample-size effects\r\n- Four models fitted: ETS(A,N,N), ETS(A,A,N), ARIMA(0,1,1), ARIMA(1,1,1) — covering true, analogous, misspecified, and wrong models\r\n- Five estimators: MSE₁, MSE_h, TMSE, GTMSE, MSCE\r\n- Forecast horizons h = 10, 20, 50, 100, 200 (estimation skipped if T ≤ h)\r\n- Estimation via the smooth package (v2.5.3) in R\r\n\r\n**DGPs:**\r\n1. ETS(A,N,N) with α = 0.2\r\n2. ARIMA(0,1,1) with θ = 0.6\r\n\r\nNote: θ = α − 1 links the two DGPs, so the ETS and ARIMA \"true\" models are analogous. GPL was excluded from the simulations."
+   },
+   {
+    "answer": "HQXDJV",
+    "text": "The authors conducted two simulation experiments:\n\n- **Data-generating processes:** ETS(A,N,N) with \\(\\alpha=0.2\\) and ARIMA(0,1,1) with \\(\\theta=0.6\\).\n- **Simulated data:** 500 time series per experiment, each containing 5,000 observations.\n- **Sample sizes:** 20, 50, 100, 200, 500, 1,000 and 5,000.\n- **Forecast horizons:** 10, 20, 50, 100 and 200.\n- **Fitted models:** ETS(A,N,N), ETS(A,A,N), ARIMA(0,1,1) and ARIMA(1,1,1).\n- **Estimators:** MSE₁, MSEₕ, TMSE, GTMSE and MSCE.\n\nCases where the sample size did not exceed the forecast horizon were skipped. GPL was excluded because of its theoretical similarity to MSE₁.\n\nThe objective was to investigate how **sample size, forecast horizon and model misspecification** affect parameter shrinkage, bias, efficiency and consistency."
+   },
+   {
+    "answer": "VYPPKC",
+    "text": "Two Monte Carlo experiments:\r\n\r\n- **DGPs:** ETS(A,N,N) with \\(\\alpha=0.2\\); ARIMA(0,1,1) with \\(\\theta=0.6\\).\r\n- **Series:** 500 series of length 5000 generated for each DGP; estimation repeated on nested samples of size \\(T\\in\\{20,50,100,200,500,1000,5000\\}\\).\r\n- **Fitted models:** ETS(A,N,N), ETS(A,A,N), ARIMA(0,1,1), ARIMA(1,1,1) (covering correct, analogous, misspecified and wrong cases).\r\n- **Estimators:** MSE\\(_1\\), MSE\\(_h\\), TMSE, GTMSE, MSCE (GPL omitted by [location]).\r\n- **Horizons:** \\(h\\in\\{10,20,50,100,200\\}\\) (skipped when \\(T\\le h\\)).\r\n- **Software:** `smooth` package (v2.5.3) in R (`sim.es`, `sim.ssarima`, `es`, `ssarima`)."
+   },
+   {
+    "answer": "JVRWAY",
+    "text": "The simulations varied **sample size, forecast horizon, and model specification**:\r\n\r\n- **Data-generating processes:** \r\n 1. ETS(A,N,N) with \\(\\alpha=0.2\\); \r\n 2. ARIMA(0,1,1) with \\(\\theta=0.6\\). \r\n For each, **500 series of 5,000 observations** were generated.\r\n\r\n- **Sample sizes:** Subsamples of **20, 50, 100, 200, 500, 1,000, and 5,000 observations**.\r\n\r\n- **Fitted models:** ETS(A,N,N), ETS(A,A,N), ARIMA(0,1,1), and ARIMA(1,1,1), producing four situations: **correct, analogous, misspecified, and wrong models**.\r\n\r\n- **Estimators:** Conventional **MSE₁**, **MSEₕ**, **TMSE**, **GTMSE**, and **MSCE**. GPL was excluded because it behaves similarly to MSE₁.\r\n\r\n- **Forecast horizons:** **10, 20, 50, 100, and 200 steps**. Estimation was skipped when the sample size was no greater than the horizon.\r\n\r\nThe results assessed **parameter bias, efficiency, convergence, and shrinkage**—not holdout forecast accuracy. Simulations were implemented in R using **smooth v2.5.3**."
+   },
+   {
+    "answer": "MRDK7V",
+    "text": "The simulation experiments used a Monte Carlo design:\n\n- **Replications:** 500 time series, each containing 5,000 observations.\n- **Data-generating processes:** ETS(A,N,N) with \\(\\alpha=0.2\\) and ARIMA(0,1,1) with \\(\\theta=0.6\\).\n- **Sample sizes:** 20, 50, 100, 200, 500, 1,000 and 5,000.\n- **Forecast horizons:** 10, 20, 50, 100 and 200, with \\(T>h\\).\n- **Fitted models:** ETS(A,N,N), ETS(A,A,N), ARIMA(0,1,1) and ARIMA(1,1,1).\n- **Estimators:** \\(MSE_1\\), \\(MSE_h\\), TMSE, GTMSE and MSCE.\n- **Evaluation:** Parameter estimation bias and efficiency, assessed using boxplots.\n\nThe experiments examined both correct model specification and model misspecification."
+   },
+   {
+    "answer": "XVKYYM",
+    "text": "[location] describes two simulation experiments designed to investigate the effects of sample size, forecast horizon and model misspecification.\n\n- **Data-generating processes (DGPs):** ETS(A,N,N) with \\(\\alpha=0.2\\) and ARIMA(0,1,1) with \\(\\theta=0.6\\).\n- **Simulated data:** 500 time series per experiment, each containing 5,000 observations.\n- **Sample sizes:** 20, 50, 100, 200, 500, 1,000 and 5,000.\n- **Forecast horizons:** 10, 20, 50, 100 and 200.\n- **Fitted models:** ETS(A,N,N), ETS(A,A,N), ARIMA(0,1,1) and ARIMA(1,1,1).\n- **Estimators:** MSE₁, MSEₕ, TMSE, GTMSE and MSCE.\n\nEstimation was skipped whenever the forecast horizon equalled or exceeded the sample size.\n\nThe objective was to compare parameter bias, efficiency, consistency and shrinkage under correctly specified, analogous, misspecified and incorrect models."
+   },
+   {
+    "answer": "KERN9T",
+    "text": "The simulations were **Monte Carlo parameter-estimation experiments**, designed as follows:\r\n\r\n- **Data-generating processes:** \r\n - ETS(A,N,N), with \\(\\alpha=0.2\\); \r\n - ARIMA(0,1,1), with \\(\\theta=0.6\\).\r\n- **Replications:** 500 simulated series per process, each of length 5,000.\r\n- **Sample sizes:** \\(T\\in\\{20,50,100,200,500,1000,5000\\}\\), using subsamples.\r\n- **Forecast horizons:** \\(h\\in\\{10,20,50,100,200\\}\\), with \\(T>h\\).\r\n- **Fitted models:** ETS(A,N,N), ETS(A,A,N), ARIMA(0,1,1), and ARIMA(1,1,1). This provided both correctly specified and over-parameterised/misspecified cases.\r\n- **Estimators compared:** \\(\\mathrm{MSE}_1\\), \\(\\mathrm{MSE}_h\\), TMSE, GTMSE, and MSCE. GPL was not included.\r\n- **Evaluation:** Distributions of parameter estimates across the 500 replications were displayed as boxplots in [location] to assess **median bias and interquartile dispersion**.\r\n\r\nThe experiments used R’s **smooth** package, version 2.5.3. They evaluated parameter estimation—not out-of-sample RMSE or other forecast-accuracy measures."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1016-j-ejor-2022-04-040#Q16",
+  "text": "At what significance level was the MCB test on the rMAE of the M5 forecasts conducted?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'.",
+  "answers": [
+   {
+    "answer": "WMDWFD",
+    "text": "The significance level is **not explicitly stated** in the supplied document. It reports that the MCB test found no statistically significant differences between the five models."
+   },
+   {
+    "answer": "MKJVE7",
+    "text": "Not stated in this paper. [location] only records that the MCB test was run on rMAE ranks across series with `rmcb` from greybox, and [location] reports that the differences were not shown to be significant — no significance level is given. You'd need the paper itself (or `rmcb`'s default, typically 95% confidence) to confirm."
+   },
+   {
+    "answer": "9AT9AJ",
+    "text": "The significance level is **not explicitly stated** in the paper. It was likely 5% (α = 0.05), but this is unconfirmed."
+   },
+   {
+    "answer": "TUW4TD",
+    "text": "The paper does not explicitly state the significance level used for the MCB test on the rMAE of the M5 forecasts. It only notes that the test was conducted using the `rmcb` function from the `greybox` package (whose default significance level is typically 5%, though not specified in the text)."
+   },
+   {
+    "answer": "PNEAYR",
+    "text": "**The significance level is not explicitly stated.** Neither the discussion of the MCB test nor the caption of [location] specifies an α value. Assuming 5% would therefore be an inference, not a reported fact."
+   },
+   {
+    "answer": "AAYEU3",
+    "text": "The paper does not state the significance level. It reports only that an MCB test (Koning et al., 2005) was run on rMAE via the `rmcb` function from the `greybox` package and that certain differences “are not statistically significant” (see the discussion of [location]). No α value is given in the text."
+   },
+   {
+    "answer": "KNNWNA",
+    "text": "The paper doesn't state one — [location] only says an MCB test (Koning et al., 2005) was run on rMAE via `rmcb` from the **greybox** package, with results in [location]. No significance level is reported (the function's default is 0.05, but that isn't specified in the text)."
+   },
+   {
+    "answer": "ENM7VR",
+    "text": "The paper does **not explicitly state** the significance level. If the default `rmcb` setting was used, it was **5% significance**, corresponding to the function’s default **95% confidence level**."
+   },
+   {
+    "answer": "VDERJD",
+    "text": "The paper does not state the significance level used for the MCB test on rMAE (conducted with `rmcb` from the greybox package and referencing Koning et al., 2005)."
+   },
+   {
+    "answer": "CXVDXV",
+    "text": "The paper does not explicitly state a significance level for the MCB test. It reports using the MCB procedure of Koning et al. (2005) implemented via `rmcb` from the greybox package on the ranks of rMAE.\r\n\r\nThe default (and conventional) confidence level for `rmcb` is 0.95, corresponding to a 5% significance level. The paper’s conclusion that the differences between the five models are not statistically significant is consistent with that standard setting."
+   },
+   {
+    "answer": "94X4TV",
+    "text": "The paper does not state the significance level of the MCB test. It only reports that the differences between the five models were not shown to be statistically significant."
+   },
+   {
+    "answer": "WCRRFD",
+    "text": "The supplied text does not specify the significance level of the MCB test."
+   },
+   {
+    "answer": "P7QPXK",
+    "text": "The provided source does not state the specific significance level (e.g., 5% or 1%) used for the MCB test on the rMAE of the M5 forecasts. \r\n\r\nIt only notes that the test was conducted using `rmcb` from the R package `greybox` (version 0.6.9) and that the differences in rMAE among the five models were not found to be statistically significant."
+   },
+   {
+    "answer": "9UFJ4X",
+    "text": "The paper does not state the significance level.\r\n\r\nIt reports conducting an MCB test (Koning et al., 2005) on rMAE via the `rmcb` function from the `greybox` package, but gives no α value."
+   },
+   {
+    "answer": "K4WUKQ",
+    "text": "The paper **does not state the significance level** used for the MCB test. It reports only that the test was implemented using `rmcb` from the **greybox** package; neither [location] nor the accompanying text specifies \\(\\alpha\\) or a confidence level. Thus, a 5% level should not be attributed to the paper without independently confirming the software defaults."
+   },
+   {
+    "answer": "UJK7XN",
+    "text": "The paper does not state the significance level. It only reports that VETS F (long history) had the lowest mean rank but was **not statistically different** from VETS D, ETS LN, ETS (ADAM), ETS (long), and VETS D (short) — without specifying the alpha level used in the MCB test (Koning et al., 2005)."
+   }
+  ]
+ }
+]

@@ -1,0 +1,722 @@
+[
+ {
+  "question": "doi-10-1093-imaman-dpad028#Q3",
+  "text": "Which model and error distribution did automatic selection choose for the electric vehicle charging data, with what AICc, and how did it compare with an additive model?",
+  "reference": "ETS(M,Md,M) with the Gamma distribution, selected by AICc among pure multiplicative models and distributions with auto.adam(), with AICc 6,398.570. An ETS(A,Ad,A) model with the Normal distribution had AICc 6,418.296, so the pure multiplicative model was preferred.",
+  "marking": "Required: ETS(M,Md,M) with the Gamma distribution, its AICc of 6,398.570, and that the additive ETS(A,Ad,A) model with the Normal distribution had a higher AICc (6,418.296), so the pure multiplicative model was preferred. Not required: the estimated parameters (α = 0.1683, β = 0, γ = 0.0013, φ = 0.9925, σ = 0.276); how the selection was done. Wrong: a different model, distribution or AICc value.",
+  "answers": [
+   {
+    "answer": "T39EKX",
+    "text": "**Chosen:** ETS(M,Md,M) with Gamma errors — AICc **6398.57**, vs additive ETS(A,Ad,A) with Normal errors at **6418.296** (≈19.7 lower), both on 497 observations (511 daily values, 14 held out).\n\nOn the initial low-volume 49-observation subsample, the Gamma multiplicative model gave strictly positive 95% prediction intervals; the Normal additive model did not.\n\nCaveat: single proprietary series, not publicly shareable; author rates the strength low."
+   },
+   {
+    "answer": "RRJPTK",
+    "text": "It chose ETS(M,Md,M) with a Gamma distribution, AICc = 6,398.570. The additive ETS(A,Ad,A) with Normal errors had AICc = 6,418.296, so the multiplicative Gamma model was better by about 19.7 AICc points."
+   },
+   {
+    "answer": "UDUWM7",
+    "text": "Automatic selection chose ETS(M,Md,M) with the Gamma distribution (AICc = 6 398.570). The additive ETS(A,Ad,A) with Normal errors had a higher AICc of 6 418.296, so the multiplicative Gamma model was preferred."
+   },
+   {
+    "answer": "VVXJ7P",
+    "text": "In [location], automatic selection chose **ETS(M,Md,M) with a Gamma distribution**.\n\n| Model | Distribution | AICc |\n|---|---|---:|\n| ETS(M,Md,M) | Gamma | **6,398.570** |\n| ETS(A,Ad,A) | Normal | 6,418.296 |\n\nThe multiplicative model had an AICc lower by **19.726**, indicating stronger support under AICc, but not necessarily better holdout forecasting accuracy."
+   },
+   {
+    "answer": "T4JQQJ",
+    "text": "* **Selected Model & Distribution:** Automatic selection (`auto.adam`) chose **ETS(M,Md,M)** with a **Gamma** error distribution.\r\n* **AICc:** **6,398.570**.\r\n* **Comparison with Additive Model:** A pure additive **ETS(A,Ad,A)** model with Normal errors yielded a higher AICc of **6,418.296**, making the pure multiplicative Gamma model a better fit for the data."
+   },
+   {
+    "answer": "CYRQUC",
+    "text": "Automatic selection chose **ETS(M,Md,M) with the Gamma distribution**, with AICc = **6398.570**.\r\n\r\nAn additive ETS(A,Ad,A) model with Normal errors had a higher AICc of **6418.296**, so the pure multiplicative Gamma model was preferred."
+   },
+   {
+    "answer": "HW4E73",
+    "text": "Automatic selection chose **ETS(M,Md,M) with Gamma errors**—multiplicative error, damped multiplicative trend, and multiplicative seasonality—with **AICc = 6398.57**.\r\n\r\nThe additive **ETS(A,Ad,A) with Normal errors** had **AICc = 6418.296**, so the selected Gamma model’s AICc was **19.726 points lower**."
+   },
+   {
+    "answer": "A4QK77",
+    "text": "**ETS(M,Md,M) with Gamma errors**, selected by `auto.adam`, with **AICc = 6,398.570**.\r\n\r\nIt was lower than the additive **ETS(A,Ad,A) with Normal errors** (AICc = 6,418.296)."
+   },
+   {
+    "answer": "RCNUW3",
+    "text": "Automatic selection chose **ETS(M,Md,M) with Gamma errors**, achieving an AICc of **6398.57**.\n\nThe additive ETS(A,Ad,A) model with Normal errors had a higher AICc of **6418.296**.\n\nThe multiplicative Gamma model therefore provided a better fit according to AICc."
+   },
+   {
+    "answer": "KVUWUR",
+    "text": "Automatic selection using AICc chose the **ETS(M,Md,M) model with the Gamma distribution**.\n\n| Model | AICc |\n|---|---:|\n| ETS(M,Md,M) – Gamma | **6398.570** |\n| ETS(A,Ad,A) – Normal | 6418.296 |\n\nThe multiplicative model had an AICc lower by **19.726**, indicating that it was more appropriate for the electric vehicle charging data.\n\n(Source: [location].)"
+   },
+   {
+    "answer": "CNDYT9",
+    "text": "Automatic selection chose **ETS(M,Md,M) with a Gamma error distribution**—multiplicative error, damped multiplicative trend, and multiplicative seasonality—with **AICc = 6,398.570**.\r\n\r\nThe comparison **ETS(A,Ad,A) model with Normal errors** had **AICc = 6,418.296**, so the selected multiplicative model’s AICc was **19.726 lower**, indicating a better fit."
+   },
+   {
+    "answer": "Y79DQX",
+    "text": "Automatic AICc selection (`smooth::auto.adam`) chose **ETS(M,Md,M) with Gamma errors**, with **AICc = 6398.57**.\r\n\r\nThe comparison additive model was **ETS(A,Ad,A) with Normal errors**, which had a higher **AICc = 6418.296** — a difference of about 19.7 in favor of the multiplicative Gamma model. Additionally, on the low-volume initial 49-observation subsample, the Gamma model produced strictly positive 95% prediction intervals, while the Normal additive model did not."
+   },
+   {
+    "answer": "7FYXEH",
+    "text": "Automatic selection chose **ETS(M,Md,M) with a Gamma error distribution**, achieving an AICc of **6398.57**.\n\nThe additive ETS(A,Ad,A) model with Normal errors had an AICc of **6418.296**.\n\nThe multiplicative Gamma model was therefore preferred, with an AICc approximately **19.73 points lower**."
+   },
+   {
+    "answer": "NTT77N",
+    "text": "Automatic selection (`smooth::auto.adam`) chose the pure multiplicative model \\(\\mathrm{ETS}(M,Md,M)\\) with Gamma errors, with AICc \\(= 6398.57\\). This is lower than the AICc of \\(6418.296\\) obtained by the additive model \\(\\mathrm{ETS}(A,Ad,A)\\) with Normal errors."
+   },
+   {
+    "answer": "KTUTDW",
+    "text": "Automatic selection (`smooth::auto.adam`) chose the **ETS(M,Md,M)** model with a **Gamma** error distribution, achieving an **AICc of 6398.57**. \r\n\r\nCompared to the pure additive **ETS(A,Ad,A)** model with Normal errors:\r\n* **Better fit:** It achieved a substantially lower AICc (**6398.57** vs. **6418.296**).\r\n* **Strictly positive intervals:** On the low-volume initial 49-observation subsample, it produced strictly positive 95% prediction intervals, whereas the additive Normal model generated negative lower bounds."
+   },
+   {
+    "answer": "FEUYCQ",
+    "text": "**Selected:** ETS(M,Md,M) with the **Gamma** distribution, chosen by `auto.adam` via AICc over both components and distributions — **AICc = 6398.570**.\n\nParameters: α̂=0.1683, β̂=0.0000, γ̂=0.0013, φ̂=0.9925, σ̂=0.276 (trend not updated, seasonality changes slowly).\n\n**Comparison:** ETS(A,Ad,A) with Normal errors gave **AICc = 6418.296**, i.e. ~19.7 higher, indicating the pure multiplicative model is more appropriate for these data."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1093-imaman-dpad028#Q5",
+  "text": "What restrictions does the paper place on the parameters of the Inverse Gaussian, Log-Normal and Gamma distributions of the error term 1 + ϵt in ETS(M,*,*) models, and why?",
+  "reference": "The expectation of 1 + ϵt must equal 1: for the Inverse Gaussian μ = 1, for the Log-Normal μ = −σ²/2, and for the Gamma the shape ξ = 1/σ². This guarantees that the one-step-ahead point forecast equals the expectation of the model, which the construction of the model needs (fitted values are the one-step-ahead forecasts that start the recursion).",
+  "marking": "Required: the expectation of 1 + ϵt must equal 1, and the restriction for each distribution: Inverse Gaussian μ = 1; Log-Normal μ = −σ²/2; Gamma shape ξ = 1/σ². Not required: the reason (that it makes the one-step-ahead point forecast equal the expectation of the model, which the construction of the model needs). Wrong: a wrong restriction for any of the three distributions.",
+  "answers": [
+   {
+    "answer": "JP9XNX",
+    "text": "According to [location], the restrictions are:\n\n| Distribution | Parameter restriction |\n|---|---|\n| Inverse Gaussian | \\(\\mu=1\\) |\n| Log-Normal | \\(\\mu=-\\sigma^2/2\\) |\n| Gamma | \\(\\xi=1/\\sigma^2\\) |\n\nThese restrictions ensure that\n\n\\[\nE(1+\\epsilon_t)=1\n\\]\n\nor, equivalently, \\(E(\\epsilon_t)=0\\).\n\n**Why?** This guarantees that the one-step-ahead point forecasts coincide with the conditional arithmetic expectations, preserving a fundamental property of the ETS framework."
+   },
+   {
+    "answer": "UAVEVY",
+    "text": "The paper requires \\(E(1+\\epsilon_t)=1\\) (so that one-step-ahead fitted values equal the conditional expectation, which is needed to start the recursion and keep the transition equation consistent). This forces the restrictions:\r\n\r\n- **Inverse Gaussian** \\(IG(\\mu,\\sigma^2)\\): \\(\\mu=1\\)\r\n- **Log-Normal** \\(\\log N(\\mu,\\sigma^2)\\): \\(\\mu=-\\sigma^2/2\\)\r\n- **Gamma** \\(\\Gamma(\\xi,\\sigma^2)\\): \\(\\xi=1/\\sigma^2\\)\r\n\r\n(These appear in [location] and the accompanying discussion in [location].)"
+   },
+   {
+    "answer": "3Q9QHU",
+    "text": "The paper imposes these restrictions so that \\(\\mathrm{E}(1+\\epsilon_t)=1\\) (required for one-step-ahead point forecasts to equal the conditional expectation and for the recursion to be consistent; see [location]):\r\n\r\n- Inverse Gaussian: \\(\\mu=1\\)\r\n- Log-Normal: \\(\\mu=-\\sigma^2/2\\)\r\n- Gamma: \\(\\xi=1/\\sigma^2\\)\r\n\r\n([location] and the surrounding discussion in [location])."
+   },
+   {
+    "answer": "4AY3WH",
+    "text": "The paper imposes the following parameter restrictions:\n\n- **Inverse Gaussian:** \\(\\mu=1\\).\n- **Log-Normal:** \\(\\mu=-\\frac{\\sigma^2}{2}\\).\n- **Gamma:** \\(\\xi=\\frac{1}{\\sigma^2}\\), where \\(\\xi\\) is the shape parameter.\n\nThese restrictions ensure that \\(E(1+\\epsilon_t)=1\\), or equivalently \\(E(\\epsilon_t)=0\\), as required by the multiplicative ETS framework. All three distributions also ensure that the multiplicative error term remains strictly positive."
+   },
+   {
+    "answer": "79QFPQ",
+    "text": "All three are restricted so that **E(1 + εₜ) = 1**, which keeps the conventional point forecast interpretable and preserves the model's multiplicative structure ([location].1):\n\n| Distribution | Restriction | Resulting variance |\n|---|---|---|\n| Inverse Gaussian 𝓘𝓖(μ, σ²) | μ = 1 | σ² |\n| Log-Normal log𝓝(μ, σ²) | μ = −σ²/2 | e^{σ²} − 1 |\n| Gamma Γ(ξ, σ²) | ξ = σ⁻² | σ² |\n\nNote μ is the mean of log(1+εₜ) for Log-Normal, not of the error itself — hence the offset. Normal needs only μ = 1.\n\nConsequences: IG has a closed-form scale MLE; Log-Normal's likelihood becomes non-convex with a scale estimate existing only in some cases; Gamma has no closed-form scale MLE. This underpins the convenience argument [location]."
+   },
+   {
+    "answer": "KWXC3X",
+    "text": "The paper imposes the following parameter restrictions on the error term $1+\\epsilon_t$:\r\n\r\n* **Inverse Gaussian ($\\mathcal{IG}(\\mu, \\sigma^2)$):** $\\mu = 1$\r\n* **Log-Normal ($\\log\\mathcal{N}(\\mu, \\sigma^2)$):** $\\mu = -\\frac{\\sigma^2}{2}$\r\n* **Gamma ($\\Gamma(\\xi, \\sigma^2)$):** $\\xi = \\frac{1}{\\sigma^2}$\r\n\r\n**Why these restrictions are needed:**\r\nThey ensure that the expected value of the multiplicative error term equals 1, i.e., $E(1+\\epsilon_t) = 1$ (meaning $E(\\epsilon_t) = 0$). This guarantees that one-step-ahead point forecasts coincide with the model's conditional expectations—a requirement for starting the recursion (where fitted values equal one-step-ahead forecasts) and keeping the transition equations consistent in holdout periods."
+   },
+   {
+    "answer": "RYXMHC",
+    "text": "They impose E(1 + εt) = 1 so one-step forecasts match conditional expectations.\r\n\r\n- Inverse Gaussian: location μ = 1.\r\n- Log-Normal: location μ = −σ²/2.\r\n- Gamma: shape ξ = 1/σ².\r\n\r\nThis keeps the error mean at one and avoids bias in the ETS recursion."
+   },
+   {
+    "answer": "9PPUNQ",
+    "text": "The paper imposes the following restrictions:\n\n| Distribution | Parameter restriction |\n|---|---|\n| Inverse Gaussian | \\(\\mu=1\\) |\n| Log-Normal | \\(\\mu=-\\sigma^2/2\\) |\n| Gamma | \\(\\xi=1/\\sigma^2\\) |\n\nThese restrictions ensure that\n\n\\[\n\\mathbb{E}(1+\\epsilon_t)=1,\n\\]\n\nor equivalently, \\(\\mathbb{E}(\\epsilon_t)=0\\), as required by the ETS model.\n\nAll three distributions also have strictly positive support, ensuring that \\(1+\\epsilon_t>0\\)."
+   },
+   {
+    "answer": "EE9HMX",
+    "text": "**Why the restrictions are imposed**\r\nEach distribution's parameters are restricted so that the multiplicative error term $1 + \\epsilon_t$ has a unit mean ($E(1 + \\epsilon_t) = 1$, equivalent to $E(\\epsilon_t) = 0$).\r\n\r\n**Specific parameter restrictions**\r\n* **Inverse Gaussian** $\\mathcal{IG}(\\mu, \\sigma^2)$: Location is set to $\\mu = 1$ (since $E(1 + \\epsilon_t) = \\mu$).\r\n* **Log-Normal** $\\log\\mathcal{N}(\\mu, \\sigma^2)$: Location is set to $\\mu = -\\frac{\\sigma^2}{2}$ (since $E(1 + \\epsilon_t) = e^{\\mu + \\frac{\\sigma^2}{2}}$).\r\n* **Gamma** $\\Gamma(\\xi, \\sigma^2)$: Shape is set to $\\xi = \\frac{1}{\\sigma^2}$ (since $E(1 + \\epsilon_t) = \\xi\\sigma^2$)."
+   },
+   {
+    "answer": "W7CPUU",
+    "text": "The paper restricts each distribution so that **\\(E(1+\\epsilon_t)=1\\)**, meaning \\(E(\\epsilon_t)=0\\):\r\n\r\n| Error distribution | Restriction | Reason |\r\n|---|---|---|\r\n| Inverse Gaussian | \\(\\mu=1\\) | Its mean is \\(\\mu\\). |\r\n| Log-Normal | \\(\\mu=-\\sigma^2/2\\) | Its mean is \\(e^{\\mu+\\sigma^2/2}\\), which then equals 1. |\r\n| Gamma | \\(\\xi=1/\\sigma^2\\) | With scale \\(\\sigma^2\\), its mean is \\(\\xi\\sigma^2\\), which then equals 1. |\r\n\r\nThis unit-mean condition ensures that the one-step-ahead point forecast—and therefore the model’s fitted values—corresponds to the conditional expectation, as required for the ETS model’s construction and recursive updating."
+   },
+   {
+    "answer": "4DQEYX",
+    "text": "**Restriction:** all three are constrained so that **E(1+εₜ) = 1**:\n\n- **IG(μ, σ²)**: μ = 1\n- **logN(μ, σ²)**: μ = −σ²/2\n- **Γ(ξ, σ²)**: ξ = 1/σ²\n\n**Why:** the unit-mean assumption guarantees that one-step-ahead point forecasts equal the model's conditional expectations. This is needed for the fitted values to coincide with one-step-ahead forecasts and to start the recursion; otherwise the transition equation in the holdout would differ from the assumed one, requiring expectations of products of random variables.\n\nThese restrictions also reshape the log-likelihoods and complicate scale estimation — e.g. logN's two-root/non-convex likelihood and Gamma's lack of a closed-form MLE — whereas IG's μ=1 leaves a simple closed-form estimate."
+   },
+   {
+    "answer": "R9YUMP",
+    "text": "The restrictions ensure that the multiplicative error has **unit mean**, \\(\\mathrm{E}(1+\\varepsilon_t)=1\\):\r\n\r\n| Distribution of \\(1+\\varepsilon_t\\) | Parameter restriction | Resulting mean |\r\n|---|---|---|\r\n| Inverse Gaussian \\(IG(\\mu,\\sigma^2)\\) | \\(\\mu=1\\) | \\(\\mu=1\\) |\r\n| Log-Normal \\(\\log N(\\mu,\\sigma^2)\\) | \\(\\mu=-\\sigma^2/2\\) | \\(e^{\\mu+\\sigma^2/2}=1\\) |\r\n| Gamma \\(\\Gamma(\\xi,\\sigma^2)\\) | \\(\\xi=1/\\sigma^2\\) | \\(\\xi\\sigma^2=1\\) |\r\n\r\nThe unit-mean condition ensures that **one-step-ahead point forecasts equal conditional expectations**, so fitted values can be constructed as one-step forecasts and the usual forecast recursion remains valid. Without it, the authors note that the holdout transition equation would change and expectations of products of random variables would need to be calculated."
+   },
+   {
+    "answer": "FHVT94",
+    "text": "All three are restricted so the multiplicative error has unit mean, E(1 + ϵt) = 1, keeping the model unbiased:\r\n\r\n- **Inverse Gaussian**: location μ = 1 (scale σ² free), so mean = μ = 1.\r\n- **Log-Normal**: location μ = −σ²/2, so mean = exp(μ + σ²/2) = 1.\r\n- **Gamma**: shape ξ = 1/σ², so mean = ξσ² = 1.\r\n\r\nThis unit-mean restriction is what allows these positive distributions to be applied directly to the multiplicative error of conventional ETS(M,*,*) models without log-transforming the model."
+   },
+   {
+    "answer": "UDYM7W",
+    "text": "The paper imposes the following parameter restrictions:\n\n| Distribution | Restriction |\n|---|---|\n| Inverse Gaussian | \\(\\mu=1\\) |\n| Log-Normal | \\(\\mu=-\\frac{\\sigma^2}{2}\\) |\n| Gamma | \\(\\xi=\\frac{1}{\\sigma^2}\\) |\n\nHere, \\(\\mu\\) is the location parameter, \\(\\sigma^2\\) is the scale parameter and \\(\\xi\\) is the shape parameter.\n\nThese restrictions ensure that **the multiplicative error term has unit expectation**, \\(E(1+\\epsilon_t)=1\\), or equivalently, \\(E(\\epsilon_t)=0\\), as required by the ETS framework."
+   },
+   {
+    "answer": "YADHQN",
+    "text": "**The restrictions enforce the model requirement \\(E(1+\\epsilon_t)=1\\):**\r\n\r\n- **Inverse Gaussian**: location \\(\\mu=1\\) (so \\(E(1+\\epsilon_t)=\\mu=1\\)).\r\n- **Log-Normal**: location \\(\\mu=-\\sigma^2/2\\) (so \\(E(1+\\epsilon_t)=e^{\\mu+\\sigma^2/2}=1\\)).\r\n- **Gamma**: shape \\(\\xi=\\sigma^{-2}\\) (so \\(E(1+\\epsilon_t)=\\xi\\sigma^2=1\\)).\r\n\r\nThese follow directly from the assumption that the multiplicative error is i.i.d. with unit mean."
+   },
+   {
+    "answer": "YA7RA3",
+    "text": "The paper restricts the parameters so that \\(E(1+\\epsilon_t)=1\\):\r\n\r\n- Inverse Gaussian: location \\(\\mu=1\\)\r\n- Log-Normal: location \\(\\mu=-\\sigma^2/2\\)\r\n- Gamma: shape \\(\\xi=\\sigma^{-2}\\) (with scale \\(\\sigma^2\\))\r\n\r\nThis unit-mean restriction ensures that the one-step-ahead fitted values coincide with the conditional expectations, which is required for the model recursion and for the conventional point forecasts to be consistent with the mean."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1016-j-ejor-2022-04-040#Q20",
+  "text": "What WRMSSE, the error measure of the M5 competition, did VETS D and VETS F achieve on the M5 data?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'.",
+  "answers": [
+   {
+    "answer": "4UPENQ",
+    "text": "The paper **does not compute or report WRMSSE** (Weighted Root Mean Squared Scaled Error) for `VETS D` or `VETS F`. \r\n\r\nInstead of using the M5 competition's original setup (which evaluates 42,840 daily series across all hierarchical aggregation levels using dollar-sales-weighted RMSSE), the authors aggregated the M5 data to monthly department-store series and evaluated forecast accuracy using **rMAE** (and **GMRAE** for the space-planning horizons), noting they also checked **rRMSE**."
+   },
+   {
+    "answer": "WQY9J9",
+    "text": "**Neither model has a reported WRMSSE score in the supplied text.** The M5 evaluation instead uses rMAE, GMRAE, prediction interval coverage and relative pinball loss.\n\nConsequently, their performance cannot be directly compared with the official M5 competition WRMSSE scores using the reported results."
+   },
+   {
+    "answer": "MAJ9UV",
+    "text": "The paper does **not report WRMSSE** for either VETS D or VETS F. It evaluates forecast accuracy on the monthly M5 data using rMAE and GMRAE instead. Therefore, their WRMSSE scores are unknown."
+   },
+   {
+    "answer": "HAC3UC",
+    "text": "The paper doesn't report WRMSSE. Its M5 evaluation uses rMAE (relative to Naïve), GMRAE for specific horizons, coverage and relative pinball values — no WRMSSE figures are given for any model."
+   },
+   {
+    "answer": "7NFWKN",
+    "text": "The paper does not evaluate VETS D or VETS F using WRMSSE. \r\n\r\nInstead, it measures forecast accuracy on the M5 data using **rMAE** (relative mean absolute error), **GMRAE** (geometric mean relative absolute error), **rPinballU** / **rPinballL** (relative pinball losses), and **coverage** of the 95% prediction intervals."
+   },
+   {
+    "answer": "E47RYQ",
+    "text": "**No WRMSSE values were reported for either VETS D or VETS F.** The paper’s M5 analysis used **rMAE**, with Naïve forecasts as the benchmark, and also calculated rRMSE. Therefore, WRMSSE cannot be determined from the reported results."
+   },
+   {
+    "answer": "V4EC7V",
+    "text": "The paper **does not report WRMSSE** for either VETS D or VETS F. Its M5 evaluation uses **rMAE**, pinball losses, prediction-interval coverage, and GMRAE instead."
+   },
+   {
+    "answer": "MRRXAY",
+    "text": "Not reported. WRMSSE is not among the measures used here — [location] evaluates rMAE (vs Naive), rPinballU/rPinballL, coverage and GMRAE. The data are also aggregated to monthly department level (69 series in 11 groups), not the competition's daily item-level hierarchy with dollar weights, so WRMSSE could not be computed from this setup anyway."
+   },
+   {
+    "answer": "C9R3JF",
+    "text": "The paper **does not report WRMSSE** for either VETS D or VETS F.\n\nInstead, the authors evaluated forecast accuracy using rMAE relative to Naïve forecasts. They also calculated rRMSE but did not report those results because the model rankings were similar."
+   },
+   {
+    "answer": "H7Y7H9",
+    "text": "The paper does **not** report WRMSSE (or any RMSSE-based measure from the M5 competition) for VETS D or VETS F.\r\n\r\nIt evaluates accuracy on the aggregated monthly department-store M5 series using relative measures, principally rMAE (geometric mean and median, benchmarked to the naïve method), plus GMRAE at selected horizons, relative pinball losses, and interval coverage."
+   },
+   {
+    "answer": "9Y7D99",
+    "text": "The paper does not report WRMSSE (or RMSSE) for VETS D or VETS F on the M5 data. It evaluates with rMAE, coverage, pinball and GMRAE relative to Naïve instead."
+   },
+   {
+    "answer": "7QMA4M",
+    "text": "The paper does not report WRMSSE. It uses rMAE, rRMSE, GMRAE, coverage and pinball values with Naïve forecasts as the benchmark — not the M5 competition's WRMSSE measure."
+   },
+   {
+    "answer": "HQ7FDV",
+    "text": "The paper does not report WRMSSE (the official M5 competition metric) for VETS D or VETS F.\r\n\r\nIts M5 analysis uses monthly department-level aggregates (69 series) and evaluates point-forecast accuracy with rMAE (relative to Naive, geometric mean and median) and GMRAE, plus prediction-interval measures. It does not compute or report the weighted hierarchical RMSSE used in the original M5 competition."
+   },
+   {
+    "answer": "N443F3",
+    "text": "**The paper does not report WRMSSE for either VETS D or VETS F.** It uses rMAE and GMRAE to evaluate point forecast accuracy, and mentions calculating rRMSE without reporting its numerical results.\n\nConsequently, their performance under the official M5 competition metric is unknown."
+   },
+   {
+    "answer": "TYXVYM",
+    "text": "The paper does not report WRMSSE (or RMSSE). Its M5 evaluation uses rMAE (geometric means and medians), relative pinball, coverage, and GMRAE; it does not compute or present the competition’s official weighted RMSSE."
+   },
+   {
+    "answer": "JVEFHU",
+    "text": "The paper does not report WRMSSE. The M5 evaluation uses rMAE, rRMSE, GMRAE, rPinballU/L and coverage — not the M5 competition's WRMSSE — so those values are not available from this document."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1093-imaman-dpad028#Q20",
+  "text": "What smoothing parameters did the model in the paper's M3 competition example estimate?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'. A nearby statement, that the difference between the point forecast and the conditional expectation grows exponentially with the horizon in that example, does not answer it.",
+  "answers": [
+   {
+    "answer": "WRUARW",
+    "text": "The paper does not report the estimated smoothing parameters. It states only that an \\(\\mathrm{ETS}(M,M,N)\\) model was fitted to M3 series N2703 with `adam` from the smooth package (v3.2.0) and that the gap between the conventional point forecast and the simulated conditional expectation grows exponentially with the horizon."
+   },
+   {
+    "answer": "DTY3WX",
+    "text": "The paper **does not report their numerical estimates**. The M3 example uses **ETS(M,M,N)**, which estimates the level smoothing parameter \\(\\alpha\\) and trend smoothing parameter \\(\\beta\\), but only states that the model was fitted to series N2703 using `adam` from `smooth` v3.2.0."
+   },
+   {
+    "answer": "UEKDEE",
+    "text": "The M3 example (series N2703) uses **ETS(M,M,N)**, which has two smoothing parameters:\n\n- \\(\\alpha\\) — level smoothing.\n- \\(\\beta\\) — trend smoothing.\n\nThe paper does not report their estimated numerical values."
+   },
+   {
+    "answer": "NAY7AJ",
+    "text": "The supplied document identifies the fitted model as ETS(M,M,N), but does not report the estimated level (\\(\\alpha\\)) or trend (\\(\\beta\\)) smoothing parameter values."
+   },
+   {
+    "answer": "UXDFP7",
+    "text": "The paper **does not report** the specific estimated smoothing parameter values ($\\hat{\\alpha}$ and $\\hat{\\beta}$) for the `ETS(M,M,N)` model fitted to the M3 competition series (**N2703**) in [location]. It only notes that the model was fitted using the `adam` function to compare its 1- to 18-step-ahead point forecasts against the simulated conditional expectation."
+   },
+   {
+    "answer": "7H9Q4A",
+    "text": "**The paper does not report them.**\r\n\r\nIt states that ETS(M,M,N) was fitted to M3 series N2703 via `adam` (smooth package v3.2.0) and used to compare the conventional point forecast with the simulated conditional expectation, but it gives no numerical values for \\(\\alpha\\), \\(\\beta\\), or any other estimated parameters."
+   },
+   {
+    "answer": "HXWVDM",
+    "text": "The ETS(M,M,N) model fitted to M3 series N2703 estimated two smoothing parameters:\n\n- **α (alpha):** level smoothing.\n- **β (beta):** trend smoothing.\n\nTheir numerical estimates are not provided in the uploaded paper."
+   },
+   {
+    "answer": "UKR4WF",
+    "text": "The paper doesn't report them. The M3 example (series N2703, fitted with ETS(M,M,N) via `adam`) only describes the negative trend and shows the growing gap between point forecast and simulated expectation in [location] — no parameter estimates are given.\n\nEstimated parameters are reported only for the EV charging example in [location]: α̂=0.1683, β̂=0.0000, γ̂=0.0013, φ̂=0.9925, σ̂=0.276."
+   },
+   {
+    "answer": "VPKU4F",
+    "text": "The paper does not report them. It only says ETS(M,M,N) was applied to series N2703 with `adam` from smooth v3.2.0; the estimated smoothing parameters are not given in the text."
+   },
+   {
+    "answer": "EK7FHR",
+    "text": "The paper does not report the estimated smoothing parameters for the ETS(M,M,N) model fitted to M3 series N2703. It only states that the model was applied with `adam` (smooth package) and shows the resulting series and the growing gap between the conventional point forecast and the simulated conditional expectation in [location]."
+   },
+   {
+    "answer": "XDT7QY",
+    "text": "The paper does not report the estimated smoothing parameter values for the ETS(M,M,N) model applied to M3 series N2703.\n\nThe model has two smoothing parameters: level (\\(\\alpha\\)) and trend (\\(\\beta\\)), but their numerical estimates are not provided."
+   },
+   {
+    "answer": "JDMYVE",
+    "text": "The provided paper summary (paper) does not report the specific smoothing parameter values estimated for the M3 competition example (series N2703). It only notes that an **ETS(M,M,N)** model was fitted using `adam` from the `smooth` package (v3.2.0) to compare the conventional point forecast against the simulated conditional expectation over 1 to 18 steps ahead."
+   },
+   {
+    "answer": "VXHMEP",
+    "text": "The M3 example used **ETS(M,M,N)**, so it estimated the level smoothing parameter \\(\\alpha\\) and trend smoothing parameter \\(\\beta\\); there was no seasonal \\(\\gamma\\). However, the paper **does not report their numerical estimates**."
+   },
+   {
+    "answer": "HDVEDU",
+    "text": "The paper doesn't report them. [location] gives only the model specification — ETS(M,M,N) fitted to M3 series N2703 with `adam` from smooth v3.2.0, forecasts 1–18 steps ahead — and the qualitative result (gap negligible short-term, growing exponentially). No α or β estimates appear in the paper.\n\nNote also that [location]'s restriction α ∈ [0,1] is derived only for ETS(M,N,N); for this model it's assumed by analogy (unchecked)."
+   },
+   {
+    "answer": "MFK9XT",
+    "text": "The paper does not report the estimated smoothing parameters for the ETS(M,M,N) model fitted to M3 series N2703."
+   },
+   {
+    "answer": "79WNMH",
+    "text": "The paper doesn't report them. It only documents that ETS(M,M,N) was fitted to M3 series N2703 with `adam` (smooth 3.2.0), producing 1–18 step forecasts where the gap between point forecast and simulated conditional expectation grew exponentially — no parameter estimates (α, β) are given."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1002-nav-22074#Q13",
+  "text": "What supports the claim that CES can model both stationary and non-stationary series without a model selection step, and what limitations of this evidence does the paper itself state?",
+  "reference": "The eigenvalues of the CES transition matrix show that the model is stationary or not depending on α0 and α1 (non-stationary when α1 > 1), passing between the two without a switch. Two M3 series illustrate it: on a stationary series (1664) CES estimated a stationary parameter, on a trended one (2721) a non-stationary one. The authors state no limitation of this evidence.",
+  "marking": "Required: stationarity of CES depends on α0 and α1 through the eigenvalues of its transition matrix (non-stationary when α1 > 1), so the model passes between stationary and non-stationary without a switch; and the two M3 examples: on a stationary series (1664) CES estimated a stationary parameter, on a trended series (2721) a non-stationary one. Not required: the series numbers; giving limitations. Limitations the authors state: none. Limitations: correct if the answer gives limitations from this list or says the authors state none. Wrong: presenting as the authors' a limitation not in this list (also overreach).",
+  "answers": [
+   {
+    "answer": "DWHQDR",
+    "text": "**Supporting evidence:**\n\n- **Theoretical:** CES transitions continuously between stationary and non-stationary behaviour depending on its complex smoothing parameter, without switching between separate trend models. \n- **Empirical:** Two M3 series, one stationary and one trended, yielded smoothing parameters in the corresponding stationary and non-stationary regions. \n\n**Limitations acknowledged in the paper:**\n\n- The stability conditions for seasonal CES are not derived.\n- CES is formulated only with additive errors.\n- Selection between seasonal and non-seasonal CES is still required. \n\nAdditionally, the two illustrative series provide limited empirical evidence of general applicability."
+   },
+   {
+    "answer": "HWJ47E",
+    "text": "**Supporting evidence and arguments:**\r\n\r\n* **Eigenvalue and stability analysis:** Analyzing the eigenvalues of the CES state-space transition matrix shows that CES is stationary when $\\alpha_1 < 5 - 2\\alpha_0$, $\\alpha_1 < 1$, and $\\alpha_1 > 1 - \\alpha_0$, and non-stationary when $\\alpha_1 > 1$. Both stationary and non-stationary parameter values lie inside the model's stability region (derived from the invertibility conditions of its underlying ARMA(2,2) form), allowing the model to pass continuously between stationary and non-stationary regimes as $\\alpha_0 + i\\alpha_1$ changes.\r\n* **Encompassing level and trend trajectories:** Depending on $\\alpha_0 + i\\alpha_1$, CES generates flat lines (matching `ETS(A,N,N)` when $\\alpha_1 = 1$), exponential growth, exponential decline, or damped/diverging oscillations. Because a single non-seasonal CES model captures level, multiplicative trends, and approximates additive trends without separating level and trend components, model selection reduces to a binary choice between seasonal and non-seasonal CES.\r\n* **Empirical examples and competition benchmarks:** On individual M3 examples, CES estimated a stationary parameter ($0.99999 + 0.99884i$) on stationary series 1664 and a non-stationary parameter ($1.48098 + 1.00346i$) on trended series 2721. Across the M1, M3, tourism, and M4 datasets, CES with automatic seasonal selection outperformed ETS, ARIMA, and the Theta method on most point-error measures.\r\n\r\n**Stated limitations and caveats:**\r\n\r\n* **Model selection is reduced, not completely eliminated:** While no selection is needed between stationary/non-stationary or level/trend forms, choosing between seasonal and non-seasonal CES via an information criterion is still required.\r\n* **Seasonal CES lacks derived stability/stationarity proofs:** Parameter restrictions for stability are not derived for seasonal CES, and its ability to be stationary or non-stationary is stated only by analogy to non-seasonal CES rather than formally proved.\r\n* **High error outliers on specific series:** CES produces extreme errors on a few series where it fails to identify the trend (such as M1 series 47, inflating its mean MSIS), and on the non-seasonal subset it was outperformed by damped-trend `ETS(A,Ad,N)` on all measures except median RMSSE.\r\n* **Restricted error and sample scope:** CES is only formulated with additive errors (no multiplicative-error version exists), and the effect of time-series length on its accuracy is not analyzed."
+   },
+   {
+    "answer": "D4TUME",
+    "text": "Support:\r\n- Theory: the stationarity of CES depends on the complex smoothing parameter $\\alpha_0+i\\alpha_1$, with the stationarity region derived in [location], so one model covers both cases.\r\n- Demonstrations: M3 series 1664 is stationary and 2721 is trended/non-stationary, and CES fits both with appropriate parameters.\r\n- Empirics: CES performs well on competition data containing both types of series.\r\n\r\nLimitations stated by the paper:\r\n- It does not claim CES is appropriate for every forecasting scenario.\r\n- The work focuses on the additive error case; multiplicative error and sample-size effects are left to future research."
+   },
+   {
+    "answer": "JRYY7T",
+    "text": "**Support** \r\n- Formal analysis of the eigenvalues of the CES transition matrix: CES is stationary when its complex smoothing parameter satisfies three linear inequalities, and non-stationary when the imaginary part exceeds 1. \r\n- The transition between the two regimes is continuous as the parameter changes, so no discrete model switch is required. \r\n- Two M3 examples: on the stationary series 1664 CES estimated a parameter inside the stationary region; on the trended series 2721 it estimated a parameter outside it.\r\n\r\n**Limitations stated in the paper** \r\nThe paper does not list specific caveats for this claim beyond the general ones that apply to the whole work (only an additive error term is developed; the effect of series length is not analysed; seasonal CES stability conditions are not derived). The supporting evidence remains the eigenvalue derivation plus the two illustrative series."
+   },
+   {
+    "answer": "YXVHPE",
+    "text": "**Supporting evidence:**\n\n- **Theoretical:** CES can be stationary or non-stationary depending on its complex smoothing parameter, without switching between model forms.\n- **Empirical:** CES successfully modelled two M3 series: stationary series 1664 and non-stationary series 2721, consistent with ADF and KPSS tests.\n\n**Limitations:** The authors do not claim CES is suitable for every forecasting scenario. They also acknowledge that their work focuses on additive errors and identify the impact of sample size and extensions to multiplicative errors as topics for future research.\n\nThe two examples illustrate the capability but do not establish how reliably CES identifies stationarity across all series."
+   },
+   {
+    "answer": "F4HTHH",
+    "text": "**Supporting evidence**\r\n\r\n- **Theory:** CES’s state-space form can be either stationary or non-stationary according to its complex smoothing parameter. The paper derives the stationarity region using the transition matrix’s eigenvalues; \\(\\alpha_1>1\\) implies non-stationarity, while stationarity requires the conditions in [location]. Thus, no switch between separate model classes is needed.\r\n- **Examples:** For stationary M3 series **1664**, CES estimated \\(0.99999+0.99884i\\) and satisfied the stationarity conditions. For non-stationary series **2721**, it estimated \\(1.48098+1.00346i\\); since \\(\\alpha_1>1\\), it produced a non-stationary trajectory. Both generated appropriate forecasts.\r\n- **Benchmarks:** CES also performed competitively across the broader M1, M3, tourism, and M4 experiments.\r\n\r\n**Stated limitations**\r\n\r\n- The benchmark accuracy differences from ETS, ARIMA, and Theta were **not always statistically significant**.\r\n- CES failed on particular series, notably **M1 series 47**, and two outlying failures affected its non-seasonal mean errors. The authors explicitly do **not** claim CES suits every forecasting scenario.\r\n- The effects of **sample size** and a **multiplicative-error extension** remain future work.\r\n- “No model selection” specifically means no stationary-versus-non-stationary selection: the implementation still uses **AIC to select seasonal versus non-seasonal CES**."
+   },
+   {
+    "answer": "JDFUKF",
+    "text": "**Evidence supporting the claim:**\n\n- **Theoretical:** [location] establishes the stationarity region in terms of \\(\\alpha_0\\) and \\(\\alpha_1\\). CES can transition between stationary and non-stationary behaviour simply by estimating these parameters. \n- **Empirical:** Two M3 series, one stationary and one non-stationary, illustrate that CES can identify and forecast both types without explicitly selecting a trend model. \n\n**Limitations acknowledged by the authors:**\n\n- Model selection is still required between seasonal and non-seasonal CES.\n- CES is not appropriate for every forecasting scenario; some series produced large outlying errors.\n- The effect of sample size on performance remains uninvestigated.\n- The theoretical results are restricted to additive errors; multiplicative errors are left for future research. \n\nFurthermore, the two M3 examples demonstrate capability, not reliable identification of stationarity across all series.\n\nThus, the evidence supports CES's **flexibility**, rather than a guarantee that it always identifies the correct underlying process."
+   },
+   {
+    "answer": "AXXD9E",
+    "text": "**Support for [location] (and the \"no selection\" [location]):**\n\n- **Formal proofs [location]:** stationarity conditions α₁ < 5 − 2α₀, α₁ < 1, α₁ > 1 − α₀; α₁ > 1 gives a real eigenvalue above one and a non-stationary path; α₁ = 1 is exactly ETS(A,N,N). The stability region contains both stationary and non-stationary values, so nothing forces a switch of model.\n- **Trajectory analysis:** flat line, exponential growth/decline, converging or diverging oscillation as the parameter varies continuously.\n- **ARMA(2,2) equivalence:** tied coefficients, parameter space not restricted to stationary models.\n- **Two illustrations:** M3 1664 → 0.99999 + 0.99884i (stationary region, consistent with ADF/KPSS); M3 2721 → 1.48098 + 1.00346i (non-stationary).\n- **Accuracy evidence ([location]/T2):** CES beats ETS(A,N,N), (A,A,N), (M,M,N) on most measures and all five seasonal models on RMSSE/MASE — read as showing it covers level and trend processes without choosing a trend form.\n\n**Limitations stated:**\n- [location]: seasonal stability restrictions not derived; seasonal stationarity asserted only by analogy, affecting [location].\n- [location]: fails on a few series (M1 series 47; two in the non-seasonal subset), inflating mean MSIS.\n- [location]: effect of series length not analysed. [location]: additive error only.\n- [location] unchecked: the seasonal/non-seasonal split relies on `es` selecting correctly.\n- [location]: not all accuracy differences significant; [location]: damped trend ETS(A,Ad,N) beats CES on most measures, so \"approximates additive trends well\" is qualified.\n- Selection is reduced to two models, not eliminated; why it works is not established."
+   },
+   {
+    "answer": "XWKTCM",
+    "text": "**Support:**\r\n\r\n- **Theory:** Stationarity of the state-space form (8) depends on the eigenvalues of the transition matrix \\(F\\), which are functions of the complex smoothing parameters \\(\\alpha_0, \\alpha_1\\). CES is stationary when both \\(|\\lambda| < 1\\) (conditions 11), non-stationary when \\(\\alpha_1 > 1\\), and equivalent to ETS(A,N,N) when \\(\\alpha_1 = 1\\). The paper states it does **not** impose these as restrictions—behavior simply follows from the estimated parameters, so the same model covers both cases without switching.\r\n\r\n- **Empirical illustration:** On M3 series 1664 (stationary by ADF/KPSS), estimated \\(\\alpha_0 + i\\alpha_1 \\approx 1 + i\\) satisfies the stationarity conditions and yields a stationary trajectory. On series 2721 (non-stationary with trend), parameters produce a non-stationary trajectory. Both are handled by the same CES without a separate model-selection step.\r\n\r\nModel selection for CES is limited to seasonal vs non-seasonal (via AIC/AICc); the stationary/non-stationary distinction is absorbed into parameter estimation.\r\n\r\n**Limitations the paper itself states:**\r\n\r\n- It “do[es] not claim that CES is appropriate for every single forecasting scenario,” only that the evidence shows it is robust.\r\n- The work focuses on the additive-error case; future research is needed on sample-size effects and a multiplicative-error extension.\r\n- (Implicitly, via the M1 series 47 example) it can still fail to capture some trends, producing very poor interval scores."
+   },
+   {
+    "answer": "HWTMD3",
+    "text": "**Support:** Formal analysis of the eigenvalues of the CES transition matrix. This shows that the single complex smoothing parameter \\(\\alpha_0 + i\\alpha_1\\) places CES inside or outside the unit circle (stationary or non-stationary) and produces continuous trajectories between the two regimes, so no separate model selection for level vs trend is required. Illustrative fits on one stationary and one trended M3 series are also given.\r\n\r\n**Limitations the paper itself states:** None that specifically qualify this formal result. Broader limitations that apply include that only the additive-error form is developed and that the effect of series length is not examined. The stationarity/stability analysis is marked verifiability open."
+   },
+   {
+    "answer": "MUFMFR",
+    "text": "**Support for the claim:**\r\n* **Theoretical (eigenvalue and trajectory analysis):** In state-space form, the eigenvalues of CES's transition matrix $F$ depend on the complex smoothing parameter $\\alpha_0 + i\\alpha_1$, allowing the model to smoothly transition between stationary trajectories (when $\\alpha_1 < 5 - 2\\alpha_0$, $\\alpha_1 < 1$, and $\\alpha_1 > 1 - \\alpha_0$) and non-stationary trajectories (such as flat lines when $\\alpha_1 = 1$, exponential growth when $\\alpha_1 > 1$, or diverging harmonic trajectories when $0 < \\alpha_1 < 1 - \\alpha_0$) simply by estimating the parameters rather than switching models.\r\n* **Illustrative examples:** In [location], CES is fitted to two M3 series without a model selection step: it estimates $\\alpha_0 + i\\alpha_1 = 0.99999 + 0.99884i$ (falling inside the stationarity region) for the stationary series 1664, and $1.48098 + 1.00346i$ ($\\alpha_1 > 1$, non-stationary) for the trended series 2721.\r\n* **Empirical competition benchmarks:** Across the M1, M3, tourism, and M4 datasets (which mix stationary and trended series), CES outperforms or matches established benchmarks like ETS, ARIMA, and Theta on key accuracy measures without selecting among different trend forms.\r\n\r\n**Stated limitations of this evidence:**\r\n* **Model selection is reduced, not completely eliminated:** When seasonality is possible, the model still requires an information criterion (such as AIC or AICc) to choose between the non-seasonal and seasonal CES variants.\r\n* **No theoretical restrictions enforced during estimation:** The authors do not restrict CES to the stationarity region (and note that stability/invertibility is preferred instead), meaning estimated parameters can theoretically produce diverging harmonic trajectories that are of no use in forecasting.\r\n* **Outlying failures on specific series:** CES failed to capture sharp, unpredictable trend shifts on a few individual series—such as M1 series 47 (MSIS of 523.034 vs. 25.590 for ETS) and two series in the non-seasonal subset—producing severe outlying errors that hurt its mean accuracy.\r\n* **Additive error assumption only:** All theoretical derivations and empirical tests apply only to CES with an additive error term; multiplicative error forms are left for future research."
+   },
+   {
+    "answer": "3CPVWW",
+    "text": "**Support:**\r\n\r\n- **Theoretical:** CES is stationary or non-stationary depending on its complex smoothing parameter, moving continuously between the two as the parameter changes; no separate model choice is needed. At α₁ = 1 it equals ETS(A,N,N), and its five forecast trajectories cover flat, growing, declining and oscillating paths.\r\n- **Empirical:** On M3 series 1664 (stationary per ADF/KPSS), CES estimated a stationary parameter (0.99999 + 0.99884i); on trended series 2721, a non-stationary one (1.48098 + 1.00346i). On the M1/M3/tourism data, CES beat ETS, ARIMA and Theta on most measures, and on the non-seasonal subset it beat level and multiplicative-trend ETS models.\r\n\r\n**Limitations the paper states:**\r\n\r\n- Stationarity is not imposed — parameters are not restricted to the stationary region, so estimation can land anywhere.\r\n- CES is required only to be stable or forecastable; the stable region contains both stationary and non-stationary values.\r\n- The stability conditions for **seasonal** CES are not derived.\r\n- The effect of series length on accuracy is not analysed.\r\n- Robustness is claimed but not defined or tested across conditions.\r\n- CES can fail on individual series (e.g., M1 series 47)."
+   },
+   {
+    "answer": "J9HKR7",
+    "text": "**What supports the claim**\n\n- **Theory:** eigenvalues of F can lie inside or outside the unit circle depending on α₀+iα₁; condition (11) delimits the stationary region (the triangle in [location]). Since stationarity is a *consequence of the estimated parameter*, no switch between model forms is needed — unlike ARIMA's abrupt differencing decisions.\n- **Link to SES:** with α₁=1 CES reduces to ETS(A,N,N); α₀→1 corresponds to α≈0 in SES (stationary series), α₀→2 to a random walk — so one parameterisation spans both cases continuously.\n- **ARMA(2,2) representation:** stability/invertibility is imposed rather than stationarity, and the stable region overlaps but is not confined to the stationary triangle, so stable CES yields either type of trajectory.\n- **Two worked examples:** M3 #1664, α₀+iα₁ = 0.99999+0.99884i → stationary, long-memory ARMA, all holdout points inside the 95% interval; M3 #2721, 1.48098+1.00346i → non-stationary, shorter memory. Both fitted with the same procedure, no selection step.\n- **Empirical:** [location] (CES best mean/median RMSSE and MASE overall), [location] where CES beats ETS(A,N,N), ETS(A,A,N) and ETS(M,M,N) on the non-seasonal subset, and the Nemenyi ranks in [location].\n\n**Limitations the paper states**\n\n- \"We do not claim that CES is appropriate for every single forecasting scenario\"; only the additive-error case is developed, multiplicative error left to future work.\n- The two illustrations are just two series; the large mean–median gaps signal outlying failures — M1 #47 (MSIS 523.034 vs ETS 25.590, trend missed) and two failures in the non-seasonal subset.\n- On the non-seasonal subset CES lags ETS(A,Ad,N) on mean measures; differences from other univariate models are \"not in all cases statistically significant.\"\n- Some parameter values give a diverging harmonic trajectory that is \"of no use in forecasting\", so not every admissible estimate is usable.\n- Model selection is only *reduced*, not eliminated: seasonal vs non-seasonal still needs AICc, and seasonal stability restrictions \"cannot be easily analyzed\".\n- Effect of sample size on CES performance is explicitly left to future research."
+   },
+   {
+    "answer": "CXF7RN",
+    "text": "**Supports the claim (from the paper):**\r\n\r\n- Theoretical: CES’s stationarity/stability depends only on the complex smoothing parameters \\(\\alpha_0 + i\\alpha_1\\) (eigenvalues of the transition matrix \\(F\\) in the state-space form). When \\(\\alpha_1=1\\) it reduces to ETS(A,N,N); for other values it produces stationary exponential/harmonic decay or non-stationary growth. No discrete switch is imposed—the behavior is continuous in the parameters (inequalities (11)/(15)). It underlies an ARMA(2,2) with linked AR/MA coefficients that likewise cover both cases without forcing stationarity.\r\n\r\n- Illustrative: On M3 series 1664 (ADF/KPSS stationary) the fitted parameters satisfy the stationary region; on series 2721 (trended/non-stationary) they do not, and forecasts follow accordingly.\r\n\r\n- Empirical: Competitive or better point-forecast accuracy (RMSSE/MASE) than ETS, ARIMA, and Theta on M1/M3/tourism and M4, using only AIC to choose seasonal vs non-seasonal CES. No separate level/trend/stationarity selection step is required.\r\n\r\n**Limitations the paper itself states:**\r\n\r\n- Explicitly: “We do not claim that CES is appropriate for every single forecasting scenario”; evidence is for the additive-error case only; sample-size effects and multiplicative errors are left for future work.\r\n- Empirical caveats: One M1 series produced a very large MSIS because CES missed a sudden trend (ETS intervals exploded and covered it); several extreme M4 series with outliers/structural breaks were excluded after ETS broke; mean vs median gaps show occasional large errors."
+   },
+   {
+    "answer": "XTME3Q",
+    "text": "The support is **mainly analytical**, supplemented by two examples:\r\n\r\n- **Eigenvalue analysis:** non-seasonal CES is stationary when \r\n \\[\r\n \\alpha_1<5-2\\alpha_0,\\qquad \\alpha_1<1,\\qquad \\alpha_1>1-\\alpha_0.\r\n \\]\r\n When \\(\\alpha_1>1\\), one eigenvalue exceeds one, producing non-stationarity. The stable region contains both stationary and non-stationary parameters, and CES moves continuously between them as \\(\\alpha_0+i\\alpha_1\\) changes. Stationarity therefore emerges from **estimating the parameter**, rather than selecting separate stationary/non-stationary or level/trend models.\r\n- **M3 examples:** series **1664**, judged stationary by graphs and ADF/KPSS tests, gave \\(0.99999+0.99884i\\), in the stationary region. Trended series **2721** gave \\(1.48098+1.00346i\\), in the non-stationary region.\r\n- **Forecasting results:** CES handled both level and trend series competitively, supporting its practical usefulness.\r\n\r\n**Stated limitations and qualifications:**\r\n\r\n- The model must still be **stable or at least forecastable**; some parameter values produce divergent trajectories that are not useful for forecasting.\r\n- The state-space correspondence assumes **no misspecification error** and an additive error process.\r\n- The authors explicitly **do not claim CES suits every forecasting scenario**; the experiments include failures and outlying errors.\r\n- The effect of **sample size** was not investigated, and a **multiplicative-error extension** was left for future research.\r\n- “No model selection” applies to the level/trend and stationarity distinction—not seasonality: seasonal versus non-seasonal CES was still selected using **AICc**."
+   },
+   {
+    "answer": "43C34H",
+    "text": "**Evidence:**\n- **Theoretical:** CES moves continuously between stationary and non-stationary models as its complex smoothing parameter changes, eliminating the need for a separate trend model selection step.\n- **Empirical:** CES estimated a stationary parameter for M3 series 1664 and a non-stationary parameter for trended series 2721. \n\n**Limitations acknowledged in the paper:** CES sometimes fails to identify trends, the effect of series length is not investigated, and only additive errors are considered.\n\nAdditionally, the two illustrative series do not establish how reliably CES identifies stationarity across a wider population."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1111-jtsa-12843#Q1",
+  "text": "How were the forecasting models trained and the detection thresholds set in the simulation study, and how many times was each scenario repeated?",
+  "reference": "Each forecasting model is trained once on the first 300 observations and then produces one-step-ahead forecasts sequentially, without re-training. ARMA models are fitted with the forecast R package (Arima, auto.arima) and ETS models with es() from the smooth R package. Changes are signalled using the theoretical thresholds of the authors' limit theorems with γ = 0 and a false alarm rate of 0.05. For the Raw CUSUM the standard deviation in the threshold is a Bartlett long-run variance estimate (sandwich package); for the forecast errors, assumed i.i.d., the ordinary standard deviation is used. Each scenario is repeated 1,000 times, with normally distributed innovations unless stated otherwise.",
+  "marking": "Required: a training sample of 300 observations; the theoretical thresholds with a false alarm rate of 0.05; 1,000 repetitions of each scenario. Also correct: the models are trained once and not re-trained, then produce one-step-ahead forecasts sequentially; ARMA models fitted with the forecast R package (Arima, auto.arima) and ETS models with es() from the smooth R package; γ = 0; for the Raw CUSUM a Bartlett long-run variance estimate (sandwich package), for the forecast errors, assumed i.i.d., the ordinary standard deviation; normally distributed innovations unless stated otherwise. Not required: any of the details listed under Also correct.",
+  "answers": [
+   {
+    "answer": "XANKTU",
+    "text": "**Training:** Models were fitted once on an initial training sample of length n_train = 300, then used to produce sequential one-step-ahead forecasts (no re-training). ARMA models came from `Arima`/`auto.arima` in the **forecast** R package — for the seasonal scenarios, `auto.arima` selected the order by AIC with no differencing specified, so the forecasting model could itself be misspecified. ETS models used `es` from the **smooth** package (e.g. ETS(A,N,A) with estimated smoothing parameters).\n\n**Thresholds:** Theoretical thresholds from [location] (Supporting Information), with **γ = 0** and false alarm rate fixed at **0.05**. For σ̂_m: Raw CUSUM used the Bartlett long-run variance estimator (Andrews 1991, via the **sandwich** package); the forecast-error detectors assumed i.i.d. errors and used the ordinary standard deviation estimate.\n\n**Repetitions:** Each scenario was repeated **1,000 times**, reporting ADD (with ±2 empirical standard error bars), DP and FDP."
+   },
+   {
+    "answer": "VXX4U3",
+    "text": "Forecasting models (ARMA via `Arima` in the **forecast** package; ETS via `ets` in the **smooth** package) were trained on the first \\(n_{\\text{train}}=300\\) observations, after which they produced sequential one-step-ahead forecasts. \r\n\r\nDetection thresholds used the theoretical critical values from [location] with \\(\\gamma=0\\) and a nominal false-alarm rate of 0.05. \r\n\r\nEach scenario was repeated 1,000 times."
+   },
+   {
+    "answer": "MTMMKC",
+    "text": "- **Training:** Forecasting models were fitted to the first 300 observations and then produced sequential one-step-ahead forecasts.\n- **Detection thresholds:** Set using Page’s CUSUM theoretical thresholds, with a false alarm rate of 5% (\\(\\alpha=0.05\\)) and \\(\\gamma=0\\).\n- **Repetitions:** Each scenario was simulated 1,000 times with normally distributed innovations."
+   },
+   {
+    "answer": "MECEUA",
+    "text": "In [location]:\n\n- **Training:** Models were fitted to the initial 300 observations using the `Arima` function in R's `forecast` package and the `es` function in the `smooth` package. One-step-ahead forecasts were then produced sequentially.\n- **Detection thresholds:** Theoretical thresholds from [location] were used, with \\(\\gamma=0\\) and a nominal false alarm rate of 5%.\n- **Repetitions:** Each simulation scenario was repeated **1,000 times**."
+   },
+   {
+    "answer": "JVFRDD",
+    "text": "**Training:** models fitted once on the first **n_train = 300** observations, then producing one-step-ahead forecasts sequentially; no re-training during monitoring. In the Supporting Information simulations n_train = m = 200.\n\n**Thresholds:** theoretical critical values from Page's CUSUM limit distribution, with **γ = 0** and false alarm rate **α = 0.05**. Scale estimates differ by detector: traditional standard deviation for ARMA/ETS forecast errors (treated as i.i.d.); Bartlett long-run variance estimator from the sandwich package for Raw CUSUM.\n\n**Repetitions:** **1000 per scenario**, with normally distributed innovations (the two illustrative series in [location] are single runs)."
+   },
+   {
+    "answer": "KC3EKV",
+    "text": "In [location], the simulation study was configured as follows:\r\n\r\n* **Model Training:** The forecasting models were trained once on an initial Phase I sample of length $n_{\\text{train}} = 300$ (using `Arima`/`auto.arima` from the `forecast` R package for ARMA models, and `es` from the `smooth` R package for ETS models) and then sequentially produced one-step-ahead forecasts without retraining.\r\n* **Detection Thresholds:** Thresholds were set using the asymptotic theoretical limits with $\\gamma = 0$ and a target false alarm rate of **0.05**. To scale the thresholds, the standard deviation $\\hat{\\sigma}_m$ was estimated using the traditional sample standard deviation estimator for ARMA and ETS forecast errors (assuming i.i.d. errors), and the Bartlett long-run variance estimator (from the `sandwich` R package) for the Raw CUSUM.\r\n* **Repetitions:** Each simulation scenario was repeated **1,000 times**."
+   },
+   {
+    "answer": "4QE9TW",
+    "text": "**Simulation design:** Each scenario was repeated 1000 times with normally distributed innovations. Forecasting models were trained on the first \\(n_{\\text{train}} = 300\\) observations, then produced one-step-ahead forecasts sequentially. Detection used the theoretical thresholds of Page’s CUSUM (\\(D(m,k)\\)) with \\(\\gamma = 0\\) and false-alarm rate \\(\\alpha = 0.05\\)."
+   },
+   {
+    "answer": "M4CQ3C",
+    "text": "- **Training:** Each forecasting model was trained on the initial **300 observations** and then used to generate sequential one-step-ahead forecasts. ARMA order and parameters were selected using `auto.arima`—with no differencing in the seasonal examples—while ETS models were fitted using the `smooth` package’s `es` function.\r\n- **Thresholds:** Theoretical thresholds came from [location] of the Supporting Information, with **\\(\\gamma=0\\)** and a nominal false-alarm rate of **0.05**. Raw CUSUM used a Bartlett long-run variance estimate; the forecast-error detectors assumed i.i.d. errors and used the ordinary Phase I standard-deviation estimate.\r\n- **Repetitions:** Each scenario was repeated **1,000 times**."
+   },
+   {
+    "answer": "UN7NK7",
+    "text": "**Training:** Models were trained once on the first n_train = 300 observations, then produced one-step-ahead forecasts sequentially without retraining.\r\n\r\n**Thresholds:** Theoretical Page's CUSUM thresholds with γ = 0 and false alarm rate α = 0.05; for ARMA/ETS error detectors the standard deviation was the traditional estimator treating errors as i.i.d., while Raw CUSUM used the Bartlett long-run variance estimator.\r\n\r\n**Repetitions:** Each scenario was repeated **1000 times**."
+   },
+   {
+    "answer": "FHKPM9",
+    "text": "* **Model training:** Forecasting models were trained once on the first **$n_{\\text{train}} = 300$ observations** (or **200 observations** in the Supporting Information's non-seasonal simulations) and then produced one-step-ahead forecasts sequentially without re-training.\r\n * **ARMA models:** Fitted via the `forecast` R package (using `Arima` when the order was known, or `auto.arima` with AIC and no differencing for seasonal data).\r\n * **ETS models:** Fitted via the `es` function of the `smooth` R package.\r\n* **Detection thresholds:** Set using the **theoretical limit distributions** of Page's CUSUM detector under the null hypothesis, with weight parameter **$\\gamma = 0$** and a false alarm rate of **$\\alpha = 0.05$** (using the standard i.i.d. error standard deviation for the forecast-error detectors and the Bartlett long-run variance estimator from the `sandwich` R package for the Raw CUSUM).\r\n* **Repetitions:** Each scenario was repeated **1,000 times** with normally distributed innovations."
+   },
+   {
+    "answer": "QREPMH",
+    "text": "- **Training:** Forecasting models were fitted to the first 300 observations and were not retrained during monitoring. One-step-ahead forecasts were then generated sequentially.\n- **Thresholds:** The theoretical Page’s CUSUM thresholds were used with sensitivity parameter \\(\\gamma=0\\) and a nominal false alarm rate of 5%.\n- **Repetitions:** Each scenario was simulated 1,000 times, using normally distributed innovations. \n\nThe supplementary simulations used 200 observations for model training instead of 300."
+   },
+   {
+    "answer": "R7CMUJ",
+    "text": "**Forecasting models were trained once on the first 300 observations, then produced one-step-ahead forecasts sequentially. Detection used the theoretical thresholds of Page’s CUSUM with \\(\\gamma = 0\\) and a false-alarm rate of 0.05. Each scenario was repeated 1 000 times.**"
+   },
+   {
+    "answer": "KT3TNX",
+    "text": "Models were trained on an initial segment of n_train = 300 observations, then produced sequential one-step-ahead forecasts. ARMA models were selected/estimated via auto.arima (forecast package) and ETS via es (smooth package). Thresholds were theoretical, from [location] (Supporting Information), with γ = 0 and false alarm rate 0.05; for Raw CUSUM, σ̂ was the Bartlett long-run variance estimator, while forecast-error detectors used the standard i.i.d. estimator. Each scenario was repeated 1,000 times."
+   },
+   {
+    "answer": "DRYAM4",
+    "text": "- **Training:** The first 300 observations were used to train the ARMA and ETS forecasting models, which then sequentially produced one-step-ahead forecasts.\n- **Detection thresholds:** Theoretical thresholds from [location] were used, with \\(\\gamma=0\\) and a nominal false alarm rate of 5%.\n- **Repetitions:** Each scenario was repeated 1,000 times.\n\nSee [location]."
+   },
+   {
+    "answer": "M3EXAP",
+    "text": "Forecasting models were trained on the first \\(n_{\\rm train}=300\\) observations. ARMA models used the `Arima` function (`forecast` package); ETS models used the `ets` function (`smooth` package). One-step-ahead forecast errors were then generated sequentially.\r\n\r\nDetection used the theoretical thresholds from [location] (Supporting Information) and [location], with \\(\\gamma=0\\) and false-alarm rate \\(\\alpha=0.05\\). For raw-data CUSUM the long-run variance was estimated by the Bartlett estimator; for forecast-error detectors the ordinary sample standard deviation was used (errors treated as i.i.d.).\r\n\r\nEach scenario was repeated 1 000 times."
+   },
+   {
+    "answer": "77PNV4",
+    "text": "- **Training:** Each forecasting model was trained once on the first **300 observations**, then used to generate one-step-ahead forecasts sequentially, without retraining during monitoring.\r\n- **Thresholds:** The detectors used the **theoretical Page CUSUM thresholds**, with tuning parameter \\(\\gamma=0\\) and a nominal false alarm rate of **0.05**.\r\n- **Repetitions:** Each scenario was simulated **1,000 times**."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1007-s00180-023-01377-x#Q5",
+  "text": "What happens to an ARIMA(1,1,1) model estimated with a multi-step loss function as the forecast horizon grows?",
+  "reference": "Both φ̂1 and θ̂1 tend to −1, and the model degenerates: (1 − B)(1 + B)y_t = (1 − B)e_t reduces to (1 + B)y_t = e_t, an ARIMA(1,0,0) model.",
+  "marking": "Required: φ̂1 and θ̂1 both tend to −1 and the model degenerates into an ARIMA(1,0,0) model. Also correct: adding, alongside the authors' statement, that the minimum is instead at φ̂1 = 0, θ̂1 = −1 (a deterministic level). Not required: the equations.",
+  "answers": [
+   {
+    "answer": "DQKUYE",
+    "text": "It degenerates into a restricted ARIMA(1,0,0). As h grows, the shrinkage drives φ̂₁ → −1 and θ̂₁ → −1, so the compact form (1−B)(1−φ̂₁B)yₜ = (1+θ̂₁B)eₜ becomes (1−B)(1+B)yₜ = (1−B)eₜ, i.e. (1+B)yₜ = eₜ — an AR(1) model with parameter −1, no differencing or MA term."
+   },
+   {
+    "answer": "QRQHFQ",
+    "text": "According to the paper's [location]: as the horizon \\(h\\) grows, the AR parameter \\(\\hat{\\phi}_1\\) and MA parameter \\(\\hat{\\theta}_1\\) are both shrunk toward \\(-1\\), so the model degenerates into a restricted ARIMA(1,0,0).\r\n\r\nBut note the paper's own correction (found by independent proof check): this limit is wrong. At \\(\\hat{\\phi}_1 = \\hat{\\theta}_1 = -1\\) the \\(h\\)-step variance factor equals \\(h\\), which is not the minimum. The actual minimum is at \\(\\hat{\\phi}_1 = 0\\), \\(\\hat{\\theta}_1 = -1\\), where every multi-step coefficient \\(c_j = 0\\) — i.e., a deterministic level, not ARIMA(1,0,0)."
+   },
+   {
+    "answer": "QWHCYE",
+    "text": "As the forecast horizon grows, multi-step loss functions force the ARIMA(1,1,1) parameters toward the boundary \\(\\hat{\\phi}_1 \\to -1\\) and \\(\\hat{\\theta}_1 \\to -1\\). This collapses the model into a restricted ARIMA(1,0,0) (equivalently, a degenerate form of the original process)."
+   },
+   {
+    "answer": "7JHE7Q",
+    "text": "As the forecast horizon grows, multi-step estimation increasingly penalises the model’s dynamic coefficients \\(c_j\\), pushing them toward zero and suppressing its dynamics.\r\n\r\nThe paper originally claims that \\(\\hat\\phi_1\\) and \\(\\hat\\theta_1\\) both approach \\(-1\\), producing a restricted ARIMA(1,0,0). **The supplied paper identifies that limit as incorrect:** the actual minimum occurs at\r\n\r\n\\[\r\n\\hat\\phi_1=0,\\qquad \\hat\\theta_1=-1,\r\n\\]\r\n\r\nwhere every \\(c_j=0\\). The limiting model is therefore a **deterministic level**, not ARIMA(1,0,0)."
+   },
+   {
+    "answer": "T7CKDY",
+    "text": "As the forecast horizon grows, the parameters shrink: φ̂₁ → −1 and θ̂₁ → −1. The model degenerates into a restricted ARIMA(1,0,0), i.e., (1+B)y_t = e_t — a deterministic, non-stochastic model."
+   },
+   {
+    "answer": "NH7KPH",
+    "text": "As the forecast horizon \\(h\\) increases, the multi-step loss increasingly shrinks the ARIMA(1,1,1) parameters toward\r\n\r\n\\[\r\n\\hat{\\phi}_1 \\to -1, \\qquad \\hat{\\theta}_1 \\to -1.\r\n\\]\r\n\r\nThe model therefore degenerates from\r\n\r\n\\[\r\n(1-B)(1-\\phi_1B)y_t=(1+\\theta_1B)e_t\r\n\\]\r\n\r\ninto\r\n\r\n\\[\r\n(1-B)(1+B)y_t=(1-B)e_t\r\n\\quad\\Longrightarrow\\quad\r\n(1+B)y_t=e_t,\r\n\\]\r\n\r\na **restricted ARIMA(1,0,0)**. In short, stronger shrinkage at longer horizons removes the original integrated structure and produces a degenerate model."
+   },
+   {
+    "answer": "PK9XXA",
+    "text": "As the forecast horizon \\(h\\) increases, both the AR and MA parameters of ARIMA(1,1,1) tend towards \\(-1\\).\n\nAs \\(h\\to\\infty\\), the model becomes:\n\n\\[\n(1-B)(1+B)y_t=(1-B)\\varepsilon_t\n\\]\n\nCancelling the common factor gives:\n\n\\[\n(1+B)y_t=\\varepsilon_t\n\\]\n\nThis is an **ARIMA(1,0,0) with AR coefficient \\(-1\\)**.\n\nThus, excessive shrinkage forces the original ARIMA(1,1,1) to become a degenerate model, potentially damaging its forecasting properties."
+   },
+   {
+    "answer": "4E73V9",
+    "text": "* **What the paper claims:** Minimising multi-step forecast error loss functions shrinks both the autoregressive parameter ($\\hat{\\phi}_1$) and the moving average parameter ($\\hat{\\theta}_1$) toward $-1$ as the forecast horizon $h$ increases, causing the `ARIMA(1,1,1)` model to degenerate into a restricted `ARIMA(1,0,0)` model.\r\n* **Independent proof check correction:** An independent check of the proof notes that the true limiting minimum is actually at $\\hat{\\phi}_1 = 0$ and $\\hat{\\theta}_1 = -1$ (rather than both at $-1$, where the $h$-step variance factor equals $h$). At $\\hat{\\phi}_1 = 0, \\hat{\\theta}_1 = -1$, every multi-step coefficient $c_j$ equals zero, degenerating the model into a **deterministic level** instead of an `ARIMA(1,0,0)`."
+   },
+   {
+    "answer": "FVFYH7",
+    "text": "The paper's claim: both φ̂₁ and θ̂₁ are pulled toward −1 as h grows, so the model degenerates into a restricted ARIMA(1,0,0). This is part of the general shrinkage result — multi-step losses drive dynamic parameters to zero/boundary values, more strongly with longer h and smaller T.\n\nBut this claim is flagged **disputed** in the paper (from an independent proof check): at φ̂₁ = θ̂₁ = −1 the h-step variance factor equals h, not a minimum. The actual minimum is at φ̂₁ = 0, θ̂₁ = −1, where all c_j = 0 — i.e. a deterministic level, not ARIMA(1,0,0). So treat the \"degenerates to ARIMA(1,0,0)\" conclusion as unreliable; the shrinkage-toward-boundary direction itself stands."
+   },
+   {
+    "answer": "FC4P34",
+    "text": "The paper claims that as the forecast horizon \\(h\\) increases, both AR and MA parameters (\\(\\phi_1\\) and \\(\\theta_1\\)) shrink towards \\(-1\\), degenerating ARIMA(1,1,1) into a restricted ARIMA(1,0,0). \n\nHowever, the uploaded paper disputes this derivation, identifying the variance minimum at \\(\\phi_1=0\\) and \\(\\theta_1=-1\\), corresponding to a deterministic level instead."
+   },
+   {
+    "answer": "VXQVCF",
+    "text": "As the horizon grows, both \\(\\hat{\\phi}_1\\) and \\(\\hat{\\theta}_1\\) are driven to \\(-1\\). The model degenerates into the restricted form \\((1+B)y_t=e_t\\), i.e. an ARIMA(1,0,0)."
+   },
+   {
+    "answer": "KCH7XT",
+    "text": "As the forecast horizon $h$ increases, an **ARIMA(1,1,1)** model estimated with a multi-step loss function degenerates into a restricted **ARIMA(1,0,0)** model.\r\n\r\nSpecifically, minimizing the $h$-steps-ahead forecast error variance forces the parameters toward boundary values:\r\n* **AR parameter ($\\hat{\\phi}_1$):** Shrinks toward **$-1$** (the speed of this shrinkage increases with the forecast horizon $h$).\r\n* **MA parameter ($\\hat{\\theta}_1$):** Also shrinks toward **$-1$**.\r\n* **Model transformation:** Substituting $\\hat{\\phi}_1 = -1$ and $\\hat{\\theta}_1 = -1$ into the compact ARIMA(1,1,1) equation $(1 - B)(1 - \\hat{\\phi}_1 B)y_t = (1 + \\hat{\\theta}_1 B)e_t$ cancels out the $(1 - B)$ terms on both sides, reducing the model to $(1 + B)y_t = e_t$."
+   },
+   {
+    "answer": "RC49YD",
+    "text": "**It is driven toward a deterministic level.**\r\n\r\nAs the horizon \\(h\\) grows, multi-step losses shrink the dynamic coefficients so that every multi-step coefficient \\(c_j\\to 0\\). For an ARIMA(1,1,1)\r\n\\[\r\n(1-B)(1-\\phi_1 B)y_t=(1+\\theta_1 B)\\epsilon_t\r\n\\]\r\nthe finite-sample estimates are pulled toward the point that sets all \\(c_j=0\\).\r\n\r\nThe published claim stated that both \\(\\hat\\phi_1\\) and \\(\\hat\\theta_1\\) are driven to \\(-1\\), degenerating the model into a restricted ARIMA(1,0,0). An independent proof check shows that this boundary does **not** minimise the multi-step variance: at \\(\\hat\\phi_1=\\hat\\theta_1=-1\\) the variance factor equals \\(h\\). The actual minimum occurs at\r\n\\[\r\n\\hat\\phi_1=0,\\qquad\\hat\\theta_1=-1,\r\n\\]\r\nwhere every \\(c_j=0\\) and the model collapses to a pure deterministic level."
+   },
+   {
+    "answer": "HDUMP7",
+    "text": "As the forecast horizon \\(h\\) grows, multi-step estimation shrinks both the AR parameter \\(\\hat{\\phi}_1\\) and the MA parameter \\(\\hat{\\theta}_1\\) toward \\(-1\\), so that the fitted ARIMA(1,1,1) degenerates into a restricted ARIMA(1,0,0)."
+   },
+   {
+    "answer": "XD4XPN",
+    "text": "According to the paper, as the forecast horizon \\(h\\) increases, both the AR parameter \\(\\hat{\\phi}_1\\) and MA parameter \\(\\hat{\\theta}_1\\) tend towards −1, causing the ARIMA(1,1,1) model to degenerate into a restricted ARIMA(1,0,0) model.\n\nHowever, the supplied paper disputes this result, identifying \\(\\hat{\\phi}_1=0\\) and \\(\\hat{\\theta}_1=-1\\) as the variance-minimising combination, yielding a deterministic level model."
+   },
+   {
+    "answer": "VNEFCY",
+    "text": "As the forecast horizon \\(h\\) increases, according to [location]:\n\n- The AR parameter \\(\\hat{\\phi}_1\\to-1\\).\n- The MA parameter \\(\\hat{\\theta}_1\\to-1\\).\n\nThe MA component cancels out the differencing term:\n\n\\[\n(1-B)(1+B)y_t=(1-B)e_t\n\\]\n\nleaving\n\n\\[\n(1+B)y_t=e_t.\n\\]\n\nThus, the ARIMA(1,1,1) degenerates into a **restricted ARIMA(1,0,0)** with an AR coefficient of −1."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1093-imaman-dpad028#Q1",
+  "text": "In simulation experiment 1, which variable had the largest effect on the bias of the point forecasts, which had the smallest, and in what order did the others fall?",
+  "reference": "All five variables increase the bias (the percentage difference between the conditional expectation and the point forecast) (all regression coefficients positive, 99.9% intervals excluding zero). The damping parameter φ has the largest effect (6.167), followed by β (3.739), the forecast horizon (3.656) and the scale σ (2.755); α has the smallest (1.578). All variables were scaled to lie between 0 and 1.",
+  "marking": "Required: φ (the damping parameter) has the largest effect and α the smallest; the others in the order β, then the forecast horizon, then the scale σ. An answer that puts σ before the horizon earns partial credit (the authors' own summary names the error variance right after β). Not required: the coefficient values, the confidence level, the scaling of the variables. Wrong: any other variable named as largest or smallest.",
+  "answers": [
+   {
+    "answer": "RK34NA",
+    "text": "From the Box-Cox odds regression (R² = 0.986), coefficients on scaled predictors:\n\n| Rank | Variable | Estimate |\n|---|---|---|\n| 1 | φ (damping) | 6.167 |\n| 2 | β (trend smoothing) | 3.739 |\n| 3 | h (horizon) | 3.656 |\n| 4 | σ (scale) | 2.755 |\n| 5 | α (level smoothing) | 1.578 |\n\nLargest: damping parameter φ; smallest: level smoothing α. All positive — PD grows with each.\n\nCaveats: only ETS(M,Md,N), IG errors, known true parameters; regressors rescaled to [0,1], so ranking is over the sampled grids, not per unit."
+   },
+   {
+    "answer": "YV9JJW",
+    "text": "Based on the Box-Cox odds regression results in Simulation Experiment 1, the damping parameter **$\\phi$** had the largest effect on point forecast bias, and the level smoothing parameter **$\\alpha$** had the smallest. \r\n\r\nRanked from largest to smallest effect (by scaled regression coefficient):\r\n1. **Damping parameter ($\\phi$):** 6.167\r\n2. **Trend smoothing parameter ($\\beta$):** 3.739\r\n3. **Forecast horizon ($h$):** 3.656\r\n4. **Error scale ($\\sigma$):** 2.755\r\n5. **Level smoothing parameter ($\\alpha$):** 1.578"
+   },
+   {
+    "answer": "VFDQA9",
+    "text": "According to [location], the order of impact on point forecast bias, from largest to smallest, was:\n\n| Rank | Variable | Regression coefficient |\n|---|---|---:|\n| 1 | Dampening parameter (φ) | 6.167 |\n| 2 | Trend smoothing parameter (β) | 3.739 |\n| 3 | Forecast horizon | 3.656 |\n| 4 | Scale parameter (σ) | 2.755 |\n| 5 | Level smoothing parameter (α) | 1.578 |\n\nAll five variables had a statistically significant positive effect on bias."
+   },
+   {
+    "answer": "NJ4HQN",
+    "text": "From largest to smallest effect on point forecast bias:\n\n| Variable | Regression coefficient |\n|---|---:|\n| Damping parameter (\\(\\phi\\)) | 6.167 |\n| Trend smoothing parameter (\\(\\beta\\)) | 3.739 |\n| Forecast horizon (\\(h\\)) | 3.656 |\n| Scale parameter (\\(\\sigma\\)) | 2.755 |\n| Level smoothing parameter (\\(\\alpha\\)) | 1.578 |\n\nAll five variables increased the bias, with **\\(\\phi\\) having the largest effect and \\(\\alpha\\) the smallest**."
+   },
+   {
+    "answer": "D9CNDR",
+    "text": "Largest to smallest effect: dampening parameter φ, trend smoothing β, forecast horizon h, scale σ, level smoothing α."
+   },
+   {
+    "answer": "VDKKN3",
+    "text": "The damping parameter \\(\\phi\\) had the largest effect on the percentage-difference bias, followed by the trend smoothing parameter \\(\\beta\\), the forecast horizon \\(h\\), the scale \\(\\sigma\\), and finally the level smoothing parameter \\(\\alpha\\) (the smallest)."
+   },
+   {
+    "answer": "KNK7WQ",
+    "text": "Based on the regression coefficients for the **scaled predictors**, the order was:\r\n\r\n1. **Damping parameter \\(\\phi\\):** largest effect, **6.167**\r\n2. **Trend smoothing parameter \\(\\beta\\):** **3.739**\r\n3. **Forecast horizon \\(h\\):** **3.656**\r\n4. **Error scale \\(\\sigma\\):** **2.755**\r\n5. **Level smoothing parameter \\(\\alpha\\):** smallest effect, **1.578**\r\n\r\nAll coefficients were positive, meaning the percentage gap between the conditional expectation and conventional point forecast increased with each variable."
+   },
+   {
+    "answer": "UHKPYH",
+    "text": "From largest to smallest effect, based on the scaled regression coefficients:\n\n| Rank | Variable | Coefficient |\n|---|---|---:|\n| 1 | Damping parameter (\\(\\phi\\)) | 6.167 |\n| 2 | Trend smoothing (\\(\\beta\\)) | 3.739 |\n| 3 | Forecast horizon (\\(h\\)) | 3.656 |\n| 4 | Error scale (\\(\\sigma\\)) | 2.755 |\n| 5 | Level smoothing (\\(\\alpha\\)) | 1.578 |\n\nThe **damping parameter had the largest effect**, and **level smoothing had the smallest**. All five variables increased the bias."
+   },
+   {
+    "answer": "3WR4CP",
+    "text": "**Largest → smallest:** φ (6.167) > β (3.739) > horizon (3.656) > σ (2.755) > α (1.578).\n\nAll effects are positive and significant at 99.9%; the ranking is valid because all variables were scaled to [0,1]. The paper cautions that the coefficient values themselves aren't interpretable."
+   },
+   {
+    "answer": "9XQA34",
+    "text": "From the regression on the transformed percentage-difference data:\r\n\r\n- **Largest effect**: dampening parameter \\(\\phi\\) (coefficient 6.167)\r\n- **Then**: trend smoothing parameter \\(\\beta\\) (3.739)\r\n- **Then**: forecast horizon (3.656)\r\n- **Then**: scale \\(\\sigma\\) (2.755)\r\n- **Smallest effect**: level smoothing parameter \\(\\alpha\\) (1.578)\r\n\r\nAll coefficients are positive and their 99.9% intervals exclude zero. The paper explicitly ranks \\(\\phi > \\beta >\\) horizon, with \\(\\alpha\\) smallest."
+   },
+   {
+    "answer": "A3FCNT",
+    "text": "Based on the regression estimates in [location], the effect order was:\r\n\r\n\\[\r\n\\phi \\;>\\; \\beta \\;>\\; \\text{forecast horizon} \\;>\\; \\sigma \\;>\\; \\alpha\r\n\\]\r\n\r\n- **Largest:** dampening parameter \\(\\phi\\) — 6.167 \r\n- **Smallest:** level smoothing parameter \\(\\alpha\\) — 1.578 \r\n- The others were trend smoothing \\(\\beta\\) (3.739), forecast horizon (3.656), and scale \\(\\sigma\\) (2.755)."
+   },
+   {
+    "answer": "UCCUJD",
+    "text": "**Damping parameter \\(\\phi\\) had the largest effect; level smoothing parameter \\(\\alpha\\) had the smallest.**\r\n\r\nFrom the Box-Cox odds regression coefficients on the scaled predictors:\r\n\r\n1. \\(\\phi\\) (damping) — 6.167 \r\n2. \\(\\beta\\) (trend smoothing) — 3.739 \r\n3. horizon — 3.656 \r\n4. \\(\\sigma\\) (scale) — 2.755 \r\n5. \\(\\alpha\\) (level smoothing) — 1.578"
+   },
+   {
+    "answer": "RVP3NF",
+    "text": "In Simulation Experiment 1, the variables affected the bias of the point forecasts in the following order, from largest to smallest effect (based on their regression estimates in [location]):\r\n\r\n1. **Dampening parameter ($\\phi$):** Largest effect ($\\text{estimate} = 6.167$)\r\n2. **Trend smoothing parameter ($\\beta$):** Second largest ($\\text{estimate} = 3.739$)\r\n3. **Forecast horizon:** Third largest ($\\text{estimate} = 3.656$)\r\n4. **Scale parameter ($\\sigma$):** Fourth largest ($\\text{estimate} = 2.755$)\r\n5. **Level smoothing parameter ($\\alpha$):** Smallest effect ($\\text{estimate} = 1.578$)"
+   },
+   {
+    "answer": "U9NWYY",
+    "text": "According to [location], the variables ranked from largest to smallest effect on forecast bias were:\n\n| Rank | Variable | Regression coefficient |\n|---|---|---:|\n| 1 | Dampening parameter \\(\\phi\\) | 6.167 |\n| 2 | Trend smoothing parameter \\(\\beta\\) | 3.739 |\n| 3 | Forecast horizon \\(h\\) | 3.656 |\n| 4 | Scale parameter \\(\\sigma\\) | 2.755 |\n| 5 | Level smoothing parameter \\(\\alpha\\) | 1.578 |\n\nAll five variables had a positive effect on bias, statistically significant at the 0.1% level."
+   },
+   {
+    "answer": "QTFJAE",
+    "text": "In Simulation Experiment 1 the largest effect on the bias (percentage difference) was the dampening parameter \\(\\phi\\), followed by the trend smoothing parameter \\(\\beta\\), then the forecast horizon, then the scale \\(\\sigma\\), with the level smoothing parameter \\(\\alpha\\) having the smallest effect."
+   },
+   {
+    "answer": "VWJ9QX",
+    "text": "Based on the Box-Cox odds regression estimates (scaled predictors):\r\n\r\n1. **φ (damping parameter)** — largest effect (estimate 6.167)\r\n2. **Horizon** (3.656)\r\n3. **β (trend smoothing)** (3.739) — essentially tied with horizon\r\n4. **σ (scale)** (2.755)\r\n5. **α (level smoothing)** — smallest effect (1.578)\r\n\r\nSo: φ > horizon ≈ β > σ > α."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1016-j-ejor-2022-04-040#Q6",
+  "text": "What does the model name VETS(M,Md,M;LN)PIC(LTSD,LTS,S) mean?",
+  "reference": "A pure multiplicative vector ETS model with a multiplicative damped trend and multiplicative seasonality, applied to log-transformed data (LN). PIC(LTSD,LTS,S): the smoothing parameters of level, trend and seasonality and the damping parameter are common to all series (P = LTSD); the initial level, trend and seasonal indices are common (I = LTS); and only the seasonal component is common, while level and trend are individual (C = S).",
+  "marking": "Required: a correct reading of each of P, I and C: P = LTSD, the smoothing parameters of level, trend and seasonality and the damping parameter are common to all series; I = LTS, the initial level, trend and seasonal indices are common; C = S, only the seasonal component is common, while level and trend are individual. Also correct: 'damped trend' for Md, with or without 'multiplicative'. If the answer gives block matrices, both forms are correct: for an individual seasonal component W_3 = Φ or W_3 = I_n; for common smoothing parameters A = α1'_n or A = αI_n, B = β1'_n or B = βI_n, Γ = γ1'_n or Γ = γI_n. Not required: that the model is pure multiplicative on log-transformed data. Wrong: misreading any of P, I or C.",
+  "answers": [
+   {
+    "answer": "7U4M7F",
+    "text": "**VETS(M,Md,M;LN)** — the base model:\r\n- **M** (first): multiplicative error\r\n- **Md**: damped multiplicative trend\r\n- **M** (third): multiplicative seasonality\r\n- **;LN**: estimated on log-transformed data (pure multiplicative, log-normal errors, geometric-mean forecasts)\r\n\r\n**PIC(LTSD,LTS,S)** — the commonality restrictions across the n series:\r\n- **P = LTSD**: common smoothing parameters for Level, Trend, Seasonality, and Damping (one shared α, β, γ, φ)\r\n- **I = LTS**: common Initial values for level, trend, and seasonal indices\r\n- **C = S**: common seasonal Component (a single shared seasonal index $s_t$ across all series); levels and trends remain individual\r\n\r\nSo all series share one seasonal pattern, one set of smoothing/damping parameters, and common starting values — while each keeps its own level and trend trajectory. This is the example worked through in [location] (with n=2)."
+   },
+   {
+    "answer": "XPUCQ4",
+    "text": "VETS(M,Md,M;LN)PIC(LTSD,LTS,S) is a pure multiplicative vector ETS model (applied to log-transformed data) with:\r\n\r\n- **ETS part**: multiplicative level (M), damped multiplicative trend (Md), multiplicative seasonality (M); “LN” indicates the log-normal / log-scale formulation.\r\n- **PIC part**:\r\n - **P = LTSD**: common smoothing parameters for level, trend and seasonality, and a common damping parameter (α, β, γ, φ shared across series).\r\n - **I = LTS**: common initial values for level, trend and seasonal indices.\r\n - **C = S**: common seasonal component (s₁,t = s₂,t = … = s_t), while level and trend components remain individual.\r\n\r\nIn the paper’s two-series example this produces the system shown in [location], with shared seasonal indices and shared parameters but series-specific levels and trends."
+   },
+   {
+    "answer": "JCAPKT",
+    "text": "Breaking it down:\r\n\r\n**VETS(M,Md,M;LN)** — the base model:\r\n- **M** (first): multiplicative error\r\n- **Md**: multiplicative trend, **damped**\r\n- **M** (third): multiplicative seasonality\r\n- **;LN**: the equations hold for the logarithms of the data, states and errors (log-normal errors)\r\n\r\n**PIC(LTSD,LTS,S)** — the sharing restrictions:\r\n- **P = LTSD**: common smoothing parameters for **L**evel, **T**rend, **S**easonal component, and the **D**amping parameter\r\n- **I = LTS**: common **i**nitial values for level, trend and seasonal component\r\n- **C = S**: common **c**omponent (one state shared by all series) for the seasonal component only; level and trend remain individual to each series"
+   },
+   {
+    "answer": "WEVJH9",
+    "text": "Reading it in two parts:\n\n**VETS(M,Md,M;LN)** — pure multiplicative VETS: the state space equations hold for the logarithms of data, states and errors (\"LN\"), with log-normal errors. Components: **M**ultiplicative error, **Md** = damped multiplicative trend, **M**ultiplicative seasonality.\n\n**PIC(LTSD,LTS,S)** — the restrictions:\n- **P = LTSD:** level (α), trend (β) and seasonal (γ) smoothing parameters *and* the damping parameter (φ) are common to all series.\n- **I = LTS:** initial values of level, trend and seasonal component are common.\n- **C = S:** only the seasonal component is a single shared state; levels and trends stay individual (feasible — [location] forbids only a common *level* with individual trends).\n\nSo: one model for the group with a shared seasonal pattern and shared starting values, each series keeping its own damped-trend level path, but all updating with the same α, β, γ, φ. Its blocks come from [location]'s tables (e.g. W₂ = Φ = φIₙ, F₂,₂ = Φ, G₂ = B = βIₙ; W₃ = 1ₙ, F₃,₃ = 1, G₃ = γ1ₙ′).\n\nCaveat: this exact variant was not tested — trended models are excluded from both experiments."
+   },
+   {
+    "answer": "C4DXKC",
+    "text": "**VETS(M,Md,M;LN)** \r\nPure multiplicative Vector ETS (on log-transformed data) with: \r\n- Multiplicative error \r\n- Multiplicative **damped** trend \r\n- Multiplicative seasonality \r\n\r\n**PIC(LTSD,LTS,S)** \r\n- **P = LTSD**: common level, trend and seasonal smoothing parameters, plus a common damping parameter \r\n- **I = LTS**: common initial level, trend and seasonal indices \r\n- **C = S**: common seasonal component (level and trend components remain individual) \r\n\r\nIn short: a pure multiplicative damped-trend seasonal vector model in which all smoothing/damping parameters and all initial states are shared, and the seasonal component itself is shared across series."
+   },
+   {
+    "answer": "U3E7XP",
+    "text": "**VETS(M,Md,M;LN)PIC(LTSD,LTS,S)** denotes a pure multiplicative Vector Exponential Smoothing model with a damped trend and specific commonality restrictions across a group of time series:\r\n\r\n* **VETS(M,Md,M;LN):** A **V**ector **E**rror-**T**rend-**S**easonal model with **M**ultiplicative error, **M**ultiplicative **d**amped trend, and **M**ultiplicative seasonality, estimated on **L**og-transformed data (implying a **L**og-**N**ormal error distribution on the original scale).\r\n* **PIC(LTSD,LTS,S):** Specifies which elements are shared in common across all series versus estimated individually:\r\n * **Parameters (`LTSD`):** Smoothing parameters for **L**evel ($\\alpha$), **T**rend ($\\beta$), **S**easonality ($\\gamma$), and the **D**amping parameter ($\\phi$) are all shared in common.\r\n * **Initial values (`LTS`):** Initial starting values for **L**evel, **T**rend, and **S**easonal indices are all shared in common.\r\n * **Components (`S`):** The **S**easonal component ($s_t$) is shared across all series, while the level ($l_{i,t}$) and trend ($b_{i,t}$) components evolve individually for each series."
+   },
+   {
+    "answer": "U7KUM3",
+    "text": "**VETS(M,Md,M;LN)PIC(LTSD,LTS,S)** means:\n\n| Element | Meaning |\n|---|---|\n| M | Multiplicative errors |\n| Md | Multiplicative damped trend |\n| M | Multiplicative seasonality |\n| LN | Log-normal error distribution |\n| P = LTSD | Common level, trend and seasonal smoothing parameters and damping parameter |\n| I = LTS | Common initial level, trend and seasonal values |\n| C = S | Common seasonal component, but individual level and trend components |\n\nThus, the series share all smoothing parameters, the damping parameter, all initial states and the seasonal component, while their levels and trends evolve individually."
+   },
+   {
+    "answer": "T7PE7U",
+    "text": "It denotes a **pure multiplicative Vector ETS model** applied jointly to several time series:\r\n\r\n- **`VETS(M,Md,M;LN)`**:\r\n - **M** — multiplicative error;\r\n - **Md** — multiplicative **damped trend**;\r\n - **M** — multiplicative seasonality;\r\n - **LN** — lognormal errors on the original scale.\r\n\r\n- **`PIC(LTSD,LTS,S)`** specifies what is shared across series:\r\n - **P = LTSD:** common level, trend and seasonal smoothing parameters, plus a common damping parameter.\r\n - **I = LTS:** common initial level, trend and seasonal values.\r\n - **C = S:** a **common seasonal component**, while levels and trends remain individual after their common initialisation.\r\n\r\nIn short: **all series share the parameters and starting values, follow the same evolving seasonal component, but retain separate level and trend trajectories.**"
+   },
+   {
+    "answer": "XVHCRM",
+    "text": "**VETS part** — a pure multiplicative vector ETS applied to log-transformed data:\n- **M** error, **Md** multiplicative damped trend, **M** multiplicative seasonality\n- **;LN** = estimated on logarithms, so errors are log-normal in the original scale (point forecasts are geometric means/medians)\n\n**PIC part:**\n- **P = LTSD**: level, trend and seasonal smoothing parameters *and* the damping parameter all common across series (α₁=α₂=α, β₁=β₂=β, γ₁=γ₂=γ, φ₁=φ₂=φ)\n- **I = LTS**: initial level, trend and seasonal indices all common\n- **C = S**: only the seasonal component is shared (s₁,ₜ=s₂,ₜ=sₜ); levels and trends remain individual\n\nThis is the paper's worked example, shown for two series in [location]."
+   },
+   {
+    "answer": "CDWWNT",
+    "text": "**VETS(M,Md,M;LN)PIC(LTSD,LTS,S)** means:\r\n\r\n- **VETS(M,Md,M;LN)**: pure multiplicative vector exponential smoothing with multiplicative level (M), multiplicative damped trend (Md), and multiplicative seasonality (M), fitted on the logarithms (LN).\r\n- **PIC(LTSD,LTS,S)**:\r\n - Common smoothing parameters for level, trend and seasonality, plus a common damping parameter (LTSD).\r\n - Common initial values for level, trend and seasonal components (LTS).\r\n - A common (shared) seasonal component (S); level and trend remain individual to each series."
+   },
+   {
+    "answer": "7ANP9R",
+    "text": "**VETS(M,Md,M;LN)** is a pure multiplicative vector exponential smoothing model in which the equations hold for the logarithms of the data, states and errors (the “;LN”):\r\n\r\n- **M** = multiplicative error \r\n- **Md** = multiplicative damped trend \r\n- **M** = multiplicative seasonal component \r\n\r\n**PIC(LTSD,LTS,S)** gives the commonality restrictions of the taxonomy:\r\n\r\n- **P = LTSD** — common level, trend and seasonal smoothing parameters, plus a common damping parameter \r\n- **I = LTS** — common initial values for the level, trend and seasonal component \r\n- **C = S** — a common (shared) seasonal component; level and trend remain individual \r\n\r\nIn short, it is a damped multiplicative vector ETS model with shared smoothing/damping parameters and initial values, and a single seasonal pattern shared by all series."
+   },
+   {
+    "answer": "Y39P44",
+    "text": "**VETS(M,Md,M;LN)** specifies a Vector Exponential Smoothing model with:\n\n- **M:** Multiplicative error.\n- **Md:** Multiplicative damped trend.\n- **M:** Multiplicative seasonality.\n- **LN:** Log-normal error distribution.\n\n**PIC(LTSD,LTS,S)** specifies what is shared across time series:\n\n| Element | Shared features |\n|---|---|\n| P – Parameters | Level, trend and seasonal smoothing parameters, and damping parameter |\n| I – Initial values | Level, trend and seasonality |\n| C – Components | Seasonality only |\n\nThus, the series share a seasonal trajectory but retain individual evolving level and trend components."
+   },
+   {
+    "answer": "JYXMEQ",
+    "text": "**VETS(M,Md,M;LN)** specifies a Vector Exponential Smoothing model with:\n\n- **M:** Multiplicative error.\n- **Md:** Multiplicative damped trend.\n- **M:** Multiplicative seasonality.\n- **LN:** Log-normal error distribution.\n\n**PIC(LTSD,LTS,S)** specifies what is shared across time series:\n\n| Element | Restriction | Meaning |\n|---|---|---|\n| P – Parameters | LTSD | Common level, trend and seasonal smoothing parameters, and damping parameter. |\n| I – Initial values | LTS | Common initial level, trend and seasonal indices. |\n| C – Components | S | Common seasonal component, but individual level and trend components. |\n\nSource: [location]."
+   },
+   {
+    "answer": "YPPAC4",
+    "text": "**VETS(M,Md,M;LN)PIC(LTSD,LTS,S)** denotes a vector exponential smoothing model with:\r\n\r\n- **VETS:** several related time series modelled jointly.\r\n- **M:** multiplicative error.\r\n- **Md:** damped multiplicative trend.\r\n- **M:** multiplicative seasonality.\r\n- **LN:** formulated on logarithms, with log-normal errors on the original scale.\r\n\r\nThe **PIC** restrictions are:\r\n\r\n| Element | Code | Meaning |\r\n|---|---|---|\r\n| **Parameters** | **LTSD** | Common level, trend, and seasonal smoothing parameters, plus a common damping parameter |\r\n| **Initial values** | **LTS** | Common initial level, trend, and seasonal values |\r\n| **Components** | **S** | A common seasonal component; level and trend components remain individual |\r\n\r\nIn plain terms: **the series share their seasonal component, smoothing/damping parameters, and starting states, but their level and trend components can evolve individually.**"
+   },
+   {
+    "answer": "WVCCXU",
+    "text": "**VETS(M,Md,M;LN)PIC(LTSD,LTS,S)** denotes a pure multiplicative vector exponential smoothing model with damped trend and log-normal errors, subject to specific parameter, initial value, and component sharing restrictions across the series:\r\n\r\n* **VETS(M,Md,M;LN)** — **Model Form & Error Distribution:**\r\n * **VETS:** Vector exponential smoothing state space model.\r\n * **(M,Md,M):** Pure multiplicative components—multiplicative error (**M**), multiplicative damped trend (**Md**), and multiplicative seasonality (**M**).\r\n * **;LN:** Log-normal error distribution (the equations hold for the logarithms of the data, states, and errors, where $\\log \\epsilon_t \\sim N(0_n, \\Sigma)$).\r\n\r\n* **PIC(LTSD,LTS,S)** — **Cross-Series Sharing Restrictions:**\r\n * **P = LTSD (Parameters):** Common smoothing parameters across all series for the **L**evel, **T**rend, and **S**easonal components, plus a common **D**amping parameter.\r\n * **I = LTS (Initial values):** Common starting states across all series for the **L**evel, **T**rend, and **S**easonal components.\r\n * **C = S (Components):** A single shared **S**easonal component state across all series, while the level and trend states remain individual to each series."
+   },
+   {
+    "answer": "FCHAD9",
+    "text": "**VETS(M,Md,M;LN)** denotes a vector exponential smoothing model with:\n\n- **M:** Multiplicative errors.\n- **Md:** Multiplicative damped trend.\n- **M:** Multiplicative seasonality.\n- **LN:** Log-normal error distribution.\n\n**PIC(LTSD,LTS,S)** specifies what is shared across series:\n\n| Element | Shared quantities |\n|---|---|\n| P – Parameters (LTSD) | Level, trend and seasonal smoothing parameters, and damping parameter |\n| I – Initial values (LTS) | Initial level, trend and seasonal values |\n| C – Components (S) | Seasonal component only |\n\nThe level and trend components remain individual, despite having common initial values and smoothing parameters."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1093-imaman-dpad028#Q17",
+  "text": "Which company provided the electric vehicle charging data?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'. A nearby statement, that the data come from a company tracking electricity used by electric vehicles and are under a non-disclosure agreement, does not answer it; saying the company is not named is correct.",
+  "answers": [
+   {
+    "answer": "4AKEJD",
+    "text": "The paper doesn't say. The dataset is described only as \"511 daily aggregated observations of electricity used by electric vehicles in a geographical area\" and is restricted by a non-disclosure agreement, so the provider is not named."
+   },
+   {
+    "answer": "YFJPAR",
+    "text": "The provided text does **not identify the company**. It only states that the proprietary EV-charging data cannot be publicly shared because of a **non-disclosure agreement**."
+   },
+   {
+    "answer": "T9JHF7",
+    "text": "The paper does not name the company. The data are described only as a proprietary daily electric-vehicle charging series that cannot be shared under a non-disclosure agreement."
+   },
+   {
+    "answer": "VVTNPY",
+    "text": "The paper doesn't name it — only \"a company that tracks the amount of electricity used by such vehicles.\" The data can't be shared publicly due to a non-disclosure agreement."
+   },
+   {
+    "answer": "7DVD3M",
+    "text": "The company is not named in the supplied document. The EV charging data are proprietary and subject to a non-disclosure agreement (NDA)."
+   },
+   {
+    "answer": "CWW9DW",
+    "text": "The paper does not name the company; it only describes the data as coming from “a company that tracks the amount of electricity used by such vehicles” and notes that the series cannot be shared publicly because of a non-disclosure agreement."
+   },
+   {
+    "answer": "MJ944N",
+    "text": "The company is not named in [location]. The authors only describe it as a company that tracks electricity consumption by electric vehicles."
+   },
+   {
+    "answer": "QDYMXT",
+    "text": "The company is not named in the uploaded paper. The data are proprietary and cannot be publicly shared due to a non-disclosure agreement (NDA)."
+   },
+   {
+    "answer": "RT37HC",
+    "text": "The paper does not name the company that provided the electric vehicle charging dataset; it notes only that the series is proprietary and restricted by a non-disclosure agreement."
+   },
+   {
+    "answer": "YPEPAJ",
+    "text": "**The company is not named in the paper.** The authors also state that the data cannot be shared publicly due to a non-disclosure agreement."
+   },
+   {
+    "answer": "QMTKVJ",
+    "text": "The paper does not name the company. It only describes the source as “a company that tracks the amount of electricity used by such vehicles”. The data are also subject to a non-disclosure agreement and cannot be shared publicly."
+   },
+   {
+    "answer": "DHJ39K",
+    "text": "The paper **does not name the company**. It only describes it as a company tracking EV electricity use and states that the data cannot be shared publicly because of a **non-disclosure agreement**."
+   },
+   {
+    "answer": "PJEUQA",
+    "text": "The paper doesn't name it. The dataset is described only as 511 daily aggregated observations of electricity used by electric vehicles in a geographical area, proprietary and not publicly shareable under a non-disclosure agreement. No provider is identified."
+   },
+   {
+    "answer": "KN3J7Q",
+    "text": "The paper does not name the company. [location] only says it was “a company that tracks the amount of electricity used by such vehicles,” and the data availability note says the data cannot be shared publicly due to a non-disclosure agreement."
+   },
+   {
+    "answer": "Q9AHHH",
+    "text": "The paper **does not name** the company. It describes the source only as \"a company that tracks the amount of electricity used by such vehicles\" and notes in the Data Availability section that the dataset cannot be shared due to a non-disclosure agreement."
+   },
+   {
+    "answer": "PUF4XC",
+    "text": "**The paper does not name the company.**\r\n\r\nIt describes the data only as daily aggregated EV charging observations “from a company that tracks the amount of electricity used by such vehicles,” restricted by a non-disclosure agreement and therefore not publicly shareable."
+   }
+  ]
+ }
+]

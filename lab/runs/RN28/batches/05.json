@@ -1,0 +1,722 @@
+[
+ {
+  "question": "doi-10-1111-jtsa-12843#Q17",
+  "text": "Which forecasting model does Royal Mail use to produce the forecasts whose errors were monitored?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'.",
+  "answers": [
+   {
+    "answer": "QFUDP3",
+    "text": "**Unknown.** The paper states that only the forecast errors were available; the underlying forecasts (and therefore the model that produced them) were not known to the authors."
+   },
+   {
+    "answer": "QA3XTJ",
+    "text": "The paper does not specify the forecasting model. It states that only the forecast errors were received from Royal Mail; the underlying data and the forecasts themselves are unknown."
+   },
+   {
+    "answer": "KTPCKC",
+    "text": "The paper doesn't say. [location] states only that Royal Mail forecasts daily parcel volumes per delivery office, and that \"only the forecast errors are known, and the underlying data and forecasts are unknown to us.\" No forecasting model is identified — which is precisely the point of the framework's generality (it needs only the errors, not the model)."
+   },
+   {
+    "answer": "HC4JJR",
+    "text": "**The forecasting model is unknown.** As stated in [location], the authors only had access to Royal Mail’s forecast errors, not the underlying data or forecasts. \n\nThis demonstrates a key advantage of the framework: it can monitor forecasting performance without knowing the forecasting model itself."
+   },
+   {
+    "answer": "HVVPQ4",
+    "text": "The paper doesn't say. The underlying parcel volumes, forecasts and forecasting model were not available to the authors — only the forecast errors. That's precisely the point of the framework: it can monitor any forecasting approach, including expert judgement, without knowing the model."
+   },
+   {
+    "answer": "X3JHCN",
+    "text": "The paper does **not identify Royal Mail’s forecasting model**. The authors state that the underlying parcel-volume data and forecasts were unknown to them; they analysed only the resulting forecast errors."
+   },
+   {
+    "answer": "MFXDVR",
+    "text": "The forecasting model used by Royal Mail is **unknown to the authors**. They had access only to the forecast errors, not the underlying data, forecasts or model."
+   },
+   {
+    "answer": "QUNRA7",
+    "text": "The paper **does not identify Royal Mail’s forecasting model**. The authors had access only to the forecast errors; the underlying data and forecasts were unknown to them. Their framework monitors the errors without requiring knowledge of the model that generated the forecasts."
+   },
+   {
+    "answer": "YUVMCT",
+    "text": "The paper **does not specify which forecasting model Royal Mail uses**. The authors only had access to the forecast errors; the underlying data and forecasts were unknown to them."
+   },
+   {
+    "answer": "4FD3MA",
+    "text": "The forecasting model is **unknown to the authors**. Royal Mail provided only the forecast errors, not the underlying forecasts or parcel-volume data. \n\nThis illustrates a key advantage of the proposed method: monitoring forecasts without knowing the forecasting model itself."
+   },
+   {
+    "answer": "MQUNPR",
+    "text": "**The paper does not know (and does not state) which forecasting model Royal Mail used.**\r\n\r\nOnly the one-step-ahead forecast errors were available to the authors; the underlying parcel volumes and the forecasts themselves were not."
+   },
+   {
+    "answer": "TFVHMW",
+    "text": "The paper doesn't say. It states that only the forecast errors were available to the authors, not the underlying data or the forecasting model used by Royal Mail."
+   },
+   {
+    "answer": "JPHQ7T",
+    "text": "The authors don't know. [location] states the underlying data and forecasts \"are not known to the authors\"—only the forecast errors were available, so the forecasting model is unidentified."
+   },
+   {
+    "answer": "7HNUJW",
+    "text": "The paper does **not** specify which forecasting model Royal Mail used. Only the one-step-ahead forecast errors were provided to the authors—neither the underlying parcel volume data nor the forecasting model itself was known to them (`[location]`, `[location]`, `[location]`). \r\n\r\n*(More broadly, Royal Mail uses proprietary data-science and econometric models incorporating historical volumes, calendar effects, and location data for operational forecasting, rather than a single publicly disclosed formula.)*"
+   },
+   {
+    "answer": "PPKAPK",
+    "text": "The paper does not state which forecasting model Royal Mail uses. In [location], the authors explicitly note that only the forecast errors were provided to them, while both the underlying data and the forecasts (and thus the specific forecasting model) are unknown."
+   },
+   {
+    "answer": "WDRCKH",
+    "text": "The paper does not specify the forecasting model. It states only that the authors received the forecast errors from Royal Mail and that the underlying data and forecasts themselves were unknown to them."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1111-jtsa-12843#Q7",
+  "text": "Can the framework detect mean changes when the forecasting model is the ETS(A,N,N) local level model?",
+  "reference": "Generally not. Proposition 3 shows that the expected forecast errors of ETS(A,N,N) return to zero after a mean change whenever α > 0, faster for larger α, so Assumption 2 is not satisfied unless α = 0; a mean change manifests in the forecast errors only if α is small. The framework can still detect variance changes with ETS models, through the squared forecast errors.",
+  "marking": "Required: no, not in general: after a mean change the expected forecast errors of ETS(A,N,N) return to zero when α > 0, so a mean change does not persist in them. Also correct: the return to zero is faster for larger α; the incomplete-adjustment assumption (Assumption 2) holds only if α = 0; a mean change shows in the forecast errors only if α is small; variance changes can still be detected with ETS models through the squared forecast errors. If the expected forecast error is quoted, both forms are correct: δ_μ,m(1 − α)^{s−1}, or δ_μ,m for s = 1 and (λ + δ_μ,m)(1 − Σ_{i=0}^{s−2} α(1−α)^i) − λ(α(1−α)^{s−1} − (1−α)^s) for s ≥ 2. Not required: the formula and the variance-change point. Wrong: saying the framework detects mean changes with ETS models in general.",
+  "answers": [
+   {
+    "answer": "3RAAFN",
+    "text": "**Yes, but only when the smoothing parameter \\(\\alpha\\) is small enough.**\n\n[location] shows that for \\(\\alpha>0\\), the ETS(A,N,N) model adapts to mean changes, causing the expected forecast errors to return to zero. Consequently, [location] is not satisfied.\n\nA smaller \\(\\alpha\\) means slower adaptation, giving the detector more opportunity to signal the change before it disappears from the forecast errors.\n\nSee [location]."
+   },
+   {
+    "answer": "KN3EKF",
+    "text": "**Generally no, unless the smoothing parameter $\\alpha$ is zero or very small.**\r\n\r\nIn [location], the authors show that because an ETS(A,N,N) model updates its forecasts recursively ($\\hat{y}_{t}(1)=\\hat{y}_{t-1}(1)+\\alpha e_{t-1}$), it quickly adapts to mean shifts in the raw data. When $\\alpha > 0$, the expected forecast errors decay back toward zero after a few time steps, which violates [location] (requiring a persistent post-change shift in the errors). \r\n\r\n* **When $\\alpha$ is large:** The model adapts rapidly, so the mean change does not persist in the forecast errors and cannot be reliably detected.\r\n* **When $\\alpha = 0$ (or very small):** The model places little to no weight on recent data, allowing the mean shift to manifest in the forecast errors long enough to be detected."
+   },
+   {
+    "answer": "ED7FHJ",
+    "text": "**Generally no** (or only transiently/if \\(\\alpha\\) is very small).\r\n\r\nIn [location], the paper shows that the ETS(A,N,N) local-level model (recursive update \\(\\hat{y}_t(1)=\\hat{y}_{t-1}(1)+\\alpha e_{t-1}\\), \\(0<\\alpha<1\\)) adapts to a mean shift. [location] demonstrates that the expected forecast error after the changepoint returns to zero as the horizon \\(s\\) increases (unless \\(\\alpha=0\\)). Thus [location] fails and a persistent mean change does **not** appear in the forecast errors.\r\n\r\nThe framework can still detect **variance** changes via the squared forecast errors (as illustrated in [location])."
+   },
+   {
+    "answer": "9EC3U4",
+    "text": "**Not reliably.** The ETS(A,N,N) model adapts to mean changes through exponential smoothing. After a mean shift, the expected forecast errors gradually return to zero.\n\nThis violates [location] (incomplete adjustment), which requires a persistent change in forecast bias. \n\nA sufficiently large mean change might trigger detection during the transient adjustment period, but detection is not theoretically guaranteed."
+   },
+   {
+    "answer": "AYQNQJ",
+    "text": "**No.** The framework cannot reliably detect mean changes with an `ETS(A,N,N)` local level model (`[location]`, `[location]`). \r\n\r\n* **Why it fails:** After a mean shift of size $\\delta_{\\mu,m}$, the expected forecast error $s$ steps later is $\\mathbb{E}[e_{m+k^*+s}] = \\delta_{\\mu,m}(1-\\alpha)^{s-1}$. Because the model adapts to the new level (for $0 < \\alpha < 1$), the expected error shrinks back to zero rather than maintaining a permanent shift, violating the framework's incomplete-adjustment assumption (`[location]`).\r\n* **What it can detect:** Only **variance changes** remain visible in the centred squared forecast errors (`[location]`), allowing the squared-error detector ($D_\\xi$) to work."
+   },
+   {
+    "answer": "PEDFRF",
+    "text": "Only when the smoothing parameter \\(\\alpha\\) is small (ideally \\(\\alpha=0\\)). \r\n\r\nFor the ETS(A,N,N) local-level model the one-step forecast errors return to zero after a mean shift once \\(\\alpha>0\\), so [location] fails and a persistent mean change does not appear in the errors. The larger \\(\\alpha\\) is, the faster this adaptation occurs."
+   },
+   {
+    "answer": "CN3VXW",
+    "text": "No — not reliably. The mean detector's premise fails:\n\n- after a mean shift of size δ, the expected error is δ(1−α)^{s−1}, decaying to zero for any α > 0. So ETS(A,N,N) violates the incomplete-adjustment assumption; no persistent Δ_μ remains in the errors.\n- Only variance changes stay visible, via the squared-error detector, and even then the shift equals δ_ξ only under constant bias; with α = 0.5 on independent data it is 2δ_ξ/(2−α).\n\nPractical caveat: the decay is slow for small α, so a brief transient signal is possible, but the paper offers no guarantee for it."
+   },
+   {
+    "answer": "PWFDK9",
+    "text": "**No.**\r\n\r\nUnder the ETS(A,N,N) local-level model the expected forecast error after a mean change starts at the size of the shift and then decays geometrically by the factor \\((1-\\alpha)\\) at each step (for \\(0 < \\alpha < 1\\)). The incomplete-adjustment assumption therefore fails, the mean shift does not remain permanently in the errors, and the mean detector cannot reliably detect it. (Variance changes can still be detected via the squared-error detector.)"
+   },
+   {
+    "answer": "NAKD93",
+    "text": "**Not reliably.** The ETS(A,N,N) model adapts to mean changes through exponential smoothing, causing the expected forecast errors to return to zero.\n\nIt therefore violates the incomplete-adjustment assumption. The framework can still detect variance changes, but mean changes do not produce a persistent shift in the forecast errors."
+   },
+   {
+    "answer": "HRX79M",
+    "text": "**No.** For the ETS(A,N,N) model a mean change appears only transiently in the forecast errors (the expected error decays geometrically by the factor \\(1-\\alpha\\) each step and returns to zero). The incomplete-adjustment assumption therefore fails, so a persistent mean shift that the detectors can lock onto does not remain."
+   },
+   {
+    "answer": "XJTEYM",
+    "text": "**Yes, but only reliably when the smoothing parameter \\(\\alpha\\) is small.**\n\nAs shown in [location], ETS(A,N,N) naturally adapts to mean changes, so:\n\n- **Small \\(\\alpha\\):** forecast bias persists longer, allowing the CUSUM detector to potentially detect the change.\n- **Large \\(\\alpha\\):** forecast bias quickly disappears, making detection difficult.\n\nStrictly, [location] is violated for any \\(\\alpha>0\\), so the theoretical detection guarantees do not hold. \n\nThis is intentional: the framework aims to detect **forecast model inadequacies**, rather than every changepoint in the underlying data."
+   },
+   {
+    "answer": "QK3PWN",
+    "text": "No, not reliably. [location] shows ETS(A,N,N) adapts to mean changes — forecast errors return to zero after a few steps (for α > 0), violating [location]. Mean changes only persist in the errors if α = 0 (no updating). The framework can still detect **variance** changes with this model."
+   },
+   {
+    "answer": "YC3RVT",
+    "text": "Generally, **no—not reliably through the mean detector**. ETS(A,N,N) adapts to a mean shift: after a shift of size \\(\\delta\\), the expected forecast error \\(s\\) steps later is\r\n\r\n\\[\r\n\\delta(1-\\alpha)^{s-1},\r\n\\]\r\n\r\nwhich decays to zero when \\(0<\\alpha<1\\). Thus, the mean change is only transient in the errors, violating the framework’s incomplete-adjustment assumption. The framework can still detect **variance changes** using squared ETS forecast errors."
+   },
+   {
+    "answer": "9KPTAA",
+    "text": "No, not reliably. The paper shows ETS(A,N,N) does not satisfy [location]: after a mean change, its forecasts adapt and the forecast errors return to zero, so there is no persistent mean shift in the errors to detect (unless α=0). It can still detect variance changes via squared forecast errors."
+   },
+   {
+    "answer": "CVUJKC",
+    "text": "**Only in limited cases.** For ETS(A,N,N), the forecast-error mean after a raw-data mean change is\r\n\r\n\\[\r\n\\mathbb{E}[e_{k^*+s}]\\to 0 \\quad \\text{as } s \\text{ increases, when } \\alpha>0.\r\n\\]\r\n\r\nThe model adapts to the new level, so the error shift is temporary and **[location] fails**; larger \\(\\alpha\\) makes it vanish faster. Detection is therefore possible mainly when **\\(\\alpha\\) is small**, leaving a sufficiently persistent error shift. A permanent shift satisfying [location] requires \\(\\alpha=0\\)."
+   },
+   {
+    "answer": "3EHFWJ",
+    "text": "No. ETS(A,N,N) adapts to mean changes: its expected forecast error after the change is δμ,m(1−α)^(s−1), which decays to zero, so the incomplete-adjustment assumption fails and the mean change does not persist in the errors. Only variance changes remain detectable via the squared-error detector."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1093-imaman-dpad028#Q7",
+  "text": "Does the paper show that Akram's approach gives better quantile forecasts than the ETS models with positive distributions in the tails of the predictive distribution?",
+  "reference": "No. Akram's approach has the lowest mean scaled pinball score overall, but its advantage is in the middle quantiles (between 0.2 and 0.8); below 0.2 and above 0.8 all approaches perform very similarly. The authors conclude that Akram's approach has no obvious practical benefit over the ETS models with positive distributions, which are competitive.",
+  "marking": "Required: No; in the tails (below 0.2 and above 0.8) the approaches perform very similarly, and Akram's advantage is in the middle quantiles (0.2 to 0.8). Also correct: that Akram's approach has the lowest mean scaled pinball score overall, and that the authors see no obvious practical benefit of it, calling the ETS models with positive distributions competitive. Not required: that the tails matter more in practice; that Akram's overall advantage is probably due to estimation difficulties of the pure multiplicative models; that Akram's approach is detached from the ETS framework. Wrong (overreach): saying Akram's approach is better in the tails, or that the positive distributions forecast better than Akram's approach.",
+  "answers": [
+   {
+    "answer": "F49XMA",
+    "text": "No. [location] explicitly locates Akram's advantage in the **central quantiles** (τ ∈ [0.2, 0.8]); in the tails (τ < 0.2 and τ > 0.8) performance is described as **similar**, not better.\n\nSupporting points:\n- The overall SPS advantage is driven by that central region — e.g. Normal DGP 5.110 vs Gamma 5.287; Log-Normal DGP 9.180 vs Gamma 9.388.\n- Tail calibration is not uniformly better either: under the IG DGP Akram's precision is 0.010 vs 0.008 for Log-Normal; under the Gamma DGP it ties at 0.005.\n- [location]: differences among the pure multiplicative distributions are small and not significant at 5% (test unnamed).\n\nLimits: single parameter vector with σ = 0.1, so tails are barely stressed; verifiability unverifiable, code on request only."
+   },
+   {
+    "answer": "3RMUMJ",
+    "text": "**No.** Akram’s approach performs better mainly in the central quantiles (\\(\\tau\\in[0.2,0.8]\\)).\n\nIn the tails (\\(\\tau<0.2\\) or \\(\\tau>0.8\\)), its forecasting performance is similar to that of the ETS models with positive distributions."
+   },
+   {
+    "answer": "Q7CEDH",
+    "text": "**No.** Akram’s approach performs slightly better in the middle of the predictive distribution (quantiles 0.2–0.8), but performs similarly to the ETS models with positive distributions in the tails.\n\nThe authors therefore conclude that Akram’s approach offers no obvious practical advantage for tail quantile forecasting."
+   },
+   {
+    "answer": "F97W4Y",
+    "text": "No. The paper states that Akram’s approach and the ETS models with positive distributions perform very similarly in the tails (quantiles below 0.2 and above 0.8); any mean-pinball advantage for Akram arises mainly from the middle quantiles (discussion of [location] and the conclusions of the experiment)."
+   },
+   {
+    "answer": "EJXADW",
+    "text": "**No.** Akram's approach wins only on *average* pinball scores, and the paper attributes this to better performance in the **middle** quantile levels (0.2–0.8). In the tails (below 0.2, above 0.8) all approaches perform very similarly — and the paper argues the tails matter more in practice, since prediction intervals and decisions rely on high confidence levels (90%, 95%, 99%). Hence it concludes Akram's approach has \"no obvious practical benefit\" over ETS with positive distributions."
+   },
+   {
+    "answer": "P94UFT",
+    "text": "No. [location] states that Akram’s log-ETS model achieves a lower mean scaled pinball score than the pure multiplicative ETS models, but the gain comes from lower pinball loss in the central quantiles (\\(\\tau \\in [0.2, 0.8]\\)); performance in the tails (\\(\\tau < 0.2\\) and \\(\\tau > 0.8\\)) is similar."
+   },
+   {
+    "answer": "MDT9PN",
+    "text": "**No.**\r\n\r\nIn simulation experiment 2 the paper reports that all approaches (including Akram’s) perform very similarly in the tails of the predictive distribution (quantiles below 0.2 and above 0.8). Akram’s method is only slightly better in the middle of the distribution (between 0.2 and 0.8). The authors explicitly note that the tails are the more practically important region and that Akram’s approach therefore has no obvious practical advantage there over the ETS models with positive distributions."
+   },
+   {
+    "answer": "EAPKYK",
+    "text": "**No.** The paper shows the opposite regarding the tails:\r\n\r\n* **In the tails (below 0.2 and above 0.8):** All models—including Akram's approach and the pure multiplicative ETS models with positive distributions—perform **very similarly** in both pinball values and quantile coverage.\r\n* **Where Akram's model wins:** Its lower overall mean scaled pinball score comes mainly from performing slightly better in the **middle quantiles (between 0.2 and 0.8)**, which the authors note are less practically useful than the tails (e.g., 90%, 95%, or 99% levels used for prediction intervals and decision-making)."
+   },
+   {
+    "answer": "FR3XY4",
+    "text": "No. The paper reports **similar performance in the tails** (\\(\\tau<0.2\\) and \\(\\tau>0.8\\)). Akram’s lower overall scaled pinball score came mainly from **better performance in the central quantiles** (\\(0.2\\leq\\tau\\leq0.8\\)), not from superior tail forecasts."
+   },
+   {
+    "answer": "9EP4VN",
+    "text": "No. Akram’s approach had **lower mean scaled pinball scores overall**, but the authors attribute this mainly to better performance at **middle quantile levels** (roughly \\(0.2<\\tau<0.8\\)).\r\n\r\nIn the tails—below \\(0.2\\) and above \\(0.8\\)—all approaches performed very similarly. The paper therefore concludes that Akram’s approach has **no obvious practical advantage in the tails** over ETS models with positive distributions."
+   },
+   {
+    "answer": "AMPWME",
+    "text": "No. It performs similarly in the tails; its advantage is mainly in the middle quantiles, which the authors say are less practically important."
+   },
+   {
+    "answer": "PWT4AC",
+    "text": "No. While Akram's log-ETS model achieves a lower overall mean scaled pinball score (SPS) across all five data-generating processes, the paper shows that this improvement comes from the **central quantiles** ($\\tau \\in [0.2, 0.8]$), whereas its performance in the **distribution tails** ($\\tau < 0.2$ and $\\tau > 0.8$) is similar to the pure multiplicative ETS models with positive distributions."
+   },
+   {
+    "answer": "U3Y7YA",
+    "text": "No. Akram's approach performs better in the central quantiles (\\(\\tau\\in[0.2,0.8]\\)), but its performance in the tails is similar to that of ETS models with positive error distributions."
+   },
+   {
+    "answer": "C7VHCR",
+    "text": "**No.**\r\n\r\nIn Simulation Experiment 2 the paper reports that Akram’s log-ETS model achieved lower mean scaled pinball scores than the pure multiplicative ETS models with positive distributions, but the improvement came from the central quantiles (\\(\\tau \\in [0.2, 0.8]\\)). Performance in the tails (\\(\\tau < 0.2\\) and \\(\\tau > 0.8\\)) was similar across approaches."
+   },
+   {
+    "answer": "9NPPWC",
+    "text": "**No.** Akram’s approach performs slightly better for the middle quantiles (0.2–0.8), but performs very similarly to the ETS models with positive distributions in the tails.\n\nThe authors explicitly conclude in [location] that Akram’s approach offers no obvious practical advantage in this respect."
+   },
+   {
+    "answer": "K4THK7",
+    "text": "No. The paper states Akram's log-ETS advantage comes from the central quantiles (τ ∈ [0.2, 0.8]); performance in the tails (τ < 0.2 and τ > 0.8) is similar. The quantile bias/precision table confirms comparable tail behavior, e.g. for the Log-Normal DGP: Akram precision 0.008 vs 0.004–0.009 for the positive-distribution models."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1007-s00180-023-01377-x#Q4",
+  "text": "How is the Geometric Trace Mean Squared Error (GTMSE) defined, and how is it derived?",
+  "reference": "GTMSE is the sum over horizons j = 1, …, h of the logarithms of the in-sample mean squared j-step-ahead errors. It is derived from the Generalised Variance of the General Predictive Likelihood by setting the off-diagonal elements of the covariance matrix of the 1- to h-step errors to zero, so that the determinant is the product of the variances.",
+  "marking": "Required: the definition (the sum over horizons 1 to h of the logarithms of the in-sample mean squared j-step-ahead errors) and the derivation (from the Generalised Variance of the General Predictive Likelihood, by setting the off-diagonal covariances of the 1- to h-step errors to zero, so that the determinant is the product of the variances).",
+  "answers": [
+   {
+    "answer": "VPNHEM",
+    "text": "GTMSE is defined in [location], as the sum of the logarithms of the mean squared forecast errors across horizons:\n\n\\[\n\\mathrm{GTMSE}=\\sum_{j=1}^{h}\\log\\left(\\frac{1}{T-h}\n\\sum_{t=1}^{T-h}e_{t+j|t}^{2}\\right).\n\\]\n\nIt is derived from the **General Predictive Likelihood (GPL)** by:\n\n1. Setting all off-diagonal elements of the forecast error covariance matrix to zero.\n2. Expressing its determinant as the product of the diagonal variances.\n3. Taking logarithms and substituting the in-sample variance estimates.\n\nEquivalently,\n\n\\[\n\\mathrm{GTMSE}\\propto h\\log s_1^2+\n\\sum_{j=2}^{h}\\log\\left(1+\\sum_{i=1}^{j-1}\\hat c_i^2\\right).\n\\]\n\nThe logarithmic formulation weakens the shrinkage effect compared with MSEₕ, TMSE and MSCE. The zero-covariance assumption is a deliberate restriction rather than a realistic property of forecast errors."
+   },
+   {
+    "answer": "E3JQVP",
+    "text": "**Definition:**\r\n$$GTMSE = \\sum_{j=1}^{h} \\log \\left( \\frac{1}{T-h} \\sum_{t=1}^{T-h} e_{t+j|t}^2 \\right)$$\r\n— the sum of the logarithms of the mean squared errors across horizons 1 to \\(h\\).\r\n\r\n**Derivation:** Start from the General Predictive Likelihood, whose concentrated log-likelihood is\r\n$$l_{GPL_h} = -\\frac{T-h}{2}\\left( h \\log(2\\pi e) + \\log|\\hat{\\Sigma}| \\right).$$\r\nGTMSE is obtained by imposing a **diagonal restriction** on the multi-step error covariance matrix \\(\\hat{\\Sigma}\\) — setting all covariances between errors of different horizons to zero — and applying logarithmic scaling. This gives:\r\n$$GTMSE \\propto \\sum_{j=1}^{h} \\log(s_j^2) = h \\log(s_1^2) + \\sum_{j=2}^{h} \\log\\left(1 + \\sum_{i=1}^{j-1} \\hat{c}_i^2\\right),$$\r\nusing \\(\\sigma_h^2 = \\sigma_1^2\\left(1 + \\sum_{j=1}^{h-1} c_j^2\\right)\\).\r\n\r\n**Purpose:** the diagonal restriction moderates the shrinkage that full multi-step losses impose on the \\(\\hat{c}_j\\), making GTMSE's shrinkage milder than MSE_h, TMSE and MSCE. Note [location]: the restriction is artificial, since off-diagonal covariances are nonzero whenever \\(c_j \\neq 0\\)."
+   },
+   {
+    "answer": "KRVMCK",
+    "text": "**Definition:** GTMSE sums the *logs* of the per-horizon mean squared errors,\n\n$$GTMSE = \\sum_{j=1}^{h} \\log\\left(\\frac{1}{T-h}\\sum_{t=1}^{T-h} e_{t+j|t}^2\\right)$$\n\ni.e. minimising a geometric mean of MSEs across horizons 1…h rather than their sum (TMSE).\n\n**Derivation:** start from the General Predictive Likelihood, whose concentrated form is $-\\frac{T-h}{2}(h\\log(2\\pi e)+\\log|\\hat\\Sigma|)$, so maximising GPL ≡ minimising the generalised variance $GV=|\\hat\\Sigma|$. Impose a **diagonal restriction** on $\\hat\\Sigma$ — set all off-diagonal cross-horizon covariances to zero — and the log-determinant collapses to a sum of log variances:\n\n$$GTMSE \\propto \\sum_{j=1}^h \\log(s_j^2) = h\\log(s_1^2) + \\sum_{j=2}^h \\log\\Big(1+\\sum_{i=1}^{j-1}\\hat c_i^2\\Big).$$\n\nThe log scaling damps the contribution of long-horizon variances, giving milder shrinkage than MSE_h/TMSE/MSCE.\n\nTwo caveats: the diagonal restriction is false whenever $c_j\\neq0$, and [location] itself is marked verification *unchecked*."
+   },
+   {
+    "answer": "99CCFT",
+    "text": "**Definition**:\r\n\r\n\\[\r\n\\text{GTMSE} = \\sum_{j=1}^{h} \\log\\left( \\frac{1}{T-h} \\sum_{t=1}^{T-h} e_{t+j}^2 \\right)\r\n\\]\r\n\r\n**Derivation:** \r\nIt comes from the General Predictive Likelihood / Generalized Variance \\(\\text{GV} = |\\hat{\\Sigma}|\\) (the determinant of the \\(h \\times h\\) multi-step forecast-error covariance matrix). Setting all off-diagonal elements of \\(\\hat{\\Sigma}\\) to zero makes the determinant equal to the product of the diagonal variances. Taking the logarithm of that product and replacing the population variances with their in-sample estimates yields GTMSE. \r\n\r\nEquivalently:\r\n\r\n\\[\r\n\\text{GTMSE} \\propto \\sum_{j=1}^{h} \\log(s_j^2) = h\\log(s_1^2) + \\sum_{j=2}^{h}\\log\\left(1 + \\sum_{i=1}^{j-1}\\hat{c}_i^2\\right)\r\n\\]\r\n\r\nThe logarithms balance the one-step variance against the summed \\(\\hat{c}_j\\) terms, producing milder shrinkage than TMSE, MSCE or \\(\\text{MSE}_h\\)."
+   },
+   {
+    "answer": "MWEMQH",
+    "text": "GTMSE is defined as the estimator that minimises\r\n\\[\r\nGTMSE=\\sum_{j=1}^{h}\\log\\Biggl(\\frac1{T-h}\\sum_{t=1}^{T-h}e_{t+j|t}^2\\Biggr).\r\n\\]\r\n\r\nIt is obtained from the General Predictive Likelihood by imposing a diagonal restriction on the sample multi-step error covariance \\(\\hat\\Sigma\\) (setting all off-diagonal covariances to zero). Under that restriction the log-determinant of \\(\\hat\\Sigma\\) reduces (up to an additive constant) to the sum of the logarithms of the individual horizon mean squared errors, which is exactly GTMSE. Equivalently,\r\n\\[\r\nGTMSE\\propto\\sum_{j=1}^{h}\\log(s_j^2)=h\\log(s_1^2)+\\sum_{j=2}^{h}\\log\\Biggl(1+\\sum_{i=1}^{j-1}\\hat c_i^2\\Biggr).\r\n\\]"
+   },
+   {
+    "answer": "D4JXHC",
+    "text": "**Definition** ([location] in the paper):\r\n\r\n$$\\mathrm{GTMSE} = \\sum_{j=1}^{h} \\log\\left(\\frac{1}{T-h}\\sum_{t=1}^{T-h} e_{t+j|t}^2\\right)$$\r\n\r\n**Derivation:** It comes from the General Predictive Likelihood (GPL). GPL maximization is equivalent to minimizing the determinant of the h×h covariance matrix of 1- to h-step-ahead forecast errors (the \"Generalised Variance\"). If all off-diagonal covariances in that matrix are set to zero (an artificial restriction, since they are nonzero in reality), the determinant becomes the product of the diagonal variances. Taking logs converts the product into a sum, giving GTMSE — i.e., the sum of log variances of each horizon's errors.\r\n\r\nBecause of the log transformation, the one-step-ahead variance is balanced against the $\\hat{c}_j^2$ terms, so GTMSE retains shrinkage but much milder than MSE_h, TMSE, or MSCE."
+   },
+   {
+    "answer": "9NWDNW",
+    "text": "GTMSE is defined as\r\n\\[\r\n\\text{GTMSE}=\\sum_{j=1}^{h}\\log\\Bigl(\\frac1{T-h}\\sum_{t=1}^{T-h}e_{t+j}^{2}\\Bigr).\r\n\\]\r\nIt is obtained from the generalised variance \\(|\\hat\\Sigma|\\) of the General Predictive Likelihood by setting every off-diagonal covariance to zero; the determinant then collapses to the product of the diagonal multi-step variances. Taking the logarithm yields the displayed sum. Equivalently it is proportional to\r\n\\[\r\nh\\log(s_1^2)+\\sum_{j=2}^{h}\\log\\Bigl(1+\\sum_{i=1}^{j-1}\\hat c_i^2\\Bigr),\r\n\\]\r\nwhich balances the one-step variance against a milder shrinkage term than TMSE or MSCE."
+   },
+   {
+    "answer": "KJCKK4",
+    "text": "**Definition:**\n\nGTMSE is the sum of the logarithms of mean squared forecast errors across all horizons:\n\n\\[\n\\mathrm{GTMSE}=\\sum_{j=1}^{h}\\log\\left(\n\\frac{1}{T-h}\\sum_{t=1}^{T-h}e_{t+j|t}^{2}\n\\right).\n\\]\n\n**Derivation:**\n\n1. Start with the generalised variance, the determinant of the multi-step forecast error covariance matrix \\(\\boldsymbol{\\Sigma}\\).\n2. Set all off-diagonal elements to zero.\n3. The determinant becomes the product of the individual forecast error variances.\n4. Take logarithms and substitute the in-sample variance estimates.\n\nUsing the state space formulation, [location] gives:\n\n\\[\n\\mathrm{GTMSE}\\propto\nh\\log s_1^2+\n\\sum_{j=2}^{h}\\log\\left(1+\\sum_{i=1}^{j-1}\\hat c_i^2\\right).\n\\]\n\nThe logarithmic transformation moderates the shrinkage effect compared with MSEₕ, TMSE and MSCE.\n\n**Limitation:** Setting the covariances to zero is a deliberate restriction, rather than a realistic representation of forecast error dependence."
+   },
+   {
+    "answer": "Y79YAN",
+    "text": "**Definition:** \r\n\\[\r\nGTMSE = \\sum_{j=1}^{h} \\log\\left( \\frac{1}{T-h} \\sum_{t=1}^{T-h} e_{t+j|t}^2 \\right)\r\n\\] \r\nIt minimises the sum of the logarithms of the mean squared errors at horizons \\(1,\\dots,h\\).\r\n\r\n**Derivation:** \r\nIt arises from the General Predictive Likelihood (or equivalently from minimising the generalised variance \\(GV=|\\hat\\Sigma|\\)) under a diagonal restriction that sets the off-diagonal covariances of the multi-step forecast-error vector to zero. Under that restriction the concentrated log-likelihood reduces (up to an additive constant) to a sum of log mean squared errors, which is exactly GTMSE.\r\n\r\nEquivalently, in terms of the model-implied multi-step variances it is proportional to \r\n\\[\r\n\\sum_{j=1}^{h}\\log(s_j^2) = h\\log(s_1^2) + \\sum_{j=2}^{h}\\log\\Bigl(1+\\sum_{i=1}^{j-1}\\hat c_i^2\\Bigr).\r\n\\] \r\nThe logarithmic aggregation produces a milder shrinkage of the dynamic parameters than the additive multi-step criteria (TMSE, MSCE, \\(\\mathrm{MSE}_h\\))."
+   },
+   {
+    "answer": "4UMAKE",
+    "text": "**Definition**\r\nThe Geometric Trace Mean Squared Error (GTMSE) is a multi-step estimator that minimises the sum of logarithmic mean squared forecast errors across horizons $1$ to $h$:\r\n$$GTMSE = \\sum_{j=1}^{h} \\log \\left( \\frac{1}{T-h} \\sum_{t=1}^{T-h} e_{t+j|t}^2 \\right)$$\r\nwhere $e_{t+j|t}$ is the $j$-step-ahead forecast error made at time $t$ over $T$ observations.\r\n\r\n**Derivation**\r\n1. **Start from General Predictive Likelihood (GPL):** Under Gaussian errors, maximising the concentrated predictive log-likelihood over horizons $1$ to $h$ is equivalent to minimising the Generalised Variance $GV = |\\hat{\\Sigma}|$, where $\\hat{\\Sigma}$ is the sample multi-step forecast error covariance matrix.\r\n2. **Apply a diagonal restriction:** Off-diagonal covariances in $\\hat{\\Sigma}$ are set to zero (treating forecast errors across horizons as uncorrelated), which reduces the determinant $|\\hat{\\Sigma}|$ to the product of the individual $j$-step-ahead error variances $\\prod_{j=1}^h s_j^2$.\r\n3. **Take the logarithm:** Taking $\\log |\\hat{\\Sigma}|$ turns the product into a sum of log-variances, yielding $GTMSE \\propto \\sum_{j=1}^{h} \\log(s_j^2) = h \\log(s_1^2) + \\sum_{j=2}^{h} \\log\\left(1 + \\sum_{i=1}^{j-1} \\hat{c}_i^2\\right)$."
+   },
+   {
+    "answer": "V3M4Q9",
+    "text": "### Definition\r\n\r\nFor forecast errors \\(e_{t+j|t}\\) at horizons \\(j=1,\\ldots,h\\), define the horizon-specific mean squared error as\r\n\r\n\\[\r\ns_j^2=\\frac{1}{T-h}\\sum_{t=1}^{T-h}e_{t+j|t}^2.\r\n\\]\r\n\r\nThen\r\n\r\n\\[\r\n\\boxed{\\operatorname{GTMSE}\r\n=\\sum_{j=1}^{h}\\log(s_j^2)\r\n=\\sum_{j=1}^{h}\\log\\!\\left(\r\n\\frac{1}{T-h}\\sum_{t=1}^{T-h}e_{t+j|t}^2\r\n\\right).}\r\n\\]\r\n\r\nEquivalently, it is \\(h\\) times the log of the **geometric mean** of the horizon-specific MSEs. Unlike TMSE, which sums the MSEs, GTMSE sums their logarithms.\r\n\r\n### Derivation\r\n\r\n1. The General Predictive Likelihood minimises the **generalised variance**, the determinant of the multi-step forecast-error covariance matrix:\r\n \\[\r\n GV=|\\hat\\Sigma|.\r\n \\]\r\n\r\n2. GTMSE is obtained by **restricting all off-diagonal covariances to zero**. The determinant then becomes the product of the diagonal forecast-error variances:\r\n \\[\r\n |\\hat\\Sigma|=\\prod_{j=1}^{h}s_j^2.\r\n \\]\r\n\r\n3. Taking logarithms gives\r\n \\[\r\n \\log|\\hat\\Sigma|=\\sum_{j=1}^{h}\\log(s_j^2),\r\n \\]\r\n which is GTMSE after substituting the sample error estimates.\r\n\r\nUsing the state-space variance decomposition, it can also be written as\r\n\r\n\\[\r\n\\operatorname{GTMSE}\\propto\r\nh\\log(s_1^2)+\r\n\\sum_{j=2}^{h}\r\n\\log\\!\\left(1+\\sum_{i=1}^{j-1}\\hat c_i^2\\right).\r\n\\]\r\n\r\nThe logarithms balance the one-step variance against the parameter-related terms, producing **milder shrinkage** than MSEₕ, TMSE, or MSCE. The zero-covariance restriction is generally artificial, but it is deliberately imposed to obtain this more balanced estimator."
+   },
+   {
+    "answer": "UU4YCC",
+    "text": "**Definition:** GTMSE is the sum of logarithms of the sample variances of forecast errors over horizons 1 to h:\n\nGTMSE = Σ_{j=1}^{h} log( (1/(T−h)) Σ_{t=1}^{T−h} e²_{t+j})\n\n**Derivation:** It comes from the Generalised Variance GV = |Σ̂|, whose minimisation maximises the GPL. If all off-diagonal elements of Σ̂ are set to zero, the determinant becomes the product of the diagonal variances; taking logarithms turns this into a sum of logs, and substituting in-sample variance estimates s²_j gives GTMSE. The zero-covariance assumption is acknowledged as unrealistic — it's treated as a restriction on Σ̂, analogous to TMSE being a restricted MSCE.\n\n**Why it shrinks less:** Using (16), GTMSE ∝ h·log(s²₁) + Σ_{j=2}^{h} log(1 + Σ_{i=1}^{j−1} ĉ²_i). The logarithm balances the one-step variance against the ĉ_j terms, so shrinkage persists but is milder than in MSE_h, TMSE or MSCE."
+   },
+   {
+    "answer": "E7UKNE",
+    "text": "**Definition:** GTMSE is the sum of the logarithms of the mean squared forecast errors across horizons \\(1,\\ldots,h\\):\n\n\\[\nGTMSE=\\sum_{j=1}^{h}\\log\\left(\n\\frac{1}{T-h}\\sum_{t=1}^{T-h}e_{t+j|t}^{2}\n\\right).\n\\]\n\n**Derivation:** It is derived from the General Predictive Likelihood (GPL), which minimises the log-determinant of the forecast error covariance matrix \\(\\hat{\\Sigma}\\).\n\nBy setting all off-diagonal covariances to zero, we obtain:\n\n\\[\n\\log|\\hat{\\Sigma}|=\\sum_{j=1}^{h}\\log(s_j^2).\n\\]\n\nSubstituting the model-implied forecast error variances gives:\n\n\\[\nGTMSE=h\\log(s_1^2)+\n\\sum_{j=2}^{h}\\log\\left(1+\\sum_{i=1}^{j-1}\\hat c_i^2\\right).\n\\]\n\nThe logarithmic transformation moderates the parameter shrinkage effect compared with conventional multi-step estimators."
+   },
+   {
+    "answer": "FYMVKF",
+    "text": "GTMSE is defined as the sum of the logarithms of the mean squared forecast errors across horizons \\(1,\\ldots,h\\):\n\n\\[\nGTMSE=\\sum_{j=1}^{h}\\log\\left(\n\\frac{1}{T-h}\\sum_{t=1}^{T-h}e_{t+j|t}^{2}\n\\right).\n\\]\n\nIt is derived from the **General Predictive Likelihood (GPL)** by:\n\n1. Taking the forecast error covariance matrix \\(\\hat{\\Sigma}\\).\n2. Restricting it to a diagonal matrix, effectively ignoring covariances between forecast errors at different horizons.\n3. Taking the logarithm of its determinant, which becomes the sum of the logarithms of the individual MSEs.\n\nEquivalently, in terms of model-implied variances:\n\n\\[\nGTMSE=h\\log s_1^2+\n\\sum_{j=2}^{h}\\log\\left(1+\n\\sum_{i=1}^{j-1}\\hat c_i^2\\right).\n\\]\n\nThe logarithmic transformation moderates the parameter shrinkage effect compared with conventional multi-step estimators."
+   },
+   {
+    "answer": "DHHP9T",
+    "text": "**Definition.** Let \\(s_j^2\\) be the mean squared \\(j\\)-step-ahead forecast error:\r\n\r\n\\[\r\ns_j^2=\\frac{1}{T-h}\\sum_{t=1}^{T-h}e_{t+j|t}^2.\r\n\\]\r\n\r\nThe **GTMSE estimator** minimises\r\n\r\n\\[\r\n\\mathrm{GTMSE}=\\sum_{j=1}^{h}\\log s_j^2\r\n=\\log\\!\\left(\\prod_{j=1}^{h}s_j^2\\right),\r\n\\]\r\n\r\nso it is \\(h\\) times the log of the **geometric mean** of the horizon-specific MSEs.\r\n\r\n**Derivation.** The Gaussian General Predictive Likelihood depends on the forecast-error covariance matrix \\(\\hat\\Sigma\\) through \\(\\log|\\hat\\Sigma|\\). GTMSE restricts \\(\\hat\\Sigma\\) to be diagonal—ignoring covariances between errors at different horizons—giving\r\n\r\n\\[\r\n\\log|\\hat\\Sigma|\r\n=\\log\\!\\left(\\prod_{j=1}^{h}s_j^2\\right)\r\n=\\sum_{j=1}^{h}\\log s_j^2.\r\n\\]\r\n\r\nThus, maximising this restricted likelihood is equivalent to minimising GTMSE. Using the state-space variance formula\r\n\r\n\\[\r\ns_j^2=s_1^2\\left(1+\\sum_{i=1}^{j-1}\\hat c_i^2\\right),\r\n\\]\r\n\r\nthe criterion becomes\r\n\r\n\\[\r\n\\mathrm{GTMSE}\r\n=h\\log s_1^2+\r\n\\sum_{j=2}^{h}\\log\\!\\left(1+\\sum_{i=1}^{j-1}\\hat c_i^2\\right).\r\n\\]\r\n\r\nThe logarithms penalise increases in the multi-step coefficients \\(\\hat c_i\\) less aggressively than TMSE or MSCE, producing milder parameter shrinkage."
+   },
+   {
+    "answer": "YQYF9C",
+    "text": "In [location] of the paper, the **Geometric Trace Mean Squared Error (GTMSE)** is defined and derived from the Generalised Variance ($GV = |\\hat{\\Sigma}|$) of the multi-step forecast error covariance matrix $\\hat{\\Sigma}$.\r\n\r\n### Definition\r\nGTMSE is defined as the sum of the logarithms of the sample $j$-steps-ahead mean squared forecast errors from horizon $1$ to $h$:\r\n$$\\text{GTMSE} = \\sum_{j=1}^{h} \\log \\left( \\frac{1}{T-h} \\sum_{t=1}^{T-h} e_{t+j|t}^2 \\right)$$\r\nwhere $T$ is the sample size, $h$ is the forecast horizon, and $e_{t+j|t}$ is the $j$-steps-ahead forecast error.\r\n\r\n### Derivation\r\n1. **Restricting the Covariance Matrix:** Start with the Generalised Variance ($GV = |\\hat{\\Sigma}|$) from the General Predictive Likelihood, where $\\hat{\\Sigma}$ is the $h \\times h$ sample covariance matrix of $1$- to $h$-steps-ahead forecast errors. Set all off-diagonal elements (covariances between different horizons) in $\\hat{\\Sigma}$ to zero.\r\n2. **Taking the Product of Diagonals:** With off-diagonal elements set to zero, the determinant $|\\hat{\\Sigma}|$ simplifies to the product of its diagonal elements (the sample $j$-steps-ahead error variances $s_j^2$): $|\\hat{\\Sigma}| = \\prod_{j=1}^{h} s_j^2$.\r\n3. **Logarithmic Transformation:** Switching to logarithms turns the product into a sum and yields the GTMSE cost function:\r\n $$\\text{GTMSE} \\propto \\sum_{j=1}^{h} \\log(s_j^2) = h\\log(s_1^2) + \\sum_{j=2}^{h} \\log\\left(1 + \\sum_{i=1}^{j-1} \\hat{c}_i^2\\right)$$\r\n This logarithmic structure balances the one-step-ahead variance $s_1^2$ against the parameter terms $\\hat{c}_i^2$, resulting in a milder parameter shrinkage effect than $MSE_h$, TMSE, or MSCE."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1111-jtsa-12843#Q13",
+  "text": "According to the paper, what explains the Raw CUSUM's results in the scenarios with a change in the autoregressive parameter?",
+  "reference": "The Raw CUSUM does not take the seasonality into account, so the variance is overestimated in the Phase I (training) period, and a larger variance estimate makes changes much harder to detect.",
+  "marking": "Required: the Raw CUSUM does not take the seasonality into account, so it overestimates the variance in the training (Phase I) period, and a larger variance estimate makes changes much harder to detect.",
+  "answers": [
+   {
+    "answer": "JE37EV",
+    "text": "The Raw CUSUM performs worse because it does not model the quarterly seasonality. Its training-period variance estimate therefore includes seasonal variation and is inflated, producing an overly high detection threshold—so changes are detected less often and later. The ARMA and ETS models remove seasonality through forecasting, leaving forecast errors without this extra variation."
+   },
+   {
+    "answer": "R9C4Q3",
+    "text": "Raw CUSUM **does not account for the quarterly seasonality** in the raw data. The seasonal variation inflates the Phase I variance estimate, producing a larger detection threshold and making changes harder to detect. This explains its poorer detection probability and delay relative to the forecast-error methods."
+   },
+   {
+    "answer": "WVHFUF",
+    "text": "The Raw CUSUM does not account for seasonality, resulting in an **overestimation of the variance during the Phase I (training) period**. This larger variance estimate makes changes harder to detect, explaining its poorer performance compared with forecast-error monitoring.\n\nSee [location]."
+   },
+   {
+    "answer": "EEHKWP",
+    "text": "In [location], the paper explains that the Raw CUSUM performs poorly in those scenarios because it **does not account for the seasonality** in the data. \r\n\r\nThis omission causes it to **overestimate the variance during the Phase I (training) period**, and a larger variance estimate raises the detection threshold, making changes much harder to detect."
+   },
+   {
+    "answer": "DMURT3",
+    "text": "The Raw CUSUM does not account for the seasonality, which causes it to overestimate the variance in the Phase I training period; the inflated variance estimate then makes changes harder to detect."
+   },
+   {
+    "answer": "A9M9MV",
+    "text": "The Raw CUSUM's poorer detection probability and longer detection delays in the autoregressive parameter change scenarios are explained by how it handles seasonality during training:\r\n\r\n* **Unmodeled seasonality inflates variance:** Because the Raw CUSUM monitors the raw data directly without modeling its quarterly seasonal pattern (quarter means of $-2, 5, 7, -10$), it treats that seasonal variation as noise, causing its Phase I (training) variance estimate to be too large.\r\n* **Inflated threshold:** Since the detection threshold grows with the estimated training variance, a much larger change is required before the Raw CUSUM can signal.\r\n* **Forecast errors remove seasonality:** In contrast, the ARMA and ETS forecasting models capture the quarterly seasonality, meaning their forecast errors do not carry that seasonal variation and yield tighter thresholds."
+   },
+   {
+    "answer": "RFRM4K",
+    "text": "The Raw CUSUM does not account for seasonality, so its Phase I variance estimate is inflated by seasonal variation. This produces a higher detection threshold, resulting in longer detection delays and lower detection probabilities.\n\nMonitoring forecast errors avoids this problem because the forecasting models capture the seasonal component."
+   },
+   {
+    "answer": "WYQY4E",
+    "text": "The Raw CUSUM does not model the quarterly seasonality, so its Phase I variance estimate includes that seasonal variation and is too large. The inflated variance raises the detection threshold, making the autoregressive-parameter changes harder to detect."
+   },
+   {
+    "answer": "HV3UP4",
+    "text": "[location] attributes it to seasonality being ignored: Raw CUSUM doesn't account for the seasonal component, so it **overestimates the variance in the Phase I (training) period**. A larger σ̂ raises the threshold, making changes much harder to detect — hence its worse DP and ADD than the forecast-error detectors in all scenarios. The paper calls this \"not unexpected.\"\n\nIt also notes performance improves for *all* methods when dependence increases after the change, and that FDP stays conservative (< 0.075)."
+   },
+   {
+    "answer": "NRMHDK",
+    "text": "The **Raw CUSUM does not account for seasonality**, leading to an overestimation of the variance during the Phase I training period.\n\nThis inflated variance estimate produces higher detection thresholds, making changepoints harder to detect. Monitoring forecast errors avoids this problem when the forecasting model adequately captures seasonality."
+   },
+   {
+    "answer": "D7VXTV",
+    "text": "**The Raw CUSUM’s Phase-I variance estimate is inflated because it treats the unmodelled seasonal pattern as noise.**\r\n\r\nIn the quarterly seasonal AR(1) scenarios the raw series has fixed quarter means \\((-2, 5, 7, -10)\\). The Raw CUSUM does not account for this seasonality, so its training-period variance (and therefore its threshold) is too large; a change must be bigger before it is detected. The ARMA and ETS models capture the seasonality, so their forecast errors do not carry it and the detectors perform better. The paper offers this explanation but does not report the actual variance estimates."
+   },
+   {
+    "answer": "FCYWJT",
+    "text": "The Raw CUSUM does not account for seasonality, so its Phase I variance estimate is inflated by seasonal variation. This produces a higher detection threshold, making changes harder and slower to detect.\n\nThe forecasting models capture seasonality, so monitoring their forecast errors avoids this problem."
+   },
+   {
+    "answer": "3YRQTH",
+    "text": "The paper attributes it to an inflated training-period variance estimate:\n\n- Raw CUSUM monitors the raw data and does not model the quarterly seasonality (quarter means −2, 5, 7, −10), so its Phase I variance estimate absorbs that seasonal variation and is too large.\n- The threshold scales with that estimate, so a bigger change is needed before it signals — hence worse detection probability and delay than ARMA/ETS forecast errors, which strip out the seasonality.\n\nThis is an abductive explanation offered by the authors; the paper does not report the actual variance estimates."
+   },
+   {
+    "answer": "HHMEHE",
+    "text": "The Raw CUSUM doesn't account for seasonality, so it overestimates the variance during Phase I training; a larger variance estimate makes changes harder to detect, hurting its detection probability and delay."
+   },
+   {
+    "answer": "YRQR3H",
+    "text": "The paper's explanation (explaining [location]) is that the Raw CUSUM monitors the raw data without modelling their quarterly seasonality (quarter means −2, 5, 7, −10). Its Phase I variance estimate therefore includes the seasonal variation and is too large; since the threshold grows with that estimate, a change must be larger to be detected. The ARMA/ETS forecasting models capture the seasonality, so their forecast errors do not carry it and detection is better. The paper gives this as the reason but does not report the variance estimates themselves."
+   },
+   {
+    "answer": "JE49RH",
+    "text": "The Raw CUSUM ignores the seasonality, which overestimates the Phase-I variance and thereby makes changes harder to detect."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1002-nav-22074#Q4",
+  "text": "Which single series does the paper discuss as a failure of CES in the M1, M3 and tourism experiment, and how did CES and ETS score on it?",
+  "reference": "One M1 series (number 47) on which CES failed to identify the trend: its MSIS was 523.034 against 25.590 for ETS. It is the main reason why the mean MSIS of CES is much higher than its median. All models underforecast an unpredictable increase in the holdout, but ETS selected ETS(M,N,N) with a high smoothing parameter (0.881), whose prediction interval exploded and happened to cover it better than the more conservative CES interval.",
+  "marking": "Required: one M1 series on which CES failed to identify the trend; MSIS 523.034 for CES against 25.590 for ETS. Not required: the series number (47); that this series is the main reason why the mean MSIS of CES is much higher than its median; why ETS did better (all models underforecast an unpredictable increase in the holdout; ETS selected ETS(M,N,N) with smoothing parameter 0.881, whose prediction interval exploded and happened to cover it).",
+  "answers": [
+   {
+    "answer": "HEDM7P",
+    "text": "**M1 series 47.** CES failed to identify the trend; its MSIS was **523.034**, versus **25.590** for ETS(M,N,N).\n\nThe series shows an unpredictable jump in the holdout that all methods underforecasted. ETS's advantage was incidental: its multiplicative error with a high smoothing parameter (α = 0.881) produced an exploding prediction interval, which happened to cover the data better than CES's more conservative interval (CES fitted α₀+iα₁ = 2.108+1.118i). This single case drives CES's poor mean MSIS in [location] despite it having the best median."
+   },
+   {
+    "answer": "FAA4HE",
+    "text": "Series 47 from the M1 dataset. On that series the MSIS for CES was 523.034 while the MSIS for ETS was 25.590."
+   },
+   {
+    "answer": "QYCC7K",
+    "text": "M1 series 47.\r\n\r\n- **CES:** MSIS = 523.034 — it failed to identify the trend.\r\n- **ETS:** selected ETS(M,N,N), MSIS = 25.590.\r\n\r\nThis single failure inflated CES's mean MSIS on the M1/M3/tourism data."
+   },
+   {
+    "answer": "CA7QKW",
+    "text": "**M1 series 47**, on which CES failed to identify the trend.\n\n| Model | MSIS |\n|---|---:|\n| CES | 523.034 |\n| ETS(M,N,N) | 25.590 |\n\nCES performed dramatically worse, inflating its overall mean MSIS."
+   },
+   {
+    "answer": "TQVAFN",
+    "text": "M1 series 47 ([location]–R2). CES failed to identify the trend there:\n\n- CES MSIS = **523.034**\n- ETS (selected model ETS(M,N,N)) MSIS = **25.590**\n\nThat single case inflates CES's mean MSIS across the dataset (3.465 vs ETS 2.258), despite CES having the lowest median MSIS. The paper also notes failures on two series of the non-seasonal subset, but doesn't name them."
+   },
+   {
+    "answer": "7UKD7D",
+    "text": "The paper discusses **M1 series 47** as the specific failure case where CES misidentified the trend (due to an unpredictable sharp increase in the series), which inflated its overall mean MSIS. \r\n\r\nOn M1 series 47, their MSIS scores were:\r\n* **CES:** 523.034\r\n* **ETS (selected as ETS(M,N,N)):** 25.590"
+   },
+   {
+    "answer": "DWHYTF",
+    "text": "The paper highlights **series 47 from the M1 competition**. On that series:\r\n\r\n- **CES MSIS:** 523.034 \r\n- **ETS MSIS:** 25.590 \r\n\r\nCES failed to identify the trend and was penalized heavily when the holdout values rose unpredictably. ETS also underforecast, but its very wide prediction interval produced a much better interval score."
+   },
+   {
+    "answer": "KQEFHC",
+    "text": "The paper discusses **series 47 from the M1 competition**, illustrated in [location].\n\n| Model | MSIS |\n|---|---:|\n| CES | 523.034 |\n| ETS(M,N,N) | 25.590 |\n\nCES failed to identify the trend. Both models underforecasted the observations, but ETS produced much wider prediction intervals, resulting in a substantially better MSIS."
+   },
+   {
+    "answer": "E4HQ34",
+    "text": "**M1 series 47.**\r\n\r\nCES failed to identify the trend. Its MSIS was 523.034, versus 25.59 for the selected ETS model (ETS(M,N,N)). This single large error inflated CES’s mean MSIS on the full set of series."
+   },
+   {
+    "answer": "4THAN7",
+    "text": "Series 47 from the M1 competition.\r\n\r\nCES failed to identify the trend on it, producing an MSIS of 523.034 versus 25.590 for ETS (which selected ETS(M,N,N) with a high smoothing parameter that generated an exploding prediction interval). None of the models captured the unpredictable increase in the holdout; all underforecasted."
+   },
+   {
+    "answer": "EJMK4W",
+    "text": "The paper singles out **M1 series 47**, where CES failed to identify the sharp upward trend.\r\n\r\n- **CES MSIS:** **523.034**\r\n- **ETS(M,N,N) MSIS:** **25.590** — substantially better, since lower MSIS is better.\r\n\r\nETS’s multiplicative-error specification produced an extremely wide prediction interval, which happened to accommodate the unexpected increase much better than CES’s more conservative interval."
+   },
+   {
+    "answer": "79FHWX",
+    "text": "The paper discusses **series 47 from the M1 competition** (shown in [location]), which exhibited a sharp, unpredictable surge during the holdout period that CES failed to capture.\r\n\r\nThe two models scored the following MSIS (Mean Scaled Interval Score) values on that series:\r\n* **CES:** 523.034 (producing a narrow, conservative prediction interval)\r\n* **ETS:** 25.590 (automatically selecting ETS(M,N,N), whose multiplicative error and high smoothing parameter produced a much wider prediction interval that covered the surge)"
+   },
+   {
+    "answer": "3Q4RRH",
+    "text": "**Series 47 from the M1 competition**.\n\nIts MSIS scores were:\n\n- **CES:** 523.034\n- **ETS:** 25.590\n\nBoth models underforecasted the series, but ETS produced wider prediction intervals, resulting in a substantially better MSIS."
+   },
+   {
+    "answer": "FN9JKT",
+    "text": "The paper identifies **M1 series 47**, where CES failed to capture the trend.\n\nThe MSIS scores were:\n\n- **CES:** 523.034\n- **ETS(M,N,N):** 25.590\n\nThis exceptionally poor result inflated the mean MSIS of CES across the dataset."
+   },
+   {
+    "answer": "497DEF",
+    "text": "**M1 series 47.**\r\n\r\nCES failed to identify the trend and scored MSIS = 523.034; the selected ETS model (ETS(M,N,N)) scored MSIS = 25.59 ([location]–R2). This outlier inflates CES’s mean MSIS."
+   },
+   {
+    "answer": "QMPEUC",
+    "text": "Series 47 from the M1 dataset. CES missed the unpredictable holdout surge and had MSIS 523.034, while ETS(M,N,N) scored 25.590."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1111-jtsa-12843#Q10",
+  "text": "Do the paper's results apply to forecast errors more than one step ahead?",
+  "reference": "No results are given for them. The authors focus on one-step-ahead forecast errors; they say the framework is general for h steps ahead and names combining information from several forecast horizons as an interesting extension.",
+  "marking": "Required: no results are shown for forecast errors more than one step ahead; the work focuses on one-step-ahead errors. Also correct: the authors say the framework is general for h steps ahead, and name combining information from several forecast horizons as an extension not yet done; citing the authors' 'without loss of generality' statement, provided the answer says no results for h > 1 are shown. Not required: that the framework is general for h steps ahead. Wrong: saying results were shown for h > 1.",
+  "answers": [
+   {
+    "answer": "HJN3DE",
+    "text": "**Not directly.** All theoretical proofs, simulations, and real-world applications in the paper focus exclusively on **one-step-ahead** forecast errors ($h = 1$).\r\n\r\nHowever, the authors note two points regarding multi-step forecasts ($h > 1$):\r\n* **Theoretical Generality:** They define the point forecast for a general horizon $h$ and state in [location] that the framework is general enough to apply to $h$-step-ahead errors.\r\n* **Future Work:** Combining information across multiple forecast horizons ($h > 1$) is explicitly left as an unverified extension for future research."
+   },
+   {
+    "answer": "ECP443",
+    "text": "Not established. The framework and its theoretical results are formulated for **one-step-ahead forecast errors**. The paper leaves combining information from **several forecast horizons** as an open question for future work, so it does not show that the results extend directly to errors more than one step ahead."
+   },
+   {
+    "answer": "3TR9FC",
+    "text": "No. The framework is defined for **one-step-ahead** errors only, and that condition is stated in the scope of [location].\n\nOpen question how to combine information from forecast errors at several horizons, beyond one-step-ahead, is not established — left as future work."
+   },
+   {
+    "answer": "7YJFPJ",
+    "text": "The paper focuses on one-step-ahead errors but notes the framework is general for h-steps ahead. However, the theoretical results are shown only for the one-step-ahead case; multi-horizon errors are mentioned as future work, not validated."
+   },
+   {
+    "answer": "UHKTXQ",
+    "text": "The theoretical framework is stated to be general for any horizon \\(h\\) ([location] and Conclusion), but all derivations, simulations, and applications in the paper use one-step-ahead errors only. Multi-step (or multi-horizon) results are explicitly left as future work."
+   },
+   {
+    "answer": "DY9WX3",
+    "text": "**No.** The paper’s results and theory are for one-step-ahead forecast errors only. Multi-horizon or multi-step-ahead errors are left as future work."
+   },
+   {
+    "answer": "KMDXYH",
+    "text": "**Not as established in the paper.** The theoretical results concern one-step-ahead forecast errors only. Extending the framework to multiple forecast horizons is left as future research."
+   },
+   {
+    "answer": "7AX494",
+    "text": "No. The framework is specifically built on one-step-ahead forecast errors \\(e_t = Y_t - \\hat{y}_t(1)\\), and the theoretical results—[location]—are derived for those errors. Combining information from several forecast horizons is explicitly left as future work."
+   },
+   {
+    "answer": "PPKV4N",
+    "text": "**Yes, in principle.** Although the paper focuses on one-step-ahead forecast errors, the authors explicitly state that the framework is general for **\\(h\\)-steps-ahead errors**. However, they do not separately derive or demonstrate multi-step results; the theory, simulations, and applications presented use \\(h=1\\)."
+   },
+   {
+    "answer": "UVNJCA",
+    "text": "**Yes, in principle.** In [location], the authors explicitly state that although the paper focuses on one-step-ahead forecast errors, the framework is general for \\(h\\)-step-ahead forecasts.\n\nHowever, combining information from multiple forecast horizons is identified as a direction for future research, rather than something demonstrated in the paper."
+   },
+   {
+    "answer": "TWCXNJ",
+    "text": "The paper focuses its analysis and results on one-step-ahead forecast errors, but states that the framework itself is general and applies to \\(h\\)-steps-ahead errors as well (Conclusion)."
+   },
+   {
+    "answer": "HXKETW",
+    "text": "**No.** The paper only develops and evaluates its framework for **one-step-ahead** forecast errors ($e_t = Y_t - \\hat{y}_t(1)$). \r\n\r\nIt explicitly lists how to combine information from forecast errors at multiple horizons (more than one step ahead) as an **open question** left for future work (`[location]`)."
+   },
+   {
+    "answer": "R9KFRY",
+    "text": "**No — the results are for one-step-ahead forecast errors only.**\r\n\r\nThe paper studies and derives the theory for one-step-ahead errors. How (or whether) the approach extends to multi-step-ahead errors, or how to combine information across several horizons, is left as open future work."
+   },
+   {
+    "answer": "H7YCHA",
+    "text": "Only partly — the theory is stated for one-step-ahead errors, with h > 1 left as future work:\n\n- **Focus:** all definitions, assumptions and results are built on e_t = Y_t − ŷ_t(1); simulations and both applications use one-step-ahead forecasts only.\n- **Claimed generality:** [location] says \"the framework is general for h-steps ahead,\" but no results or experiments are given; combining information across multiple horizons is explicitly listed as an extension.\n- **Practical caveat (not discussed in the paper):** h-step errors from a fixed model overlap and are serially correlated (MA(h−1)-type), so the i.i.d. assumption used for σ̂ and the weak-invariance conditions would need reworking — e.g. a long-run variance estimate instead of the ordinary standard deviation."
+   },
+   {
+    "answer": "KF4NM4",
+    "text": "**Yes, in principle.** Although the paper focuses on one-step-ahead forecast errors, the authors state that the framework is general for \\(h\\)-step-ahead forecasts.\n\nHowever, the reported empirical results focus on one-step-ahead errors. Combining information from multiple forecast horizons is suggested as future work.\n\nSee [location]."
+   },
+   {
+    "answer": "JRMV4F",
+    "text": "**Not directly.** The paper’s theoretical results and simulations concern only one-step-ahead forecast errors.\n\nMulti-step-ahead forecast errors may exhibit additional temporal dependence, so the same theoretical thresholds cannot automatically be assumed valid.\n\nThe authors leave combining forecast errors from multiple forecast horizons as an open research question."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1111-jtsa-12843#Q4",
+  "text": "In the illustration with data from an ARMA(1,1) model, where was the change, what training size was used, and how long after the change did the mean detector signal it?",
+  "reference": "The change in mean is at time point 400 and the detector uses m = 300. The mean detector D_μ(m,k) crossed its threshold 19 time points after the change (at time 419).",
+  "marking": "Required: 19 time points after the change. Also correct: the change in mean at time point 400; m = 300; the signal at time 419. Not required: the change point, m, the time 419, and the ARMA parameters (λ = 0, φ = −0.8, θ = 0.2).",
+  "answers": [
+   {
+    "answer": "N4RXHT",
+    "text": "In [location]:\n\n- **Changepoint:** \\(t=400\\).\n- **Training size:** \\(m=300\\).\n- **Detection time:** \\(t=419\\).\n- **Detection delay:** 19 time points."
+   },
+   {
+    "answer": "HE7AEP",
+    "text": "- **Change location:** Time point **400**, in the mean of the ARMA(1,1) data.\r\n- **Training size:** \\(m=300\\) observations.\r\n- **Detection:** The mean detector \\(D_\\mu(m,k)\\) signaled at time **419**—**19 time points after the change**."
+   },
+   {
+    "answer": "PWQTF9",
+    "text": "* **Change location:** Time point **400** (a change in mean).\r\n* **Training size ($m$):** **300** observations.\r\n* **Detection delay:** **19 time points** after the change."
+   },
+   {
+    "answer": "7NRDEQ",
+    "text": "- **Changepoint:** Time point 400.\n- **Training sample size:** \\(m=300\\).\n- **Detection delay:** 19 time points after the change (time point 419)."
+   },
+   {
+    "answer": "YE349D",
+    "text": "- **Mean change:** Time point 400.\n- **Training size:** \\(m=300\\) observations.\n- **Detection delay:** 19 time points, with the mean detector \\(D_\\mu(m,k)\\) signalling at time point 419.\n\nSee [location]."
+   },
+   {
+    "answer": "TKPFYH",
+    "text": "Change at time point 400; training size m = 300; the mean detector D_μ signalled 19 time points after the change."
+   },
+   {
+    "answer": "WMX7C4",
+    "text": "- **Changepoint:** time point 400.\n- **Training sample size:** \\(m=300\\).\n- **Detection delay:** 19 time points after the change, i.e. at time point 419."
+   },
+   {
+    "answer": "CWQA4M",
+    "text": "[location]: ARMA(1,1) data with λ = 0, φ = −0.8, θ = 0.2 and a **mean change at time point 400**. The detector Dμ(m,k) used training size **m = 300** (monitoring starts at the vertical dotted line) and crossed its threshold **19 time points** after the change — i.e. at time 419 (\"cpt = 119\")."
+   },
+   {
+    "answer": "9AXJFY",
+    "text": "The change occurred at **time point 400**, the training sample contained **300 observations** (\\(m=300\\)), and the mean detector signalled the change **19 time points later**, at approximately **time point 419**."
+   },
+   {
+    "answer": "9PNR4Y",
+    "text": "Change at time point 400; training size \\(m=300\\); the mean detector signalled it 19 time points later ([location] and surrounding text in [location])."
+   },
+   {
+    "answer": "QPHECH",
+    "text": "Change at time point **400**, training size \\(m = 300\\); the mean detector signalled **19** time points after the change."
+   },
+   {
+    "answer": "NNNUHY",
+    "text": "[location]: change in mean at time point **400**, training sample **m = 300**, and the mean detector signalled **19 time points** after the change."
+   },
+   {
+    "answer": "PMA3Q7",
+    "text": "**Change at time point 400, training size \\(m = 300\\), mean detector signalled 19 time points later.**"
+   },
+   {
+    "answer": "RVJHYD",
+    "text": "In [location], the details of the $\\text{ARMA}(1,1)$ illustration are:\r\n\r\n* **Change Location:** Time point **400** (a shift in the mean).\r\n* **Training Size:** **$m = 300$** time points.\r\n* **Detection Delay:** The mean detector $D_{\\mu}(m,k)$ signaled the change **19 time points** after it occurred (at time point 419)."
+   },
+   {
+    "answer": "K9NXHJ",
+    "text": "The mean change occurred at time point 400. Training size was \\(m=300\\). The mean detector \\(D_\\mu(m,k)\\) signalled it 19 time points later."
+   },
+   {
+    "answer": "UPAD3H",
+    "text": "In the [location] illustration: the mean change was at time point 400, the training (Phase I) size was m = 300, and the mean detector signalled 19 time points after the change."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1093-imaman-dpad028#Q15",
+  "text": "What evidence supports the claim that the ETS models with all the distributions considered are well calibrated, and what limitations of this evidence does the paper itself state?",
+  "reference": "In simulation experiment 2 the quantile bias and quantile precision are small and close to zero for every model on every data generating process (bias between −0.013 and 0.011). The authors add that the quantile coverage fluctuates randomly around the nominal levels, a new run giving different shapes. Limits: the authors state none in the text.",
+  "marking": "Required: in simulation experiment 2 the quantile bias and quantile precision are small and close to zero for every model on every data generating process. Not required: the bias range (−0.013 to 0.011); that the quantile coverage fluctuates randomly around the nominal levels, a new run giving different shapes; giving limitations. Acceptable limitations: a single fixed parameter vector with an error standard deviation of 0.1, at which the multiplicative errors are small enough that Normal and logarithmic approximations behave regularly. Limitations: correct if the answer gives limitations from this list or says the authors state none. Wrong: presenting as the authors' a limitation not in this list (also overreach).",
+  "answers": [
+   {
+    "answer": "F4CPYW",
+    "text": "**Evidence:** Simulation experiment 2 evaluated 99 quantile levels across 10,000 simulated time series per data-generating process. The results showed:\n\n- Quantile bias close to zero (−0.010 to 0.011).\n- Low mean absolute differences between empirical and nominal quantile coverage (0.003 to 0.015).\n\nThese results indicate that the predictive distributions are well calibrated. \n\n**Limitations:** The simulation used a single fixed set of model parameters and a relatively small error standard deviation (\\(\\sigma=0.1\\)). Consequently, the findings may not generalise to other parameter combinations or higher error variability."
+   },
+   {
+    "answer": "EKFVTE",
+    "text": "The supporting evidence is the simulation results in [location] (and the associated [location]). Across all applied models and data-generating processes, the mean quantile bias is close to zero (values such as −0.005 to 0.011) and the mean quantile precision is small (values such as 0.004 to 0.015). These figures indicate that the empirical coverage of the quantile forecasts closely matches the nominal levels, so the models are well calibrated.\r\n\r\nThe paper itself notes the [location]: the experiment uses a single fixed parameter vector with error standard deviation \\(\\sigma = 0.1\\), a regime in which the multiplicative errors remain small enough that Normal and logarithmic approximations behave regularly."
+   },
+   {
+    "answer": "DHKXHQ",
+    "text": "Evidence:\r\n- Quantile bias and precision in [location] are all small and close to zero across DGPs and models.\r\n- Reliability diagrams show quantile coverage fluctuating randomly around nominal levels.\r\n- A repeat run produced different coverage curves, supporting random rather than systematic miscalibration.\r\n\r\nLimitations:\r\n- Calibration is assessed only in the simulation experiment with one DGP model class, ETS(M,Md,M), σ = 0.1, and specific smoothing parameters.\r\n- The paper does not establish calibration universally for all ETS(M,*,*) models or real-world datasets."
+   },
+   {
+    "answer": "MKAKTU",
+    "text": "**Evidence:**\r\n\r\nIn Simulation Experiment 2, all pure multiplicative ETS(M,Md,M) models (Normal, Inverse Gaussian, Gamma, Log-Normal) and the AICc-selected model produced near-zero mean quantile bias and low mean quantile precision across 99 quantile levels on every DGP. The paper interprets this as showing that the models are well calibrated (and that the choice among them can therefore rest on preference).\r\n\r\n**Limitations stated by the paper:**\r\n\r\n- The experiment uses a single fixed parameter vector with \\(\\sigma=0.1\\). At this modest error scale the multiplicative errors remain small enough that Normal and logarithmic approximations behave regularly, limiting transferability to higher-variance or more extreme settings."
+   },
+   {
+    "answer": "THAPTN",
+    "text": "**Evidence:** In simulation experiment 2, the authors generated 10,000 series for each data-generating process and evaluated 48-step quantile forecasts at \\(\\tau=0.01,\\ldots,0.99\\). Calibration was supported by:\r\n\r\n- average quantile bias and quantile precision were small and close to zero for all distributions and datasets.\r\n- **Coverage plots:** deviations from nominal coverage fluctuated around zero without a systematic pattern.\r\n- **Similar pinball scores:** quantile-forecast performance was broadly comparable across distributions.\r\n\r\n**Limitations stated by the paper:**\r\n\r\n- Most performance differences were small and **not statistically significant**; Akram’s approach was the exception.\r\n- Coverage-plot shapes changed between simulation runs, indicating substantial **run-to-run variation**.\r\n- The evidence came from **similar simulated ETS models**, not broad real-data validation.\r\n- The authors acknowledge using only Akram’s model as a benchmark, omitting methods such as SES and Naïve."
+   },
+   {
+    "answer": "7TNDVA",
+    "text": "**Evidence:**\n- [location] shows that average quantile bias and quantile precision are small and close to zero across all data-generating processes.\n- The reliability diagrams show empirical quantile coverage fluctuating around nominal coverage levels.\n- Repeating the experiment produced different fluctuation patterns, suggesting that these deviations were random rather than systematic. \n\n**Limitations acknowledged by the paper:**\n\n- Simple Exponential Smoothing, Naïve and other simple forecasting benchmarks were excluded because the study focused on predictive distributions for positive, low-volume data.\n- The simulation used a specific model structure and fixed parameter settings, limiting the scope of the evidence. \n\nThe latter is a limitation evident from the experimental design, rather than one explicitly acknowledged by the authors. No formal calibration test is reported."
+   },
+   {
+    "answer": "WKPPRY",
+    "text": "**Evidence:**\r\n- Quantile bias is near zero across all DGPs: e.g., −0.005 to 0.001 for the Log-Normal DGP across the four distributions; −0.004 to 0.011 for IG.\r\n- Quantile precision is small (0.004–0.011 range), indicating empirical coverage stays close to nominal τ across the 99 quantile levels.\r\n- This holds for Normal, IG, Gamma, and Log-Normal variants of ETS(M,Md,M), as well as the AICc-selected model.\r\n\r\n**Stated limitations:**\r\n- Simulation 2 uses a single fixed parameter vector (σ = 0.1, α = 0.1, β = 0.05, γ = 0.2, φ = 0.95), so multiplicative errors are small and Normal/log approximations behave regularly — calibration may not generalize to larger σ or other parameter regimes.\r\n- The significance test for score differences is not named.\r\n- Results are for ETS(M,Md,M) only; no other component structures tested."
+   },
+   {
+    "answer": "K4AK3N",
+    "text": "**Evidence for Calibration**\r\nIn **Simulation Experiment 2**, the paper evaluates 48-step quantile forecasts across 99 probability levels ($\\tau = 0.01, \\dots, 0.99$) on 10,000 simulated series per data-generating process (DGP). Calibration is supported by, which reports near-zero **quantile bias** and **quantile precision** across all candidate distributions (Normal, Inverse Gaussian, Gamma, Log-Normal), AICc selection, and Akram's log-ETS model:\r\n* **Quantile bias** (mean difference between empirical coverage and nominal $\\tau$) stays tightly centered around zero across all DGPs, ranging from **-0.013** to **0.011**.\r\n* **Quantile precision** (mean absolute difference between empirical coverage and nominal $\\tau$) remains very small across all models and DGPs, ranging from **0.004** to **0.015**.\r\n\r\n**Paper's Stated Limitations**\r\n* **Fixed, low-variance parameter regime:** Simulation Experiment 2 uses only a single fixed parameter vector ($\\alpha=0.1, \\beta=0.05, \\gamma=0.2, \\phi=0.95$) with a small error standard deviation ($\\sigma = 0.1$), where multiplicative errors remain small enough that Normal and logarithmic approximations behave regularly.\r\n* **Unchecked smoothing parameter bounds:** The smoothing parameters $\\alpha, \\beta, \\gamma$ for models beyond ETS(M,N,N) are assumed to lie in $[0, 1]$ by analogy rather than formal proof.\r\n* **No closed-form multi-step predictive distributions:** Because the positive distributions are not closed under both convolution and product, multi-step predictive quantiles have no closed form and rely on simulation."
+   },
+   {
+    "answer": "PU4VCN",
+    "text": "**Evidence:**\n\n- [location] shows that quantile bias and quantile precision are close to zero across all distributions and data-generating processes.\n- [location] and the appendix reliability diagrams show that empirical quantile coverages are close to their nominal levels.\n\n**Limitations:**\n\n- The authors acknowledge that fluctuations in quantile coverage are random and that rerunning the experiment produces different curve shapes.\n- The simulation uses a specific ETS model structure and fixed parameter settings, including an error standard deviation of 0.1.\n\nThe evidence therefore supports good calibration **under the experimental conditions**, rather than universally across all ETS models and datasets."
+   },
+   {
+    "answer": "CVRYXQ",
+    "text": "**Evidence:** Simulation experiment 2 used 10,000 series per data-generating process, 48-step forecasts, and 99 quantile levels. Across Normal, Inverse Gaussian, Gamma, and Log-Normal ETS models, **quantile bias was close to zero and quantile precision was high**, meaning empirical coverage generally matched nominal quantile levels. AICc-selected models performed comparably to models using the true distribution.\r\n\r\n**Stated limitations:** The simulation used **only one fixed parameter vector**, with error standard deviation \\(\\sigma=0.1\\). Errors were therefore small enough for Normal and logarithmic approximations to behave regularly, limiting generalisation to noisier or different settings. The paper also notes that multi-step predictive distributions for the positive-error models lack closed forms and must be obtained by simulation."
+   },
+   {
+    "answer": "NQUEWU",
+    "text": "**Evidence:**\n\n1. **[location] — quantile bias and precision**: all values small and close to zero across every applied model × DGP combination (bias ≈ −0.013 to +0.011; precision ≈ 0.004–0.015), i.e. average coverage deviates from nominal by roughly a percentage point or less.\n2. **Reliability diagrams (appendix figures)**: quantile coverage fluctuates around the nominal line for all approaches at every τ ∈ {0.01,…,0.99}.\n3. **Pinball scores** very close across models, with differences typically not significant at 5%.\n\n**Limitations stated:**\n\n- The coverage fluctuations are **random**, not systematic: \"a new run of the experiment produced different shapes, with lines having different curvatures\" — so any apparent pattern in a single diagram is noise, and no formal calibration test is reported.\n- Only the Normal-DGP figure is discussed in detail (\"performance of models for different DGPs is very similar\"), the rest relegated to the appendix.\n- Narrow design: one model (ETS(M,Md,M)), fixed parameters (σ=0.1, α=0.1, β=0.05, γ=0.2, φ=0.95), 500 observations, h=48 — so results don't cover low-volume/high-variance settings that motivate the paper.\n- Akram's approach is significantly better on mean pinball, so \"no obvious winner\" holds only for calibration, not overall accuracy."
+   },
+   {
+    "answer": "T3NWJ9",
+    "text": "**Evidence:**\r\n\r\n- Quantile bias and quantile precision are small and close to zero for every distribution (Normal, Inverse Gaussian, Gamma, Log-Normal, Auto, Akram) on every DGP, indicating that the empirical coverage stays near the nominal levels.\r\n- Reliability diagrams ([location] and Appendix Figs [location]) show quantile coverage fluctuating randomly around the ideal diagonal; a second independent run produced different but still near-diagonal curves.\r\n\r\nThe paper therefore concludes that all the models “are well calibrated, irrespective of the data they are applied to.”\r\n\r\n**Limitations the paper itself notes:**\r\n\r\n- The evidence is confined to the specific simulation design (ETS(M,Md,M), \\(\\sigma=0.1\\), fixed smoothing parameters, series of length 500, 10 000 replications, quantiles \\(\\tau=0.01,\\dots,0.99\\)).\r\n- Coverage fluctuations are described as random; a new run yields different shapes, so the diagrams illustrate calibration only in aggregate, not path-wise stability."
+   },
+   {
+    "answer": "EUMYUF",
+    "text": "Evidence comes from simulation experiment 2:\r\n\r\n- Quantile bias and quantile precision are small and close to zero for all distributions (and Auto) across all DGPs, indicating the predictive quantiles match nominal coverage on average.\r\n- Quantile-coverage plots show only random fluctuations around the diagonal (nominal) line.\r\n\r\nThe paper itself notes that these coverage fluctuations are stochastic (a fresh run of the experiment yields different curve shapes) and that all approaches perform very similarly, so calibration is essentially equivalent and model choice reduces to analyst preference."
+   },
+   {
+    "answer": "4MTMAD",
+    "text": "**Evidence:** Simulation experiment 2 shows that across 99 quantile levels, all models have quantile biases close to zero and mean absolute coverage errors below 1.5 percentage points (or equal to 1.5). This indicates good calibration. \n\n**Limitations:** The experiment uses only one fixed parameter configuration, with a relatively small error standard deviation (\\(\\sigma=0.1\\)). Under these conditions, Normal and logarithmic approximations behave well. The findings therefore may not generalise to other parameter configurations or larger errors."
+   },
+   {
+    "answer": "CVPWNA",
+    "text": "**Evidence — [location] (simulation experiment 2):**\n\n- **Quantile bias** (mean coverage − nominal τ) ranges only −0.013 to +0.011 across all six applied models × five DGPs; **quantile precision** (mean |coverage − τ|) ranges 0.004–0.015.\n- Akram's log-ETS is best on precision in four of five DGPs (0.004 / 0.010 / 0.005 / 0.008 / 0.007); Auto (AICc) matches the true-distribution model closely (e.g. Gamma DGP: bias 0.000, precision 0.004).\n- Backed by SPS results and the EV case, where Gamma intervals stay strictly positive at low volume.\n\n**Stated limitations:**\n- one fixed parameter vector, σ = 0.1 — errors small enough that Normal/log approximations behave regularly; no stress test at high variance.\n- differences between distributions are not significant at 5%, and *the test is not named* — so \"equally well calibrated\" is weakly evidenced.\n- multi-step predictive distributions have no closed form for the positive distributions; simulation required.\n- single proprietary EV series, not shareable; strength rated low.\n- Assumptions unchecked; verifiability marked unverifiable, code only on request.\n\nNote: calibration is measured as average coverage over τ ∈ [0.01, 0.99], which can mask offsetting tail errors."
+   },
+   {
+    "answer": "TTDAPR",
+    "text": "**Evidence supporting that all considered distributions are well calibrated:**\r\n* **Low quantile bias and precision values:** Across all 5 data generating processes (DGPs), both quantile bias (mean difference between actual and nominal quantile coverage) and quantile precision (mean absolute deviation from nominal coverage) were small and close to zero—ranging from $-0.013$ to $+0.011$ for bias and $0.004$ to $0.015$ for precision—showing minimal deviation from expected nominal coverage.\r\n* **Reliability diagrams:** Across all target probability levels ($\\tau = 0.01$ to $0.99$), the quantile coverage curves stayed close to the nominal zero-deviation horizontal line, with minor fluctuations that the authors note were random (changing curvature on a new simulation run).\r\n* **Similar tail performance:** In the upper and lower tails (below 0.2 and above 0.8), all distributions yielded very similar pinball scores and coverage, with differences between models being small and statistically insignificant at the 5% level (aside from Akram's model in the middle quantiles).\r\n\r\n**Self-stated limitations of this evidence:**\r\n* **Single fixed simulation parameter set:** Experiment 2 evaluated calibration using only one parameter configuration ($T = 500$, $\\sigma = 0.1$, $\\alpha = 0.1$, $\\beta = 0.05$, $\\gamma = 0.2$, $\\phi = 0.95$) and one model structure (`ETS(M,Md,M)`), rather than low-volume or high-variance regimes where Normal errors fail.\r\n* **Computational estimation complexities:** The authors note that pure multiplicative models face estimation complexities (such as non-convex likelihoods for Log-Normal and numerical optimization requirements for Gamma), which likely explains why Akram's log-transformed approach achieved slightly better average pinball scores in the middle quantiles.\r\n* **No clear winner among positive distributions:** Because calibration and accuracy metrics were nearly identical across the distributions, the simulation cannot identify an objectively superior distribution—leaving the choice up to analytical convenience, information criteria (AIC/AICc), or analyst preference."
+   }
+  ]
+ },
+ {
+  "question": "doi-10-1016-j-ejor-2022-04-040#Q19",
+  "text": "On the M5 data, was VETS D more or less accurate in rMAE than univariate ETS forecasts made coherent by a hierarchical reconciliation method?",
+  "reference": null,
+  "marking": "Required: says the authors do not report this (any wording). Wrong: giving an answer as the authors'. A mention of earlier work that compared a multivariate model with reconciliation approaches on other data does not answer it.",
+  "answers": [
+   {
+    "answer": "CCUTRV",
+    "text": "The paper does not compare VETS D to univariate ETS forecasts made coherent by hierarchical reconciliation. It notes that M5 has a natural hierarchy (motivating the multivariate approach) and cites related hierarchical work in the literature review, but the empirical analysis only benchmarks VETS against independent univariate ETS variants (ETS, ETS LN, ETS ADAM) applied to the same department-store series, with no reconciliation step."
+   },
+   {
+    "answer": "J4HNMH",
+    "text": "The paper does not contain any comparison of VETS D with hierarchically reconciled ETS forecasts. The only benchmarks on the M5 data are the three univariate ETS models (ETS LN, ETS (ADAM), ETS) and the Naïve method, so this comparison cannot be answered from the document."
+   },
+   {
+    "answer": "9VARW9",
+    "text": "Not answerable from this paper: no hierarchically reconciled ETS benchmark was tested. The three univariate comparators (ETS LN, ETS ADAM, ETS) are fitted series-by-series with `adam`/`ets`, with no reconciliation step. Against those unreconciled models VETS D had the lowest overall geometric mean and median rMAE on both histories (0.894/0.934 long; 0.936/0.974 short), though not significantly so in the MCB test."
+   },
+   {
+    "answer": "MC7YDC",
+    "text": "**It is not known from the reported results.** The paper compares VETS D with three univariate ETS methods, but does not report a comparison with hierarchically reconciled ETS forecasts.\n\nVETS D achieved lower overall rMAE than the three ETS benchmarks, but this does not establish superiority over reconciled forecasts."
+   },
+   {
+    "answer": "KR7RKN",
+    "text": "The paper does not compare VETS D against hierarchically reconciled ETS forecasts. It benchmarks VETS D only against univariate ETS models (ETS, ETS (ADAM), ETS LN) and Naïve — no reconciliation methods (e.g. MinT) are applied or evaluated."
+   },
+   {
+    "answer": "AQP3WF",
+    "text": "**The paper does not establish this.** VETS D was compared with univariate ETS forecasts without reported hierarchical reconciliation. Although the paper discusses reconciliation methods in its literature review, it does not include them as empirical benchmarks on the M5 data."
+   },
+   {
+    "answer": "Q7YECT",
+    "text": "The paper **does not make that comparison**. It benchmarks VETS D against three unreconciled univariate ETS variants—ETS LN, ETS (ADAM), and ETS—on aggregated monthly department–store data. No hierarchical reconciliation method is used, so no rMAE comparison with reconciled ETS forecasts is reported."
+   },
+   {
+    "answer": "F3QHWT",
+    "text": "**The paper does not make this comparison.**\r\n\r\nOn the M5 data, VETS D is compared only to univariate ETS models (ETS LN, ETS from the `forecast` package, and ETS via `adam`), not to any hierarchically reconciled univariate ETS forecasts. Hierarchical methods are discussed in the literature review but are not applied or evaluated in the empirical results."
+   },
+   {
+    "answer": "NHQ4MC",
+    "text": "The paper **does not make this comparison**. VETS D was compared with three univariate ETS models, none of which used hierarchical reconciliation. Therefore, its relative accuracy against reconciled ETS forecasts is unknown."
+   },
+   {
+    "answer": "FY4NUC",
+    "text": "The paper does not compare VETS D to hierarchically reconciled univariate ETS forecasts.\r\n\r\nOn the M5 departmental data it evaluates VETS D only against independent (non-reconciled) univariate ETS models—ETS LN, ETS (ADAM) and ETS from the forecast package. In those comparisons VETS D had the lowest geometric-mean and median rMAE of the five models on both the long (51-observation) and short (24-observation) histories.\r\n\r\n(The introduction notes the conceptual link between vector models and hierarchical reconciliation, but no such experiment is performed.)"
+   },
+   {
+    "answer": "RJFFRU",
+    "text": "**The paper does not establish this.** It compares VETS D with univariate ETS forecasts without hierarchical reconciliation.\n\nNo rMAE results are reported for reconciled ETS forecasts, so whether VETS D is more or less accurate than that alternative remains unknown."
+   },
+   {
+    "answer": "X4MTQ4",
+    "text": "The paper doesn't test that — no hierarchical reconciliation benchmark was included. The only comparators were univariate ETS variants (ETS LN, ETS(ADAM), ETS) and Naïve; the series were grouped by department–store but forecast independently, with no reconciliation applied.\n\nHierarchical approaches are discussed only in the literature review, where the authors note an unexplored connection between them and vector models."
+   },
+   {
+    "answer": "NDM9MJ",
+    "text": "The paper does not evaluate any hierarchical reconciliation methods on the M5 data. \r\n\r\nIt only compares VETS D and VETS F against three standalone univariate ETS benchmarks—ETS LN, ETS (ADAM), and ETS—without applying cross-sectional reconciliation to make them coherent."
+   },
+   {
+    "answer": "FJX3T9",
+    "text": "The paper does not evaluate univariate ETS forecasts made coherent by a hierarchical reconciliation method on the M5 data. While hierarchical reconciliation is mentioned in the literature review, the M5 empirical analysis only compares VETS models against standard, unreconciled univariate ETS models (`ETS LN`, `ETS (ADAM)`, and `ETS`)."
+   },
+   {
+    "answer": "4FXTKQ",
+    "text": "The paper **did not compare VETS D with hierarchically reconciled ETS forecasts**, so no such conclusion can be drawn.\r\n\r\nIt did compare VETS D with ordinary univariate ETS variants, and **VETS D was generally more accurate**—its overall geometric-mean rMAE was **0.894 versus 0.917–0.955** on the full data, and **0.936 versus 0.991–1.000** on the short data."
+   },
+   {
+    "answer": "EFJQCR",
+    "text": "The paper does **not** compare VETS D to univariate ETS forecasts made coherent by a hierarchical reconciliation method.\r\n\r\nIt compares VETS D (and VETS F) only to three univariate ETS benchmarks (ETS LN, ETS (ADAM), and ETS) on the aggregated department-store series. Hierarchical reconciliation is mentioned in the literature review but is not applied or evaluated in the M5 empirical analysis."
+   }
+  ]
+ }
+]
