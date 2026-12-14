@@ -96,6 +96,43 @@ class GradingTest(unittest.TestCase):
         self.assertTrue(any(p.startswith("no grade for") for p in problems))
         self.assertEqual(grading.parse_output("```json\n" + json.dumps(self.grades_for(b)) + "\n```"), self.grades_for(b))
 
+    def test_a_miscopied_code_is_matched_only_when_it_cannot_be_wrong(self):
+        batch = [{"question": "p#Q1", "answers": [{"answer": "CCCCFW"}, {"answer": "ABCDEF"}]},
+                 {"question": "p#Q2", "answers": [{"answer": "XYZXYZ"}]}]
+
+        def g(code, q):
+            return {"answer": code, "question": q, "score": 1, "invented": 0, "overreach": 0, "reason": "r"}
+
+        out, matches = grading.match_codes(batch, {"grades": [g("CCCFW", "p#Q1"), g("ABCDEF", "p#Q1"),
+                                                              g("XYZXYZ", "p#Q2")]})
+        self.assertEqual(matches, [{"question": "p#Q1", "written": "CCCFW", "answer": "CCCCFW"}])
+        self.assertEqual(grading.check_grades(batch, out)[1], [])
+        for wrong in ([g("CCCFW", "p#Q2"), g("ABCDEF", "p#Q1"), g("XYZXYZ", "p#Q2")],   # under another question
+                      [g("CCXXFW", "p#Q1"), g("ABCDEF", "p#Q1"), g("XYZXYZ", "p#Q2")],  # two letters apart
+                      [g("CCCFW", "p#Q1"), g("CCCFX", "p#Q1"), g("XYZXYZ", "p#Q2")]):   # two unknown, two ungraded
+            self.assertEqual(grading.match_codes(batch, {"grades": wrong})[1], [])
+
+    def test_grades_take_each_batch_from_the_first_output_that_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            batch_dir, first, second = (os.path.join(tmp, x) for x in ("batches", "o1", "o2"))
+            for d in (batch_dir, first, second):
+                os.makedirs(d)
+            names = [f"{i:02d}" for i in range(1, len(self.batches) + 1)]
+            for i, (name, b) in enumerate(zip(names, self.batches)):
+                grading.dump(os.path.join(batch_dir, name + ".json"), b)
+                with open(os.path.join(first, name + ".txt"), "w") as f:
+                    f.write("not json" if i == 0 else json.dumps(self.grades_for(b)))
+                with open(os.path.join(second, name + ".txt"), "w") as f:
+                    f.write(json.dumps(self.grades_for(b, score=0.5)))
+            out = os.path.join(tmp, "graded")
+            self.assertEqual(grading.main(["grades", "--batches", batch_dir, "--outputs", first, second,
+                                           "--judge", "j", "--out", out]), 0)
+            sources = grading.load(os.path.join(out, "sources-j.json"))
+            self.assertEqual(sources[names[0]]["output"], second)
+            self.assertTrue(all(sources[n]["output"] == first for n in names[1:]))
+            grades = grading.load(os.path.join(out, "grades-j.json"))
+            self.assertEqual({g["score"] for g in grades.values()}, {0.5, 1})
+
     def test_sheet_uses_fresh_codes_and_the_look_reads_only_the_pdf(self):
         grades = {}
         for b in self.batches:

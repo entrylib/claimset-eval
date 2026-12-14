@@ -13,10 +13,13 @@ look (plan §3.3 and §9).
                               the authors' notes), each with all its answers in random order
     python3 grading.py prompt INSTRUCTIONS BATCH
         The judge's prompt for one batch: the fixed instructions, then the batch.
-    python3 grading.py grades --batches DIR --outputs DIR --judge NAME [--out DIR]
+    python3 grading.py grades --batches DIR --outputs DIR [DIR ...] --judge NAME [--out DIR]
         Reads each batch's judge output (OUTPUTS/NN.txt, a JSON object as the instructions ask) and checks it: one
-        grade for every answer, score 0, 0.5 or 1, flags 0 or 1, a reason. Writes grades-JUDGE.json, and the
-        outputs as given to outputs-JUDGE/.
+        grade for every answer, score 0, 0.5 or 1, flags 0 or 1, a reason. A grade under a miscopied answer code is
+        given to the answer only when that cannot be wrong (the only unknown code and the only ungraded answer of a
+        question, one letter apart). With several folders (earlier runs of the same judge, in the order they were
+        made), each batch takes the first output that passes. Writes grades-JUDGE.json, the outputs as given to
+        outputs-JUDGE/, and sources-JUDGE.json (which output each batch took, and the codes matched).
     python3 grading.py judge --batches DIR --instructions FILE --judge NAME --model MODEL [--provider claude|mistral]
                              [--effort high] [--workers 5] [--out DIR]
         Mistral as the judge (--provider mistral): each batch's prompt is one request to Mistral's chat completions API
@@ -192,6 +195,36 @@ def check_grades(batch, output):
     return got, problems
 
 
+def one_edit_apart(a, b):
+    """Whether two codes differ by one letter left out, added or changed."""
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b)) == 1
+    short, long_ = sorted((a, b), key=len)
+    return any(long_[:i] + long_[i + 1:] == short for i in range(len(long_)))
+
+
+def match_codes(batch, output):
+    """(output, matches): a grade whose answer code is not in the batch is given to the batch's answer it miscopies,
+    when that cannot be wrong: under the same question, it is the only grade with an unknown code and the answer is
+    the only one without a grade, and the two codes are one letter apart. Nothing else changes."""
+    want = {a["answer"]: item["question"] for item in batch for a in item["answers"]}
+    grades = output.get("grades", [])
+    if not isinstance(grades, list):
+        return output, []
+    graded = {g.get("answer") for g in grades if isinstance(g, dict)}
+    matches, fixed = [], [dict(g) if isinstance(g, dict) else g for g in grades]
+    for q in sorted(set(want.values())):
+        unknown = [g for g in fixed if isinstance(g, dict) and g.get("question") == q and g.get("answer") not in want]
+        missing = [c for c, wq in want.items() if wq == q and c not in graded]
+        if len(unknown) == 1 and len(missing) == 1 and isinstance(unknown[0].get("answer"), str) \
+                and one_edit_apart(unknown[0]["answer"], missing[0]):
+            matches.append({"question": q, "written": unknown[0]["answer"], "answer": missing[0]})
+            unknown[0]["answer"] = missing[0]
+    return dict(output, grades=fixed), matches
+
+
 CLAUDE = ["claude", "-p", "--tools", "", "--strict-mcp-config", "--no-session-persistence", "--setting-sources", "",
           "--output-format", "json"]
 
@@ -296,26 +329,41 @@ def join_stream(lines):
 
 
 def collect(batches_dir, outputs, out, judge):
-    """Check the judge's outputs for every batch, keep them with the run, write grades-JUDGE.json."""
-    grades, problems = {}, []
+    """Check the judge's outputs for every batch, keep them with the run, write grades-JUDGE.json. outputs: one
+    folder, or several in the order they were made; each batch takes the first output that passes the check, after
+    miscopied answer codes are matched (match_codes), and sources-JUDGE.json says which output and which matches."""
+    outputs = [outputs] if isinstance(outputs, str) else list(outputs)
+    grades, problems, sources = {}, [], {}
     kept = os.path.join(out, f"outputs-{judge}")
     os.makedirs(kept, exist_ok=True)
     for path in sorted(glob.glob(os.path.join(batches_dir, "*.json"))):
-        name = os.path.basename(path)[:-5]
-        try:
-            raw = open(os.path.join(outputs, name + ".txt"), encoding="utf-8").read()
-            if os.path.abspath(outputs) != os.path.abspath(kept):
+        name, batch, tried = os.path.basename(path)[:-5], load(path), []
+        for folder in outputs:
+            try:
+                raw = open(os.path.join(folder, name + ".txt"), encoding="utf-8").read()
+                output, matches = match_codes(batch, parse_output(raw))
+            except (OSError, ValueError) as e:
+                tried.append(f"{folder}: {e}")
+                continue
+            got, bad = check_grades(batch, output)
+            if bad:
+                tried.append(f"{folder}: " + "; ".join(bad))
+                continue
+            if os.path.abspath(folder) != os.path.abspath(kept):
                 with open(os.path.join(kept, name + ".txt"), "w", encoding="utf-8") as f:
                     f.write(raw)  # the judge's output as given, kept with the run
-            output = parse_output(raw)
-        except (OSError, ValueError) as e:
-            problems.append(f"batch {name}: {e}")
-            continue
-        got, bad = check_grades(load(path), output)
-        grades.update(got)
-        problems += [f"batch {name}: {x}" for x in bad]
+            grades.update(got)
+            sources[name] = {"output": folder, "matched": matches, "passed over": tried}
+            break
+        else:
+            problems += [f"batch {name}: {x}" for x in tried]
     dump(os.path.join(out, f"grades-{judge}.json"), grades)
+    if len(outputs) > 1 or any(v["matched"] for v in sources.values()):
+        dump(os.path.join(out, f"sources-{judge}.json"), sources)
     print(f"{len(grades)} grades; " + ("no problems" if not problems else f"{len(problems)} problem(s)"))
+    for name, v in sources.items():
+        for m in v["matched"]:
+            print(f"  batch {name}: {m['written']} matched to {m['answer']} ({m['question']})")
     for x in problems:
         print("  " + x)
     return 1 if problems else 0
@@ -474,7 +522,7 @@ def main(argv=None):
     pr.add_argument("batch")
     g = sub.add_parser("grades")
     g.add_argument("--batches", required=True)
-    g.add_argument("--outputs", required=True)
+    g.add_argument("--outputs", nargs="+", required=True)
     g.add_argument("--judge", required=True)
     g.add_argument("--out")
     j = sub.add_parser("judge")
@@ -523,8 +571,11 @@ def main(argv=None):
             name = os.path.basename(path)[:-5]
             batch = load(path)
             text_in = prompt(instructions, batch)
-            text, meta = (ask_mistral(text_in, args.model, args.effort, check=lambda o: check_grades(batch, o)[1])
-                          if args.provider == "mistral" else ask_claude(text_in, args.model))
+            def check(o):
+                return check_grades(batch, match_codes(batch, o)[0])[1]
+
+            text, meta = (ask_mistral(text_in, args.model, args.effort, check=check) if args.provider == "mistral"
+                          else ask_claude(text_in, args.model))
             with open(os.path.join(kept, name + ".txt"), "w", encoding="utf-8") as f:
                 f.write(text)
             dump(os.path.join(kept, name + ".json"), meta)
