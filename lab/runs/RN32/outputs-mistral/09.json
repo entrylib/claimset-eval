@@ -1,0 +1,35 @@
+{
+ "attempts": [
+  {
+   "problem": "HTTP 502",
+   "seconds": 310.2
+  },
+  {
+   "problem": "HTTP 502",
+   "seconds": 320.3
+  },
+  {
+   "models": [
+    "mistral-large-4-0"
+   ],
+   "usage": {
+    "prompt_tokens": 23451,
+    "total_tokens": 52585,
+    "completion_tokens": 29134,
+    "prompt_tokens_details": {
+     "cached_tokens": 23040
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 16872
+    },
+    "service_tier": "standard"
+   },
+   "finish": "stop",
+   "seconds": 251.7
+  }
+ ],
+ "request": {
+  "model": "mistral-large-4-0",
+  "reasoning_effort": "high"
+ }
+}
