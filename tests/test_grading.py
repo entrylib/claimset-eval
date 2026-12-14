@@ -50,6 +50,21 @@ class GradingTest(unittest.TestCase):
         again = grading.build(self.key, os.path.join(self.d, "packs"), os.path.join(self.d, "chats"), self.qs, {"kimi-fast"}, "s1")
         self.assertEqual(again[0], self.answers)
 
+    def test_build_reads_chats_from_several_folders_each_chat_from_one(self):
+        chats = os.path.join(self.d, "chats")
+        split = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, split)
+        a, b = os.path.join(split, "a"), os.path.join(split, "b")
+        os.makedirs(a); os.makedirs(b)
+        for i, f in enumerate(sorted(os.listdir(chats))):
+            shutil.copy(os.path.join(chats, f), a if i % 2 else b)
+        args = (self.key, os.path.join(self.d, "packs"))
+        self.assertEqual(grading.build(*args, [a, b], self.qs, {"kimi-fast"}, "s1")[0], self.answers)
+        shutil.copy(os.path.join(chats, sorted(os.listdir(chats))[0]), a)  # the same chat in both folders
+        with self.assertRaises(ValueError):
+            grading.build(*args, [a, b], self.qs, {"kimi-fast"}, "s1")
+        with self.assertRaises(ValueError):  # a chat in neither
+            grading.build(*args, [a], self.qs, {"kimi-fast"}, "s1")
+
     def test_answer_code_names_the_right_answer(self):
         for a in self.answers:
             k = self.akey[a["answer"]]

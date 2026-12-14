@@ -1,8 +1,9 @@
 """claimset-vs-pdf: coded, masked answers for the judges, their grades, the blind moderation sheet, and the futility
 look (plan §3.3 and §9).
 
-    python3 grading.py build --key KEY --packs PACKS --chats CHATS --questions DIR --configuration NAME [...]
+    python3 grading.py build --key KEY --packs PACKS --chats CHATS [...] --questions DIR --configuration NAME [...]
                              --seed SEED [--batch 10] [--out DIR]
+        CHATS: the folders of the intake runs that hold the chats (CODE.json), each chat in exactly one of them.
         Splits the per-paper chats of the configurations into answers (the follow-ups F1-F3 and the cross chats
         are left out), masks each (mask.py) and gives it a random answer code. Writes:
           answers.json        [{answer, question, text}]: the masked answers, by answer code
@@ -94,6 +95,15 @@ def new_codes(rng, n, length, used=()):
     return codes
 
 
+def chat_file(chats, code):
+    """The one file of chat CODE in the folder or folders CHATS; an error if none or several hold it."""
+    found = [os.path.join(d, code + ".json") for d in ([chats] if isinstance(chats, str) else chats)
+             if os.path.isfile(os.path.join(d, code + ".json"))]
+    if len(found) != 1:
+        raise ValueError(f"{code}: {'no' if not found else len(found)} chat files in {chats}")
+    return found[0]
+
+
 def build(key, packs, chats, qs, configurations, seed, batch=10):
     """(answers, answer_key, batches) for the per-paper chats of the configurations."""
     rng = random.Random(f"{seed}:answers")
@@ -103,7 +113,7 @@ def build(key, packs, chats, qs, configurations, seed, batch=10):
         if k["configuration"] not in configurations or k["paper"] == "cross":
             continue
         ids = [m["id"] for m in load(os.path.join(packs, chat_code + ".json"))["messages"]]
-        turns = load(os.path.join(chats, chat_code + ".json"))["turns"]
+        turns = load(chat_file(chats, chat_code))["turns"]
         if len(turns) != len(ids):
             raise ValueError(f"{chat_code}: {len(turns)} turns for {len(ids)} messages")
         for n, (qid, t) in enumerate(zip(ids, turns), 1):
@@ -369,8 +379,9 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="command", required=True)
     b = sub.add_parser("build")
-    for a in ("--key", "--packs", "--chats", "--questions"):
+    for a in ("--key", "--packs", "--questions"):
         b.add_argument(a, required=True)
+    b.add_argument("--chats", nargs="+", required=True)
     b.add_argument("--configuration", action="append", required=True)
     b.add_argument("--seed", required=True)
     b.add_argument("--batch", type=int, default=10)
