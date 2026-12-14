@@ -50,7 +50,7 @@ look (plan §3.3 and §9).
         The judge check (plan §9.5-9.6): each judge's agreement with the supervisor's marks on the sample, weighted
         kappa (linear weights) for the score and kappa for each flag (also on the questions where the flag is
         analysed), the shares of answers on which they agree, and whether the judge is dropped (weighted kappa of the
-        score below 0.6). Writes results.json ($CLAIMSET_RESULTS when set).
+        score below 0.6, unless both judges are below it: then both are kept). Writes results.json ($CLAIMSET_RESULTS when set).
     python3 grading.py look --key answer-key.json --questions DIR --grades FILE --moderation FILE
                             --moderation-key FILE [--out DIR]
         The futility look: the interim grades (the judge's grades, as the moderator approved or replaced them),
@@ -653,8 +653,14 @@ def agreement(marks, marking_key, grades, kinds):
             same = sum(m[field] == x[field] for m, x, _ in pairs)
             rows.append({"variable": f"share of answers on which the judge and the supervisor agree, {field}",
                          "value": same / len(pairs), "n": len(pairs), "conditions": cond})
-        rows.append({"variable": "judge dropped (weighted kappa of the score below 0.6)",
-                     "value": int(kw is not None and kw < 0.6), "conditions": cond})
+        rows.append({"variable": "weighted kappa of the score below 0.6", "value": int(kw is not None and kw < 0.6),
+                     "conditions": cond})
+    # a judge below 0.6 is dropped, unless both are: then both are kept, and the shortfall is a limitation (§9.6)
+    low = {r["conditions"]["judge"] for r in rows if r["variable"] == "weighted kappa of the score below 0.6"
+           and r["value"] == 1}
+    for judge in grades:
+        rows.append({"variable": "judge dropped", "value": int(judge in low and len(low) < len(grades)),
+                     "conditions": {"judge": judge}})
     return rows
 
 

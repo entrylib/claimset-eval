@@ -178,8 +178,11 @@ class GradingTest(unittest.TestCase):
         bad = {f"A{i}": {"score": 1 - marks[f"M{i}"]["score"], "invented": 0, "overreach": 0} for i in range(6)}
         kinds = {f"A{i}": "lookup" for i in range(6)}
         rows = grading.agreement(marks, key, {"good": good, "bad": bad}, kinds)
-        dropped = {r["conditions"]["judge"]: r["value"] for r in rows if r["variable"].startswith("judge dropped")}
+        dropped = {r["conditions"]["judge"]: r["value"] for r in rows if r["variable"] == "judge dropped"}
         self.assertEqual(dropped, {"good": 0, "bad": 1})
+        rows = grading.agreement(marks, key, {"bad": bad, "worse": bad}, kinds)  # both below 0.6: both kept
+        dropped = {r["conditions"]["judge"]: r["value"] for r in rows if r["variable"] == "judge dropped"}
+        self.assertEqual(dropped, {"bad": 0, "worse": 0})
 
     def test_sheet_uses_fresh_codes_and_the_look_reads_only_the_pdf(self):
         grades = {}
