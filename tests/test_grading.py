@@ -163,6 +163,24 @@ class GradingTest(unittest.TestCase):
         self.assertEqual({v["answer"] for v in mk.values()}, {a["answer"] for _, a, _ in marking})
         self.assertEqual(grading.draw(self.batches, grades, "s", n=n, per_judge=n // 2)[0], marking)
 
+    def test_kappa(self):
+        self.assertAlmostEqual(grading.kappa([0, 1, 0, 1], [0, 1, 0, 1], (0, 1)), 1)
+        self.assertAlmostEqual(grading.kappa([0, 1, 0, 1], [1, 0, 1, 0], (0, 1)), -1)
+        self.assertIsNone(grading.kappa([1, 1], [1, 1], (0, 1)))
+        # linear weights: a half-point disagreement counts half (by hand: po 0.75, pe 0.5625)
+        a, b = [0, 0.5, 1, 1], [0, 1, 1, 0.5]
+        self.assertAlmostEqual(grading.kappa(a, b, (0, 0.5, 1), True), (0.75 - 0.5625) / (1 - 0.5625))
+
+    def test_agreement_drops_a_judge_below_06(self):
+        key = {f"M{i}": {"answer": f"A{i}"} for i in range(6)}
+        marks = {f"M{i}": {"score": s, "invented": 0, "overreach": 0} for i, s in enumerate((0, 0.5, 1, 1, 0, 1))}
+        good = {f"A{i}": dict(marks[f"M{i}"]) for i in range(6)}
+        bad = {f"A{i}": {"score": 1 - marks[f"M{i}"]["score"], "invented": 0, "overreach": 0} for i in range(6)}
+        kinds = {f"A{i}": "lookup" for i in range(6)}
+        rows = grading.agreement(marks, key, {"good": good, "bad": bad}, kinds)
+        dropped = {r["conditions"]["judge"]: r["value"] for r in rows if r["variable"].startswith("judge dropped")}
+        self.assertEqual(dropped, {"good": 0, "bad": 1})
+
     def test_sheet_uses_fresh_codes_and_the_look_reads_only_the_pdf(self):
         grades = {}
         for b in self.batches:

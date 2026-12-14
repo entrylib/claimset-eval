@@ -45,6 +45,12 @@ look (plan §3.3 and §9).
         grade and reason (the judge not named), on moderation.html (the second moderator approves or disputes each).
         Every answer has a fresh code; marking-key.json and moderation-key.json map the codes back (answer code,
         stratum or judge) and are never opened by the moderators.
+    python3 grading.py agree --marks marks.json --marking-key FILE --key answer-key.json --questions DIR
+                             --grades JUDGE=FILE JUDGE=FILE [--out DIR]
+        The judge check (plan §9.5-9.6): each judge's agreement with the supervisor's marks on the sample, weighted
+        kappa (linear weights) for the score and kappa for each flag (also on the questions where the flag is
+        analysed), the shares of answers on which they agree, and whether the judge is dropped (weighted kappa of the
+        score below 0.6). Writes results.json ($CLAIMSET_RESULTS when set).
     python3 grading.py look --key answer-key.json --questions DIR --grades FILE --moderation FILE
                             --moderation-key FILE [--out DIR]
         The futility look: the interim grades (the judge's grades, as the moderator approved or replaced them),
@@ -606,6 +612,52 @@ def sheets(marking, moderation, grades, seed):
     return marking_html, mk, moderation_html, dk
 
 
+def kappa(a, b, levels, weighted=False):
+    """Cohen's kappa of two raters' paired values on the given levels, linearly weighted if asked; None when it is
+    undefined (agreement by chance is complete)."""
+    k, n = len(levels), len(a)
+    idx = {v: i for i, v in enumerate(levels)}
+    w = [[1 - abs(i - j) / (k - 1) if weighted else float(i == j) for j in range(k)] for i in range(k)]
+    pa = [sum(idx[x] == i for x in a) / n for i in range(k)]
+    pb = [sum(idx[y] == j for y in b) / n for j in range(k)]
+    po = sum(w[idx[x]][idx[y]] for x, y in zip(a, b)) / n
+    pe = sum(w[i][j] * pa[i] * pb[j] for i in range(k) for j in range(k))
+    return None if pe >= 1 else (po - pe) / (1 - pe)
+
+
+def agreement(marks, marking_key, grades, kinds):
+    """Each judge's agreement with the supervisor's marks on the judge check's sample (plan §9.5-9.6): results.
+    kinds: answer code -> question type, for the flags' agreement on the questions where each flag is analysed."""
+    rows, codes = [], sorted(marking_key)
+    flags = (("invented", ("absent",)), ("overreach", ("scope",)))
+    for judge, g in grades.items():
+        pairs = [(marks[c], g[marking_key[c]["answer"]], kinds[marking_key[c]["answer"]]) for c in codes]
+        cond = {"judge": judge}
+        kw = kappa([m["score"] for m, _, _ in pairs], [x["score"] for _, x, _ in pairs], (0, 0.5, 1), True)
+        tests = [("weighted kappa (linear) of the score, judge against the supervisor", kw, {}, len(pairs))]
+        for flag, where in flags:
+            both = ([m[flag] for m, _, _ in pairs], [x[flag] for _, x, _ in pairs])
+            tests.append((f"kappa of the {flag} flag, judge against the supervisor", kappa(*both, (0, 1)), {},
+                          len(pairs)))
+            sub = [(m, x) for m, x, k in pairs if k in where]
+            if sub:
+                tests.append((f"kappa of the {flag} flag, judge against the supervisor",
+                              kappa([m[flag] for m, _ in sub], [x[flag] for _, x in sub], (0, 1)),
+                              {"questions": "/".join(where)}, len(sub)))
+        for name, value, extra, n in tests:
+            if value is None:
+                print(f"{judge}: {name} {extra or ''} is undefined (n = {n})")
+                continue
+            rows.append({"variable": name, "value": value, "n": n, "conditions": dict(cond, **extra)})
+        for field in ("score", "invented", "overreach"):
+            same = sum(m[field] == x[field] for m, x, _ in pairs)
+            rows.append({"variable": f"share of answers on which the judge and the supervisor agree, {field}",
+                         "value": same / len(pairs), "n": len(pairs), "conditions": cond})
+        rows.append({"variable": "judge dropped (weighted kappa of the score below 0.6)",
+                     "value": int(kw is not None and kw < 0.6), "conditions": cond})
+    return rows
+
+
 def interim(grades, moderation, moderation_key):
     """{answer code: final grade}: the judge's grade where approved, the moderator's where changed (with a reason)."""
     out, problems = {}, []
@@ -683,6 +735,11 @@ def main(argv=None):
     dr.add_argument("--grades", nargs="+", required=True, help="JUDGE=FILE")
     dr.add_argument("--seed", required=True)
     dr.add_argument("--out")
+    ag = sub.add_parser("agree")
+    for a in ("--marks", "--marking-key", "--key", "--questions"):
+        ag.add_argument(a, required=True)
+    ag.add_argument("--grades", nargs="+", required=True, help="JUDGE=FILE")
+    ag.add_argument("--out")
     lk = sub.add_parser("look")
     for a in ("--key", "--questions", "--grades", "--moderation", "--moderation-key"):
         lk.add_argument(a, required=True)
@@ -741,9 +798,20 @@ def main(argv=None):
         dump(os.path.join(out, "marking-key.json"), mk)
         dump(os.path.join(out, "moderation-key.json"), dk)
         count = {st: sum(v["stratum"] == st for v in mk.values()) for st in STRATA}
-        print(f"marking: {len(mk)} answers, by the judges' mean score " + ", ".join(f"{k}: {v}" for k, v in count.items()))
+        print(f"marking: {len(mk)} answers, by the judges' mean score "
+              + ", ".join(f"{k}: {v}" for k, v in count.items()))
         print(f"moderation: {len(dk)} answers, " + ", ".join(f"{j}: {sum(v['judge'] == j for v in dk.values())}"
                                                              for j in grades))
+        return 0
+    if args.command == "agree":
+        qs, akey = questions(args.questions), load(args.key)
+        kinds = {c: qs[k["paper"]][k["question"]]["type"] for c, k in akey.items()}
+        grades = {j: load(f) for j, f in (x.split("=", 1) for x in args.grades)}
+        rows = agreement(load(args.marks)["marks"], load(args.marking_key), grades, kinds)
+        dump(os.environ.get("CLAIMSET_RESULTS") or os.path.join(out, "results.json"), rows)
+        for r in rows:
+            print(r["conditions"]["judge"], r["variable"], {k: v for k, v in r["conditions"].items() if k != "judge"}
+                  or "", round(r["value"], 3), f"(n = {r['n']})" if "n" in r else "")
         return 0
     if args.command == "sheet":
         batches = [load(path) for path in sorted(glob.glob(os.path.join(args.batches, "*.json")))]
