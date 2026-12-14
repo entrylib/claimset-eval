@@ -17,8 +17,13 @@ look (plan §3.3 and §9).
         Reads each batch's judge output (OUTPUTS/NN.txt, a JSON object as the instructions ask) and checks it: one
         grade for every answer, score 0, 0.5 or 1, flags 0 or 1, a reason. Writes grades-JUDGE.json, and the
         outputs as given to outputs-JUDGE/.
-    python3 grading.py judge --batches DIR --instructions FILE --judge NAME --model MODEL [--workers 5] [--out DIR]
-        Claude as the judge: each batch's prompt is given to the claude command line (claude -p) in a new session
+    python3 grading.py judge --batches DIR --instructions FILE --judge NAME --model MODEL [--provider claude|mistral]
+                             [--effort high] [--workers 5] [--out DIR]
+        Mistral as the judge (--provider mistral): each batch's prompt is one request to Mistral's chat completions API
+        (api.mistral.ai), with the model's reasoning effort set; only the reply's text is kept, its thinking left out.
+        The key is $MISTRAL_API_KEY, or added by the network proxy. Asked again, at most twice, if the output is not
+        a JSON object or the API gives a temporary error; NN.json holds the model that served it, the tokens, the time.
+        Claude as the judge (the default): each batch's prompt is given to the claude command line (claude -p) in a new session
         with no tools, no MCP servers and no settings, run from an empty directory, so the prompt is its only input.
         Writes outputs-JUDGE/NN.txt (the output as given), NN.json (the model that served it, the time, attempts:
         a batch whose output is not a JSON object is asked again, at most twice), then checks them as `grades`.
@@ -49,6 +54,8 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
+import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mask  # noqa: E402
@@ -210,6 +217,55 @@ def ask_claude(text, model, attempts=3):
             note["problem"] = str(e)[:200]
             meta["attempts"].append(note)
     return out, meta
+
+
+MISTRAL = "https://api.mistral.ai/v1/chat/completions"
+
+
+def mistral_text(content):
+    """The reply's text: a string, or the text chunks of a list of chunks (thinking chunks left out)."""
+    if isinstance(content, str):
+        return content
+    return "".join(c.get("text", "") for c in content or [] if c.get("type") == "text")
+
+
+def ask_mistral(text, model, effort="high", attempts=3, post=None):
+    """(output, meta) from one request to Mistral's API per attempt; asked again, at most twice, if the output is not
+    a JSON object or the API gives a temporary error (429 or 5xx)."""
+    post = post or _post
+    body = {"model": model, "messages": [{"role": "user", "content": text}], "reasoning_effort": effort}
+    meta, out = {"attempts": [], "request": {"model": model, "reasoning_effort": effort}}, ""
+    for i in range(attempts):
+        start, note = time.time(), {}
+        try:
+            d = post(MISTRAL, body)
+            choice = d["choices"][0]
+            out = mistral_text(choice["message"].get("content"))
+            note.update(models=[d.get("model")], usage=d.get("usage"), finish=choice.get("finish_reason"))
+            parse_output(out)
+            note["seconds"] = round(time.time() - start, 1)
+            meta["attempts"].append(note)
+            return out, meta
+        except urllib.error.HTTPError as e:
+            note["problem"] = f"HTTP {e.code}"
+            if e.code != 429 and e.code < 500:
+                note["seconds"] = round(time.time() - start, 1)
+                meta["attempts"].append(note)
+                raise
+            time.sleep(min(60, 10 * 2 ** i))
+        except (ValueError, KeyError, IndexError, urllib.error.URLError, TimeoutError) as e:
+            note["problem"] = str(e)[:200]
+        note["seconds"] = round(time.time() - start, 1)
+        meta["attempts"].append(note)
+    return out, meta
+
+
+def _post(url, body):
+    key = os.environ.get("MISTRAL_API_KEY") or "proxy-injected"  # the proxy replaces it with the saved key
+    req = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json",
+                                                                 "Authorization": "Bearer " + key})
+    with urllib.request.urlopen(req, timeout=1800) as r:
+        return json.load(r)
 
 
 def collect(batches_dir, outputs, out, judge):
@@ -399,6 +455,8 @@ def main(argv=None):
     j.add_argument("--instructions", required=True)
     j.add_argument("--judge", required=True)
     j.add_argument("--model", required=True)
+    j.add_argument("--provider", choices=("claude", "mistral"), default="claude")
+    j.add_argument("--effort", default="high")
     j.add_argument("--workers", type=int, default=5)
     j.add_argument("--out")
     s = sub.add_parser("sheet")
@@ -436,7 +494,9 @@ def main(argv=None):
 
         def one(path):
             name = os.path.basename(path)[:-5]
-            text, meta = ask_claude(prompt(instructions, load(path)), args.model)
+            text_in = prompt(instructions, load(path))
+            text, meta = (ask_mistral(text_in, args.model, args.effort) if args.provider == "mistral"
+                          else ask_claude(text_in, args.model))
             with open(os.path.join(kept, name + ".txt"), "w", encoding="utf-8") as f:
                 f.write(text)
             dump(os.path.join(kept, name + ".json"), meta)

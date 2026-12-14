@@ -154,5 +154,28 @@ class GradingTest(unittest.TestCase):
         self.assertNotEqual(os.path.abspath(cwd), os.path.abspath(ROOT))
 
 
+    def test_mistral_judge_keeps_the_text_not_the_thinking_and_asks_again(self):
+        sent = []
+        replies = iter([
+            {"model": "mistral-large-4-0", "choices": [{"message": {"content": "no grades"}, "finish_reason": "stop"}]},
+            {"model": "mistral-large-4-0", "usage": {"prompt_tokens": 9},
+             "choices": [{"finish_reason": "stop", "message": {"content": [
+                 {"type": "thinking", "thinking": [{"type": "text", "text": "secret {notjson"}]},
+                 {"type": "text", "text": '{"grades": []}'}]}}]}])
+
+        def post(url, body):
+            sent.append((url, body))
+            return next(replies)
+
+        out, meta = grading.ask_mistral("PROMPT", "mistral-large-4-0", "high", post=post)
+        self.assertEqual(out, '{"grades": []}')
+        self.assertEqual(len(meta["attempts"]), 2)
+        self.assertEqual(meta["attempts"][-1]["models"], ["mistral-large-4-0"])
+        url, body = sent[0]
+        self.assertTrue(url.startswith("https://api.mistral.ai/"))
+        self.assertEqual(body["reasoning_effort"], "high")
+        self.assertEqual(body["messages"], [{"role": "user", "content": "PROMPT"}])
+        self.assertNotIn("Authorization", json.dumps(meta))
+
 if __name__ == "__main__":
     unittest.main()
