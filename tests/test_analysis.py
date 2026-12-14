@@ -1,0 +1,94 @@
+import os
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "claimset-code", "claimset-vs-pdf"))
+import analysis  # noqa: E402
+from grading import load  # noqa: E402
+
+QS = {"p": {"Q1": {"type": "lookup"}, "Q2": {"type": "absent"}, "Q3": {"type": "scope"}}}
+H = ("H10", "H11", "H12")
+
+
+def key():
+    out = {}
+    for cf in ("app-a", "app-b"):
+        for cond in ("pdf", "claimset"):
+            for turn, q in enumerate(("Q1", "Q2", "Q3"), start=1):
+                out[f"{cf}-{cond}-{q}"] = {"chat": "C", "configuration": cf, "condition": cond, "paper": "p",
+                                           "question": q, "turn": turn}
+    return out
+
+
+def grade(score=1, invented=0, overreach=0):
+    return {"score": score, "invented": invented, "overreach": overreach, "reason": "r"}
+
+
+class RowsTest(unittest.TestCase):
+    def test_points_pooled_over_two_judges(self):
+        k = key()
+        g1 = {c: grade(0.5, 1, 1) for c in k}
+        g2 = {c: grade(1, 0, 1) for c in k}
+        data, lost = analysis.rows(k, QS, [g1, g2], H)
+        by = {(r["hypothesis"], r["answer"]): r for r in data}
+        r = by[("H10", "app-a-claimset-Q1")]
+        self.assertEqual((r["y"], r["n"], r["x"], r["a"], r["judges"]), (3, 4, 1, 0, 2))
+        r = by[("H11", "app-a-pdf-Q2")]
+        self.assertEqual((r["y"], r["n"], r["x"], r["a"]), (1, 2, 0, 1))
+        r = by[("H12", "app-b-pdf-Q3")]
+        self.assertEqual((r["y"], r["n"], r["question"]), (2, 2, "p#Q3"))
+        self.assertEqual(lost, {"H10": 0, "H11": 0, "H12": 0})
+        self.assertEqual(len(data), 16)  # the scope question is answerable too (H10)
+
+    def test_one_judge(self):
+        k = key()
+        data, _ = analysis.rows(k, QS, [{c: grade(0.5) for c in k}], H)
+        r = [r for r in data if r["hypothesis"] == "H10"][0]
+        self.assertEqual((r["y"], r["n"], r["judges"]), (1, 2, 1))
+
+    def test_pair_missing_in_one_condition_is_left_out_of_both(self):
+        k = key()
+        del k["app-b-claimset-Q1"]
+        g = {c: grade() for c in k}
+        data, lost = analysis.rows(k, QS, [g, g], H)
+        self.assertEqual(lost["H10"], 1)
+        self.assertNotIn("app-b-pdf-Q1", {r["answer"] for r in data})
+
+    def test_missing_grade_is_an_error(self):
+        k = key()
+        g = {c: grade() for c in k}
+        del g["app-a-pdf-Q1"]
+        with self.assertRaises(ValueError):
+            analysis.rows(k, QS, [g], H)
+
+    def test_bad_grade_is_an_error(self):
+        k = key()
+        g = {c: grade(0.7) for c in k}
+        with self.assertRaises(ValueError):
+            analysis.rows(k, QS, [g], H)
+
+
+class FakeTest(unittest.TestCase):
+    def test_fake_grades_cover_every_answer_and_repeat(self):
+        k = key()
+        with tempfile.TemporaryDirectory() as d:
+            kp = os.path.join(d, "key.json")
+            qd = os.path.join(d, "q")
+            os.makedirs(qd)
+            analysis.dump(kp, k)
+            analysis.dump(os.path.join(qd, "doi-p.json"),
+                          {"questions": [{"id": q, "type": v["type"]} for q, v in QS["p"].items()]})
+            k2 = {c: dict(v, paper="doi-p") for c, v in k.items()}
+            analysis.dump(kp, k2)
+            for run in ("a", "b"):
+                analysis.main(["fake", "--key", kp, "--questions", qd, "--seed", "7", "--out", os.path.join(d, run)])
+            g = load(os.path.join(d, "a", "grades-fake-1.json"))
+            self.assertEqual(set(g), set(k2))
+            self.assertEqual(g, load(os.path.join(d, "b", "grades-fake-1.json")))
+            data, _ = analysis.rows(k2, {"doi-p": QS["p"]}, [g, load(os.path.join(d, "a", "grades-fake-2.json"))], H)
+            self.assertEqual(len(data), 16)  # the scope question is answerable too (H10)
+
+
+if __name__ == "__main__":
+    unittest.main()
