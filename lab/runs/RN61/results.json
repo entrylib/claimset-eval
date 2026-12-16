@@ -1,0 +1,354 @@
+[
+ {
+  "variable": "t of the averaged claimset effect, decision model",
+  "value": -1.40291248456794,
+  "conditions": {
+   "hypothesis": "cross"
+  }
+ },
+ {
+  "variable": "averaged claimset effect, decision model",
+  "value": -1.4958898227918,
+  "conditions": {
+   "hypothesis": "cross"
+  },
+  "unit": "log odds ratio",
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 1.06627451052479
+   }
+  ]
+ },
+ {
+  "variable": "degrees of freedom of the test",
+  "value": 12,
+  "conditions": {
+   "hypothesis": "cross"
+  }
+ },
+ {
+  "variable": "odds ratio of the averaged claimset effect, decision model",
+  "value": 0.224049151962987,
+  "conditions": {
+   "hypothesis": "cross"
+  },
+  "interval": {
+   "level": 0.95,
+   "lower": 0.021947491986828,
+   "upper": 2.28718718865284,
+   "kind": "confidence"
+  }
+ },
+ {
+  "variable": "averaged claimset effect, sum-coded refit",
+  "value": -1.49586936842578,
+  "conditions": {
+   "hypothesis": "cross",
+   "refit": "converged"
+  }
+ },
+ {
+  "variable": "sum-coded refit agrees with the decision model",
+  "value": 1,
+  "conditions": {
+   "hypothesis": "cross"
+  }
+ },
+ {
+  "variable": "decision model random effects dropped",
+  "value": 0,
+  "conditions": {
+   "hypothesis": "cross",
+   "kept": "(1 + x | question) + (1 | answer)"
+  }
+ },
+ {
+  "variable": "decision model converged",
+  "value": 1,
+  "conditions": {
+   "hypothesis": "cross",
+   "lme4": "none"
+  }
+ },
+ {
+  "variable": "decision model scaled gradient",
+  "value": 2.60073882351855e-05,
+  "conditions": {
+   "hypothesis": "cross"
+  }
+ },
+ {
+  "variable": "decision model singular",
+  "value": 0,
+  "conditions": {
+   "hypothesis": "cross"
+  }
+ },
+ {
+  "variable": "mean predicted, decision model",
+  "value": 0.99172570933626,
+  "conditions": {
+   "hypothesis": "cross",
+   "condition": "pdf"
+  }
+ },
+ {
+  "variable": "mean predicted, decision model",
+  "value": 0.979000705459911,
+  "conditions": {
+   "hypothesis": "cross",
+   "condition": "claimset"
+  }
+ },
+ {
+  "variable": "difference in mean predicted, claimset minus pdf, decision model",
+  "value": -0.012725003876349,
+  "conditions": {
+   "hypothesis": "cross"
+  }
+ },
+ {
+  "variable": "answers in the decision model",
+  "value": 208,
+  "conditions": {
+   "hypothesis": "cross"
+  }
+ },
+ {
+  "variable": "judges pooled",
+  "value": 2,
+  "conditions": {
+   "hypothesis": "cross"
+  }
+ },
+ {
+  "variable": "raw mean",
+  "value": 0.846153846153846,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "chatgpt-fast",
+   "condition": "pdf"
+  }
+ },
+ {
+  "variable": "raw mean",
+  "value": 0.903846153846154,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "chatgpt-fast",
+   "condition": "claimset"
+  }
+ },
+ {
+  "variable": "raw difference, claimset minus pdf",
+  "value": 0.0576923076923077,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "chatgpt-fast"
+  }
+ },
+ {
+  "variable": "raw mean",
+  "value": 0.961538461538462,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "chatgpt-reasoning",
+   "condition": "pdf"
+  }
+ },
+ {
+  "variable": "raw mean",
+  "value": 0.884615384615385,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "chatgpt-reasoning",
+   "condition": "claimset"
+  }
+ },
+ {
+  "variable": "raw difference, claimset minus pdf",
+  "value": -0.076923076923077,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "chatgpt-reasoning"
+  }
+ },
+ {
+  "variable": "raw mean",
+  "value": 0.942307692307692,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "gemini-fast",
+   "condition": "pdf"
+  }
+ },
+ {
+  "variable": "raw mean",
+  "value": 0.865384615384615,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "gemini-fast",
+   "condition": "claimset"
+  }
+ },
+ {
+  "variable": "raw difference, claimset minus pdf",
+  "value": -0.0769230769230769,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "gemini-fast"
+  }
+ },
+ {
+  "variable": "raw mean",
+  "value": 0.846153846153846,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "grok-fast",
+   "condition": "pdf"
+  }
+ },
+ {
+  "variable": "raw mean",
+  "value": 0.923076923076923,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "grok-fast",
+   "condition": "claimset"
+  }
+ },
+ {
+  "variable": "raw difference, claimset minus pdf",
+  "value": 0.076923076923077,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "grok-fast"
+  }
+ },
+ {
+  "variable": "raw mean",
+  "value": 0.884615384615385,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "grok-reasoning",
+   "condition": "pdf"
+  }
+ },
+ {
+  "variable": "raw mean",
+  "value": 0.826923076923077,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "grok-reasoning",
+   "condition": "claimset"
+  }
+ },
+ {
+  "variable": "raw difference, claimset minus pdf",
+  "value": -0.0576923076923077,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "grok-reasoning"
+  }
+ },
+ {
+  "variable": "raw mean",
+  "value": 0.826923076923077,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "kimi-fast",
+   "condition": "pdf"
+  }
+ },
+ {
+  "variable": "raw mean",
+  "value": 0.923076923076923,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "kimi-fast",
+   "condition": "claimset"
+  }
+ },
+ {
+  "variable": "raw difference, claimset minus pdf",
+  "value": 0.0961538461538463,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "kimi-fast"
+  }
+ },
+ {
+  "variable": "raw mean",
+  "value": 0.980769230769231,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "kimi-reasoning",
+   "condition": "pdf"
+  }
+ },
+ {
+  "variable": "raw mean",
+  "value": 0.884615384615385,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "kimi-reasoning",
+   "condition": "claimset"
+  }
+ },
+ {
+  "variable": "raw difference, claimset minus pdf",
+  "value": -0.0961538461538461,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "kimi-reasoning"
+  }
+ },
+ {
+  "variable": "raw mean",
+  "value": 0.884615384615385,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "qwen-fast",
+   "condition": "pdf"
+  }
+ },
+ {
+  "variable": "raw mean",
+  "value": 0.903846153846154,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "qwen-fast",
+   "condition": "claimset"
+  }
+ },
+ {
+  "variable": "raw difference, claimset minus pdf",
+  "value": 0.0192307692307693,
+  "conditions": {
+   "hypothesis": "cross",
+   "configuration": "qwen-fast"
+  }
+ },
+ {
+  "variable": "raw difference, claimset minus pdf, averaged over configurations",
+  "value": -0.00721153846153844,
+  "conditions": {
+   "hypothesis": "cross"
+  }
+ },
+ {
+  "variable": "raw mean with the pdf",
+  "value": 0.896634615384615,
+  "conditions": {
+   "hypothesis": "cross"
+  }
+ },
+ {
+  "variable": "lost (configuration, question) pairs excluded",
+  "value": 0,
+  "conditions": {
+   "hypothesis": "cross"
+  }
+ }
+]
