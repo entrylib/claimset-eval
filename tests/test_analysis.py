@@ -117,6 +117,34 @@ class ExploreRowsTest(unittest.TestCase):
         self.assertEqual({r["qtype"] for r in rows}, {"lookup", "scope"})
 
 
+class FollowupsTest(unittest.TestCase):
+    def test_f1_gap_and_f3_counts(self):
+        chat_key = {"P1": {"configuration": "a", "condition": "pdf", "pair": 1},
+                    "C1": {"configuration": "a", "condition": "claimset", "pair": 1},
+                    "P2": {"configuration": "a", "condition": "pdf", "pair": 2},
+                    "C2": {"configuration": "a", "condition": "claimset", "pair": 2}}
+        akey, g = {}, {}
+        for chat in chat_key:
+            for q, sc in (("Q1", 0.5), ("Q2", 1), ("Q3", 1)):
+                akey[chat + q] = {"chat": chat, "question": q}
+                g[chat + q] = grade(sc)
+        f1 = {"chats": {c: {"primary": ["Q1"], "kind": "specific"} for c in chat_key}}
+        f3 = {"chats": {"P1": {"code": "can't tell"}, "C1": {"code": "yes"}, "P2": {"code": "possibly"},
+                        "C2": {"code": "yes"}}}
+        res = analysis.followups(chat_key, akey, [g, g], f1, f3)
+        val = {(r["variable"], tuple(sorted(r["conditions"].items()))): r["value"] for r in res}
+        self.assertEqual(val[("F3 replies", (("chats", "2"), ("code", "yes"), ("condition", "claimset")))], 2)
+        self.assertEqual(val[("F3 pairs, only the claimset chat says yes or possibly", ())], 1)
+        self.assertEqual(val[("p of the sign test, F3", ())], 1.0)
+        self.assertEqual(val[("F1 named answers' mean score minus the chat's other answers",
+                              (("chats", "2"), ("condition", "pdf")))], -0.5)
+        self.assertEqual(val[("F1 named minus other answers, claimset minus pdf", ())], 0)
+
+    def test_sign_test(self):
+        self.assertAlmostEqual(analysis.sign_test(8, 0), 2 / 256)
+        self.assertEqual(analysis.sign_test(0, 0), 1.0)
+
+
 class FakeTest(unittest.TestCase):
     def test_fake_grades_cover_every_answer_and_repeat(self):
         k = key()

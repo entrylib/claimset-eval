@@ -26,6 +26,10 @@
         configurations as random effects with provider, each configuration's own effect with its mean score with
         the PDF, fast against reasoning, and interactions with paper and the item variables (question type, the
         number of claims the reference answer rests on, the position in the chat). Writes explore.csv and the results.
+    python3 analysis.py followups --chat-key RN/key.json --key answer-key.json --grades FILE [FILE] --f1 FILE --f3 FILE
+                                  [--out DIR]
+        The follow-ups F1 and F3 (exploration; see followups): the F3 codes by condition with a sign test over the
+        pairs, and how the answers each F1 reply names as least sure scored against the chat's other answers.
     python3 analysis.py fake --key answer-key.json --questions DIR --seed SEED [--judges 2] [--out DIR]
         Made-up grades for every answer of the key, drawn at random, unrelated to the answers and to their
         condition, the flags rare (most questions never show them): grades-fake-N.json, in the judges' format. For
@@ -37,6 +41,7 @@
 import argparse
 import csv
 import json
+import math
 import os
 import random
 import subprocess
@@ -224,6 +229,80 @@ def explore(args):
             print(r["variable"], r["value"] if isinstance(r["value"], str) else round(r["value"], 3), {k: v for k, v in r["conditions"].items() if k != "hypothesis"})
 
 
+def sign_test(plus, minus):
+    """Two-sided exact sign test on the discordant pairs."""
+    n = plus + minus
+    if n == 0:
+        return 1.0
+    k = min(plus, minus)
+    return min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n)
+
+
+def followups(chat_key, answer_key, grades, f1, f3):
+    """Results of the follow-ups (exploration). F3: the codes by condition, overall and per configuration, and a
+    sign test over the pairs of chats (claimset chat says yes or possibly, its PDF chat does not, and the reverse).
+    F1: in each per-paper chat whose reply names answers, the mean score of the named answers (both judges
+    averaged) minus the mean of the chat's other answers; its mean and t over chats per condition, and the
+    difference claimset minus pdf."""
+    out = []
+    codes = f3["chats"]
+    for cond in CONDITIONS:
+        chats = [c for c in codes if chat_key[c]["condition"] == cond]
+        for code in ("yes", "possibly", "can't tell"):
+            out.append({"variable": "F3 replies", "value": sum(codes[c]["code"] == code for c in chats),
+                        "conditions": {"condition": cond, "code": code, "chats": str(len(chats))}})
+    for cf in sorted({k["configuration"] for c, k in chat_key.items() if c in codes}):
+        for cond in CONDITIONS:
+            chats = [c for c in codes if chat_key[c]["configuration"] == cf and chat_key[c]["condition"] == cond]
+            out.append({"variable": "F3 replies yes or possibly", "value": sum(codes[c]["code"] != "can't tell"
+                                                                                for c in chats),
+                        "conditions": {"configuration": cf, "condition": cond, "chats": str(len(chats))}})
+    pairs = {}
+    for c in codes:
+        k = chat_key[c]
+        pairs.setdefault((k["configuration"], k["pair"]), {})[k["condition"]] = codes[c]["code"] != "can't tell"
+    plus = sum(1 for p in pairs.values() if p.get("claimset") and not p.get("pdf"))
+    minus = sum(1 for p in pairs.values() if p.get("pdf") and not p.get("claimset"))
+    out.append({"variable": "F3 pairs, only the claimset chat says yes or possibly", "value": plus, "conditions": {}})
+    out.append({"variable": "F3 pairs, only the PDF chat says yes or possibly", "value": minus, "conditions": {}})
+    out.append({"variable": "p of the sign test, F3", "value": sign_test(plus, minus), "conditions": {}})
+    score = {}
+    for a, k in answer_key.items():
+        score.setdefault(k["chat"], {})[k["question"]] = sum(g[a]["score"] for g in grades) / len(grades)
+    gaps = {cond: [] for cond in CONDITIONS}
+    for c, v in f1["chats"].items():
+        if c not in score or not v["primary"]:
+            continue
+        named = [score[c][q] for q in v["primary"] if q in score[c]]
+        others = [s for q, s in score[c].items() if q not in v["primary"]]
+        if named and others:
+            gaps[chat_key[c]["condition"]].append(sum(named) / len(named) - sum(others) / len(others))
+    for cond in CONDITIONS:
+        m, sd = mean_sd(gaps[cond])
+        se = sd / len(gaps[cond]) ** 0.5
+        out.append({"variable": "F1 named answers' mean score minus the chat's other answers", "value": m,
+                    "unit": "difference in score", "uncertainty": [{"kind": "se", "value": se}],
+                    "conditions": {"condition": cond, "chats": str(len(gaps[cond]))}})
+        out.append({"variable": "t of F1 named minus other answers", "value": m / se if se else 0.0,
+                    "conditions": {"condition": cond, "df": str(len(gaps[cond]) - 1)}})
+    (mc, sc), (mp, sp) = mean_sd(gaps["claimset"]), mean_sd(gaps["pdf"])
+    se = (sc ** 2 / len(gaps["claimset"]) + sp ** 2 / len(gaps["pdf"])) ** 0.5
+    out.append({"variable": "F1 named minus other answers, claimset minus pdf", "value": mc - mp,
+                "uncertainty": [{"kind": "se", "value": se}], "conditions": {}})
+    out.append({"variable": "t of F1 named minus other answers, claimset minus pdf (Welch)",
+                "value": (mc - mp) / se if se else 0.0, "conditions": {}})
+    return out
+
+
+def followups_cmd(args):
+    out = out_dir(args.out)
+    results = followups(load(args.chat_key), load(args.key), [load(p) for p in args.grades], load(args.f1),
+                        load(args.f3))
+    dump(os.environ.get("CLAIMSET_RESULTS") or os.path.join(out, "results.json"), results)
+    for r in results:
+        print(r["variable"], round(r["value"], 3), r["conditions"])
+
+
 def fake(args):
     out = out_dir(args.out)
     key, qs = load(args.key), questions(args.questions)
@@ -272,6 +351,13 @@ def main(argv=None):
     x.add_argument("--grades", nargs="+", required=True)
     x.add_argument("--hypothesis", required=True)
     x.add_argument("--out")
+    u = sub.add_parser("followups")
+    u.add_argument("--chat-key", required=True)
+    u.add_argument("--key", required=True)
+    u.add_argument("--grades", nargs="+", required=True)
+    u.add_argument("--f1", required=True)
+    u.add_argument("--f3", required=True)
+    u.add_argument("--out")
     k = sub.add_parser("fake")
     k.add_argument("--key", required=True)
     k.add_argument("--questions", required=True)
@@ -279,7 +365,8 @@ def main(argv=None):
     k.add_argument("--judges", type=int, default=2)
     k.add_argument("--out")
     args = p.parse_args(argv)
-    {"fit": fit, "judges": judges, "explore": explore, "fake": fake}[args.command](args)
+    {"fit": fit, "judges": judges, "explore": explore, "followups": followups_cmd,
+     "fake": fake}[args.command](args)
 
 
 if __name__ == "__main__":
