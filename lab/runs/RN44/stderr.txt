@@ -1,0 +1,36 @@
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+Error: H11: every structure failed
+In addition: Warning messages:
+1: In checkConv(attr(opt, "derivs"), opt$par, ctrl = control$checkConv,  :
+  unable to evaluate scaled gradient
+2: In checkConv(attr(opt, "derivs"), opt$par, ctrl = control$checkConv,  :
+  Model failed to converge: degenerate  Hessian with 2 negative eigenvalues
+3: In checkConv(attr(opt, "derivs"), opt$par, ctrl = control$checkConv,  :
+  unable to evaluate scaled gradient
+4: In checkConv(attr(opt, "derivs"), opt$par, ctrl = control$checkConv,  :
+  Model failed to converge: degenerate  Hessian with 1 negative eigenvalues
+5: In checkConv(attr(opt, "derivs"), opt$par, ctrl = control$checkConv,  :
+  unable to evaluate scaled gradient
+6: In checkConv(attr(opt, "derivs"), opt$par, ctrl = control$checkConv,  :
+  Model failed to converge: degenerate  Hessian with 1 negative eigenvalues
+7: In checkConv(attr(opt, "derivs"), opt$par, ctrl = control$checkConv,  :
+  unable to evaluate scaled gradient
+8: In checkConv(attr(opt, "derivs"), opt$par, ctrl = control$checkConv,  :
+  Model failed to converge: degenerate  Hessian with 4 negative eigenvalues
+Execution halted
+Traceback (most recent call last):
+  File "/home/user/claimset-eval/claimset-code/claimset-vs-pdf/analysis.py", line 147, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/claimset-eval/claimset-code/claimset-vs-pdf/analysis.py", line 143, in main
+    {"fit": fit, "fake": fake}[args.command](args)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/user/claimset-eval/claimset-code/claimset-vs-pdf/analysis.py", line 93, in fit
+    subprocess.run(["Rscript", R_SCRIPT, os.path.join(out, "data.csv"), fitted], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['Rscript', '/home/user/claimset-eval/claimset-code/claimset-vs-pdf/decision_model.R', '/home/user/claimset-eval/claimset/claimset-vs-pdf/lab/runs/.pending-e28b68dc2cb64aaf8f67fed18bb3d43e/data.csv', '/home/user/claimset-eval/claimset/claimset-vs-pdf/lab/runs/.pending-e28b68dc2cb64aaf8f67fed18bb3d43e/fits.json']' returned non-zero exit status 1.
