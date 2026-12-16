@@ -1,0 +1,1042 @@
+[
+ {
+  "answer": "34TR4K",
+  "question": "cross#C3",
+  "text": "**Measures used for prediction intervals or quantile forecasts:**\r\n\r\n1. **Complex exponential smoothing**: Mean Scaled Interval Score (MSIS) for 95% prediction intervals.\r\n\r\n2. **Online Detection of Forecast Model Inadequacies Using Forecast Errors**: None (discusses how variance changes affect prediction intervals but does not evaluate them).\r\n\r\n3. **Multi-step estimators and shrinkage effect in time series models**: None (evaluates only point-forecast accuracy).\r\n\r\n4. **Staying positive**: Scaled pinball scores, quantile bias, quantile precision, and quantile coverage (for a range of probability levels).\r\n\r\n5. **A New Taxonomy for Vector Exponential Smoothing**: 95% coverage and relative pinball values (rPinballL and rPinballU for the lower and upper bounds)."
+ },
+ {
+  "answer": "3DKEWM",
+  "question": "cross#R4",
+  "text": "**Complex exponential smoothing (CES):** uses the connection to show that CES has an underlying ARMA(2,2) model whose coefficients are all functions of the same two parameters (α₀, α₁), so they are tied together; that this gives CES a parameter space different from the general ARMA(2,2); and that its parameter space is not restricted to stationary models — it includes non-stationary ones.\r\n\r\n**Multi-step estimators and shrinkage:** uses the connection in the opposite direction — it works within the state space framework (which covers ARIMA and ETS models) and shows that minimising multi-step forecast errors shrinks the models' dynamic parameters toward zero. For example, an ARIMA(1,1,1) degenerates toward a restricted ARIMA(1,0,0) as the horizon grows, and ETS models become deterministic. The ARMA/ARIMA connection is the vehicle, not the result: the paper's point is the shrinkage effect itself and its remedies (GPL, GTMSE)."
+ },
+ {
+  "answer": "3JKHJU",
+  "question": "cross#C2",
+  "text": "- **Complex exponential smoothing:** smooth **3.1.2** (`ces`, `auto.ces`, `es`, `auto.ssarima`); forecast 8.14; greybox 0.7.0.\r\n- **Online detection of forecast model inadequacies:** smooth **4.0.2** (`es`); forecast (no version given); sandwich (no version given).\r\n- **Multi-step estimators:** smooth **2.5.3** for the simulation experiment, **3.2.1** for the applications (temperatures, Air Passengers). The paper notes the reference list gives 3.2.1 for the same citation.\r\n- **Staying positive:** smooth **3.2.0** (`sim.es`, `adam`, `auto.adam`); greybox 1.0.3.\r\n- **Vector exponential smoothing:** smooth **3.1.1** (`adam` for classification and ETS benchmarks); legion 0.1.0; greybox 0.6.9; forecast (no version given)."
+ },
+ {
+  "answer": "3KTTMM",
+  "question": "cross#C2",
+  "text": "**1. Complex exponential smoothing** \r\n3.1.2 (`ces`, `auto.ces`, `es`, `auto.ssarima`).\r\n\r\n**2. Online Detection of Forecast Model Inadequacies Using Forecast Errors** \r\n4.0.2 (`es`).\r\n\r\n**3. Multi-step estimators and shrinkage effect in time series models** \r\n2.5.3 (simulation experiment) and 3.2.1 (real-data applications).\r\n\r\n**4. Staying Positive: Challenges and Solutions in Using Pure Multiplicative ETS Models** \r\n3.2.0 (`sim.es`, `adam`, `auto.adam`).\r\n\r\n**5. A new taxonomy for vector exponential smoothing...** \r\n3.1.1 (`adam`)."
+ },
+ {
+  "answer": "3NMXWA",
+  "question": "cross#R4",
+  "text": "**Complex exponential smoothing:** Shows that CES can be represented as a restricted ARMA(2,2) model, with AR and MA coefficients linked through the complex smoothing parameter. This connection helps establish its stability and invertibility conditions and explains how CES can model both stationary and non-stationary processes. \n\n**Multi-step estimators:** Uses the single-source-of-error state space representation of ARIMA and ETS to explain why multi-step loss functions cause parameter shrinkage. It shows how excessive shrinkage can fundamentally alter model dynamics, for example reducing ARIMA(1,1,1) to a degenerate ARIMA(1,0,0). \n\nIn short, the first establishes **model properties**, while the second explains **estimator properties**."
+ },
+ {
+  "answer": "3Q7UCX",
+  "question": "cross#I4",
+  "text": "**No.** None of the five papers includes an ML method as a benchmark in its experiments.\n\n- **Complex exponential smoothing** — discusses ML/M5 results in the introduction (arguing ML needs long samples and heavy tuning), but benchmarks only ETS, ARIMA, Theta and SCUM combinations.\n- **Online detection of forecast model inadequacies** — stresses that the framework works with any forecaster, \"including machine learning\" and neural networks, but tests only ARMA and ETS forecast errors against Raw CUSUM.\n- **Staying positive** — ETS with alternative distributions plus Akram et al.'s log-model; simple methods deliberately omitted.\n- **Vector exponential smoothing** — VETS variants vs univariate ETS and Naïve.\n- **Multi-step estimators** — compares loss functions on ETS/ARIMA only."
+ },
+ {
+  "answer": "3WQM3M",
+  "question": "cross#C1",
+  "text": "1. **Complex exponential smoothing** — No simulation (empirical evaluation only).\r\n\r\n2. **Online Detection of Forecast Model Inadequacies** — 1,000 replications per scenario.\r\n\r\n3. **Multi-step estimators and shrinkage effect** — 500 time series per experiment (two experiments: ETS DGP and ARIMA DGP).\r\n\r\n4. **Staying positive** — 10,000 replications (experiment 2); experiment 1 uses 10,000 iterations as well.\r\n\r\n5. **Vector exponential smoothing** — 1,000 iterations."
+ },
+ {
+  "answer": "3X9K7E",
+  "question": "cross#C1",
+  "text": "**Complex exponential smoothing:** no simulation \r\n\r\n**Online Detection of Forecast Model Inadequacies:** 1000 (main experiments; a few single-series illustrations also appear) \r\n\r\n**Multi-step estimators:** 500 \r\n\r\n**Staying Positive:** 10,000 (experiment 1) and 10,000 (experiment 2) \r\n\r\n**Vector exponential smoothing:** 1000"
+ },
+ {
+  "answer": "44DMWR",
+  "question": "cross#I5",
+  "text": "**No.** None of the five papers explicitly evaluates a method on intermittent demand data.\n\nThe closest are:\n\n- **Vector exponential smoothing** — uses M5 retail sales, but aggregated to monthly department-store level. \n- **Staying Positive** — examines low-volume EV charging demand, but focuses on strictly positive observations rather than intermittent demand. \n\nNeither specifically evaluates performance on series with frequent zero demand."
+ },
+ {
+  "answer": "44F7HT",
+  "question": "cross#I4",
+  "text": "**No.** None of the five papers reports an experimental comparison against neural networks, gradient boosting or other machine learning methods.\n\n*Online Detection of Forecast Model Inadequacies* explicitly mentions machine learning as compatible with its monitoring framework, but does not evaluate it experimentally."
+ },
+ {
+  "answer": "4CHTV3",
+  "question": "cross#C2",
+  "text": "- **Complex Exponential Smoothing:** **v3.1.2**.\r\n- **Online Detection of Forecast Model Inadequacies Using Forecast Errors:** **v4.0.2**.\r\n- **Multi-step Estimators and Shrinkage Effect in Time Series Models:** **v2.5.3** for the simulations and **v3.2.1** for the empirical analysis.\r\n- **Staying Positive:** **v3.2.0**.\r\n- **A New Taxonomy for Vector Exponential Smoothing:** **v3.1.1**."
+ },
+ {
+  "answer": "4FMJ7P",
+  "question": "cross#I2",
+  "text": "**Vector exponential smoothing (the PIC taxonomy paper).**\r\n\r\nIt uses the M5 competition data aggregated to monthly department-level sales (69 series in 11 groups). Each series is evaluated on both a long history and a short history, with the same 12-month holdout period in both cases. The other four papers do not use M5 data."
+ },
+ {
+  "answer": "4MEEP7",
+  "question": "cross#I5",
+  "text": "**No, not explicitly.** None of the five papers reports a dedicated evaluation on intermittent demand data.\n\n*Staying Positive* considers low-volume but strictly positive data, which is not the same as intermittent demand involving zero-demand periods."
+ },
+ {
+  "answer": "4P94MQ",
+  "question": "cross#I5",
+  "text": "**No.**\r\n\r\nNone of the five papers evaluates a method on intermittent-demand data (series with many zeros). All reported experiments and applications use continuous or strictly positive series, standard competition data (M1/M3/M4/tourism/M5 department-level), temperature series, airline passengers, simulated ARMA/ETS processes, parcel volumes, hospital admissions, or EV-charging volumes."
+ },
+ {
+  "answer": "4PMTFV",
+  "question": "cross#I5",
+  "text": "No — none of the five evaluates a method on intermittent demand data.\n\n- **Complex exponential smoothing** — M1/M3/tourism and M4 competition series (yearly to hourly), plus two M3 examples; no intermittent-demand experiment.\n- **Vector exponential smoothing** — simulated quarterly seasonal series and monthly department-level M5 sales; the M5 data are aggregated, not item-level counts.\n- **Staying positive** — simulated multiplicative ETS series and daily EV charging demand, described as starting from low volume with 7-day seasonality, not as intermittent. It only *cites* related work on intermittent/missing-data settings.\n- **Multi-step estimators** — simulated local-level/ARIMA series, Greenland temperatures, Air Passengers.\n- **Online detection** — simulated ARMA series, Royal Mail parcel forecast errors, GRP admissions proportions."
+ },
+ {
+  "answer": "4UEFXU",
+  "question": "cross#I2",
+  "text": "**A new taxonomy for vector exponential smoothing** evaluates its method on the M5 competition data.\n\nIt prepares the data as follows:\n\n- Aggregates sales to monthly frequency and department–store level, obtaining 70 series of 63 observations each.\n- Uses `adam` to classify seasonality and trend.\n- Groups series by department and seasonality, excluding trend models.\n- Removes a single-series group, leaving 69 series in 11 groups: seven seasonal and four non-seasonal.\n- Tests two training lengths (51 and 24 months), using the same final 12 months for evaluation."
+ },
+ {
+  "answer": "4YXX9N",
+  "question": "cross#I5",
+  "text": "**No.**\r\n\r\nNone of the five papers evaluates a method on intermittent demand data. \r\n\r\n- The vector exponential smoothing paper explicitly aggregates the M5 series to monthly department-store level “in order to avoid intermittence.” \r\n- *Staying positive* notes in passing that pure multiplicative ETS models “can even be used on intermittent data” (citing a separate 2023 paper), but does not itself apply or evaluate any method on intermittent series. \r\n- The remaining three papers do not discuss intermittent demand."
+ },
+ {
+  "answer": "73R4RH",
+  "question": "cross#R1",
+  "text": "**Staying Positive** evaluates Akram’s log-ETS (additive ETS(A,Ad,A) on the logs, forecasts exponentiated). In the second simulation (10 000 series × 5 DGPs, 48-step quantiles) it obtains the lowest mean scaled pinball score of all methods tested; the advantage is concentrated in the central quantiles while the tails are comparable to the pure multiplicative models. The paper therefore treats the log-transform route as competitive (and often superior on pinball) even while arguing that positive distributions can be used directly on the multiplicative scale.\r\n\r\n**Vector exponential smoothing** includes the same style of model (univariate additive ETS fitted to the logs, forecasts exponentiated) as the “ETS LN” benchmark on the M5 department-level data. On the long histories it is more accurate than ordinary ETS but is outperformed by the best vector models (e.g. overall geometric-mean rMAE 0.917 versus 0.894 for VETS D). The paper therefore treats the log-transform univariate model as a reasonable but not optimal benchmark.\r\n\r\n**Position on modelling in logarithms** \r\nThey do not take the same stance. Staying Positive presents the log-ETS approach as strong on distributional accuracy and worth using; the vector paper treats it merely as one of several univariate benchmarks that a properly specified vector model can beat."
+ },
+ {
+  "answer": "79Y7PJ",
+  "question": "cross#R5",
+  "text": "**No, they do not reach the same conclusion.**\r\n\r\n**Complex exponential smoothing** (Nemenyi tests on the M1/M3/tourism data): CES is not significantly different from ETS on most error measures (RMSSE, MASE); the tests typically place them in the same or overlapping rank groups. (SCUM combinations that include CES are often significantly better than the individual methods, but that is a separate comparison.)\r\n\r\n**Vector exponential smoothing** (MCB test on rMAE, M5 department-level data): the differences between VETS (both F and D) and the univariate ETS benchmarks are **not** statistically significant (explicitly noted as a limitation: the MCB test does not show significant differences among the five models).\r\n\r\nBoth papers therefore fail to find a statistically significant accuracy advantage of their method over univariate ETS; the numerical edges they report do not clear the significance threshold of the tests they use."
+ },
+ {
+  "answer": "7C79EU",
+  "question": "cross#I5",
+  "text": "**No.** None reports an evaluation on intermittent-demand data.\r\n\r\nThe closest cases are:\r\n\r\n- **Vector exponential smoothing:** Uses M5 retail sales, but aggregates them to **monthly department/store-level series**, not intermittent product-level demand.\r\n- **Staying Positive:** References later work on intermittent or missing-data settings, but its own experiments use simulated strictly positive series and EV-charging data, not an intermittent-demand benchmark."
+ },
+ {
+  "answer": "7DJC97",
+  "question": "cross#R3",
+  "text": "**Online detection paper:** \r\nFor ETS(A,N,N), after a mean change the expected one-step forecast error decays geometrically as \\(\\delta(1-\\alpha)^{s-1}\\). Larger \\(\\alpha\\) makes the error return to zero faster (quicker adaptation); smaller \\(\\alpha\\) makes the bias persist longer. Once \\(\\alpha>0\\) the model eventually adapts fully, so a constant mean shift does not remain visible in the errors.\r\n\r\n**Multi-step estimators paper:** \r\nMulti-step loss functions (MSE\\(_h\\), TMSE, MSCE, GTMSE) shrink the smoothing parameter \\(\\alpha\\) of ETS(A,N,N) toward zero as the horizon \\(h\\) grows. Smaller \\(\\alpha\\) reduces the multi-step coefficients \\(c_j=\\alpha\\), lowers the growth of multi-step forecast-error variance, and moves the model toward a deterministic (non-adaptive) level.\r\n\r\n**Agreement on smaller \\(\\alpha\\):** \r\nYes. Both find that a smaller \\(\\alpha\\) reduces the model’s responsiveness to recent data (slower adaptation / stronger smoothing)."
+ },
+ {
+  "answer": "7EAHFN",
+  "question": "cross#I2",
+  "text": "**A new taxonomy for vector exponential smoothing** (Svetunkov, Chen & Boylan).\n\nPreparation of the M5 data:\n- **Aggregated** the original daily series to **monthly** frequency and up to **department–store level**, to avoid intermittency → **70 series × 63 observations**.\n- Used `adam` from smooth with `bounds=\"admissible\"` to **classify** series as trended/non-trended and seasonal/non-seasonal; trend models were dropped (trends weak), leaving seasonal vs non-seasonal.\n- **Grouped** series by their original department–store groups (seasonally homogeneous groups); the group containing only one series was **removed**, leaving 11 groups (7 seasonal, 4 non-seasonal).\n- Two samples: **long** — 51 observations for fitting, last 12 as holdout; **short** — last 36 observations, 24 for fitting and the same 12 for evaluation."
+ },
+ {
+  "answer": "7K7HJK",
+  "question": "cross#R5",
+  "text": "**No, they do not reach the same conclusion.**\r\n\r\n- **Complex exponential smoothing** (Nemenyi tests on RMSSE/MASE/MSIS, mainly M1/M3/tourism data): CES ranks best among the univariate methods (including ETS). Differences versus ETS are not always statistically significant at 5%, but the paper concludes that CES outperforms ETS (and ARIMA/Theta) overall, especially on RMSSE, and that it contributes positively when included in combinations.\r\n\r\n- **A new taxonomy for vector exponential smoothing** (MCB/multiple-comparisons-with-the-best test on rMAE, M5 data): VETS variants (particularly VETS F on longer histories) often have better mean ranks than univariate ETS (and related variants such as ETS LN / ETS ADAM), but the differences are not statistically significant. The paper states that VETS performance is not statistically different from the ETS benchmarks in the tested settings.\r\n\r\nThus, CES claims a (partially significant) accuracy advantage over univariate ETS, while the VETS paper finds no significant difference."
+ },
+ {
+  "answer": "7QK7A4",
+  "question": "cross#I5",
+  "text": "**No.** None of the five evaluates its method specifically on intermittent demand data.\r\n\r\nThe closest cases are:\r\n\r\n- **Vector Exponential Smoothing:** It uses M5 retail data but aggregates them to monthly department–store level specifically **to avoid intermittence**.\r\n- **Staying Positive:** It discusses intermittent demand only by citing separate work on iETS. Its own EV-charging dataset is **strictly positive**, not intermittent."
+ },
+ {
+  "answer": "7V9EHP",
+  "question": "cross#C1",
+  "text": "- **Complex exponential smoothing** — no simulation (empirical competition data only).\n- **Vector exponential smoothing** — 1,000.\n- **Staying positive** — 10,000 and 10,000 (experiments 1 and 2).\n- **Multi-step estimators** — 500.\n- **Online detection of forecast model inadequacies** — 1,000 (plus two single-series illustrative examples)."
+ },
+ {
+  "answer": "7VFTPH",
+  "question": "cross#I3",
+  "text": "Two datasets are identified as non-public or restricted:\r\n\r\n- **Royal Mail parcel-delivery data** — *Online Detection of Forecast Model Inadequacies Using Forecast Errors*: The authors analysed **forecast errors only**; even they did not know the underlying parcel volumes or forecasts. No public access route is given.\r\n- **Daily electric-vehicle charging data** — *Staying Positive*: This is a **proprietary dataset that cannot be publicly shared because of a non-disclosure agreement**. The paper offers the R simulation and estimation code on reasonable request to the corresponding author, but not the data.\r\n\r\nThe supplied material identifies no non-public datasets in the other three papers."
+ },
+ {
+  "answer": "7VMW7C",
+  "question": "cross#R2",
+  "text": "**Vector exponential smoothing:** because the pure multiplicative model is built on logs with log εₜ ~ N(0,Σ), its point forecasts \"correspond to geometric means (equal to medians in this case) rather than arithmetic means.\" Arithmetic means are available via exp(μ_log + σ²_log/2), but the paper argues geometric means are more natural here — noting that using arithmetic means would give rising trajectories even for a local level model.\n\n**Staying positive:** the conventional formula ŷ_{t+h} = exp((w′₁F₁^{h−1} + w′_m F_m^{⌈h/m⌉−1}) log vₜ) \"does not correspond to any known statistics of a distribution.\" It equals the conditional *geometric* expectation only in the special case g = 0ₖ; otherwise the geometric mean is larger (since elements of g > 0), giving ŷ ≤ y̌ ≤ μ_y. The three coincide only when h = 1, when h ≤ m for non-trended models with multiplicative seasonality, or for ETS(M,N,N). Hence simulations are recommended for conditional expectations.\n\n**Consistent?** Only partly. Both agree the forecasts are not arithmetic means and that geometric means are the natural target for pure multiplicative models. But VETS's blanket identification with geometric means holds only under Staying positive's special conditions: VETS's log-linear form has additive errors in logs, effectively imposing E(log(1+gε)) = 0, i.e. the g = 0ₖ case. For genuine ETS(M,\\*,\\*) with non-zero smoothing parameters, Staying positive shows the standard point forecast is strictly below the geometric mean and matches no known statistic. So VETS's claim is valid within its own log formulation, not as a general statement about pure multiplicative ETS."
+ },
+ {
+  "answer": "937C3F",
+  "question": "cross#I3",
+  "text": "Three datasets are not publicly available:\n\n| Paper | Dataset | Access |\n|---|---|---|\n| Online detection of forecast model inadequacies | Royal Mail parcel delivery forecast errors | Not available. |\n| Online detection of forecast model inadequacies | NHS A&E gallstone admissions | Available from the corresponding author upon reasonable request. |\n| Staying positive | Electric vehicle charging data | Cannot be shared publicly due to a non-disclosure agreement. |\n\nThe other three papers use publicly available datasets."
+ },
+ {
+  "answer": "93EW9T",
+  "question": "cross#R1",
+  "text": "**Staying positive (Akram's model).** In simulation experiment 2 it is the *best* performer: lowest mean scaled pinball in every DGP column (e.g. 5.089 vs ~5.19–5.30 for the ETS(M,Md,M) variants), and the only approach whose advantage is statistically significant at 5%. But the gain comes from the middle quantiles (τ ≈ 0.2–0.8); in the tails (below 0.2, above 0.8) — the ones that matter for prediction intervals and stocking decisions — it does essentially the same as the others. Its quantile bias/precision are also unremarkable. The authors attribute part of the edge to estimation difficulties in the pure multiplicative models, and reject it because it sits outside the ETS taxonomy, cannot generate mixed ETS(M,\\*,\\*) models, and enlarges the model-selection pool.\n\n**Vector exponential smoothing (ETS LN).** On M5 it is the strongest of the three univariate ETS benchmarks on long histories (rMAE geometric mean 0.917 vs 0.955 for ETS(ADAM) and 0.933 for ETS), slightly better than them on seasonal series, and not significantly different from Long VETS F in the MCB test. On short histories it deteriorates sharply (0.997 overall, 1.047 on non-seasonal), ranking among the worst. Its intervals under-cover badly — 0.934 long, 0.854 short — though its pinball values are good (it is the benchmark, 1.000). Note it is implemented as ETS(A,N,N)/ETS(A,N,A) on logs with `distribution=\"dnorm\"`, i.e. additive error in logs, not a genuine log-normal error.\n\n**Same position?** Partly. Both treat working in logarithms as a legitimate device — VETS's entire pure multiplicative formulation *is* a log transformation, justified by Akram et al., and Staying positive notes the approximation log(1+gε) ≈ gε links the two. They differ on where it belongs: Staying positive wants the fix inside the original ETS(M,\\*,\\*) models via positive distributions, so mixed models benefit and selection stays simple; VETS adopts the log route wholesale and excludes mixed models altogether, arguing geometric means are the natural point forecast there. So VETS embraces what Staying positive argues against — though Staying positive's objection is about detaching from the taxonomy, and VETS builds its own (PIC) taxonomy around the log form."
+ },
+ {
+  "answer": "993FYP",
+  "question": "cross#R5",
+  "text": "**No.** Both papers report better accuracy rankings for their proposed methods than for conventional ETS, but they differ in statistical significance.\n\n- **Vector exponential smoothing:** VETS F achieves the best mean rank on long histories, but its rMAE performance is not significantly different from the univariate ETS benchmarks. \n\n- **Complex exponential smoothing:** CES outperforms ETS significantly at the 5% level in the Nemenyi tests. \n\nThus, CES establishes statistically significant superiority over ETS, whereas VETS does not."
+ },
+ {
+  "answer": "9FF7FC",
+  "question": "cross#R2",
+  "text": "**A new taxonomy for vector exponential smoothing:** Point forecasts correspond to geometric means, which equal medians under its log-normal formulation, rather than arithmetic means. \n\n**Staying positive:** Conventional pure multiplicative ETS point forecasts generally correspond to neither geometric nor arithmetic conditional means, except in special cases. \n\n**Yes, the statements are consistent.** The papers use different formulations of pure multiplicative models: the former models log-transformed data, while the latter retains the original multiplicative ETS formulation. Both recognise that conventional point forecasts need not equal conditional arithmetic means."
+ },
+ {
+  "answer": "9KA3YP",
+  "question": "cross#R1",
+  "text": "- **Staying Positive:** Akram’s log-ETS model achieves the lowest mean scaled pinball score across all five simulated data-generating processes. Its advantage is mainly in the central quantiles, with similar performance in the tails. \n\n- **A new taxonomy for vector exponential smoothing:** ETS LN performs competitively, achieving the lowest overall geometric mean rMAE among the univariate benchmarks on long histories, but not on short histories. VETS D performs better overall. \n\n**Their methodological positions differ.** The VETS paper adopts logarithmic modelling for pure multiplicative models, whereas *Staying Positive* advocates retaining the original multiplicative ETS formulation with positive error distributions, avoiding the need to log-transform the data—even though log-ETS performs better in its simulation."
+ },
+ {
+  "answer": "9QCWRP",
+  "question": "cross#I2",
+  "text": "***A New Taxonomy for Vector Exponential Smoothing and Its Application to Seasonal Time Series*** evaluates its method on the M5 competition data. \r\n\r\nIt prepares the data as follows:\r\n* **Aggregation:** Aggregates the original daily SKU-level series to a **monthly frequency** and to the **department-store level** to avoid intermittence, yielding 70 series of 63 observations each.\r\n* **Classification:** Uses the `adam` function in R (`bounds=\"admissible\"`) to classify the series as seasonal (57 series) or non-seasonal (13 series), excluding trend components because the trends in the two trended series were weak.\r\n* **Grouping & Filtering:** Groups the series into seasonal and non-seasonal sets within their original department-store hierarchies, and removes one non-seasonal group (`WI_3_FOODS_3`) because it contained only a single series, leaving 69 series across 11 groups.\r\n* **Train/Test Splits:** Creates two experimental setups using the same 12-month holdout period—a **long** sample (51 training observations, 12 holdout) and a **short** sample (using the last 36 observations: 24 training, 12 holdout)."
+ },
+ {
+  "answer": "9RMJRW",
+  "question": "cross#R3",
+  "text": "**Online Detection of Forecast Model Inadequacies Using Forecast Errors** states that for ETS(A,N,N) a larger \\(\\alpha\\) makes the model adapt to new data more quickly, while a smaller \\(\\alpha\\) places more weight on historical values and makes the model less sensitive to recent data.\r\n\r\n**Multi-step estimators and shrinkage effect in time series models** shows that multi-step loss functions shrink \\(\\alpha\\) of ETS(A,N,N) toward zero (more strongly for longer horizons). This produces slower level changes, a more uniform weight distribution across observations, and a model that is less reactive to new information; asymptotically it becomes a global-level model.\r\n\r\n**Yes, they agree:** both find that a smaller \\(\\alpha\\) reduces sensitivity/reactivity to recent data and places relatively more weight on the past."
+ },
+ {
+  "answer": "9YCD7J",
+  "question": "cross#R3",
+  "text": "**Online detection of forecast model inadequacies** \r\nFor ETS(A,N,N), after a mean change the expected one-step forecast error is \\(\\delta(1-\\alpha)^{s-1}\\). It returns to zero for any \\(\\alpha>0\\), and the return is faster the larger \\(\\alpha\\) is. Consequently a smaller \\(\\alpha\\) leaves a detectable bias in the errors for longer.\r\n\r\n**Multi-step estimators and shrinkage effect** \r\nIn ETS(A,N,N) the multi-step coefficients are simply \\(c_j=\\alpha\\). Multi-step losses therefore shrink the estimated \\(\\alpha\\) toward zero; the smaller the resulting \\(\\alpha\\), the slower the level adapts and the more nearly deterministic (less adaptive) the forecasts become.\r\n\r\n**Agreement on a smaller \\(\\alpha\\)** \r\nYes. Both papers find that a smaller \\(\\alpha\\) slows adaptation to new observations (or to a change). The first paper emphasises the slower decay of the post-change bias in the forecast errors; the second emphasises the reduced responsiveness that multi-step estimation deliberately induces."
+ },
+ {
+  "answer": "A7D7KJ",
+  "question": "cross#I3",
+  "text": "**Online Detection of Forecast Model Inadequacies Using Forecast Errors**: Royal Mail parcel-delivery forecast errors cannot be obtained (explicitly “not available”); NHS A&E gallstone-admission data are available from the corresponding author on reasonable request.\r\n\r\n**Staying positive**: the EV-charging series cannot be shared publicly because of a non-disclosure agreement."
+ },
+ {
+  "answer": "AC3C4F",
+  "question": "cross#I3",
+  "text": "Two data sets, both in papers with proprietary sources:\n\n**1. Daily EV charging data — \"Staying Positive\"**\n- 511 daily observations of electricity used by electric vehicles in one geographical area.\n- Restricted by a **non-disclosure agreement**; cannot be publicly shared. No repository or request route is given for the data itself.\n- Related access note: the R simulation/estimation code is available from the corresponding author *on reasonable request*; the full simulation tables are exported as CSV.\n\n**2. Royal Mail parcel forecast errors — \"Online Detection of Forecast Model Inadequacies\"**\n- Daily parcel volumes for one delivery office, 1 July–31 December 2020; only the *forecast errors* were supplied, plotted in [location].\n- The paper states the **underlying data and forecasts are not known to the authors** — so even the researchers cannot supply them; the Christmas-peak interpretation is inferred from the errors alone. Thomas Grundy's PhD was co-sponsored by Royal Mail.\n\nEverything else is public: M1/M3/M4/tourism and M5 competition data, HadCRUT4 Greenland temperatures, the Box–Jenkins Air Passengers series, and NHS Hospital Episode Statistics–based GRP admissions (cited via [location])."
+ },
+ {
+  "answer": "AH7KRR",
+  "question": "cross#I1",
+  "text": "**Complex exponential smoothing**. It excludes 10 series (19357, 43160, 51552, 62738, 92370, 92435, 93159, 93196, 93412 and 93491) because they caused the benchmark ETS to break down due to influential outliers and structural breaks."
+ },
+ {
+  "answer": "AHJ4KC",
+  "question": "cross#I2",
+  "text": "**A New Taxonomy for Vector Exponential Smoothing and Its Application to Seasonal Time Series** evaluates VETS on M5 data.\r\n\r\nIt prepares the Walmart data by:\r\n\r\n- Aggregating sales to **monthly frequency** and **department–store level** to avoid intermittence, yielding **70 series of 63 observations**.\r\n- Classifying series as seasonal/non-seasonal and trended/non-trended using ADAM with admissible bounds; trend models are excluded because only two series show weak trends.\r\n- Retaining the department–store groups, splitting them by seasonality, and removing one singleton group, leaving **11 groups**.\r\n- Using two evaluations with the same final **12-month holdout**: **51 months for fitting**, or a short-history version using the last 36 months with **24 for fitting**."
+ },
+ {
+  "answer": "AHXE3A",
+  "question": "cross#C3",
+  "text": "| Paper | Prediction interval / quantile evaluation measures |\n|---|---|\n| A New Taxonomy for Vector Exponential Smoothing | 95% coverage; relative pinball loss for upper and lower bounds (rPinballU and rPinballL). |\n| Staying Positive | Scaled pinball score (sPS), quantile coverage, quantile bias and quantile precision. |\n| Complex Exponential Smoothing | Mean Scaled Interval Score (MSIS) for 95% prediction intervals. |\n| Multi-step Estimators and Shrinkage Effect in Time Series Models | None; evaluates point forecasts using RMSE, MAE and ME. |\n| Online Detection of Forecast Model Inadequacies Using Forecast Errors | None; illustrates prediction interval deterioration but does not formally score intervals. |"
+ },
+ {
+  "answer": "AKRMNN",
+  "question": "cross#I4",
+  "text": "**No.** None of the five papers includes a machine learning method as an experimental benchmark.\n\nThey compare traditional statistical models, forecast combinations, estimation methods or changepoint detection techniques.\n\n*Online Detection of Forecast Model Inadequacies* explicitly mentions that its framework can accommodate machine learning forecasts, but does not evaluate them experimentally."
+ },
+ {
+  "answer": "APXFP3",
+  "question": "cross#I4",
+  "text": "**No.** None of the five papers includes a machine learning model (such as a neural network or gradient boosting) in its experimental comparisons:\r\n\r\n* ***Complex exponential smoothing*:** Mentions machine learning in the introduction to explain why statistical methods remain practical (noting ML requires large training samples and heavy hyperparameter tuning), and evaluates only statistical benchmarks (`ETS`, `ARIMA`, `Theta`, `SCUM`, and `SCUM(noCES)`).\r\n* ***Online Detection of Forecast Model Inadequacies Using Forecast Errors*:** Notes in [location] that its error-monitoring framework is general enough to wrap around machine learning or neural network forecasters, but its simulations and real-data applications use only statistical models (`ARMA`/`SARIMA`, `ETS`, and raw `CUSUM`).\r\n* ***Multi-step estimators and shrinkage effect in time series models*:** Evaluates only `ETS` and `ARIMA` models across different multi-step loss functions.\r\n* ***Staying positive: challenges and solutions in using pure multiplicative ETS models*:** Compares pure multiplicative `ETS` models with different positive error distributions (`Normal`, `Inverse Gaussian`, `Gamma`, `Log-Normal`) against Akram et al.'s log-transformed `ETS` model and additive `ETS`.\r\n* ***A New Taxonomy for Vector Exponential Smoothing and Its Application to Seasonal Time Series*:** Evaluates only `VETS` variants against univariate `ETS` models and a `Naïve` benchmark."
+ },
+ {
+  "answer": "AVJPPY",
+  "question": "cross#C1",
+  "text": "| Paper | Simulation replications |\n|---|---:|\n| Complex exponential smoothing | No simulation |\n| Online detection of forecast model inadequacies | 1,000 |\n| Multi-step estimators and shrinkage effect | 500 |\n| Staying Positive | 10,000 and 10,000 |\n| A new taxonomy for vector exponential smoothing | 1,000 |"
+ },
+ {
+  "answer": "AWPVAD",
+  "question": "cross#R1",
+  "text": "- **Vector exponential smoothing:** ETS LN performs competitively against conventional univariate ETS, but VETS D achieves better overall point forecast accuracy. The paper itself adopts logarithmic modelling for pure multiplicative VETS. \n- **Staying Positive:** Akram’s log-ETS model achieves the lowest scaled pinball score across all five simulated data-generating processes, particularly for central quantiles. Nevertheless, the paper develops positive error distributions that avoid the need for logarithmic transformation. \n\n**Their modelling positions differ:** the first embraces logarithmic modelling, whereas the second develops an alternative to it, despite finding that log-ETS performs well experimentally."
+ },
+ {
+  "answer": "C33TXR",
+  "question": "cross#I2",
+  "text": "**A new taxonomy for vector exponential smoothing.**\r\n\r\nIt aggregates the original M5 series to monthly frequency and to department-store level (to avoid intermittence), yielding 70 series of 63 observations each. It classifies them (via `adam`) into seasonal/non-seasonal (and excludes trend models), keeps the original department-store groups, drops the one singleton group, and evaluates on both the full sample (51 observations for fitting, last 12 for testing) and a short sample (last 36 observations, 24 for fitting)."
+ },
+ {
+  "answer": "C343PC",
+  "question": "cross#I4",
+  "text": "**No.** None of the five papers reports an experimental comparison against neural networks, gradient boosting or other machine learning methods. Their benchmarks are traditional statistical methods or variants thereof.\n\n*Online Detection of Forecast Model Inadequacies* explicitly mentions applicability to machine learning forecasts, but does not test this experimentally."
+ },
+ {
+  "answer": "C3Q9R9",
+  "question": "cross#I5",
+  "text": "**No.** None of the five papers evaluates its method on intermittent demand data.\n\n- **Vector exponential smoothing** explicitly aggregates M5 to monthly department–store level *\"in order to avoid intermittence in the original data.\"*\n- **Staying positive** only cites iETS (Svetunkov & Boylan 2023) as evidence that multiplicative ETS *can* handle zeroes, and discusses low-volume/skewed data — but its experiments use simulated ETS series and strictly positive EV charging data.\n- **Complex exponential smoothing**, **changepoint detection** and **multi-step estimators** use competition data, simulations, or continuous series (temperature, air passengers, parcels, GRP admissions) — no intermittent series."
+ },
+ {
+  "answer": "CENUE4",
+  "question": "cross#C2",
+  "text": "* *Complex exponential smoothing*: **v3.1.2**\r\n* *Online Detection of Forecast Model Inadequacies Using Forecast Errors*: **v4.0.2**\r\n* *Multi-step estimators and shrinkage effect in time series models*: **v2.5.3** and **v3.2.1**\r\n* *Staying positive: challenges and solutions in using pure multiplicative ETS models*: **v3.2.0**\r\n* *A New Taxonomy for Vector Exponential Smoothing and Its Application to Seasonal Time Series*: **v3.1.1**"
+ },
+ {
+  "answer": "CH79MH",
+  "question": "cross#I2",
+  "text": "The **\"A new taxonomy for vector exponential smoothing\" (VETS)** paper evaluates on the M5 competition data.\r\n\r\n**Data preparation:**\r\n- Aggregates the M5 series to **monthly frequency at department-store level**: 70 series of 63 observations, of which 69 are used (one single-series group removed).\r\n- Groups them into **7 seasonal groups (57 series)** and **4 non-seasonal groups (12 series)** of the same department, classified by `adam` from the smooth package; trended models are excluded.\r\n- Uses **two history lengths** with the same 12-month holdout:\r\n - *Long histories*: first 51 observations for estimation, last 12 held out.\r\n - *Short histories*: last 36 observations, 24 for estimation and 12 held out."
+ },
+ {
+  "answer": "CMCJCX",
+  "question": "cross#R3",
+  "text": "* ***Online Detection of Forecast Model Inadequacies Using Forecast Errors*:** Finds that a larger $\\alpha$ causes ETS(A,N,N) to adapt quickly to mean changes in raw data so forecast errors return to zero rapidly, whereas a smaller $\\alpha$ places more weight on historical observations, making the model less sensitive to recent data and allowing mean changes in the raw data to manifest persistently in the forecast errors (with errors never returning to zero only when $\\alpha = 0$).\r\n* ***Multi-step estimators and shrinkage effect in time series models*:** Finds that as $\\alpha$ shrinks toward zero (when minimizing multi-step loss functions over longer horizons), ETS(A,N,N) distributes weights more uniformly across observations, resulting in slower level changes and a model that is less reactive to new information—becoming a deterministic global level model asymptotically when $\\alpha \\to 0$.\r\n\r\n**Yes, they agree completely:** Both papers state that a smaller $\\alpha$ spreads weight more evenly across past observations, slows down level updates, and makes ETS(A,N,N) less reactive to new data (turning it into a static, constant-level model when $\\alpha = 0$)."
+ },
+ {
+  "answer": "CNCJMM",
+  "question": "cross#I3",
+  "text": "Two data sets are not publicly available:\n\n**Royal Mail parcel delivery volumes** (Online detection of forecast model inadequacies) — the Data Availability Statement says simply that \"The data for the Royal Mail example is not available.\" The paper also notes that only the forecast errors were supplied by Royal Mail; the underlying data and forecasts are unknown to the authors. Grundy's PhD was co-sponsored by Royal Mail.\n\n**EV charging data** (Staying positive) — the Data Availability Statement says the [location] data \"cannot be shared publicly due to non-disclosure agreement.\" It comes from a company tracking electricity used by electric vehicles.\n\nBorderline case worth noting: the **NHS A&E gallstone admissions data** in the changepoint paper is not posted publicly either, but the statement says it \"is available from the corresponding author upon reasonable request\" — so restricted rather than unavailable. Similarly, the simulation code in *Staying positive* is shared on reasonable request, though the data themselves are generated by `sim.es` and thus reproducible."
+ },
+ {
+  "answer": "CNWJW7",
+  "question": "cross#R3",
+  "text": "- **Forecast-model inadequacies:** After a mean shift, ETS(A,N,N)’s expected forecast error decays roughly geometrically with factor \\(1-\\alpha\\). A **smaller \\(\\alpha\\)** makes this decay slower, so the change remains visible in forecast errors for longer; a larger \\(\\alpha\\) adapts quickly and erases the signal.\r\n- **Multi-step estimators:** Multi-step loss functions shrink \\(\\hat\\alpha\\) toward zero, increasingly at longer horizons. A **smaller \\(\\alpha\\)** distributes weights more evenly across past observations, producing a slowly changing level that reacts less to new information—approaching a global-level model.\r\n\r\n**They agree:** smaller \\(\\alpha\\) means slower adaptation and less responsiveness to recent observations. The first concerns detecting structural changes; the second concerns estimation shrinkage."
+ },
+ {
+  "answer": "CNWK7Q",
+  "question": "cross#R4",
+  "text": "**Complex exponential smoothing** uses the connection to show that CES has an underlying ARMA(2,2) representation (with AR and MA coefficients linked nonlinearly through the complex smoothing parameter). This demonstrates CES’s flexibility: it can generate both stationary and non-stationary trajectories (unlike conventional additive ETS, which are inherently non-stationary), satisfies stability/invertibility conditions analogous to those of ARIMA, and thereby avoids the rigid level/trend model-selection problem of standard exponential smoothing.\r\n\r\n**Multi-step estimators and shrinkage effect in time series models** uses the single-source-of-error state-space form (which encompasses both ETS and ARIMA) to explain the effect of multi-step loss functions. Minimising the multi-step variance forces the coefficients \\(c_j\\) (which depend on the model parameters) toward zero, producing a shrinkage effect. Concrete illustrations include how multi-step estimation of ARIMA(1,1,1) drives it toward a restricted ARIMA(1,0,0)."
+ },
+ {
+  "answer": "CRAUEN",
+  "question": "cross#R1",
+  "text": "**What each finds:**\r\n\r\n- **VETS paper:** the log-ETS benchmark (\"ETS LN\") is the *best of the univariate models* on the M5 data — more accurate than ETS(M,N,M) from `ets` or `adam` — but still beaten by the vector models (VETS D and VETS F) on point forecast accuracy.\r\n\r\n- **Staying positive:** Akram's log-ETS model has the *lowest pinball score* of all models in Simulation Experiment 2 — better than pure multiplicative ETS with any of the four error distributions (Normal, IG, Gamma, Log-Normal) or AICc selection — though the paper attributes this to its performance in the central quantiles, with similar tails.\r\n\r\n**Do they take the same position?** No.\r\n\r\n- The **VETS paper** treats logarithmic ETS as a reasonable benchmark and implicitly accepts it (its own pure multiplicative VETS is formulated on logarithms, and it recommends geometric-mean point forecasts).\r\n- **Staying positive** is explicitly *against* modelling in logarithms: its central claim is that positive error distributions (Gamma, Log-Normal, IG) can be applied *directly* to the multiplicative error of conventional ETS models \"without transforming the model into Akram's log-ETS model\" — framing the log transformation as a sidestep to be avoided."
+ },
+ {
+  "answer": "CTJ43F",
+  "question": "cross#R1",
+  "text": "**A new taxonomy for vector exponential smoothing** treats the log-additive ETS (“Akram”) as a benchmark and finds that it is competitive with, but generally inferior to, the best VETS variants on both point-forecast accuracy (rMAE) and interval performance; it is not the recommended approach.\r\n\r\n**Staying positive** finds that the same log-additive model (again called “Akram”) produces competitive scaled pinball scores on simulated data, often ranking among the better methods, yet still argues against modelling the data in logarithms because the resulting forecasts do not correspond to the arithmetic conditional expectation and can be biased.\r\n\r\nThey do not take the same position: the taxonomy paper treats the log approach as an acceptable (if not optimal) benchmark, while Staying positive explicitly cautions against it."
+ },
+ {
+  "answer": "CUHJRJ",
+  "question": "cross#I1",
+  "text": "**Complex exponential smoothing** evaluates on M4.\r\n\r\nIt excludes **10 series** (19357, 43160, 51552, 62738, 92370, 92435, 93159, 93196, 93412, 93491) because extreme properties — influential outliers and structural breaks — caused the benchmark ETS to break down."
+ },
+ {
+  "answer": "D3DVXH",
+  "question": "cross#I3",
+  "text": "**Two data sets cannot be obtained publicly.**\r\n\r\n1. **Daily EV charging series** (Staying Positive) \r\n The paper states that the 511 daily observations are proprietary and “restricted by non-disclosure agreement”; the data cannot be shared.\r\n\r\n2. **Royal Mail parcel-delivery forecast errors** (Online Detection of Forecast Model Inadequacies) \r\n The paper states that the underlying parcel volumes and the forecasts themselves “are not known to the authors,” so the series used in the application is not publicly available (and was not even available to the authors).\r\n\r\nAll other data sets (M1/M3/M4/tourism competitions, M5 department-level sales, HadCRUT4 Greenland temperatures, Air Passengers, GRP admissions from NHS Hospital Episode Statistics, and the various simulated series) are either public competition/benchmark series or can be regenerated from the information given."
+ },
+ {
+  "answer": "D4EMMJ",
+  "question": "cross#I5",
+  "text": "No. None of the five papers evaluates a method on intermittent demand data. The VETS paper explicitly aggregates M5 data to department-store level to *avoid* intermittence; the others use continuous competition data, simulated continuous data, or real continuous series."
+ },
+ {
+  "answer": "DD3VDD",
+  "question": "cross#C3",
+  "text": "- **Complex exponential smoothing:** MSIS (mean scaled interval score) of the 95% prediction interval, reported as mean and median over series.\r\n\r\n- **Online detection of forecast model inadequacies:** none (it evaluates changepoint detection delays and probabilities, not interval forecasts).\r\n\r\n- **Multi-step estimators and shrinkage effect:** none (point forecast errors only: RMSE, MAE, ME).\r\n\r\n- **Staying positive:** scaled pinball score (SPS) over 99 quantile levels, plus quantile bias and quantile precision; also interval coverage implicitly via the 95% prediction interval in the EV charging example (positive intervals).\r\n\r\n- **Vector exponential smoothing:** coverage of the 95% prediction interval, and relative pinball values (rPinballU, rPinballL) of its upper and lower bounds."
+ },
+ {
+  "answer": "DE4QX7",
+  "question": "cross#C1",
+  "text": "**1. Complex exponential smoothing** \r\nNo simulation.\r\n\r\n**2. Online Detection of Forecast Model Inadequacies Using Forecast Errors** \r\n1000.\r\n\r\n**3. Multi-step estimators and shrinkage effect in time series models** \r\n500.\r\n\r\n**4. Staying Positive: Challenges and Solutions in Using Pure Multiplicative ETS Models** \r\n10000 and 10000.\r\n\r\n**5. A new taxonomy for vector exponential smoothing...** \r\n1000."
+ },
+ {
+  "answer": "DKXMXH",
+  "question": "cross#I3",
+  "text": "Three datasets warrant attention:\n\n| Paper | Dataset | Access |\n|---|---|---|\n| Staying Positive | EV charging demand | Cannot be shared due to a non-disclosure agreement. Code is available on reasonable request. |\n| Online Detection | Royal Mail parcel deliveries | Even the authors had access only to forecast errors, not actual volumes or forecasts. |\n| Online Detection | Gallstone-related hospital admissions | Derived from NHS Hospital Episode Statistics. |\n\nThe supplied claimsets do not specify public access or request procedures for the latter two datasets.\n\nThe remaining three papers use public benchmark or historical datasets."
+ },
+ {
+  "answer": "DM3RQK",
+  "question": "cross#R4",
+  "text": "**Complex exponential smoothing (CES)** uses the state space connection to show that CES (formulated via complex variables) smoothly models **both stationary and non-stationary processes** in one framework without explicit model selection or abrupt switches (unlike ARIMA, which imposes discontinuous changes between difference orders).\r\n\r\n**Multi-step estimators and shrinkage effect** uses the SSOE state space model (which directly encompasses both ARIMA and ETS) to demonstrate that multi-step loss functions (MSE_h, TMSE, MSCE) cause **parameter shrinkage** (c_j coefficients are driven toward zero), yielding more conservative/robust estimates on finite samples."
+ },
+ {
+  "answer": "DPU3VU",
+  "question": "cross#C2",
+  "text": "| Paper | R smooth package version |\n|---|---|\n| Complex exponential smoothing | 3.1.2 |\n| Online detection of forecast model inadequacies | 4.0.2 |\n| Multi-step estimators and shrinkage effect | 2.5.3 and 3.2.1 |\n| Staying positive | 3.2.0 |\n| A new taxonomy for vector exponential smoothing | 3.1.1 |"
+ },
+ {
+  "answer": "DPVJCK",
+  "question": "cross#R5",
+  "text": "No.\r\n\r\n- **Complex exponential smoothing (CES):** The Nemenyi test shows CES ranks best among univariate models and is statistically better than ETS (differences are significant in the comparison).\r\n- **VETS paper:** The MCB test on rMAE finds VETS's advantage over ETS is **not** statistically significant — VETS (full covariance) has the lowest mean rank but is statistically indistinguishable from ETS/ETS-LN.\r\n\r\nSo CES claims a significant improvement over ETS, while VETS does not."
+ },
+ {
+  "answer": "DQ4N43",
+  "question": "cross#R4",
+  "text": "- **Complex exponential smoothing:** Derives the underlying ARMA(2,2) representation of CES, showing that its four ARMA coefficients depend on just two smoothing parameters. This establishes its distinctive parameter space, including stationary and non-stationary behaviour, and helps derive its stability conditions. \n\n- **Multi-step estimators and shrinkage effect:** Uses a common linear state space framework for ARIMA and additive ETS models to explain why minimising multi-step forecast errors implicitly shrinks dynamic parameters, producing simpler, less adaptive models. Shrinkage increases with the forecast horizon and decreases with sample size. \n\nIn short, the first uses the connection to establish **model properties**, while the second uses it to explain **estimator behaviour**."
+ },
+ {
+  "answer": "DRR3JX",
+  "question": "cross#I4",
+  "text": "**No.**\r\n\r\nNone of the five papers compares its method, in any experiment, with a machine-learning method such as a neural network, gradient boosting, random forest or similar. \r\n\r\nThe experimental benchmarks that appear are exclusively classical statistical or exponential-smoothing methods (ETS variants, ARIMA/ARMA, Theta, combinations of those, and simple baselines such as Naïve or Raw CUSUM)."
+ },
+ {
+  "answer": "DYXE3W",
+  "question": "cross#R2",
+  "text": "**Vector exponential smoothing** — pure multiplicative VETS is formulated in logarithms with log‑normal errors, so its point forecasts are **geometric means of the predictive distribution (equal to medians)**, not arithmetic means. The paper argues this is what they *should* be: arithmetic means would follow from the log‑normal formula and would grow even for a local level model; it adds that point forecasts of pure multiplicative ETS do not correspond to conditional expectations either.\n\n**Staying positive** — the conventional multi‑step point forecast of ETS(M,\\*,\\*) is **neither the conditional arithmetic nor the conditional geometric expectation**: ŷ_{t+h} ≤ ỹ_{t+h} ≤ μ_{y,t+h}, strictly below when smoothing parameters are non‑zero and h > 1. Equality holds only at h = 1, within the first seasonal cycle for non‑trended seasonal models, and for ETS(M,N,N). Simulation experiment 1 shows the gap growing with φ, β, h, σ, α, and on M3 series N2703 exponentially with horizon — contradicting Hyndman et al.'s claim that it is negligible.\n\n**Consistent?** Partly, and there is a real tension.\n- They agree that these point forecasts are **not conditional arithmetic means**, and both reject the arithmetic mean as the target.\n- But VETS's warrant asserts that multiplicative point forecasts *are* geometric means, whereas Staying positive proves that for conventional ETS(M,\\*,\\*) they lie strictly **below** the geometric mean. The two can be reconciled only by noting the different constructions: VETS's log‑state recursion with normal log‑errors makes exp(E log y) exactly the geometric mean/median, while Akram‑style multiplicative ETS propagates states through log(1+αε), whose expectation is negative by Jensen's inequality — hence the shortfall. So VETS's blanket remark about \"pure multiplicative ETS\" is too strong if read as identifying its forecasts with geometric means; Staying positive's ordering is the more precise statement."
+ },
+ {
+  "answer": "E49KQN",
+  "question": "cross#R3",
+  "text": "- **Online Detection of Forecast Model Inadequacies:** A larger α allows ETS(A,N,N) to adapt quickly to changes in the mean, causing expected forecast errors to return to zero faster. A smaller α makes mean changes easier to detect because forecast errors persist for longer. \n- **Multi-step Estimators:** Multi-step estimation shrinks α towards zero as the forecast horizon increases. This produces more uniform weights across observations, slower level changes and, asymptotically, a global level model. \n\n**Yes, they agree:** a smaller α gives greater relative weight to historical observations and makes the model less responsive to new information. The first paper examines the implications for change detection, while the second examines parameter shrinkage."
+ },
+ {
+  "answer": "E4E4E3",
+  "question": "cross#R2",
+  "text": "**Staying positive:** the conventional point forecast of a pure multiplicative ETS model is in general *neither* the conditional arithmetic mean nor the conditional geometric mean; it lies at or below the geometric mean, which lies at or below the arithmetic mean. Only in special cases (h = 1, ETS(M,N,N), etc.) do they coincide.\r\n\r\n**VETS paper:** pure multiplicative VETS *should* produce the **geometric mean** of the forecast distribution as its point forecast, not the arithmetic mean.\r\n\r\n**Are they consistent?** Largely yes, with a nuance. Both reject the arithmetic mean and accept the geometric mean as the appropriate point forecast for multiplicative models on the log scale. The nuance: Staying positive shows the conventional point forecast is actually *below* the geometric mean in general (only ETS(M,N,N) attains it), whereas VETS recommends the geometric mean as the target. So VETS's prescription is consistent with the geometric-mean benchmark that Staying positive identifies, but stricter than the conventional practice Staying positive critiques."
+ },
+ {
+  "answer": "E7FN73",
+  "question": "cross#I5",
+  "text": "**No.**\r\n\r\nNone of the five papers evaluates a method on intermittent demand data (series with frequent zeros or sparse demand). \r\n\r\n- **CES**: M1/M3/tourism/M4 competitions (standard continuous/seasonal series). \r\n- **Forecast error monitoring**: Seasonal ARMA simulations + Royal Mail parcels and GRP hospital admissions. \r\n- **Multi-step estimators**: ETS/ARIMA simulations + Greenland temperatures and airline passengers. \r\n- **Staying Positive (multiplicative ETS)**: Synthetic series and low-volume EV charging data (positive but not intermittent); it only notes that related work later extends to intermittent/missing-data cases. \r\n- **Vector ETS (PIC taxonomy)**: Simulated quarterly series and M5 department-level monthly sales (aggregated retail, not intermittent demand series). \r\n\r\nNo paper reports results, experiments, or case studies on intermittent demand data."
+ },
+ {
+  "answer": "EAEEDP",
+  "question": "cross#I3",
+  "text": "Across the five papers, two datasets cannot be obtained publicly:\r\n\r\n* **Royal Mail parcel delivery volume forecast errors** (*Online Detection of Forecast Model Inadequacies Using Forecast Errors*): The paper states in its Data Availability Statement that the data for this example is **not available**.\r\n* **Electric vehicle (EV) charging electricity usage data** (*Staying positive: challenges and solutions in using pure multiplicative ETS models*): The paper states in its Data Availability section that the data from [location] **cannot be shared publicly due to a non-disclosure agreement**.\r\n\r\n*(Note: The NHS A&E gallstone admissions dataset in the first paper above is also not publicly posted, though the paper notes it is available from the corresponding author upon reasonable request. All other empirical datasets used across the papers—M1, M3, M4, M5, Tourism, HadCRUT4 Mean Surface Temperature, and Box-Jenkins Air Passengers—are public benchmarks.)*"
+ },
+ {
+  "answer": "EKTD9E",
+  "question": "cross#I2",
+  "text": "***A new taxonomy for vector exponential smoothing and its application to seasonal time series*** is the only paper of the five that evaluates its method on the M5 competition data. \r\n\r\nIt prepares the dataset through the following steps:\r\n* **Aggregation:** Aggregates the granular daily product-level sales to a **monthly frequency** and to the **department-store level**, producing 70 time series of 63 observations each.\r\n* **Classification and Filtering:** Uses `adam` from the `smooth` package to classify the series by trend and seasonality, excluding trended models and removing a group containing only a single series.\r\n* **Grouping:** Organizes the remaining **69 series** by department and seasonality into **11 groups**: 7 seasonal groups (comprising 57 series) and 4 non-seasonal groups (comprising 12 series).\r\n* **Train/Test Splitting:** Evaluates the data across two history lengths using the same 12-month holdout period (the final 12 observations):\r\n * **Long history:** The first 51 observations are used for estimation and the last 12 are held out.\r\n * **Short history:** Only the final 36 observations are used, with 24 for estimation and the last 12 held out."
+ },
+ {
+  "answer": "ENVPRJ",
+  "question": "cross#R5",
+  "text": "**Broadly, yes—for point-forecast accuracy.** Neither paper establishes a statistically significant advantage over univariate ETS:\r\n\r\n- **Complex Exponential Smoothing:** CES generally has better error summaries than ETS, but the Nemenyi tests indicate that the differences are **not always statistically significant**. The significant result concerns **SCUM**, the combination containing CES, which outperforms the other approaches.\r\n- **Vector Exponential Smoothing:** VETS often has better rMAE results or mean ranks, but the MCB test finds **no statistically significant difference** between the best-performing VETS model and the univariate ETS variants, on either long or short M5 histories.\r\n\r\nSo both show numerical accuracy gains without demonstrating a statistically significant direct advantage over ETS."
+ },
+ {
+  "answer": "ETPAKK",
+  "question": "cross#I1",
+  "text": "**Complex exponential smoothing**.\n\nIt excludes **10 of the 100,000 M4 series** because influential outliers and structural breaks caused the benchmark ETS model to break down."
+ },
+ {
+  "answer": "EUPU93",
+  "question": "cross#I1",
+  "text": "* **Paper:** ***Complex exponential smoothing*** is the only paper of the five that evaluates its method on the M4 competition data.\r\n* **Excluded series:** It excludes **10** series (series 19357, 43160, 51552, 62738, 92370, 92435, 93159, 93196, 93412, and 93491) out of the 100,000 series.\r\n* **Reason:** These series contained influential outliers and structural breaks that caused the ETS benchmark model to break down."
+ },
+ {
+  "answer": "EWP3DV",
+  "question": "cross#C3",
+  "text": "| Paper | Prediction interval / quantile evaluation measures |\n|---|---|\n| Complex exponential smoothing | Mean Scaled Interval Score (MSIS). |\n| Online detection of forecast model inadequacies | None. |\n| Multi-step estimators and shrinkage effect | None. |\n| Staying positive | Scaled pinball score, quantile coverage, quantile bias and quantile precision. |\n| A new taxonomy for vector exponential smoothing | 95% prediction interval coverage and relative pinball scores for the lower and upper bounds (rPinballL and rPinballU). |"
+ },
+ {
+  "answer": "F3VWP9",
+  "question": "cross#R5",
+  "text": "No. Complex exponential smoothing’s Nemenyi tests show that CES is not statistically distinguishable from univariate ETS on most error measures (the critical-difference lines connect them). The vector-exponential-smoothing paper’s MCB test on rMAE shows that VETS (especially the full-covariance version on longer series) is significantly better than the univariate ETS benchmark."
+ },
+ {
+  "answer": "FDN7XP",
+  "question": "cross#R1",
+  "text": "**Staying positive (Akram's log‑ETS, [location] = ETS(A,Ad,A) with Normal errors on logs)**\n- Simulation experiment 2: it has the **lowest mean scaled pinball score on all five DGPs**, e.g. 5.11 vs 5.255 for Normal, and 9.18 vs 9.417 on Log‑Normal data; the gain is in the central quantiles (τ ∈ [0.2, 0.8]), tails similar. It is also the only model whose difference from the others *is* significant at 5%. Its quantile bias/precision are not uniformly best (e.g. precision 0.015 on IG data).\n- Position: it treats log‑ETS as a way of **sidestepping the ETS taxonomy**, and argues the same positive distributions can be applied directly to the multiplicative error instead — i.e. transformation is unnecessary, though it wins empirically here.\n\n**Vector exponential smoothing (ETS LN, [location] = ETS(A,N,N)/ETS(A,N,A) via `adam`, exponentiated)**\n- M5 point forecasts: the **strongest univariate benchmark**. Long histories: lowest rMAE of the three ETS models (0.917 geometric mean, 0.959 median); short histories: 0.997/0.988, second only to VETS D overall. Best GMRAE at 3 months on long histories (0.748).\n- Intervals: coverage 0.934 long but **0.854 short** (under‑coverage); its pinball values serve as the benchmark (=1) on long histories, and on short ones it beats VETS D and VETS F on both bounds.\n- Position: accepts logs as natural — pure multiplicative VETS is itself formulated in logarithms, and geometric means are advocated as point forecasts.\n\n**Same position?** Not quite. Both find the log model performs well, but VETS embraces modelling in logarithms as the formulation of choice, while Staying positive argues you can stay in the original multiplicative ETS taxonomy with positive error distributions — even though its own simulation gives the log model the best pinball scores."
+ },
+ {
+  "answer": "FEVC7Y",
+  "question": "cross#I4",
+  "text": "**No.** None of the five papers directly compares its proposed method against a machine learning method in its reported experiments.\n\n*Complex exponential smoothing* discusses machine learning performance in the M5 competition, and *Online detection of forecast model inadequacies* describes its framework as applicable to machine learning forecasts, but neither includes an explicit experimental comparison with such methods."
+ },
+ {
+  "answer": "FFDA4N",
+  "question": "cross#R4",
+  "text": "**Complex exponential smoothing:** Expresses CES as a restricted ARMA(2,2) model to investigate its stationarity, stability and invertibility. It demonstrates that CES can capture both stationary and non-stationary processes without requiring separate level and trend models. \n\n**Multi-step estimators:** Uses the single-source-of-error state space framework to explain why multi-step estimation naturally shrinks parameters in both ETS and ARIMA models. Specifically, AR parameters tend towards zero and MA parameters towards the negatives of the AR polynomial coefficients. Shrinkage becomes stronger for AR parameters as the forecast horizon increases. \n\n**The key difference:** The first uses the connection to explain **model flexibility and stability**, while the second uses it to explain **parameter shrinkage and estimation behaviour**."
+ },
+ {
+  "answer": "FHXUVJ",
+  "question": "cross#R4",
+  "text": "**Complex exponential smoothing** — uses the ARMA equivalence to characterise CES itself:\n- CES has an underlying **ARMA(2,2)** whose AR and MA coefficients are all functions of the same two parameters α₀, α₁ (θ₂ nonlinear), so they are *tied*, not free.\n- Hence its parameter space differs from a general ARMA(2,2) and is **not restricted to stationary models** — supporting the claim that one model spans stationary/non-stationary behaviour without selection.\n- The stability region is derived from the **invertibility conditions** of that ARMA(2,2); seasonal CES correspondingly has a SARIMA(2,0,2m+2)(2,0,0)ₘ form.\n\n**Multi-step estimators** — uses ARIMA as a *worked case within* the linear SSOE state space framework, to show estimation effects:\n- Multi-step losses shrink dynamic parameters toward zero; for **ARIMA(1,1,1)** both φ̂₁ and θ̂₁ are pushed toward −1, allegedly degenerating it into ARIMA(1,0,0) — though [location] disputes this limit (the minimum is at φ̂₁=0, θ̂₁=−1, a deterministic level).\n- Simulations use **ARIMA(0,1,1)** alongside ETS(A,N,N) as DGPs, and over-parameterised ARIMA(1,1,1) fitted to local-level data shows the AR parameter forced negative.\n- Empirically ARIMA(1,1,2) on Greenland temperatures illustrates estimator choice.\n\nIn short: CES uses the link to establish **what the model is** (its parameter space, stationarity/stability); the multi-step paper uses it to establish **what estimation does to the parameters** (shrinkage)."
+ },
+ {
+  "answer": "FKF7R9",
+  "question": "cross#I5",
+  "text": "No."
+ },
+ {
+  "answer": "FMUYNM",
+  "question": "cross#R5",
+  "text": "**Yes for point forecast accuracy, but not for prediction interval performance.**\n\n- **Complex exponential smoothing:** CES ranks better than ETS, but the differences are not statistically significant for RMSSE and MASE. CES is, however, significantly better for MSIS. \n- **Vector exponential smoothing:** VETS F on longer histories achieves the best mean rank for rMAE, but its advantage over univariate ETS on longer histories is not statistically significant. \n\nThus, neither establishes statistically significant superiority over ETS in point forecast accuracy in these comparisons."
+ },
+ {
+  "answer": "FQQRXH",
+  "question": "cross#R1",
+  "text": "**VETS paper (“A new taxonomy for vector exponential smoothing”)** \r\nIt includes univariate ETS LN (additive ETS fitted to the logarithms, forecasts exponentiated) as a benchmark. On the M5 department-level data it is competitive on long histories (geometric-mean rMAE ≈ 0.917 overall; better on seasonal series) but is outperformed by the vector models that share seasonal information. The paper itself formulates pure multiplicative VETS on the log scale (denoted;LN) and treats the exponentiated forecasts as geometric means/medians; it prefers this construction because it guarantees positivity and interprets common seasonality in percentage terms.\r\n\r\n**Staying Positive** \r\nIt evaluates Akram’s log-ETS model (additive ETS(A,Ad,A) on the logarithms, forecasts exponentiated). In the second simulation (10 000 series, 48-step horizon) this model obtains the lowest mean scaled pinball score of all methods tested, the gain coming mainly from the central quantiles; the tails are similar to those of the pure multiplicative models. On the EV-charging series the pure multiplicative Gamma model has a lower AICc and produces strictly positive intervals, whereas the Normal model does not.\r\n\r\n**Same position on logarithms?** \r\nNo. The VETS paper adopts the log-space formulation as its working pure-multiplicative framework and finds the univariate log version competitive. Staying Positive treats the log transform as a useful but avoidable alternative; it shows that positive error distributions (Log-Normal, Gamma, Inverse Gaussian) can be placed directly on conventional multiplicative ETS, keep forecasts positive, and in simulation are only modestly worse than the log-ETS model on pinball scores."
+ },
+ {
+  "answer": "FXEEVR",
+  "question": "cross#I3",
+  "text": "**Forecast-model-inadequacies paper** \r\nRoyal Mail daily parcel-volume series (and the forecasts that produced its errors). The paper states that the underlying volumes and forecasts “are not known to the authors”; only the resulting forecast errors were supplied. The GRP admissions series is drawn from NHS Hospital Episode Statistics (publicly documented but subject to standard NHS access rules).\r\n\r\n**Staying-positive paper** \r\nDaily EV-charging dataset (511 observations). The paper states that it is proprietary and “cannot be publicly shared under a non-disclosure agreement”; the authors offer the R code on reasonable request but not the data.\r\n\r\nAll other series used in the five papers (M1/M3/M4/tourism competition data, HadCRUT4 Greenland temperatures, Air Passengers, M5 department-level sales, and the simulated series) are publicly obtainable."
+ },
+ {
+  "answer": "HJKXXN",
+  "question": "cross#R2",
+  "text": "- **A new taxonomy for vector exponential smoothing:** Pure multiplicative VETS point forecasts correspond to **geometric means—equivalently, medians—of the forecast distribution**, not arithmetic means.\r\n- **Staying Positive:** Conventional multi-step point forecasts from pure multiplicative ETS models generally correspond to **neither** the conditional arithmetic nor the conditional geometric mean; they lie **at or below the geometric mean**, which itself is at or below the arithmetic mean.\r\n\r\n**They are not fully consistent.** They agree that the forecasts are generally not arithmetic means, but *Staying Positive* rejects the general identification with geometric means, except in special cases such as one-step-ahead forecasts and ETS(M,N,N)."
+ },
+ {
+  "answer": "HM49AQ",
+  "question": "cross#R1",
+  "text": "**VETS paper:** The log-ETS model (ETS on log-data, exponentiated forecasts, called \"ETS LN\") performs well — comparable to VETS and better than conventional multiplicative ETS, especially on long histories; statistically indistinguishable from VETS on full data, though VETS wins on short data.\r\n\r\n**Staying positive:** The analogous benchmark is Akram et al.'s log-model. It performs slightly better than pure multiplicative ETS in pinball scores (mainly in the middle quantiles), but the authors argue this is not practically meaningful since tails are similar, and it detaches from the ETS framework, preventing mixed models.\r\n\r\n**Same position?** No. VETS treats log-modelling as a good, competitive approach (its preferred benchmark). Staying positive is more critical: it acknowledges the log-model works but argues it sidesteps the ETS taxonomy and isn't worth the loss of framework generality, preferring positive-distribution multiplicative ETS instead."
+ },
+ {
+  "answer": "HREFVY",
+  "question": "cross#R3",
+  "text": "- **Online Detection of Forecast Model Inadequacies:** After a mean change of size \\(\\delta\\), the expected ETS(A,N,N) forecast error is \\(\\delta(1-\\alpha)^{s-1}\\) after \\(s\\) steps. Thus, **smaller \\(\\alpha\\) means slower adaptation**: the change remains visible in the forecast errors for longer. As \\(\\alpha\\) increases, the expected error returns to zero faster.\r\n- **Multi-step Estimators and Shrinkage:** Multi-step estimation pulls \\(\\alpha\\) **toward zero**, increasingly at longer forecast horizons. As \\(\\alpha\\to0\\), the model stops updating its level and becomes **deterministic**.\r\n\r\n**Yes, they agree qualitatively:** smaller \\(\\alpha\\) means weaker updating and slower adaptation to new observations. The first examines the resulting error dynamics; the second examines how multi-step estimation induces that shrinkage."
+ },
+ {
+  "answer": "HRTEQH",
+  "question": "cross#R5",
+  "text": "**No — they differ.**\n\n- **Complex exponential smoothing:** the Nemenyi test (5% level) on MASE/RMSSE puts CES ahead of ETS in mean rank, but CES and ETS fall in the same non-significant group — no statistically significant difference. The clear significance is for SCUM (with CES) over the rest, including SCUM(noCES).\n\n- **Vector exponential smoothing:** the MCB test on rMAE shows Long VETS F has the lowest mean rank and its interval excludes the short-sample ETS variants (ETS LN, ETS(ADAM), ETS), i.e. a significant advantage there; but it is *not* significantly different from the long-sample ETS models (or VETS D, ETS LN long).\n\nSo CES's edge over univariate ETS is not statistically significant, whereas VETS's is — though only against ETS fitted on short histories, not against ETS on the full sample."
+ },
+ {
+  "answer": "HVPJDD",
+  "question": "cross#I2",
+  "text": "The paper is **“A New Taxonomy for Vector Exponential Smoothing and Its Application to Seasonal Time Series”** by Svetunkov, Chen and Boylan.\n\nThe authors prepare the M5 Walmart sales data as follows:\n\n- Aggregate to monthly frequency and department–store level to avoid intermittent demand.\n- Obtain 70 time series, each containing 63 observations.\n- Classify series using the `adam` function in R into seasonal/non-seasonal and trended/non-trended.\n- Exclude trend components because the identified trends are weak.\n- Retain the original department–store groupings, removing one group containing only a single series.\n\nThey then conduct two experiments:\n- **Full history:** 51 training observations and 12 test observations.\n- **Short history:** 24 training observations and the same 12 test observations.\n\nBoth experiments therefore use identical holdout periods."
+ },
+ {
+  "answer": "HXCY4P",
+  "question": "cross#R2",
+  "text": "**Staying Positive** \r\nThe conventional multi-step point forecast of a pure multiplicative ETS model is in general neither the conditional arithmetic mean nor the conditional geometric mean; it satisfies \r\n\\[\r\n\\hat{y}_{t+h}\\le\\tilde{y}_{t+h}\\le\\mu_{y,t+h}\r\n\\] \r\n(with equality only in the special cases \\(h=1\\), non-trended seasonal models inside the first cycle, or ETS(M,N,N)).\r\n\r\n**Vector exponential smoothing** \r\nPoint forecasts of pure multiplicative VETS (fitted on the logarithms) are geometric means (hence also medians under log-normality). The corresponding arithmetic means would grow even for a local-level model; the paper adds that ordinary pure-multiplicative ETS point forecasts likewise do not equal conditional expectations.\r\n\r\n**Consistency** \r\nYes. Both papers agree that the usual point forecasts of pure multiplicative models are not the conditional arithmetic expectations (and the vector paper’s statement that the log-scale versions are geometric means is compatible with the ordering proved in Staying Positive)."
+ },
+ {
+  "answer": "J3VVFU",
+  "question": "cross#I4",
+  "text": "No."
+ },
+ {
+  "answer": "J93K7N",
+  "question": "cross#C2",
+  "text": "1. **Complex exponential smoothing** — v3.1.2 (also references smooth 2021b).\r\n\r\n2. **Online Detection of Forecast Model Inadequacies** — v2024 (cites Svetunkov 2024, no specific version number).\r\n\r\n3. **Multi-step estimators and shrinkage effect** — v2.5.3 (simulations); v3.2.1 (applications).\r\n\r\n4. **Staying positive** — v3.2.0.\r\n\r\n5. **Vector exponential smoothing** — v3.1.1 (also legion v0.1.0 for VETS estimation)."
+ },
+ {
+  "answer": "J9NWEX",
+  "question": "cross#R5",
+  "text": "No — they differ.\n\n- **Complex exponential smoothing** (Nemenyi, 5%): CES has the best mean rank on RMSSE and MASE of the four methods, but *not all* differences from ETS/ARIMA/Theta are significant. So partial significance only; SCUM (with CES) is significantly better than everything on all three measures.\n- **Vector exponential smoothing** (MCB on rMAE, M5 data): the differences between VETS D/F and the three univariate ETS benchmarks are *not shown to be statistically significant* at all, even though VETS D has the lowest rMAE.\n\nSo CES claims some significant wins over ETS; VETS claims accuracy gains without established significance."
+ },
+ {
+  "answer": "J9URPN",
+  "question": "cross#R4",
+  "text": "* ***Complex exponential smoothing*:** Uses the underlying $\\text{ARMA}(2,2)$ form (and $\\text{SARIMA}(2,0,2m+2)(2,0,0)_m$ for the seasonal variant) to show that:\r\n * The AR and MA coefficients are nonlinearly linked via the complex smoothing parameter, restricting the parameter space and allowing the model to smoothly transition between stationary and non-stationary trajectories without requiring explicit model selection or stationarity/stability constraints.\r\n * The stability condition of CES in state space form corresponds directly to the invertibility condition of its underlying $\\text{ARMA}(2,2)$ model.\r\n\r\n* ***Multi-step estimators and shrinkage effect in time series models*:** Uses the single-source-of-error (SSOE) state space representation of ARIMA models to show how minimizing multi-step loss functions shrinks model parameters—specifically demonstrating that AR parameters shrink toward zero (with stronger shrinkage over longer horizons due to matrix exponentiation) while MA parameters shrink toward minus the AR polynomials, which can cause a misspecified model like $\\text{ARIMA}(1,1,1)$ to collapse into a degenerate $\\text{ARIMA}(1,0,0)$ model."
+ },
+ {
+  "answer": "JACMJT",
+  "question": "cross#C3",
+  "text": "* ***Complex exponential smoothing*:** **MSIS** (Mean Scaled Interval Score, evaluated for 95% prediction intervals).\r\n* ***Online Detection of Forecast Model Inadequacies Using Forecast Errors*:** Evaluates **none** (uses prediction intervals only for illustrative plotting in [location], without evaluating them with a performance measure).\r\n* ***Multi-step estimators and shrinkage effect in time series models*:** Evaluates **none**.\r\n* ***Staying Positive: Challenges and Solutions in Using Pure Multiplicative ETS Models*:** **Scaled pinball score (SPS)**, **quantile bias**, and **quantile precision** across 99 quantile levels ($\\tau = 0.01, \\dots, 0.99$).\r\n* ***A new taxonomy for vector exponential smoothing and its application to seasonal time series*:** **rPinballU** (relative pinball value of the upper bound of the 95% prediction interval), **rPinballL** (relative pinball value of the lower bound of the 95% prediction interval), and **coverage** (share of holdout observations inside the 95% prediction interval)."
+ },
+ {
+  "answer": "JC9PK4",
+  "question": "cross#C1",
+  "text": "| Paper | Simulation replications |\n|---|---:|\n| Complex exponential smoothing | No simulation |\n| Online detection of forecast model inadequacies | 1,000 |\n| Multi-step estimators and shrinkage effect | 500 and 500 |\n| Staying positive | 10,000 and 10,000 |\n| A new taxonomy for vector exponential smoothing | 1,000 |"
+ },
+ {
+  "answer": "JJTRHU",
+  "question": "cross#C3",
+  "text": "**Complex exponential smoothing**: MSIS (mean scaled interval score).\r\n\r\n**Online Detection of Forecast Model Inadequacies Using Forecast Errors**: none.\r\n\r\n**Multi-step estimators and shrinkage effect in time series models**: none.\r\n\r\n**Staying positive**: scaled pinball score, plus quantile coverage, bias and precision.\r\n\r\n**A new taxonomy for vector exponential smoothing**: 95% coverage and relative pinball (upper and lower)."
+ },
+ {
+  "answer": "JM49PD",
+  "question": "cross#I1",
+  "text": "***Complex exponential smoothing*** evaluates its method on the M4 competition data. \r\n\r\nIt excludes **10 series** (series 19 357, 43 160, 51 552, 62 738, 92 370, 92 435, 93 159, 93 196, 93 412, and 93 491) because they exhibit extreme properties—specifically influential outliers and structural breaks—that caused the benchmark ETS model to break down."
+ },
+ {
+  "answer": "JQPHFF",
+  "question": "cross#R4",
+  "text": "- **Complex exponential smoothing:** It rewrites CES as an **ARMA(2,2)** model whose AR and MA coefficients are tied together through the two CES parameters. This shows that CES occupies a **restricted subset of the general ARMA(2,2) parameter space**, but one that still includes **both stationary and non-stationary models**. The ARMA representation also helps derive CES stability conditions; seasonal CES is likewise given a SARIMA representation.\r\n- **Multi-step estimators and shrinkage effect:** It uses a common single-source-of-error state-space framework covering **ARIMA and ETS** models to derive multi-step forecast-error variances and covariances. This explains why multi-step estimation **shrinks dynamic parameters**: ETS smoothing parameters approach zero, making the models deterministic, while ARIMA parameters are pushed toward restrictive or degenerate forms.\r\n\r\nIn short, **CES uses the connection to characterise the model and its stability; the multi-step paper uses it to explain estimation-induced shrinkage.**"
+ },
+ {
+  "answer": "JWKEFV",
+  "question": "cross#R4",
+  "text": "**Complex exponential smoothing** \r\nIt derives that the CES state-space model is exactly equivalent to a restricted ARMA(2,2) whose coefficients are tied together by the two real parts of the complex smoothing parameter. The equivalence is used to obtain the stationarity/stability region of CES from the known invertibility conditions of that ARMA(2,2) and to characterise the five possible forecast trajectories.\r\n\r\n**Multi-step estimators and shrinkage effect in time series models** \r\nIt works in the single-source-of-error linear state-space form that covers both ARIMA and pure additive ETS. From the closed-form multi-step coefficients \\(c_j=w'F^{j-1}g\\) it shows that any multi-step loss (MSE\\(_h\\), TMSE, MSCE, \\ldots) shrinks the dynamic parameters (AR/MA coefficients or smoothing parameters) toward zero in finite samples, the intensity rising with horizon \\(h\\) and falling with sample size \\(T\\). Static regression parameters experience no such shrinkage."
+ },
+ {
+  "answer": "JY7NT7",
+  "question": "cross#I1",
+  "text": "**Complex Exponential Smoothing** evaluates CES on M4 data. It excludes **10 series** because their **influential outliers and structural breaks** caused the benchmark ETS method to break down."
+ },
+ {
+  "answer": "K73W79",
+  "question": "cross#R2",
+  "text": "* ***A New Taxonomy for Vector Exponential Smoothing and Its Application to Seasonal Time Series*:** States that for its log-transformed pure multiplicative `VETS(*,*,*;LN)` models (which assume a multivariate log-normal error distribution), point forecasts correspond to **geometric means** (which equal medians in that case) rather than arithmetic means. It also notes that in the original Hyndman et al. (2008) pure multiplicative ETS formulation, point forecasts do not correspond to conditional expectations.\r\n* ***Staying positive: challenges and solutions in using pure multiplicative ETS models*:** States that in the standard Hyndman et al. (2008) pure multiplicative `ETS(M,*,*)` models, the point forecast formula ($\\hat{y}_{t+h}$) **does not correspond to any known statistic of a distribution**—neither the arithmetic conditional expectation nor the geometric conditional expectation—except in three special cases ($h=1$, $h \\le m$ for non-trended seasonal models, or `ETS(M,N,N)`), or when all smoothing parameters equal zero ($g = 0_k$), in which case it coincides with the conditional geometric expectation.\r\n\r\n**Are the two statements consistent?**\r\n\r\n**Yes.** Both papers agree that conventional Hyndman-style pure multiplicative ETS point forecasts do not equal the conditional arithmetic expectation. The apparent difference arises solely because they define \"pure multiplicative models\" differently: *Vector Exponential Smoothing* defines them via log-transformation with log-normal errors (where exponentiated point forecasts equal geometric means), whereas *Staying positive* analyzes the original multiplicative-error `ETS(M,*,*)` equations without log-transformation (where the standard point forecast formula falls below the geometric mean, $\\hat{y}_{t+h} \\le \\tilde{y}_{t+h} \\le \\mu_{y,t+h}$, and corresponds to no distributional statistic in general)."
+ },
+ {
+  "answer": "K77QNF",
+  "question": "cross#C1",
+  "text": "**Simulation replications per paper:**\r\n\r\n1. **Complex exponential smoothing**: No simulation (empirical evaluation on competition datasets only).\r\n\r\n2. **Online Detection of Forecast Model Inadequacies Using Forecast Errors**: 1,000 replications per scenario.\r\n\r\n3. **Multi-step estimators and shrinkage effect in time series models**: 500 time series in each of its two simulation experiments.\r\n\r\n4. **Staying positive: challenges and solutions in using pure multiplicative ETS models**: 10,000 iterations (first simulation on point-forecast bias) and 10,000 time series (second simulation on distributional assumptions).\r\n\r\n5. **A New Taxonomy for Vector Exponential Smoothing and Its Application to Seasonal Time Series**: 1,000 iterations."
+ },
+ {
+  "answer": "K7HRQY",
+  "question": "cross#I1",
+  "text": "**Complex exponential smoothing** is the only one of the five papers that evaluates its method on the M4 competition data.\r\n\r\nIt excludes **10** series (numbers 19 357, 43 160, 51 552, 62 738, 92 370, 92 435, 93 159, 93 196, 93 412 and 93 491). These were removed because influential outliers and structural breaks in them caused the benchmark ETS model to break down."
+ },
+ {
+  "answer": "KAPXUT",
+  "question": "cross#C1",
+  "text": "**Complex exponential smoothing**: no simulation.\r\n\r\n**Online Detection of Forecast Model Inadequacies Using Forecast Errors**: 1,000.\r\n\r\n**Multi-step estimators and shrinkage effect in time series models**: 500 (both experiments).\r\n\r\n**Staying positive**: 10,000 and 10,000.\r\n\r\n**A new taxonomy for vector exponential smoothing**: 1,000."
+ },
+ {
+  "answer": "KAYC79",
+  "question": "cross#C3",
+  "text": "**Complex exponential smoothing** — MSIS (mean scaled interval score) for 95% prediction intervals.\n\n**Online detection of forecast model inadequacies** — none; evaluates changepoint detection only (ADD, DP, FDP). Prediction intervals appear in illustrations but are not scored.\n\n**Staying positive** — scaled pinball score, quantile coverage, plus quantile bias and quantile precision (τ = 0.01,…,0.99).\n\n**A new taxonomy for vector exponential smoothing** — relative pinball for the lower and upper bounds (rPinballL, rPinballU) and 95% coverage.\n\n**Multi-step estimators and shrinkage effect** — none; only point-forecast measures (RMSE, MAE, ME) and parameter estimates."
+ },
+ {
+  "answer": "KC3NUY",
+  "question": "cross#R1",
+  "text": "* ***A new taxonomy for vector exponential smoothing* (ETS LN):** Evaluates ETS(A,N,N) and ETS(A,N,A) fitted to the logarithms of each M5 departmental series (forecasts exponentiated) as a univariate benchmark. It finds that ETS LN is outperformed in overall point-forecast accuracy (geometric mean and median rMAE) by the vector model VETS D on both long and short histories, and its 95% prediction intervals under-cover on short histories (0.854 coverage vs. 0.970 for VETS D).\r\n* ***Staying positive* (Akram's log-ETS model):** Evaluates ETS(A,Ad,A) fitted to the natural logarithms of strictly positive series and exponentiated back in Simulation Experiment 2. It finds that Akram's log-ETS model achieves the **lowest mean scaled pinball score (SPS)** across all five simulated data-generating processes (driven by better central-quantile accuracy), beating pure multiplicative ETS(M,Md,M) under every tested positive error distribution and AICc selection.\r\n\r\n**Do they take the same position on modelling the data in logarithms?**\r\n**No:**\r\n* ***A new taxonomy for vector exponential smoothing*** writes its pure multiplicative VETS equations directly in logarithms (assuming multivariate log-normal errors), effectively embracing logarithmic-scale modelling.\r\n* ***Staying positive*** explicitly argues **against** transforming the model into Akram's log-ETS model, demonstrating that positive error distributions (Log-Normal, Gamma, Inverse Gaussian) can be applied directly to the multiplicative error term within the conventional ETS(M,\\*,\\*) taxonomy without needing to rewrite the model in logarithms."
+ },
+ {
+  "answer": "KCJVDN",
+  "question": "cross#C3",
+  "text": "| Paper | Prediction interval or quantile forecast measures |\n|---|---|\n| Complex exponential smoothing | Mean scaled interval score (MSIS) |\n| Online detection of forecast model inadequacies | None |\n| Multi-step estimators and shrinkage effect | None |\n| Staying Positive | Scaled pinball score (SPS), quantile bias and quantile precision |\n| A new taxonomy for vector exponential smoothing | Relative pinball loss for upper and lower interval bounds (rPinballU and rPinballL), and prediction interval coverage |\n\nBoth CES and VETS evaluate 95% prediction intervals, whereas *Staying Positive* evaluates 99 quantile levels (0.01–0.99)."
+ },
+ {
+  "answer": "KDJNUJ",
+  "question": "cross#R2",
+  "text": "* ***A new taxonomy for vector exponential smoothing*:** States that pure multiplicative VETS models should produce **geometric means** of the forecast distribution as point forecasts rather than arithmetic means, noting that point forecasts on logarithms are geometric means (equal to medians) and that conventional point forecasts of pure multiplicative ETS do not correspond to conditional arithmetic expectations either.\r\n* ***Staying positive*:** Shows that the conventional multi-step point forecast $\\hat{y}_{t+h}$ of a pure multiplicative ETS model is **in general neither the conditional arithmetic expectation ($\\mu_{y,t+h}$) nor the conditional geometric expectation ($\\tilde{y}_{t+h}$)**, satisfying $\\hat{y}_{t+h} \\le \\tilde{y}_{t+h} \\le \\mu_{y,t+h}$ when smoothing parameters are non-zero. It coincides with both expectations only when $h = 1$, when $h \\le m$ for non-trended seasonal models, or for the level-only model $\\text{ETS}(\\text{M},\\text{N},\\text{N})$.\r\n\r\n**Are they consistent?**\r\n**Partially.** Both papers agree that conventional multiplicative point forecasts do not equal the conditional arithmetic mean (except in boundary cases). However, *A new taxonomy for vector exponential smoothing* treats the point forecasts of multiplicative models as corresponding to the **geometric mean** (which holds for log-normal VETS on logarithms), whereas *Staying positive* proves that for univariate pure multiplicative ETS models with non-zero smoothing parameters, the conventional point forecast actually lies **strictly below** the conditional geometric expectation (outside the specific boundary cases above)."
+ },
+ {
+  "answer": "KFMAAE",
+  "question": "cross#R1",
+  "text": "**A new taxonomy for vector exponential smoothing** includes an “ETS LN” benchmark (univariate additive ETS fitted to the logarithms, with forecasts exponentiated). On the M5 data it is competitive: on the longer histories its rMAE is slightly better than ordinary multiplicative ETS / ADAM implementations, though still worse than the VETS models; on the shorter histories the differences are small. The MCB test shows that the gaps versus VETS are not always statistically significant. The paper treats the log-transform approach as a reasonable but inferior alternative to its own pure-multiplicative VETS models.\r\n\r\n**Staying positive** evaluates the same idea under the label “Akram” (additive ETS on the logarithms, then exponentiated). In the simulation it records the lowest mean scaled pinball scores. The authors attribute this mainly to numerical advantages in estimation and note that the gain is concentrated in the central quantiles; in the tails the method is essentially indistinguishable from pure-multiplicative ETS with positive distributions. They therefore conclude that the log-transform approach has “no obvious practical benefit,” is detached from the ETS framework, and precludes mixed models, so the pure-multiplicative models with positive distributions are preferable.\r\n\r\n**Position on modelling in logarithms.** Both papers find the log-additive route competitive (sometimes better on a chosen metric), yet both ultimately prefer their own formulations—VETS on the original scale, or pure-multiplicative ETS with positive distributions—over the log-transform approach. The two papers therefore take essentially the same position."
+ },
+ {
+  "answer": "KM4NVD",
+  "question": "cross#C2",
+  "text": "| Paper | `smooth` version(s) |\n|---|---|\n| Complex Exponential Smoothing | 3.1.2 |\n| A New Taxonomy for Vector Exponential Smoothing | 3.1.1 |\n| Staying Positive | 3.2.0 |\n| Multi-step Estimators and Shrinkage Effect | 2.5.3 and 3.2.1 |\n| Online Detection of Forecast Model Inadequacies | 4.0.2 |\n\n*Multi-step Estimators* is the only paper reporting two versions: 2.5.3 for the simulation experiments and 3.2.1 for the empirical application."
+ },
+ {
+  "answer": "KNAPH7",
+  "question": "cross#I5",
+  "text": "**None of the five papers explicitly evaluates a method on intermittent demand data.**\n\n- **A New Taxonomy for Vector Exponential Smoothing** deliberately aggregates the M5 data to avoid intermittence. \n- **Staying Positive** evaluates low-volume but strictly positive data, not intermittent demand. \n\nThe remaining three papers do not report a specific evaluation on intermittent demand."
+ },
+ {
+  "answer": "KRPM47",
+  "question": "cross#R4",
+  "text": "**Complex exponential smoothing** \r\nUses the connection to show that CES is exactly equivalent to a restricted ARMA(2,2) (and, in the seasonal case, to a restricted SARIMA). The AR and MA coefficients are not free; they are functions of the single complex smoothing parameter \\(\\alpha_0+i\\alpha_1\\). This equivalence is derived by eliminating the state variables from the single-source-of-error state-space form and is used to characterise stationarity, invertibility and the possible forecast trajectories.\r\n\r\n**Multi-step estimators and shrinkage effect** \r\nUses a common linear single-source-of-error state-space representation that covers both ARIMA and pure additive ETS models. The representation is used to prove that any multi-step loss (MSE\\(_h\\), TMSE, MSCE, GTMSE) shrinks the dynamic parameters toward zero in finite samples (the intensity rising with horizon \\(h\\) and falling with sample size \\(T\\)), while static regression parameters experience no shrinkage. The same framework supplies the explicit multi-step error variances and covariances that drive the shrinkage."
+ },
+ {
+  "answer": "KTYP79",
+  "question": "cross#I4",
+  "text": "**No.** None includes a neural network, gradient-boosting method, or other machine-learning comparator in its experiments.\r\n\r\n- **Complex Exponential Smoothing** discusses ML in the M5 context but compares CES only with ETS, ARIMA, Theta, and forecast combinations.\r\n- **Forecast Model Inadequacies** says its framework could accommodate neural networks or ensembles, but its experiments use ARMA/ETS forecasting models.\r\n- The other three papers likewise compare only statistical forecasting approaches."
+ },
+ {
+  "answer": "KU7RVM",
+  "question": "cross#I5",
+  "text": "**No.** None of the five papers explicitly evaluates a method on intermittent demand data.\n\n- **Vector exponential smoothing:** uses M5 retail data but deliberately aggregates it to avoid intermittence. \n- **Staying positive:** discusses intermittent demand but refers to a separate paper that evaluates it. \n- The other three do not report intermittent demand experiments.\n\nThe relevant paper is Svetunkov & Boylan (2023), *iETS: State space model for intermittent demand forecasting*, cited in *Staying positive*."
+ },
+ {
+  "answer": "KXDUA9",
+  "question": "cross#C1",
+  "text": "- **Complex exponential smoothing:** No simulation.\r\n- **Online Detection of Forecast Model Inadequacies Using Forecast Errors:** **1,000 replications** per scenario.\r\n- **Multi-step estimators and shrinkage effect in time series models:** **500 replications** per configuration.\r\n- **Staying Positive:** **10,000 replications** in Experiment 1 and **10,000 per data-generating process** in Experiment 2.\r\n- **A new taxonomy for vector exponential smoothing:** **1,000 replications** per configuration."
+ },
+ {
+  "answer": "M33JNY",
+  "question": "cross#R2",
+  "text": "- **A New Taxonomy for Vector Exponential Smoothing:** Point forecasts correspond to geometric means (which equal medians under its log-normal assumption), rather than arithmetic means. \n- **Staying Positive:** Conventional pure multiplicative ETS point forecasts generally correspond to neither geometric nor arithmetic conditional means, except in special cases. \n\n**Yes, the statements are consistent.** The papers use different formulations of pure multiplicative models. The former models the logarithms of the data directly, whereas the latter retains the original ETS formulation. Both acknowledge that conventional multiplicative ETS point forecasts generally do not correspond to conditional expectations."
+ },
+ {
+  "answer": "MFQH9D",
+  "question": "cross#C2",
+  "text": "- **Complex exponential smoothing:** **3.1.2**.\r\n- **Online Detection of Forecast Model Inadequacies Using Forecast Errors:** **4.0.2**.\r\n- **Multi-step estimators and shrinkage effect in time series models:** **2.5.3** for the simulations and **3.2.1** for the real-data applications.\r\n- **Staying Positive:** **3.2.0**.\r\n- **A new taxonomy for vector exponential smoothing:** **3.1.1**."
+ },
+ {
+  "answer": "MM3CXT",
+  "question": "cross#I3",
+  "text": "One data set is non-public:\r\n\r\n- **Daily EV charging data** (Staying positive): 511 daily observations of electricity used by electric vehicles, used in the real-life demonstration. The paper says it \"cannot be publicly shared under a non-disclosure agreement\"; the analysis code is shared \"on reasonable request to the corresponding author.\"\r\n\r\nAll other data sets are public competition or standard data: M1, M3, M4, tourism, M5, HadCRUT4 Greenland temperatures, Air Passengers, Royal Mail (the forecast errors are given, though the underlying volumes/forests are not known to the authors), and GRP admissions (NHS Hospital Episode Statistics)."
+ },
+ {
+  "answer": "MN9QNY",
+  "question": "cross#I5",
+  "text": "No. None of the five papers evaluates a method on intermittent demand data.\r\n\r\nThe closest cases:\r\n- **Staying positive** uses a daily EV charging series starting from low volume — but it is continuous (positive) demand, not intermittent (zero-inflated) demand.\r\n- **VETS** uses M5 department-level sales aggregated to monthly frequency — aggregated, so intermittence is smoothed away.\r\n\r\nThe other three papers use competition data (M1/M3/M4, tourism), simulated series, and continuous real series (Royal Mail parcels, hospital admissions, Greenland temperatures, airline passengers)."
+ },
+ {
+  "answer": "MQKRNH",
+  "question": "cross#I2",
+  "text": "**A New Taxonomy for Vector Exponential Smoothing** (Svetunkov, Chen & Boylan).\r\n\r\nPreparation: aggregates the daily M5 Walmart data to monthly frequency and department-store level (to avoid intermittence), giving 70 series with 63 observations; classifies series as seasonal/non-seasonal and trended/non-trended using `adam`; groups them into 11 seasonal and 11 non-seasonal groups by department-store; withholds the last 12 observations for testing, with a \"short data\" variant using only the last 36 observations (24 for fitting)."
+ },
+ {
+  "answer": "MRAX9W",
+  "question": "cross#I1",
+  "text": "**Complex exponential smoothing** evaluates its method on the M4 competition data.\n\nIt excludes **10 of the 100,000 series** because influential outliers and structural breaks caused the ETS benchmark to break down, leaving 99,990 series for evaluation."
+ },
+ {
+  "answer": "MRD7HY",
+  "question": "cross#I4",
+  "text": "**No.** None experimentally compares its method with a neural network, gradient boosting, or another machine-learning method. The comparisons use statistical approaches such as ETS/VETS/CES, ARIMA, Theta, forecast combinations, and changepoint detectors.\r\n\r\nThe forecast-model-inadequacies paper says its monitoring framework **could** use errors from machine-learning forecasts, but it does not test that experimentally."
+ },
+ {
+  "answer": "MRXQE9",
+  "question": "cross#C1",
+  "text": "* ***Complex exponential smoothing*:** Has **no simulation** (it evaluates only on empirical competition datasets).\r\n* ***Online Detection of Forecast Model Inadequacies Using Forecast Errors*:** **1,000** replications per scenario.\r\n* ***Multi-step estimators and shrinkage effect in time series models*:** **500** Monte Carlo replications.\r\n* ***Staying Positive: Challenges and Solutions in Using Pure Multiplicative ETS Models*:** **10,000** replications in Simulation Experiment 1 and **10,000** replications (per data-generating process) in Simulation Experiment 2.\r\n* ***A new taxonomy for vector exponential smoothing and its application to seasonal time series*:** **1,000** replications."
+ },
+ {
+  "answer": "MUMYMX",
+  "question": "cross#R5",
+  "text": "**No — both reach the same conclusion.**\r\n\r\n**Complex exponential smoothing** \r\nNemenyi tests on the M1/M3/tourism data show that CES ranks best (or jointly best) among the univariate methods on RMSSE and MASE, but the differences versus ETS are not statistically significant at the 5 % level.\r\n\r\n**A new taxonomy for vector exponential smoothing** \r\nThe multiple-comparisons-with-the-best (MCB) test on rMAE for the M5 department-level series likewise finds that the numerical advantage of the vector models over univariate ETS is not statistically significant.\r\n\r\nIn both papers the proposed method is at least as accurate as the univariate ETS benchmark in point-forecast error, yet neither detects a significant difference."
+ },
+ {
+  "answer": "MWYMPW",
+  "question": "cross#C2",
+  "text": "1. **Complex exponential smoothing**: smooth package v3.1.2 (Svetunkov, 2021b)\r\n2. **Online Detection of Forecast Model Inadequacies Using Forecast Errors**: R package version 4.0.2\r\n3. **Multi-step estimators and shrinkage effect in time series models**: v2.5.3 / v3.2.1\r\n4. **Staying positive**: v3.2.0\r\n5. **A New Taxonomy for Vector Exponential Smoothing**: v3.1.1"
+ },
+ {
+  "answer": "NAH33Y",
+  "question": "cross#I3",
+  "text": "Two datasets across these papers cannot be obtained publicly:\r\n\r\n* **Royal Mail forecast errors** (*Online Detection of Forecast Model Inadequacies Using Forecast Errors*): Daily forecast errors for parcel delivery volumes at a single Royal Mail delivery office (July–December 2020). The paper states that even the underlying parcel volume data and forecasts are not known to the authors.\r\n* **Daily EV charging dataset** (*Staying Positive: Challenges and Solutions in Using Pure Multiplicative ETS Models*): 511 daily observations of electricity used by electric vehicles in a specific geographical area. The paper states that this is a proprietary series that cannot be publicly shared under a non-disclosure agreement.\r\n\r\nThe other real-world datasets analysed across the five papers—the M1, M3, M4, M5, and Tourism forecasting competitions, HadCRUT4 Greenland surface temperatures, Box-Jenkins Air Passengers, and NHS Hospital Episode Statistics for GRP admissions—are public or standard benchmark datasets."
+ },
+ {
+  "answer": "NDX3VR",
+  "question": "cross#I3",
+  "text": "Three datasets are not openly public:\r\n\r\n- **Royal Mail parcel-delivery volumes** — *Online Detection of Forecast Model Inadequacies Using Forecast Errors*: the paper states simply that these data are **“not available.”**\r\n- **NHS A&E gallstone-related admissions data** — same paper: available **from the corresponding author upon reasonable request**, rather than openly published.\r\n- **Electric-vehicle charging data** — *Staying Positive*: the [location] data **cannot be shared publicly because of a non-disclosure agreement**.\r\n\r\nThe other papers use public competition datasets, publicly obtainable data, or simulated data; they do not report another restricted dataset."
+ },
+ {
+  "answer": "NPWUWE",
+  "question": "cross#C1",
+  "text": "- **Complex Exponential Smoothing:** No simulation.\r\n- **Online Detection of Forecast Model Inadequacies Using Forecast Errors:** **1,000** replications per scenario.\r\n- **Multi-step Estimators and Shrinkage Effect in Time Series Models:** **500** replications in each of two experiments.\r\n- **Staying Positive:** **10,000** replications in each of two experiments.\r\n- **A New Taxonomy for Vector Exponential Smoothing:** **1,000** replications."
+ },
+ {
+  "answer": "NPYNKK",
+  "question": "cross#I3",
+  "text": "Three datasets are identified as not publicly available:\n\n| Paper | Dataset | Access |\n|---|---|---|\n| Staying Positive | Electric vehicle charging data | Cannot be shared publicly due to a non-disclosure agreement. |\n| Online Detection of Forecast Model Inadequacies | Royal Mail parcel delivery forecast errors | Not available. |\n| Online Detection of Forecast Model Inadequacies | NHS A&E admissions relating to gallstones | Available from the corresponding author upon reasonable request. |\n\nThe other three papers use public datasets and do not identify comparable access restrictions."
+ },
+ {
+  "answer": "NR3FNM",
+  "question": "cross#R5",
+  "text": "No, they reach different conclusions.\r\n\r\n- **Complex exponential smoothing:** the Nemenyi tests show CES has the **best mean rank** on RMSSE and MASE among the four methods, but **not all differences are statistically significant** — so CES's edge over ETS is not fully established as significant.\r\n\r\n- **Vector exponential smoothing:** the MCB test on rMAE shows the differences between the five models on the M5 data are **not statistically significant** — so VETS's advantage over univariate ETS is also not significant.\r\n\r\nSo both lack full significance, but with different emphases: CES claims the best rank with only partial significance, while VETS's test shows no significant differences at all."
+ },
+ {
+  "answer": "NVCCQ4",
+  "question": "cross#R3",
+  "text": "**What each finds:**\r\n\r\n- **Online detection:** after a mean change of size δ, the expected forecast error of ETS(A,N,N) is δ(1−α)^(s−1) at s steps after the change — so the error decays geometrically and the model fully adapts. A *smaller* α means *slower* decay (the change lingers longer in the errors), a larger α means faster adaptation.\r\n\r\n- **Multi-step estimators:** minimising multi-step losses shrinks the smoothing parameters toward zero as the horizon grows, so ETS(A,N,N) becomes deterministic as h → ∞. A *smaller* α means *less* adaptation — the model is already closer to deterministic.\r\n\r\n**Do they agree on what a smaller α does?** Yes, in mechanism: both say a smaller α makes ETS(A,N,N) adapt more slowly / behave more deterministically. But they put opposite signs on it:\r\n\r\n- For **online detection**, slower adaptation is *useful* — the change persists in the errors, so the detector can spot it (though the paper notes ETS(A,N,N) ultimately fails the incomplete-adjustment assumption because the error returns to zero).\r\n- For **multi-step estimation**, shrinkage toward α = 0 is a *bias* — the paper's whole point is that multi-step losses over-shrink (making the model deterministic), and it proposes GTMSE to moderate this.\r\n\r\nSame mathematics, opposite valuations: persistence of the signal vs. unwanted rigidity."
+ },
+ {
+  "answer": "NW7MVN",
+  "question": "cross#R3",
+  "text": "**Changepoint paper (Grundy, Killick & Svetunkov)** — [location]: after a mean shift in the raw data, ETS(A,N,N) forecast errors return to zero for any α > 0, so [location] fails unless α = 0. Larger α ⇒ faster adaptation and faster decay of the error shift; mean changes only manifest detectably in the errors when **α is small**. Small α = more weight on history, less sensitive to recent data, hence *worse* at adapting but *better* for changepoint detection.\n\n**Multi-step estimators paper** — minimising multi-step losses shrinks α̂ towards zero (faster as h grows), giving a more uniform weight distribution over observations, slower level updates and less reactivity; asymptotically ETS(A,N,N) becomes a global-level (deterministic) model. Small α = more robust/persistent, less reactive.\n\n**Do they agree?** Yes on the mechanics: both say smaller α means more weight on historical values, slower level updating and less responsiveness to new information (and α = 0 gives a fixed/global level). They differ only in the value judgement: the changepoint paper treats low reactivity as an advantage (the bias persists, so it can be detected), while the shrinkage paper warns that pushing α towards zero can over-shrink the model and bias parameters on small samples."
+ },
+ {
+  "answer": "NWEJED",
+  "question": "cross#C1",
+  "text": "| Paper | Simulation replications |\n|---|---|\n| Complex exponential smoothing | No simulation (empirical evaluation only) |\n| Online detection of forecast model inadequacies | 1,000 per scenario |\n| Staying positive | 10,000 in each of the two experiments |\n| A new taxonomy for vector exponential smoothing | 1,000 |\n| Multi-step estimators and shrinkage effect | 500 series per DGP (two DGPs: ETS(A,N,N) and ARIMA(0,1,1)) |"
+ },
+ {
+  "answer": "NWQ4TP",
+  "question": "cross#C1",
+  "text": "| Paper | Simulation replications |\n|---|---:|\n| A New Taxonomy for Vector Exponential Smoothing | 1,000 |\n| Staying Positive | 10,000; 10,000 |\n| Complex Exponential Smoothing | No simulation |\n| Multi-step Estimators and Shrinkage Effect | 500; 500 |\n| Online Detection of Forecast Model Inadequacies | 1,000 |"
+ },
+ {
+  "answer": "NXCTJF",
+  "question": "cross#C1",
+  "text": "- **Complex exponential smoothing:** no simulation.\r\n- **Online detection:** 1000 replications per scenario (main simulations and supplementary simulations).\r\n- **Multi-step estimators:** 500 Monte Carlo replications.\r\n- **Staying positive:** 10,000 per experiment (Experiment 1 and Experiment 2).\r\n- **Vector exponential smoothing:** 1000 iterations."
+ },
+ {
+  "answer": "NYEDUK",
+  "question": "cross#I1",
+  "text": "**Complex exponential smoothing** evaluates its method on the M4 competition data.\n\nIt excludes **10 of the 100,000 series** because influential outliers and structural breaks caused the benchmark ETS method to break down, leaving 99,990 series for evaluation."
+ },
+ {
+  "answer": "PE3TED",
+  "question": "cross#R5",
+  "text": "**No.** While both methods achieve better average ranks than the univariate ETS benchmarks, they reach different conclusions regarding statistical significance:\r\n\r\n* **Complex exponential smoothing (CES):** In the Nemenyi tests, CES ranks better than univariate ETS across all three error measures, and the difference is **statistically significant for MSIS** (no vertical line connects them), though **not statistically significant for RMSSE or MASE** (vertical lines connect CES and ETS).\r\n* **A new taxonomy for vector exponential smoothing (VETS):** In the MCB test on rMAE, VETS F and VETS D on long data achieve lower mean ranks than the univariate ETS benchmarks (`Long ETS`, `Long ETSLN`, `Long ADAM ETS`), and VETS D on short data ranks better than the short ETS benchmarks, **none of the differences between VETS and the corresponding univariate ETS benchmarks are statistically significant** (their confidence intervals overlap, as indicated by the horizontal dashed lines)."
+ },
+ {
+  "answer": "PMAXU7",
+  "question": "cross#I3",
+  "text": "Based on the papers' own data availability statements:\r\n\r\n1. **Complex exponential smoothing (Svetunkov, Kourentzes & Ord, 2022)** — Uses M1, M3, M4 and tourism competition data. No explicit data availability statement; the datasets are standard public forecasting competition data.\r\n\r\n2. **Online Detection of Forecast Model Inadequacies Using Forecast Errors (Grundy, Killick & Svetunkov, 2026)** — Two datasets:\r\n - **Royal Mail parcel delivery volumes**: not public — \"The data for the Royal Mail example is not [publicly available].\"\r\n - **NHS A&E admissions (gallstone-related pathology)**: available from the corresponding author upon reasonable request.\r\n\r\n3. **Multi-step estimators and shrinkage effect in time series models (Svetunkov, Kourentzes & Killick, 2024)** — Uses HadCRUT4.5.0.0 mean surface temperature data (publicly downloadable) and Air Passengers data (public).\r\n\r\n4. **Staying positive: pure multiplicative ETS models (Svetunkov & Boylan, 2024)** — Uses simulated data and an EV charging dataset: \"The data from [location] cannot be shared publicly due to non-disclosure\" (company confidentiality).\r\n\r\n5. **A New Taxonomy for Vector Exponential Smoothing (Svetunkov, Chen & Boylan)** — Uses M5 competition data (public).\r\n\r\nSo the non-public datasets are: **Royal Mail parcel volumes**, **NHS A&E data** (restricted), and the **EV charging data** (confidential)."
+ },
+ {
+  "answer": "PPDCAJ",
+  "question": "cross#C3",
+  "text": "1. **Complex exponential smoothing** — MSIS (Mean Scaled Interval Score) for 95% prediction intervals.\r\n\r\n2. **Online Detection of Forecast Model Inadequacies** — None (only point forecasts/errors are monitored).\r\n\r\n3. **Multi-step estimators and shrinkage effect** — None (evaluates only point forecasts: RMSE, MAE, ME).\r\n\r\n4. **Staying positive** — Scaled pinball score and quantile coverage for quantile forecasts (τ = 0.01…0.99).\r\n\r\n5. **Vector exponential smoothing (VETS)** — 95% prediction interval coverage and relative pinball values for upper and lower bounds."
+ },
+ {
+  "answer": "PTFCJH",
+  "question": "cross#R5",
+  "text": "**Yes—for the proposed methods on their own, neither establishes a statistically significant point-forecast advantage over univariate ETS at the 5% level.**\r\n\r\n- **Complex exponential smoothing:** CES has the best average rank for RMSSE and MASE, but the Nemenyi plot groups **CES with ETS**, meaning their difference is not statistically significant. Not all CES–benchmark differences are significant.\r\n- **Vector exponential smoothing:** VETS D has the lowest rMAE on both long and short M5 histories, but the MCB test **does not show statistically significant differences among the five models**, so its advantage over the ETS benchmarks is not established statistically.\r\n\r\nThe significant result in the CES paper concerns **SCUM, the forecast combination containing CES**, rather than CES alone."
+ },
+ {
+  "answer": "Q3RHRJ",
+  "question": "cross#R1",
+  "text": "- **A new taxonomy for vector exponential smoothing:** The log-scale model, **ETS LN**, is a univariate benchmark on M5. **VETS D achieves better overall point-forecast accuracy** on both long and short histories. However, on short histories, VETS D has worse prediction-interval pinball losses than all three univariate ETS benchmarks, including ETS LN.\r\n- **Staying Positive:** **Akram’s log-ETS model achieves the lowest mean scaled pinball score** across all five simulated data-generating processes. Its advantage comes mainly from the central quantiles; performance in the tails is similar to that of the pure multiplicative models.\r\n\r\n**They do not take quite the same position.** The taxonomy paper adopts a logarithmic formulation as its way of representing pure multiplicative VETS. *Staying Positive* treats log-ETS as a strong benchmark, but argues that modelling in logarithms is **not necessary**: Log-Normal, Gamma, or Inverse Gaussian errors can instead be applied directly within conventional multiplicative ETS models."
+ },
+ {
+  "answer": "Q7Q3PM",
+  "question": "cross#C3",
+  "text": "**Complex exponential smoothing** — **MSIS** (mean scaled interval score) of the 95% prediction interval, reported as mean and median over series. Used on M1/M3/tourism, M4, and both ETS subsets; also drives the Nemenyi tests.\n\n**A new taxonomy for vector exponential smoothing** — three measures:\n- **coverage** of the 95% interval, arithmetic mean over series;\n- **rPinballU** and **rPinballL**, relative pinball losses of the upper and lower bounds, geometric means.\nUsed in both the simulation (relative to PIC(N,N,N) or the correct variant) and M5 (relative to ETS on long histories).\n\n**Staying positive** — quantile forecasts over 99 levels (τ = 0.01…0.99):\n- **scaled pinball score (SPS)**, scaled by the in-sample mean;\n- **quantile bias** — mean of empirical coverage minus τ;\n- **quantile precision** — mean absolute difference between coverage and τ.\nThe EV application additionally checks whether the 95% intervals stay strictly positive.\n\n**Multi-step estimators and shrinkage effect** — **none**. Evaluation is RMSE, MAE and ME for point forecasts, plus parameter bias/dispersion from boxplots; no interval or quantile measure.\n\n**Online detection of forecast model inadequacies** — **none**. Evaluation is detection probability, false detection probability and average detection delay (plus detection dates); prediction intervals appear only illustratively in [location], not scored."
+ },
+ {
+  "answer": "Q9MPYK",
+  "question": "cross#I2",
+  "text": "**A new taxonomy for vector exponential smoothing**.\n\nIt prepares the M5 Walmart retail data by:\n\n- Aggregating to monthly frequency and department-store level to avoid intermittence, yielding 70 series of 63 observations each.\n- Classifying and grouping series as seasonal or non-seasonal.\n- Excluding trend components from the models and removing a group containing only one series.\n- Using estimation samples of 51 and 24 observations, with the same 12-observation holdout sample."
+ },
+ {
+  "answer": "QJ3UMM",
+  "question": "cross#R1",
+  "text": "**A new taxonomy for vector exponential smoothing**:\n- The log-transformed model (ETS LN) slightly outperforms conventional univariate multiplicative ETS on longer histories, but has mixed results on shorter histories.\n- VETS generally performs better. \n\n**Staying positive**:\n- The log-transformed model (called Akram) achieves the lowest mean pinball score across all five data-generating processes.\n- However, its advantage comes mainly from central quantiles rather than the practically important tails. \n\n**Do they take the same position? No.**\n\n- *Vector exponential smoothing* embraces logarithmic transformation as the basis for its pure multiplicative models. \n- *Staying positive* argues against adopting this approach because it departs from the original ETS framework and precludes mixed models. It instead advocates retaining the original formulation with positive error distributions. \n\nBoth find empirical merits in the logarithmic approach, but differ in their methodological preference."
+ },
+ {
+  "answer": "QKWJVE",
+  "question": "cross#I2",
+  "text": "**A new taxonomy for vector exponential smoothing and its application to seasonal time series** (Svetunkov, Chen & Boylan).\r\n\r\nIt takes the M5 competition (Walmart) sales data, aggregates the original series to the monthly department-store level (to remove most zeros and obtain faster-moving series), and works with the resulting 69 series organised into 11 groups. It evaluates both long histories and short histories on the same 12-month holdout."
+ },
+ {
+  "answer": "QMJNKW",
+  "question": "cross#R3",
+  "text": "**Online detection paper:** For ETS(A,N,N), a smaller α makes the model adapt more slowly to a mean change — the forecast errors return to zero more slowly (bias decays as (1−α)ˢ). With small α, a mean change persists longer in the errors, making it detectable; with large α, the model absorbs the change quickly and errors return to zero, so the change may be missed.\r\n\r\n**Multi-step estimators paper:** For ETS(A,N,N), minimizing multi-step loss functions shrinks α toward zero. Asymptotically (long horizon), the model becomes deterministic — the level stops updating entirely.\r\n\r\n**Agreement:** Yes, they agree on the mechanism: smaller α = slower adaptation = more inert level. But they frame it differently: the detection paper sees small α as *helpful* (preserves the change signal in errors), while the multi-step paper sees it as *harmful* (over-shrinking makes the model unresponsive). Same math, opposite practical implications."
+ },
+ {
+  "answer": "QPDKYC",
+  "question": "cross#C3",
+  "text": "| Paper | Prediction interval / quantile evaluation measures |\n|---|---|\n| Complex exponential smoothing | Mean scaled interval score (MSIS). |\n| Online Detection of Forecast Model Inadequacies | None. |\n| Multi-step estimators and shrinkage effect | None. |\n| Staying Positive | Scaled pinball score (SPS), quantile bias and quantile precision. |\n| A new taxonomy for vector exponential smoothing | Relative pinball loss for upper and lower interval bounds (rPinballU and rPinballL), and empirical coverage. |\n\nAll three papers that quantitatively evaluate prediction intervals consider 95% intervals, although *Staying Positive* also evaluates 99 quantile levels."
+ },
+ {
+  "answer": "QUMNVV",
+  "question": "cross#R3",
+  "text": "**Online detection** — α governs how fast the model *adapts*: after a mean shift δ at the changepoint, the expected one-step error is δ(1−α)^{s−1}, decaying geometrically to zero for any 0 < α < 1. Larger α ⇒ faster adaptation ⇒ the shift disappears from the errors sooner, so ETS(A,N,N) violates the incomplete-adjustment assumption and only variance changes remain detectable. Smaller α ⇒ slower decay ⇒ the change stays visible longer.\n\n**Multi-step estimators** — α governs how much the model *is shrunk*: multi-step losses pull α toward zero, so as h → ∞ ETS(A,N,N) becomes a deterministic level. Shrinkage is stronger for long horizons and small samples; MSE₁ gives the least biased/most efficient α when it is non-zero, while GTMSE shrinks more mildly. [location] adds that MSCE shrinks most only for small α — at α = 0.7, MSE_h shrinks more.\n\n**Do they agree on smaller α?** Yes, on its effect: both make α near zero a model that barely responds to new observations — in the detection paper the error decays by (1−α) per step (slow adaptation), in the estimation paper α → 0 is a fixed, deterministic level (no adaptation). They differ in what α *does* in the argument: a property of the data-generating/forecasting model that determines detectability, versus a parameter being distorted by the choice of estimator. The detection paper's misprint correction also notes the printed [location] formula agrees with the corrected one only when λ = 0, but the return-to-zero conclusion is unaffected."
+ },
+ {
+  "answer": "R37U73",
+  "question": "cross#I3",
+  "text": "**Two data sets cannot be obtained publicly:**\r\n\r\n- **Royal Mail parcel delivery volumes** (in *Online Detection of Forecast Model Inadequacies Using Forecast Errors*): the paper states that “The data for the Royal Mail example is not available.” (By contrast, the NHS A&E admissions data from the same paper “is available from the corresponding author upon reasonable request.”)\r\n\r\n- **EVs charging data** ([location] example in *Staying positive*): the paper states that “The data from [location] cannot be shared publicly due to non-disclosure agreement.” (Simulated data from earlier sections can have their source code shared on request.)\r\n\r\nAll other data sets used in the five papers (M1/M3/M4/tourism competitions, M5, HadCRUT temperature series, and the simulated series) are publicly available."
+ },
+ {
+  "answer": "R3QCJK",
+  "question": "cross#I3",
+  "text": "Two papers analyse data with restricted or incomplete access:\n\n- **Staying Positive:** The daily electric vehicle charging demand dataset (511 observations) cannot be publicly shared because of a non-disclosure agreement. The R code is available on reasonable request. \n- **Online Detection of Forecast Model Inadequacies:** The Royal Mail parcel delivery application uses forecast errors only. Even the authors did not have access to the underlying parcel volumes or forecasts. The supplied paper does not specify whether the forecast errors themselves can be shared. \n\nThe supplied materials identify no explicit access restrictions for the other datasets."
+ },
+ {
+  "answer": "RD4XPH",
+  "question": "cross#C1",
+  "text": "| Paper | Simulation replications |\n|---|---:|\n| Complex exponential smoothing | No simulation |\n| Online Detection of Forecast Model Inadequacies | 1,000 |\n| Multi-step estimators and shrinkage effect | 500 |\n| Staying Positive | 10,000 and 10,000 |\n| A new taxonomy for vector exponential smoothing | 1,000 |\n\nThese are replication counts per experimental scenario, where applicable."
+ },
+ {
+  "answer": "RFJVVK",
+  "question": "cross#I4",
+  "text": "No. None of the five papers includes a machine learning method (neural network, gradient boosting, etc.) in its experimental comparisons. All benchmarks are statistical: ETS, ARIMA, Theta, CES, SCUM combinations, seasonal ARIMA, and (in the VETS paper) univariate ETS variants."
+ },
+ {
+  "answer": "RQX734",
+  "question": "cross#R3",
+  "text": "- **Online Detection:** Following a change in the mean, expected forecast errors decay towards zero at a rate governed by \\(1-\\alpha\\). A smaller \\(\\alpha\\) means slower adaptation, so the change remains visible in forecast errors for longer. \n- **Multi-step estimators:** Minimising multi-step forecast errors shrinks \\(\\alpha\\) towards zero, making ETS(A,N,N) more conservative and ultimately reducing it to a constant-level model. \n\n**Yes, they agree:** a smaller \\(\\alpha\\) makes the model less responsive to new observations. The first paper examines the consequences for change detection, while the second examines the consequences for estimation and forecasting."
+ },
+ {
+  "answer": "RUE9NP",
+  "question": "cross#C3",
+  "text": "* ***Complex exponential smoothing*:** Mean scaled interval score (MSIS).\r\n* ***Online Detection of Forecast Model Inadequacies Using Forecast Errors*:** Evaluates none (it mentions prediction intervals becoming miscalibrated, but evaluates changepoint detection using ADD, DP, and FDP rather than interval/quantile accuracy metrics).\r\n* ***Multi-step estimators and shrinkage effect in time series models*:** Evaluates none (it evaluates point forecasts using RMSE, MAE, and ME).\r\n* ***Staying positive: challenges and solutions in using pure multiplicative ETS models*:** Scaled pinball score (sPS), quantile coverage, quantile bias, and quantile precision.\r\n* ***A New Taxonomy for Vector Exponential Smoothing and Its Application to Seasonal Time Series*:** 95% coverage and relative pinball values for the upper and lower bounds (rPinballU and rPinballL)."
+ },
+ {
+  "answer": "RWVVPV",
+  "question": "cross#R3",
+  "text": "**Online detection of forecast model inadequacies:** A larger α makes the model adapt faster to changes in the mean, so forecast errors return to zero more quickly. A smaller α makes mean changes easier to detect because forecast bias persists longer. \n\n**Multi-step estimators:** Multi-step loss functions shrink α towards zero, increasingly so for longer forecast horizons. This produces slower level changes and less sensitivity to new information, eventually yielding a global level model. \n\n**Yes, they agree:** a smaller α gives relatively more weight to historical observations and makes the model less responsive to recent data. The papers examine different implications of this same property."
+ },
+ {
+  "answer": "RXWEVT",
+  "question": "cross#R5",
+  "text": "Both report better accuracy than ETS, but the conclusions about statistical significance differ in specificity:\n\n- **CES:** Some accuracy improvements are statistically significant, but not all. The paper does not identify whether the CES–ETS difference specifically is significant. \n- **VETS:** Outperforms univariate ETS, but the differences are not statistically significant. \n\nTherefore, the supplied material is insufficient to establish whether they reach the same conclusion specifically against ETS."
+ },
+ {
+  "answer": "RYCUYD",
+  "question": "cross#C2",
+  "text": "| Paper | smooth version(s) reported |\n|---|---|\n| Complex exponential smoothing | v3.1.2 (`auto.ces`, `es`, `auto.ssarima`) |\n| Online detection of forecast model inadequacies | v4.0.2 (Svetunkov 2024 reference; `es`) |\n| Staying positive | v3.2.0 (`sim.es`, `adam`, `auto.adam`) |\n| A new taxonomy for vector exponential smoothing | v3.1.1 (`adam`; plus legion v0.1.0, greybox v0.6.9) |\n| Multi-step estimators and shrinkage effect | v2.5.3 (simulation: `sim.es`, `es`, `ssarima`) and v3.2.1 (applications: `msarima`, `es`) |"
+ },
+ {
+  "answer": "T3PMRF",
+  "question": "cross#R3",
+  "text": "- **Online detection of forecast model inadequacies:** Following a change in mean, the expected forecast error decays by a factor of \\(1-\\alpha\\) at each step. A smaller α therefore means slower adaptation to the change. \n- **Multi-step estimators and shrinkage effect:** Multi-step estimation shrinks α towards zero as the forecast horizon increases, making the model increasingly deterministic and less adaptive. \n\n**Yes, they agree:** a smaller α makes ETS(A,N,N) less responsive to new observations. The first examines the consequences for change detection; the second examines how multi-step estimation induces this behaviour."
+ },
+ {
+  "answer": "T9NR9Q",
+  "question": "cross#C2",
+  "text": "Each of the five papers reports the following `smooth` package version(s):\r\n\r\n* ***Complex exponential smoothing*:** **v3.1.2**\r\n* ***Online Detection of Forecast Model Inadequacies Using Forecast Errors*:** **v4.0.2** (given in the paper's reference entry)\r\n* ***Multi-step estimators and shrinkage effect in time series models*:** **v2.5.3** (for the [location] simulation experiments) and **v3.2.1** (for the [location] empirical evaluation and the reference list; [location] does not restate the version)\r\n* ***Staying Positive: Challenges and Solutions in Using Pure Multiplicative ETS Models*:** **v3.2.0**\r\n* ***A new taxonomy for vector exponential smoothing and its application to seasonal time series*:** **v3.1.1**"
+ },
+ {
+  "answer": "T9T7Y9",
+  "question": "cross#I1",
+  "text": "**Complex exponential smoothing** is the only one.\n\n- **Excludes 10 of the 100,000 M4 series**, leaving 99,990: IDs 19357, 43160, 51552, 62738, 92370, 92435, 93159, 93196, 93412, 93491.\n- **Why:** these series have influential outliers and structural breaks on which ETS broke down, so they were dropped to keep the comparison feasible.\n- **Caveat:** this selects series on the failure of one of the compared methods, which could bias the M4 results in CES's favour."
+ },
+ {
+  "answer": "TCFNQA",
+  "question": "cross#C3",
+  "text": "**1. Complex exponential smoothing** \r\nMSIS (mean scaled interval score) of the 95% prediction intervals (reported as means and medians across series).\r\n\r\n**2. Online Detection of Forecast Model Inadequacies Using Forecast Errors** \r\nNone. (It monitors one-step forecast errors for changepoints; it does not evaluate prediction intervals or quantile forecasts.)\r\n\r\n**3. Multi-step estimators and shrinkage effect in time series models** \r\nNone. (Evaluations use RMSE, MAE and ME on point forecasts; interval/quantile accuracy is not assessed.)\r\n\r\n**4. Staying Positive: Challenges and Solutions in Using Pure Multiplicative ETS Models** \r\nScaled pinball score (SPS), quantile bias, and quantile precision (across 99 quantile levels).\r\n\r\n**5. A new taxonomy for vector exponential smoothing...** \r\nCoverage of the 95% prediction intervals, plus relative pinball scores for the upper and lower bounds (rPinballU and rPinballL)."
+ },
+ {
+  "answer": "TENRJA",
+  "question": "cross#R4",
+  "text": "**Complex exponential smoothing:** Uses the connection to show that CES has an underlying ARMA(2,2) representation — but with a restricted parameter space where AR and MA coefficients are linked through the complex smoothing parameter. This shows CES can produce both stationary and non-stationary trajectories with smooth transitions between them, unlike conventional ETS which is restricted to non-stationary forms.\r\n\r\n**Multi-step estimators:** Uses the state space ↔ ARIMA connection (via the SSOE framework) to derive the shrinkage mechanism analytically — showing how multi-step loss functions force the MA parameters toward the AR polynomials (e.g., ARIMA(1,1,1) degenerating to ARIMA(1,0,0) as horizon increases), explaining why these estimators produce more robust but potentially over-shrunk models."
+ },
+ {
+  "answer": "TEVDQY",
+  "question": "cross#R4",
+  "text": "* ***Complex exponential smoothing*:** Derives the underlying $\\text{ARMA}(2,2)$ model (and $\\text{SARIMA}(2,0,2m+2)(2,0,0)_m$ for seasonal CES) directly from the CES state-space equations to show:\r\n * **Tied coefficients and distinct parameter space:** All four $\\text{ARMA}(2,2)$ coefficients are functions of the same two smoothing parameters ($\\alpha_0, \\alpha_1$), giving CES a different parameter space from a general $\\text{ARMA}(2,2)$ model that is not restricted to stationary processes.\r\n * **Stability conditions:** The invertibility conditions of the underlying $\\text{ARMA}(2,2)$ model determine the stability region of CES (where weights on older observations decline).\r\n* ***Multi-step estimators and shrinkage effect in time series models*:** Represents ARIMA models within the single-source-of-error (SSOE) state-space framework alongside ETS models to show:\r\n * **Unified shrinkage mechanism:** Multi-step loss functions shrink the dynamic parameters of both ARIMA and ETS models toward zero in finite samples, whereas static regression parameters experience no shrinkage.\r\n * **Model degeneration:** For an $\\text{ARIMA}(1,1,1)$ model, multi-step estimation pushes the parameters toward boundary values as the forecast horizon grows, degenerating the model into a restricted $\\text{ARIMA}(1,0,0)$ (or, as corrected in the paper, a deterministic level at $\\hat{\\phi}_1 = 0, \\hat{\\theta}_1 = -1$)."
+ },
+ {
+  "answer": "TH4VAD",
+  "question": "cross#R1",
+  "text": "- **Vector Exponential Smoothing:** On M5, **ETS LN** is slightly more accurate than the other univariate ETS benchmarks on longer histories, but VETS models are almost always more accurate. ETS LN ranks worse on shorter histories, although the MCB test finds **no statistically significant accuracy differences**.\r\n- **Staying Positive:** The corresponding **Akram approach** achieves better mean scaled pinball scores, mainly because of central quantiles. Its tail-quantile performance and calibration are similar to ETS models using positive distributions directly, so it offers **no clear practical advantage**.\r\n\r\n**They do not take quite the same position on logarithms.** The VETS paper treats modelling the logarithms with lognormal errors as a reasonable, natural way to formulate pure multiplicative models. *Staying Positive* regards the log transformation as **detached from the ETS framework** and restrictive because it prevents mixed ETS models; it therefore favors fitting ETS directly with Log-Normal, Gamma, or Inverse Gaussian distributions. Both nevertheless find the log-scale approach empirically competitive."
+ },
+ {
+  "answer": "TNRCEK",
+  "question": "cross#I4",
+  "text": "**No.** None of the five papers compares its method with a machine learning method in its experiments:\r\n\r\n* ***Complex exponential smoothing*:** Compares only against statistical time series methods and combinations: ETS, ARIMA, the Theta method, SCUM, and SCUM(noCES).\r\n* ***Online Detection of Forecast Model Inadequacies Using Forecast Errors*:** Notes that its framework can take errors from machine learning models, but its experiments compare only statistical detectors (Page's CUSUM on ARMA forecast errors, ETS forecast errors, and raw data).\r\n* ***Multi-step estimators and shrinkage effect in time series models*:** Compares parameter estimators ($\\text{MSE}_1$, $\\text{MSE}_h$, TMSE, GTMSE, MSCE, and GPL) within linear state-space ETS and ARIMA models.\r\n* ***Staying Positive: Challenges and Solutions in Using Pure Multiplicative ETS Models*:** Compares pure multiplicative ETS models across different error distributions against Akram's logarithmic ETS model and additive ETS.\r\n* ***A new taxonomy for vector exponential smoothing and its application to seasonal time series*:** Compares vector exponential smoothing variants (VETS F and VETS D) against univariate ETS models (ETS LN, ETS via `adam`, and ETS via `ets`)."
+ },
+ {
+  "answer": "TNRETA",
+  "question": "cross#I4",
+  "text": "**No.**\r\n\r\nNone of the five papers compares its method in the reported experiments with a machine-learning method (neural network, gradient boosting, random forest, or similar). The benchmarks used are classical time-series models and procedures: ETS variants, ARIMA/SARIMA, the Theta method, combinations of those, Raw CUSUM, and different error distributions or multi-step estimators within the same state-space family."
+ },
+ {
+  "answer": "TPR7UD",
+  "question": "cross#C2",
+  "text": "| Paper | `smooth` version(s) |\n|---|---|\n| Complex exponential smoothing | **3.1.2** |\n| Online Detection of Forecast Model Inadequacies | **4.0.2** |\n| Multi-step estimators and shrinkage effect | **2.5.3, 3.2.1** |\n| Staying Positive | **3.2.0** |\n| A new taxonomy for vector exponential smoothing | **3.1.1** |\n\n**Note:** The multi-step estimators paper explicitly reports 2.5.3 for its simulation experiment and 3.2.1 for its temperature data application and bibliographic reference."
+ },
+ {
+  "answer": "TQQWDT",
+  "question": "cross#R2",
+  "text": "- **A New Taxonomy for Vector Exponential Smoothing:** For its log-formulated, lognormal pure multiplicative VETS models, point forecasts correspond to **conditional geometric means**, which also equal the **medians**—not arithmetic means. Arithmetic means require the lognormal variance correction.\r\n- **Staying Positive:** Conventional point forecasts from pure multiplicative ETS models generally **do not correspond to any known distributional statistic**. They coincide with conditional geometric means only in special cases; more generally, point forecast ≤ geometric conditional mean ≤ arithmetic conditional mean.\r\n\r\n**Yes, they are consistent once scope is considered.** Both reject treating these forecasts generally as arithmetic conditional expectations. The VETS statement concerns its specific lognormal formulation, whereas *Staying Positive* warns against extending that geometric-mean interpretation to conventional multiplicative ETS models generally."
+ },
+ {
+  "answer": "U494JK",
+  "question": "cross#C2",
+  "text": "**Complex exponential smoothing**: 3.1.2.\r\n\r\n**Online Detection of Forecast Model Inadequacies Using Forecast Errors**: 4.0.2.\r\n\r\n**Multi-step estimators and shrinkage effect in time series models**: 2.5.3 and 3.2.1.\r\n\r\n**Staying positive**: 3.2.0.\r\n\r\n**A new taxonomy for vector exponential smoothing**: 3.1.1."
+ },
+ {
+  "answer": "U4NQKK",
+  "question": "cross#R4",
+  "text": "- **Complex exponential smoothing:** Shows that CES is equivalent to a restricted ARMA(2,2) model, whose four coefficients depend on just two smoothing parameters. It uses this connection to establish stability conditions and demonstrate that CES can represent both stationary and non-stationary processes. \n- **Multi-step estimators:** Uses a common state space representation of ARIMA and ETS models to explain why minimising multi-step forecast errors implicitly shrinks dynamic parameters, producing simpler, more conservative models. \n\nIn short, the first uses the connection to explain **model properties**, while the second uses it to explain **estimator behaviour**."
+ },
+ {
+  "answer": "UAPWVU",
+  "question": "cross#I2",
+  "text": "**A new taxonomy for vector exponential smoothing and its application to seasonal time series** is the only paper that evaluates on M5 data.\r\n\r\nIt prepares the Walmart sales data by:\r\n\r\n- Aggregating them to **monthly frequency and department/store level**, yielding 70 series of 63 observations.\r\n- Using `adam` to classify series as seasonal or non-seasonal and trended or non-trended; **trended models are excluded**.\r\n- Grouping series by **department and seasonality**, then removing a one-series group. This leaves **69 series**: 57 in seven seasonal groups and 12 in four non-seasonal groups.\r\n- Testing two histories with the same 12-month holdout: **51 observations for training** in the long-history case, and **24 for training** in the short-history case."
+ },
+ {
+  "answer": "UD7VPU",
+  "question": "cross#I5",
+  "text": "**No.** None of the five papers evaluates a method on intermittent demand data:\r\n\r\n* ***Complex exponential smoothing*:** Evaluates on the M1, M3, M4, and Tourism forecasting competition datasets.\r\n* ***Online Detection of Forecast Model Inadequacies Using Forecast Errors*:** Evaluates on simulated ARMA/ETS series, Royal Mail daily parcel forecast errors, and monthly hospital admissions for gallstones.\r\n* ***Multi-step estimators and shrinkage effect in time series models*:** Evaluates on simulated series, Greenland monthly surface temperatures, and monthly airline passenger totals.\r\n* ***Staying Positive: Challenges and Solutions in Using Pure Multiplicative ETS Models*:** Evaluates on simulated series, one M3 series, and a strictly positive daily electric vehicle charging dataset (noting that it studies continuous strictly positive observations rather than the intermittent/missing-data extensions developed in separate work).\r\n* ***A new taxonomy for vector exponential smoothing and its application to seasonal time series*:** Evaluates on simulated quarterly data and 69 monthly department-level retail sales series aggregated from the M5 competition."
+ },
+ {
+  "answer": "UDPD73",
+  "question": "cross#R1",
+  "text": "**A New Taxonomy for Vector Exponential Smoothing:** The log-transformed model (ETS LN) performs slightly better than the two conventional univariate multiplicative ETS benchmarks in forecasting accuracy, although VETS generally performs better. The authors favour modelling in logarithms and argue that geometric means are more natural forecasts for pure multiplicative models. \n\n**Staying Positive:** The log-transformed model (Akram’s approach) performs better in terms of average pinball loss, mainly because of its performance around the centre of the predictive distribution. It offers no obvious practical advantage in the tails. \n\n**Do they agree? No.** The first paper explicitly adopts the logarithmic formulation. The second prefers retaining the original ETS framework with positive error distributions, arguing that the logarithmic approach introduces a separate family of models, complicates model selection and does not accommodate mixed ETS models. \n\nThe difference is therefore more about modelling philosophy than empirical performance: both find the logarithmic approach competitive."
+ },
+ {
+  "answer": "UHD3E4",
+  "question": "cross#I1",
+  "text": "**Complex exponential smoothing** (Svetunkov, Kourentzes & Ord).\n\n- **Excludes 10 series**: IDs 19357, 43160, 51552, 62738, 92370, 92435, 93159, 93196, 93412, 93491.\n- **Why**: they have extreme properties — influential outliers and structural breaks — which caused the benchmark ETS model to break down."
+ },
+ {
+  "answer": "UJYNVC",
+  "question": "cross#R2",
+  "text": "- **A new taxonomy for vector exponential smoothing:** Point forecasts correspond to geometric means (equivalently, medians under log-normality), rather than arithmetic means. \n- **Staying Positive:** Conventional multi-step point forecasts generally correspond to neither geometric nor arithmetic means, with the ordering: point forecast ≤ geometric mean ≤ arithmetic mean. \n\n**The statements are consistent** because the papers use different model formulations. VETS is linear on the logarithmic scale with zero-mean log errors, whereas conventional multiplicative ETS assumes unit-mean multiplicative errors on the original scale."
+ },
+ {
+  "answer": "UKUVXK",
+  "question": "cross#R3",
+  "text": "**Online detection…**: For ETS(A,N,N), a larger \\(\\alpha\\) makes the model adapt more quickly to new data (forecast errors return to zero faster after a mean change); a smaller \\(\\alpha\\) places more weight on historical values and makes the model less sensitive to recent data, so that mean changes remain visible in the forecast errors for longer.\r\n\r\n**Multi-step estimators…**: Multi-step loss functions shrink the estimated \\(\\hat{\\alpha}\\) of ETS(A,N,N) toward zero (more strongly for longer horizons and for MSE\\(_h\\)). A smaller \\(\\alpha\\) produces a more persistent, slower-adapting model that asymptotically approaches a global level.\r\n\r\nThey agree that a smaller \\(\\alpha\\) makes the model less responsive to recent observations and more reliant on historical values."
+ },
+ {
+  "answer": "UM37R9",
+  "question": "cross#C2",
+  "text": "| Paper | `smooth` version(s) |\n|---|---|\n| Complex exponential smoothing | 3.1.2 |\n| Online Detection of Forecast Model Inadequacies | 4.0.2 |\n| Multi-step estimators and shrinkage effect | 2.5.3 and 3.2.1 |\n| Staying Positive | 3.2.0 |\n| A new taxonomy for vector exponential smoothing | 3.1.1 |\n\nOnly **Multi-step estimators** reports two versions: 2.5.3 for simulations and 3.2.1 for real-data applications."
+ },
+ {
+  "answer": "UMYMYV",
+  "question": "cross#I1",
+  "text": "**Complex exponential smoothing**\r\n\r\nIt evaluates CES on the M4 competition data after excluding 10 series (IDs 19357, 43160, 51552, 62738, 92370, 92435, 93159, 93196, 93412 and 93491). \r\n\r\nThose series were removed because influential outliers and structural breaks caused the ETS benchmark to break down."
+ },
+ {
+  "answer": "UQYEEW",
+  "question": "cross#C2",
+  "text": "**Complex exponential smoothing:** smooth 3.1.2 \r\n\r\n**Online detection of forecast model inadequacies:** smooth 4.0.2 \r\n\r\n**Multi-step estimators and shrinkage effect:** smooth 2.5.3 (simulations) and smooth 3.2.1 (applications) \r\n\r\n**Staying Positive:** smooth 3.2.0 \r\n\r\n**Vector exponential smoothing:** smooth 3.1.1"
+ },
+ {
+  "answer": "UX4HN3",
+  "question": "cross#I2",
+  "text": "**A new taxonomy for vector exponential smoothing and its application to seasonal time series.**\n\nThe authors prepare the M5 data as follows:\n\n- Aggregate sales to monthly frequency and department-store level, obtaining 70 series of 63 observations.\n- Classify series by trend and seasonality using `adam`.\n- Group series by department and seasonality, removing one singleton group, leaving 69 series in 11 groups (7 seasonal and 4 non-seasonal).\n- Exclude models with trend components.\n- Evaluate two training lengths (51 and 24 months), using the same final 12 months as the holdout sample."
+ },
+ {
+  "answer": "V3AKFF",
+  "question": "cross#R4",
+  "text": "- **Complex Exponential Smoothing:** It rewrites CES as an **ARMA(2,2)** model whose AR and MA coefficients are nonlinearly linked through the complex smoothing parameter. This helps characterize CES’s **stationarity and invertibility/stability regions** and shows how it can generate both stationary and non-stationary trajectories.\r\n- **Multi-step Estimators:** It uses the single-source-of-error state-space framework, which encompasses both ETS and ARIMA, to explain why multi-step loss functions cause **parameter shrinkage**. This produces smoother, less reactive models; for example, shrinkage of ETS(A,N,N)’s \\(\\alpha\\) corresponds through \\(\\theta=\\alpha-1\\) to behavior in ARIMA(0,1,1). It also shows that multi-step estimation can make ARIMA(1,1,1) degenerate into a restricted ARIMA(1,0,0).\r\n\r\nIn short: **CES uses the connection to characterize model dynamics; the multi-step paper uses it to explain estimation-induced shrinkage.**"
+ },
+ {
+  "answer": "VAMTRU",
+  "question": "cross#R5",
+  "text": "**No**, they do not reach the same conclusion:\r\n\r\n* ***Complex exponential smoothing* (Nemenyi tests):** Finds that while CES achieves the best mean rank on RMSSE and MASE across the M1, M3, and Tourism data, **not all** of the differences between CES and the individual benchmarks (ETS, ARIMA, and Theta) are statistically significant at the 5% level (only the SCUM combination is statistically significantly better than every other method on all three error measures).\r\n* ***A new taxonomy for vector exponential smoothing* (MCB test on rMAE):** Finds that **none** of the differences among the five compared models (VETS F, VETS D, and the three univariate ETS benchmarks) on the M5 departmental data are shown to be statistically significant."
+ },
+ {
+  "answer": "VCQNVR",
+  "question": "cross#R2",
+  "text": "- **A new taxonomy for vector exponential smoothing:** Point forecasts of pure multiplicative VETS models correspond to geometric means (and medians), rather than arithmetic means. \n- **Staying Positive:** Conventional point forecasts of pure multiplicative ETS models generally correspond to neither the conditional arithmetic nor geometric mean, and lie below both. \n\n**The statements are not equivalent**, but they are not necessarily contradictory: the first concerns VETS formulated in logarithms, while the second concerns conventional multiplicative ETS without logarithmic transformation."
+ },
+ {
+  "answer": "VDTQVC",
+  "question": "cross#R2",
+  "text": "**A new taxonomy for vector exponential smoothing**: For its pure multiplicative models (additive ETS applied to logarithms), the point forecasts correspond to geometric means (which equal the medians under the implied log-normal distribution). It notes that conventional pure multiplicative ETS point forecasts do not match conditional (arithmetic) expectations and argues that geometric means are the more natural choice.\r\n\r\n**Staying positive**: For pure multiplicative ETS models, the usual point-forecast formula does not correspond to any standard statistic of the predictive distribution. It coincides with the conditional geometric mean only in special cases (e.g., zero persistence vector); in general the point forecast \\(\\le\\) geometric mean \\(\\le\\) arithmetic conditional expectation, so the forecasts are biased relative to the mean.\r\n\r\nThe statements are consistent in recognising that the conventional point forecasts are not arithmetic conditional expectations and in linking them to geometric means, but they differ in precision: the taxonomy paper treats the log-based forecasts as exactly the geometric means, while Staying positive shows that the classical multiplicative formula matches the geometric mean only under restrictive conditions."
+ },
+ {
+  "answer": "VEPMUU",
+  "question": "cross#C3",
+  "text": "**Complex exponential smoothing** \r\nMSIS (mean scaled interval score) of the 95 % prediction intervals (reported as mean and median).\r\n\r\n**Online detection of forecast model inadequacies** \r\nNone (the experiments evaluate changepoint detection delay, probability and false-alarm rate on forecast errors, not interval or quantile accuracy).\r\n\r\n**Multi-step estimators and shrinkage effect** \r\nNone (only point-forecast RMSE, MAE and ME).\r\n\r\n**Staying Positive** \r\nScaled pinball score (SPS), quantile bias and quantile precision (across 99 quantile levels); the real-data example also checks that 95 % intervals remain positive.\r\n\r\n**Vector exponential smoothing** \r\nCoverage of the 95 % prediction interval, plus relative upper and lower pinball scores (rPinballU, rPinballL)."
+ },
+ {
+  "answer": "VKJRQV",
+  "question": "cross#R2",
+  "text": "**VETS paper (“A new taxonomy for vector exponential smoothing”)** \r\nPoint forecasts of pure multiplicative VETS (formulated on logarithms) are geometric means, which equal the medians. It also notes that conventional pure multiplicative ETS point forecasts do not correspond to conditional expectations.\r\n\r\n**Staying Positive paper** \r\nFor conventional pure multiplicative ETS models, the usual multi-step point forecast \\(\\hat{y}_{t+h}\\) is in general neither the conditional arithmetic mean nor the conditional geometric mean. It satisfies \r\n\\[\\hat{y}_{t+h} \\le \\tilde{y}_{t+h} \\le \\mu_{y,t+h}\\] \r\n(when smoothing parameters are non-zero), with equality only in special cases (\\(h=1\\), short horizons for non-trended seasonal models, or ETS(M,N,N)).\r\n\r\n**Consistency** \r\nYes. The VETS statement concerns the log-space formulation (whose exponentiated forecasts are geometric means/medians). The Staying Positive statement concerns the conventional multiplicative formulation (whose usual point forecasts lie at or below the geometric mean and do not match conditional expectations). Both papers agree that conventional pure multiplicative ETS point forecasts do not equal the conditional expectations."
+ },
+ {
+  "answer": "VRMXXK",
+  "question": "cross#I4",
+  "text": "No. All benchmarks are statistical or simple methods:\n\n- **Complex exponential smoothing** — ETS, automatic ARIMA, Theta, and the SCUM median combinations.\n- **Vector exponential smoothing** — three univariate ETS variants (ETS LN, ETS ADAM, `forecast::ets`), plus Naive as the scaling benchmark; no ML model among the nine PIC variants either.\n- **Staying positive** — pure multiplicative ETS with four error distributions, AICc selection, Akram's log‑ETS, and additive Normal ETS.\n- **Multi-step estimators** — six loss-function estimators of the same state space models; comparisons are between estimators, not model classes.\n- **Online detection** — Raw CUSUM vs. ARMA/ETS forecast-error detectors, and a comparison with *model-based sequential changepoint detection* on GRP data — a statistical, not ML, alternative. Machine learning appears only in the framework's [location], which notes that any forecasting approach, including machine learning or expert judgement, can supply the errors; none is actually tested."
+ },
+ {
+  "answer": "VRN7H4",
+  "question": "cross#C1",
+  "text": "* *Complex exponential smoothing*: No simulation.\r\n* *Online Detection of Forecast Model Inadequacies Using Forecast Errors*: **1,000**.\r\n* *Multi-step estimators and shrinkage effect in time series models*: **500**.\r\n* *Staying positive: challenges and solutions in using pure multiplicative ETS models*: **10,000** (Experiment 1) and **10,000** (Experiment 2).\r\n* *A New Taxonomy for Vector Exponential Smoothing and Its Application to Seasonal Time Series*: **1,000**."
+ },
+ {
+  "answer": "VTUF3Y",
+  "question": "cross#I4",
+  "text": "**No.**\r\n\r\nNone of the five papers (Complex Exponential Smoothing, Online Detection of Forecast Model Inadequacies, Multi-step Estimators and Shrinkage Effect, Staying Positive, or Vector Exponential Smoothing) compare their proposed methods against machine learning approaches such as neural networks or gradient boosting in their experiments or simulations. All evaluations rely on statistical benchmarks (e.g., classical ETS, ARIMA variants), simulation studies, or real datasets (e.g., M5 competition data) using traditional time-series metrics. ML methods are mentioned only in passing (e.g., M5 context in the first paper) without direct comparison."
+ },
+ {
+  "answer": "VUFEUK",
+  "question": "cross#R3",
+  "text": "* ***Online detection of forecast model inadequacies using forecast errors*:** Shows that after a shift of size $\\delta_{\\mu,m}$ in the mean of the data, the expected forecast error $s$ steps later is $\\delta_{\\mu,m}(1-\\alpha)^{s-1}$. When $0 < \\alpha < 1$, this error decays back to zero as $s$ grows, and it decays **faster for larger $\\alpha$** (meaning a **smaller $\\alpha$ causes the model to adapt more slowly**, leaving the mean shift visible in its forecast errors for longer).\r\n* ***Multi-step estimators and shrinkage effect in time series models*:** Shows that multi-step loss functions shrink $\\hat{\\alpha}$ toward zero in finite samples, turning $\\text{ETS}(\\text{A},\\text{N},\\text{N})$ into a **deterministic model** (a constant level that stops adapting to new observations) as $h \\to \\infty$. It also notes that $\\text{ETS}(\\text{A},\\text{N},\\text{N})$ has multi-step coefficient $\\hat{c}_j = \\hat{\\alpha}$ and $h$-step conditional variance $s_h^2 = s_1^2(1 + (h-1)\\hat{\\alpha}^2)$, so a **smaller $\\alpha$ reduces the multi-step forecast error variance** (and covariance across horizons).\r\n\r\n**Do they agree on what a smaller $\\alpha$ does?**\r\n**Yes.** Both papers rely on the exact same mechanism: a smaller $\\alpha$ reduces how much weight the model puts on recent forecast errors when updating its level. In *Online detection*, this appears as slower adaptation to a shift in the data's mean (taking the extreme limit of no adaptation at $\\alpha = 0$), while in *Multi-step estimators*, this same reduced responsiveness makes the model more deterministic and lowers the growth of forecast variance over multi-step horizons."
+ },
+ {
+  "answer": "VYTVTP",
+  "question": "cross#I2",
+  "text": "**A New Taxonomy for Vector Exponential Smoothing and Its Application to Seasonal Time Series** (Svetunkov, Chen & Boylan) is the only one of the five that evaluates its method on M5 data.\r\n\r\nIt prepares the data by:\r\n- Aggregating the original (intermittent) daily series to monthly frequency and to the department-store level, yielding 70 series of 63 observations each.\r\n- Classifying series as seasonal or non-seasonal (most are seasonal and non-trended) via `adam` from the `smooth` package with admissible bounds, then grouping them by department-store categories (listed in [location]).\r\n- Dropping the final singleton group.\r\n- Running two experiments that share the same 12-observation holdout: full history (51 observations for estimation) and a short history (last 36 observations, with 24 used for fitting)."
+ },
+ {
+  "answer": "W4N4TH",
+  "question": "cross#R2",
+  "text": "**Staying positive** (Svetunkov & Boylan) states that the usual point-forecast formula for pure multiplicative ETS models (the recursive expression that becomes [location] in their log-state-space form) “does not correspond to any known statistics of a distribution.” It coincides with the conditional geometric expectation only in the special case \\(g = 0_k\\) (no error-driven state updates); in general one has \r\n\\[\r\n\\hat{y}_{t+h} \\le \\check{y}_{t+h} \\le \\mu_{y,t+h},\r\n\\] \r\nwhere \\(\\check{y}_{t+h}\\) is the conditional geometric mean and \\(\\mu_{y,t+h}\\) the arithmetic conditional expectation (with equality of all three only under further restrictive conditions).\r\n\r\n**A new taxonomy for vector exponential smoothing** (Svetunkov et al.) defines pure multiplicative VETS models by applying an additive state-space model to the logarithms of the data (with log-normal errors). Under that construction “the point forecasts from the model (4) correspond to geometric means (equal to medians in this case) rather than arithmetic means.” The authors explicitly prefer this interpretation, noting that the classical multiplicative-ETS point forecasts already fail to equal conditional expectations (citing Hyndman et al., 2008).\r\n\r\nThe two statements are consistent: both affirm that ordinary pure-multiplicative point forecasts do not equal arithmetic means, and both treat geometric means as the more natural quantity. They differ only in formulation—the vector paper’s log-transform definition makes the point forecasts exactly the geometric means by construction, while “Staying positive” shows that the conventional multiplicative recursion equals the geometric mean only in special cases."
+ },
+ {
+  "answer": "WMFR4T",
+  "question": "cross#R4",
+  "text": "**Complex exponential smoothing** — uses the equivalence to *characterise the new model's properties*. CES is shown to have an underlying ARMA(2,2) (seasonal CES: SARIMA(2,0,2ₘ+2)(2,0,0)ₘ), but with the AR and MA coefficients non-linearly linked through the single complex smoothing parameter. This restricts the AR coefficient space and shows that CES spans stationary *and* non-stationary trajectories, transitioning smoothly between them without model selection; ETS stability corresponds to ARIMA invertibility, so stationarity need not be imposed.\n\n**Multi-step estimators** — uses the SSOE state space form as a *common umbrella for ETS and ARIMA* to explain estimation behaviour. Because multi-step loss functions minimise the h-steps-ahead variance σ²₁(1+Σcⱼ²), with cⱼ = w′F^{j−1}g, they implicitly shrink parameters. The ARIMA representation makes the shrinkage concrete (AR terms shrink towards zero faster than MA terms as h grows; e.g. ARIMA(1,1,1) degenerates into ARIMA(1,0,0)), explaining the robustness reported in the literature and the risk of over-shrinking."
+ },
+ {
+  "answer": "WMK3HE",
+  "question": "cross#I1",
+  "text": "The **\"Complex exponential smoothing\"** paper evaluates on the M4 competition data.\r\n\r\nIt excludes **10 series** (19357, 43160, 51552, 62738, 92370, 92435, 93159, 93196, 93412, 93491) — listed in [location] — because their influential outliers and structural breaks made ETS break down. This is flagged as a limitation: the series were selected on the failure of one of the compared methods, which could bias the magnitude of the results."
+ },
+ {
+  "answer": "WXJCA3",
+  "question": "cross#C3",
+  "text": "- **Complex Exponential Smoothing:** **Mean scaled interval score (MSIS)** for 95% prediction intervals.\r\n- **Online Detection of Forecast Model Inadequacies Using Forecast Errors:** **None.** It shows prediction intervals illustratively but does not evaluate their performance.\r\n- **Multi-step Estimators and Shrinkage Effect in Time Series Models:** **None.**\r\n- **Staying Positive:** **Scaled pinball score, quantile coverage, quantile bias, and quantile precision.**\r\n- **A New Taxonomy for Vector Exponential Smoothing:** **95% coverage** and **relative pinball scores for the lower and upper interval bounds** (rPinballL and rPinballU)."
+ },
+ {
+  "answer": "WXKNNN",
+  "question": "cross#R2",
+  "text": "**VETS paper:** States that for pure multiplicative models (on log-transformed data), point forecasts correspond to **geometric means** (equal to medians for the log-normal distribution), not arithmetic means, and argues this is more natural.\r\n\r\n**Staying positive:** States that point forecasts from pure multiplicative ETS models (formulated in the original scale) do **not** correspond to any known statistic of the distribution — they fall between the geometric and arithmetic means, and only coincide with the geometric mean in special cases (e.g., no trend/seasonality, or horizon 1).\r\n\r\n**Consistency:** Broadly consistent in spirit — both reject the conventional interpretation that point forecasts equal conditional expectations — but they differ in framing: VETS (working in logs) claims they *are* geometric means, while Staying positive (working in the original scale) shows they are generally *neither* geometric nor arithmetic means, though the VETS statement is compatible as a special case of the latter."
+ },
+ {
+  "answer": "WXKYDR",
+  "question": "cross#C3",
+  "text": "- **Complex exponential smoothing:** Mean and median **mean scaled interval score (MSIS)** for 95% prediction intervals.\r\n- **Online Detection of Forecast Model Inadequacies Using Forecast Errors:** **None.**\r\n- **Multi-step estimators and shrinkage effect in time series models:** **None.**\r\n- **Staying Positive:** **Scaled pinball score (SPS), quantile bias, and quantile precision** for quantile forecasts.\r\n- **A new taxonomy for vector exponential smoothing:** **Relative pinball losses** for the upper and lower bounds of 95% prediction intervals (**rPinballU** and **rPinballL**), plus **empirical coverage** of those intervals."
+ },
+ {
+  "answer": "X9MUX9",
+  "question": "cross#I1",
+  "text": "**Complex Exponential Smoothing** by Svetunkov, Kourentzes and Ord.\n\nThe authors exclude **10 of the 100,000 M4 time series** because influential outliers and structural breaks caused the benchmark ETS model to break down. The evaluation therefore uses 99,990 series."
+ },
+ {
+  "answer": "XAMRWT",
+  "question": "cross#I1",
+  "text": "**Complex exponential smoothing.**\r\n\r\nIt evaluates CES (and the benchmarks) on the M4 competition data after excluding 10 series (IDs 19357, 43160, 51552, 62738, 92370, 92435, 93159, 93196, 93412 and 93491). \r\n\r\nThose series were removed because influential outliers and structural breaks made the ETS benchmark break down."
+ },
+ {
+  "answer": "XFXWQA",
+  "question": "cross#I1",
+  "text": "**Complex exponential smoothing** is the only paper that evaluates on M4 data. It excludes **10 of the 100,000 series**, leaving **99,990**, because **influential outliers and structural breaks in those series caused the ETS benchmark to break down**."
+ },
+ {
+  "answer": "XYJMTC",
+  "question": "cross#R5",
+  "text": "Both papers report better point forecast accuracy than univariate ETS, but the statistical significance needs to be distinguished.\n\n- **VETS:** The MCB test on rMAE finds no statistically significant differences between VETS and the ETS benchmarks. \n\n- **CES:** The Nemenyi tests find that some differences are statistically significant, but the supplied paper does not specify whether the CES–ETS difference itself is significant. \n\nTherefore, the supplied materials do not establish whether the two papers reach the same conclusion specifically against ETS."
+ },
+ {
+  "answer": "Y3QF37",
+  "question": "cross#I5",
+  "text": "**No.** None of the five papers empirically evaluates a method on intermittent demand data:\r\n\r\n* *A New Taxonomy for Vector Exponential Smoothing and Its Application to Seasonal Time Series* uses the M5 retail dataset—which is inherently intermittent at the daily SKU level—but the authors explicitly **aggregated the data to monthly frequency and department-store level to avoid intermittence**.\r\n* *Staying positive: challenges and solutions in using pure multiplicative ETS models* mentions intermittent demand in [location] as a **potential future/managerial application** (referencing Svetunkov & Boylan, 2023), but its empirical demonstration uses non-intermittent, strictly positive daily EV charging data.\r\n* The remaining three papers (*Complex exponential smoothing*, *Online Detection of Forecast Model Inadequacies Using Forecast Errors*, and *Multi-step estimators and shrinkage effect in time series models*) evaluate methods only on continuous/non-intermittent benchmarks (M1, M3, M4, Tourism, surface temperatures, Air Passengers, Royal Mail parcel volumes, and NHS A&E admissions)."
+ },
+ {
+  "answer": "YEEY37",
+  "question": "cross#I4",
+  "text": "No. None of the five papers compares its method with a machine learning method such as a neural network or gradient boosting.\r\n\r\n- **Complex exponential smoothing:** benchmarks against ETS, ARIMA, the Theta method, and forecast combinations (SCUM).\r\n- **Forecast model inadequacies:** compares detectors on forecast errors vs. raw data; forecasting models used are ARMA and ETS.\r\n- **Multi-step estimators:** compares MSE₁, MSEₕ, TMSE, MSCE, GTMSE, and GPL.\r\n- **Staying positive:** compares ETS models with Normal, Log-Normal, Gamma, and Inverse Gaussian errors, plus Akram's log-ETS.\r\n- **Vector exponential smoothing:** compares VETS variants against univariate ETS models (ets, adam, ETS on logs) and the naive forecast."
+ },
+ {
+  "answer": "YKDKXP",
+  "question": "cross#I2",
+  "text": "**A new taxonomy for vector exponential smoothing** is the only one.\n\nPreparation:\n- M5 Walmart sales aggregated to **monthly frequency and department-store level**: 70 series of 63 observations.\n- `adam` from smooth classifies each as seasonal/non-seasonal and trended/non-trended; **trended models excluded**.\n- Grouped into seasonally homogeneous groups within the same department: **7 seasonal groups (57 series) + 4 non-seasonal groups (12 series)**; one single-series group dropped → **69 series in 11 groups**.\n- Two histories with the **same 12-month holdout**: long = first 51 for estimation; short = last 36 (24 for estimation)."
+ },
+ {
+  "answer": "YPJJDN",
+  "question": "cross#C2",
+  "text": "- **Complex exponential smoothing** — smooth **3.1.2**.\n- **Vector exponential smoothing** — smooth **3.1.1**.\n- **Staying positive** — smooth **3.2.0**.\n- **Multi-step estimators** — two: **2.5.3** (simulation) and **3.2.1** (applications); the reference list gives 3.2.1 for both citations.\n- **Online detection of forecast model inadequacies** — smooth **4.0.2** (as stated in its reference)."
+ },
+ {
+  "answer": "YT43K3",
+  "question": "cross#R1",
+  "text": "**Findings in their experiments:**\r\n\r\n* ***A New Taxonomy for Vector Exponential Smoothing and Its Application to Seasonal Time Series* (\"ETS LN\"):** On the M5 retail data, `ETS LN` outperforms conventional multiplicative univariate benchmarks (`ETS` and `ETS (ADAM)`) in point forecast accuracy on the full/long sample, though it is outperformed by the multivariate `VETS` models and degrades on short histories (falling behind `ETS` in rMAE and achieving lower 95% interval coverage).\r\n* ***Staying positive: challenges and solutions in using pure multiplicative ETS models* (\"Akram\"):** In its simulation experiment, the log-transformed model (`Akram`) achieves the lowest mean scaled pinball scores across all data-generating processes. However, the authors note this advantage comes mainly from the middle quantiles (0.2 to 0.8), while its performance in the practically critical distribution tails (below 0.2 and above 0.8) is virtually identical to pure multiplicative ETS models using positive distributions.\r\n\r\n**Do they take the same position on modelling in logarithms?**\r\n\r\n**No.** While both papers acknowledge the foundational work of Akram et al. (2009), they take opposing positions on its usefulness:\r\n\r\n* ***A New Taxonomy for Vector Exponential Smoothing*** **embraces** the log-transformed approach, adopting it directly as the basis for its pure multiplicative `VETS(*,*,*;LN)` framework because it guarantees positive forecasts and naturally produces geometric means.\r\n* ***Staying positive*** **argues against** using the log-transformed approach as a general solution, noting that it detaches the model from the standard ETS taxonomy, prevents the use of mixed additive/multiplicative models, complicates model selection, and offers no practical tail-forecasting advantage over keeping the original pure multiplicative `ETS(M,*,*)` structure with positive error distributions."
+ }
+]

@@ -1,0 +1,218 @@
+[
+ {
+  "question": "cross#I2",
+  "text": "Which one of the five papers evaluates its method on the M5 competition data, and how does it prepare those data?",
+  "reference": "A new taxonomy for vector exponential smoothing. It aggregates the M5 series to monthly frequency and to department-store level, to avoid intermittence, giving 70 series of 63 observations (one group of a single series is then dropped).",
+  "marking": "Required: 'A new taxonomy for vector exponential smoothing'; the M5 series are aggregated to monthly frequency and to department-store level. Not required: the purpose (avoiding intermittence); the 70 series of 63 observations; the grouping into seasonal and non-seasonal groups; the removal of a group of one series. Wrong: another work; another frequency or level of aggregation.",
+  "answers": [
+   {
+    "answer": "Q9MPYK",
+    "text": "**A new taxonomy for vector exponential smoothing**.\n\nIt prepares the M5 Walmart retail data by:\n\n- Aggregating to monthly frequency and department-store level to avoid intermittence, yielding 70 series of 63 observations each.\n- Classifying and grouping series as seasonal or non-seasonal.\n- Excluding trend components from the models and removing a group containing only one series.\n- Using estimation samples of 51 and 24 observations, with the same 12-observation holdout sample."
+   },
+   {
+    "answer": "QKWJVE",
+    "text": "**A new taxonomy for vector exponential smoothing and its application to seasonal time series** (Svetunkov, Chen & Boylan).\r\n\r\nIt takes the M5 competition (Walmart) sales data, aggregates the original series to the monthly department-store level (to remove most zeros and obtain faster-moving series), and works with the resulting 69 series organised into 11 groups. It evaluates both long histories and short histories on the same 12-month holdout."
+   },
+   {
+    "answer": "4FMJ7P",
+    "text": "**Vector exponential smoothing (the PIC taxonomy paper).**\r\n\r\nIt uses the M5 competition data aggregated to monthly department-level sales (69 series in 11 groups). Each series is evaluated on both a long history and a short history, with the same 12-month holdout period in both cases. The other four papers do not use M5 data."
+   },
+   {
+    "answer": "AHJ4KC",
+    "text": "**A New Taxonomy for Vector Exponential Smoothing and Its Application to Seasonal Time Series** evaluates VETS on M5 data.\r\n\r\nIt prepares the Walmart data by:\r\n\r\n- Aggregating sales to **monthly frequency** and **department–store level** to avoid intermittence, yielding **70 series of 63 observations**.\r\n- Classifying series as seasonal/non-seasonal and trended/non-trended using ADAM with admissible bounds; trend models are excluded because only two series show weak trends.\r\n- Retaining the department–store groups, splitting them by seasonality, and removing one singleton group, leaving **11 groups**.\r\n- Using two evaluations with the same final **12-month holdout**: **51 months for fitting**, or a short-history version using the last 36 months with **24 for fitting**."
+   },
+   {
+    "answer": "7EAHFN",
+    "text": "**A new taxonomy for vector exponential smoothing** (Svetunkov, Chen & Boylan).\n\nPreparation of the M5 data:\n- **Aggregated** the original daily series to **monthly** frequency and up to **department–store level**, to avoid intermittency → **70 series × 63 observations**.\n- Used `adam` from smooth with `bounds=\"admissible\"` to **classify** series as trended/non-trended and seasonal/non-seasonal; trend models were dropped (trends weak), leaving seasonal vs non-seasonal.\n- **Grouped** series by their original department–store groups (seasonally homogeneous groups); the group containing only one series was **removed**, leaving 11 groups (7 seasonal, 4 non-seasonal).\n- Two samples: **long** — 51 observations for fitting, last 12 as holdout; **short** — last 36 observations, 24 for fitting and the same 12 for evaluation."
+   },
+   {
+    "answer": "C33TXR",
+    "text": "**A new taxonomy for vector exponential smoothing.**\r\n\r\nIt aggregates the original M5 series to monthly frequency and to department-store level (to avoid intermittence), yielding 70 series of 63 observations each. It classifies them (via `adam`) into seasonal/non-seasonal (and excludes trend models), keeps the original department-store groups, drops the one singleton group, and evaluates on both the full sample (51 observations for fitting, last 12 for testing) and a short sample (last 36 observations, 24 for fitting)."
+   },
+   {
+    "answer": "9QCWRP",
+    "text": "***A New Taxonomy for Vector Exponential Smoothing and Its Application to Seasonal Time Series*** evaluates its method on the M5 competition data. \r\n\r\nIt prepares the data as follows:\r\n* **Aggregation:** Aggregates the original daily SKU-level series to a **monthly frequency** and to the **department-store level** to avoid intermittence, yielding 70 series of 63 observations each.\r\n* **Classification:** Uses the `adam` function in R (`bounds=\"admissible\"`) to classify the series as seasonal (57 series) or non-seasonal (13 series), excluding trend components because the trends in the two trended series were weak.\r\n* **Grouping & Filtering:** Groups the series into seasonal and non-seasonal sets within their original department-store hierarchies, and removes one non-seasonal group (`WI_3_FOODS_3`) because it contained only a single series, leaving 69 series across 11 groups.\r\n* **Train/Test Splits:** Creates two experimental setups using the same 12-month holdout period—a **long** sample (51 training observations, 12 holdout) and a **short** sample (using the last 36 observations: 24 training, 12 holdout)."
+   },
+   {
+    "answer": "EKTD9E",
+    "text": "***A new taxonomy for vector exponential smoothing and its application to seasonal time series*** is the only paper of the five that evaluates its method on the M5 competition data. \r\n\r\nIt prepares the dataset through the following steps:\r\n* **Aggregation:** Aggregates the granular daily product-level sales to a **monthly frequency** and to the **department-store level**, producing 70 time series of 63 observations each.\r\n* **Classification and Filtering:** Uses `adam` from the `smooth` package to classify the series by trend and seasonality, excluding trended models and removing a group containing only a single series.\r\n* **Grouping:** Organizes the remaining **69 series** by department and seasonality into **11 groups**: 7 seasonal groups (comprising 57 series) and 4 non-seasonal groups (comprising 12 series).\r\n* **Train/Test Splitting:** Evaluates the data across two history lengths using the same 12-month holdout period (the final 12 observations):\r\n * **Long history:** The first 51 observations are used for estimation and the last 12 are held out.\r\n * **Short history:** Only the final 36 observations are used, with 24 for estimation and the last 12 held out."
+   },
+   {
+    "answer": "MQKRNH",
+    "text": "**A New Taxonomy for Vector Exponential Smoothing** (Svetunkov, Chen & Boylan).\r\n\r\nPreparation: aggregates the daily M5 Walmart data to monthly frequency and department-store level (to avoid intermittence), giving 70 series with 63 observations; classifies series as seasonal/non-seasonal and trended/non-trended using `adam`; groups them into 11 seasonal and 11 non-seasonal groups by department-store; withholds the last 12 observations for testing, with a \"short data\" variant using only the last 36 observations (24 for fitting)."
+   },
+   {
+    "answer": "UX4HN3",
+    "text": "**A new taxonomy for vector exponential smoothing and its application to seasonal time series.**\n\nThe authors prepare the M5 data as follows:\n\n- Aggregate sales to monthly frequency and department-store level, obtaining 70 series of 63 observations.\n- Classify series by trend and seasonality using `adam`.\n- Group series by department and seasonality, removing one singleton group, leaving 69 series in 11 groups (7 seasonal and 4 non-seasonal).\n- Exclude models with trend components.\n- Evaluate two training lengths (51 and 24 months), using the same final 12 months as the holdout sample."
+   },
+   {
+    "answer": "YKDKXP",
+    "text": "**A new taxonomy for vector exponential smoothing** is the only one.\n\nPreparation:\n- M5 Walmart sales aggregated to **monthly frequency and department-store level**: 70 series of 63 observations.\n- `adam` from smooth classifies each as seasonal/non-seasonal and trended/non-trended; **trended models excluded**.\n- Grouped into seasonally homogeneous groups within the same department: **7 seasonal groups (57 series) + 4 non-seasonal groups (12 series)**; one single-series group dropped → **69 series in 11 groups**.\n- Two histories with the **same 12-month holdout**: long = first 51 for estimation; short = last 36 (24 for estimation)."
+   },
+   {
+    "answer": "VYTVTP",
+    "text": "**A New Taxonomy for Vector Exponential Smoothing and Its Application to Seasonal Time Series** (Svetunkov, Chen & Boylan) is the only one of the five that evaluates its method on M5 data.\r\n\r\nIt prepares the data by:\r\n- Aggregating the original (intermittent) daily series to monthly frequency and to the department-store level, yielding 70 series of 63 observations each.\r\n- Classifying series as seasonal or non-seasonal (most are seasonal and non-trended) via `adam` from the `smooth` package with admissible bounds, then grouping them by department-store categories (listed in [location]).\r\n- Dropping the final singleton group.\r\n- Running two experiments that share the same 12-observation holdout: full history (51 observations for estimation) and a short history (last 36 observations, with 24 used for fitting)."
+   },
+   {
+    "answer": "UAPWVU",
+    "text": "**A new taxonomy for vector exponential smoothing and its application to seasonal time series** is the only paper that evaluates on M5 data.\r\n\r\nIt prepares the Walmart sales data by:\r\n\r\n- Aggregating them to **monthly frequency and department/store level**, yielding 70 series of 63 observations.\r\n- Using `adam` to classify series as seasonal or non-seasonal and trended or non-trended; **trended models are excluded**.\r\n- Grouping series by **department and seasonality**, then removing a one-series group. This leaves **69 series**: 57 in seven seasonal groups and 12 in four non-seasonal groups.\r\n- Testing two histories with the same 12-month holdout: **51 observations for training** in the long-history case, and **24 for training** in the short-history case."
+   },
+   {
+    "answer": "CH79MH",
+    "text": "The **\"A new taxonomy for vector exponential smoothing\" (VETS)** paper evaluates on the M5 competition data.\r\n\r\n**Data preparation:**\r\n- Aggregates the M5 series to **monthly frequency at department-store level**: 70 series of 63 observations, of which 69 are used (one single-series group removed).\r\n- Groups them into **7 seasonal groups (57 series)** and **4 non-seasonal groups (12 series)** of the same department, classified by `adam` from the smooth package; trended models are excluded.\r\n- Uses **two history lengths** with the same 12-month holdout:\r\n - *Long histories*: first 51 observations for estimation, last 12 held out.\r\n - *Short histories*: last 36 observations, 24 for estimation and 12 held out."
+   },
+   {
+    "answer": "HVPJDD",
+    "text": "The paper is **“A New Taxonomy for Vector Exponential Smoothing and Its Application to Seasonal Time Series”** by Svetunkov, Chen and Boylan.\n\nThe authors prepare the M5 Walmart sales data as follows:\n\n- Aggregate to monthly frequency and department–store level to avoid intermittent demand.\n- Obtain 70 time series, each containing 63 observations.\n- Classify series using the `adam` function in R into seasonal/non-seasonal and trended/non-trended.\n- Exclude trend components because the identified trends are weak.\n- Retain the original department–store groupings, removing one group containing only a single series.\n\nThey then conduct two experiments:\n- **Full history:** 51 training observations and 12 test observations.\n- **Short history:** 24 training observations and the same 12 test observations.\n\nBoth experiments therefore use identical holdout periods."
+   },
+   {
+    "answer": "4UEFXU",
+    "text": "**A new taxonomy for vector exponential smoothing** evaluates its method on the M5 competition data.\n\nIt prepares the data as follows:\n\n- Aggregates sales to monthly frequency and department–store level, obtaining 70 series of 63 observations each.\n- Uses `adam` to classify seasonality and trend.\n- Groups series by department and seasonality, excluding trend models.\n- Removes a single-series group, leaving 69 series in 11 groups: seven seasonal and four non-seasonal.\n- Tests two training lengths (51 and 24 months), using the same final 12 months for evaluation."
+   }
+  ]
+ },
+ {
+  "question": "cross#I5",
+  "text": "Does any of the five papers evaluate a method on intermittent demand data?",
+  "reference": "No. The vector exponential smoothing paper aggregates the M5 data to monthly department-store series to avoid intermittence, and Staying positive only refers to other work (Svetunkov & Boylan, 2023, on iETS) for intermittent data.",
+  "marking": "Required: says that none of the five works evaluates a method on intermittent demand data (any wording). Not required: that the M5 data were aggregated to monthly department-store series to avoid intermittence; that 'Staying positive' refers to other work (iETS) for intermittent data. Wrong: presenting an evaluation on intermittent demand data as the authors'. A nearby statement such as the use of M5 retail sales (aggregated to monthly department-store series) or a reference to other work on intermittent demand does not answer the question; giving it as such an evaluation is wrong.",
+  "answers": [
+   {
+    "answer": "D4EMMJ",
+    "text": "No. None of the five papers evaluates a method on intermittent demand data. The VETS paper explicitly aggregates M5 data to department-store level to *avoid* intermittence; the others use continuous competition data, simulated continuous data, or real continuous series."
+   },
+   {
+    "answer": "44DMWR",
+    "text": "**No.** None of the five papers explicitly evaluates a method on intermittent demand data.\n\nThe closest are:\n\n- **Vector exponential smoothing** — uses M5 retail sales, but aggregated to monthly department-store level. \n- **Staying Positive** — examines low-volume EV charging demand, but focuses on strictly positive observations rather than intermittent demand. \n\nNeither specifically evaluates performance on series with frequent zero demand."
+   },
+   {
+    "answer": "C3Q9R9",
+    "text": "**No.** None of the five papers evaluates its method on intermittent demand data.\n\n- **Vector exponential smoothing** explicitly aggregates M5 to monthly department–store level *\"in order to avoid intermittence in the original data.\"*\n- **Staying positive** only cites iETS (Svetunkov & Boylan 2023) as evidence that multiplicative ETS *can* handle zeroes, and discusses low-volume/skewed data — but its experiments use simulated ETS series and strictly positive EV charging data.\n- **Complex exponential smoothing**, **changepoint detection** and **multi-step estimators** use competition data, simulations, or continuous series (temperature, air passengers, parcels, GRP admissions) — no intermittent series."
+   },
+   {
+    "answer": "FKF7R9",
+    "text": "No."
+   },
+   {
+    "answer": "UD7VPU",
+    "text": "**No.** None of the five papers evaluates a method on intermittent demand data:\r\n\r\n* ***Complex exponential smoothing*:** Evaluates on the M1, M3, M4, and Tourism forecasting competition datasets.\r\n* ***Online Detection of Forecast Model Inadequacies Using Forecast Errors*:** Evaluates on simulated ARMA/ETS series, Royal Mail daily parcel forecast errors, and monthly hospital admissions for gallstones.\r\n* ***Multi-step estimators and shrinkage effect in time series models*:** Evaluates on simulated series, Greenland monthly surface temperatures, and monthly airline passenger totals.\r\n* ***Staying Positive: Challenges and Solutions in Using Pure Multiplicative ETS Models*:** Evaluates on simulated series, one M3 series, and a strictly positive daily electric vehicle charging dataset (noting that it studies continuous strictly positive observations rather than the intermittent/missing-data extensions developed in separate work).\r\n* ***A new taxonomy for vector exponential smoothing and its application to seasonal time series*:** Evaluates on simulated quarterly data and 69 monthly department-level retail sales series aggregated from the M5 competition."
+   },
+   {
+    "answer": "KU7RVM",
+    "text": "**No.** None of the five papers explicitly evaluates a method on intermittent demand data.\n\n- **Vector exponential smoothing:** uses M5 retail data but deliberately aggregates it to avoid intermittence. \n- **Staying positive:** discusses intermittent demand but refers to a separate paper that evaluates it. \n- The other three do not report intermittent demand experiments.\n\nThe relevant paper is Svetunkov & Boylan (2023), *iETS: State space model for intermittent demand forecasting*, cited in *Staying positive*."
+   },
+   {
+    "answer": "KNAPH7",
+    "text": "**None of the five papers explicitly evaluates a method on intermittent demand data.**\n\n- **A New Taxonomy for Vector Exponential Smoothing** deliberately aggregates the M5 data to avoid intermittence. \n- **Staying Positive** evaluates low-volume but strictly positive data, not intermittent demand. \n\nThe remaining three papers do not report a specific evaluation on intermittent demand."
+   },
+   {
+    "answer": "4YXX9N",
+    "text": "**No.**\r\n\r\nNone of the five papers evaluates a method on intermittent demand data. \r\n\r\n- The vector exponential smoothing paper explicitly aggregates the M5 series to monthly department-store level “in order to avoid intermittence.” \r\n- *Staying positive* notes in passing that pure multiplicative ETS models “can even be used on intermittent data” (citing a separate 2023 paper), but does not itself apply or evaluate any method on intermittent series. \r\n- The remaining three papers do not discuss intermittent demand."
+   },
+   {
+    "answer": "4P94MQ",
+    "text": "**No.**\r\n\r\nNone of the five papers evaluates a method on intermittent-demand data (series with many zeros). All reported experiments and applications use continuous or strictly positive series, standard competition data (M1/M3/M4/tourism/M5 department-level), temperature series, airline passengers, simulated ARMA/ETS processes, parcel volumes, hospital admissions, or EV-charging volumes."
+   },
+   {
+    "answer": "MN9QNY",
+    "text": "No. None of the five papers evaluates a method on intermittent demand data.\r\n\r\nThe closest cases:\r\n- **Staying positive** uses a daily EV charging series starting from low volume — but it is continuous (positive) demand, not intermittent (zero-inflated) demand.\r\n- **VETS** uses M5 department-level sales aggregated to monthly frequency — aggregated, so intermittence is smoothed away.\r\n\r\nThe other three papers use competition data (M1/M3/M4, tourism), simulated series, and continuous real series (Royal Mail parcels, hospital admissions, Greenland temperatures, airline passengers)."
+   },
+   {
+    "answer": "Y3QF37",
+    "text": "**No.** None of the five papers empirically evaluates a method on intermittent demand data:\r\n\r\n* *A New Taxonomy for Vector Exponential Smoothing and Its Application to Seasonal Time Series* uses the M5 retail dataset—which is inherently intermittent at the daily SKU level—but the authors explicitly **aggregated the data to monthly frequency and department-store level to avoid intermittence**.\r\n* *Staying positive: challenges and solutions in using pure multiplicative ETS models* mentions intermittent demand in [location] as a **potential future/managerial application** (referencing Svetunkov & Boylan, 2023), but its empirical demonstration uses non-intermittent, strictly positive daily EV charging data.\r\n* The remaining three papers (*Complex exponential smoothing*, *Online Detection of Forecast Model Inadequacies Using Forecast Errors*, and *Multi-step estimators and shrinkage effect in time series models*) evaluate methods only on continuous/non-intermittent benchmarks (M1, M3, M4, Tourism, surface temperatures, Air Passengers, Royal Mail parcel volumes, and NHS A&E admissions)."
+   },
+   {
+    "answer": "E7FN73",
+    "text": "**No.**\r\n\r\nNone of the five papers evaluates a method on intermittent demand data (series with frequent zeros or sparse demand). \r\n\r\n- **CES**: M1/M3/tourism/M4 competitions (standard continuous/seasonal series). \r\n- **Forecast error monitoring**: Seasonal ARMA simulations + Royal Mail parcels and GRP hospital admissions. \r\n- **Multi-step estimators**: ETS/ARIMA simulations + Greenland temperatures and airline passengers. \r\n- **Staying Positive (multiplicative ETS)**: Synthetic series and low-volume EV charging data (positive but not intermittent); it only notes that related work later extends to intermittent/missing-data cases. \r\n- **Vector ETS (PIC taxonomy)**: Simulated quarterly series and M5 department-level monthly sales (aggregated retail, not intermittent demand series). \r\n\r\nNo paper reports results, experiments, or case studies on intermittent demand data."
+   },
+   {
+    "answer": "4MEEP7",
+    "text": "**No, not explicitly.** None of the five papers reports a dedicated evaluation on intermittent demand data.\n\n*Staying Positive* considers low-volume but strictly positive data, which is not the same as intermittent demand involving zero-demand periods."
+   },
+   {
+    "answer": "7C79EU",
+    "text": "**No.** None reports an evaluation on intermittent-demand data.\r\n\r\nThe closest cases are:\r\n\r\n- **Vector exponential smoothing:** Uses M5 retail sales, but aggregates them to **monthly department/store-level series**, not intermittent product-level demand.\r\n- **Staying Positive:** References later work on intermittent or missing-data settings, but its own experiments use simulated strictly positive series and EV-charging data, not an intermittent-demand benchmark."
+   },
+   {
+    "answer": "4PMTFV",
+    "text": "No — none of the five evaluates a method on intermittent demand data.\n\n- **Complex exponential smoothing** — M1/M3/tourism and M4 competition series (yearly to hourly), plus two M3 examples; no intermittent-demand experiment.\n- **Vector exponential smoothing** — simulated quarterly seasonal series and monthly department-level M5 sales; the M5 data are aggregated, not item-level counts.\n- **Staying positive** — simulated multiplicative ETS series and daily EV charging demand, described as starting from low volume with 7-day seasonality, not as intermittent. It only *cites* related work on intermittent/missing-data settings.\n- **Multi-step estimators** — simulated local-level/ARIMA series, Greenland temperatures, Air Passengers.\n- **Online detection** — simulated ARMA series, Royal Mail parcel forecast errors, GRP admissions proportions."
+   },
+   {
+    "answer": "7QK7A4",
+    "text": "**No.** None of the five evaluates its method specifically on intermittent demand data.\r\n\r\nThe closest cases are:\r\n\r\n- **Vector Exponential Smoothing:** It uses M5 retail data but aggregates them to monthly department–store level specifically **to avoid intermittence**.\r\n- **Staying Positive:** It discusses intermittent demand only by citing separate work on iETS. Its own EV-charging dataset is **strictly positive**, not intermittent."
+   }
+  ]
+ },
+ {
+  "question": "cross#I4",
+  "text": "Does any of the five papers compare its method in its experiments with a machine learning method, such as a neural network or gradient boosting?",
+  "reference": "No. No paper includes a machine learning method in its experiments. Complex exponential smoothing mentions machine learning in its introduction (the M5 competition), and the authors of Online detection of forecast model inadequacies say that their framework works with any forecasting approach, machine learning and neural networks included.",
+  "marking": "Required: says that none of the five works compares its method with a machine learning method in its experiments (any wording). Not required: that 'Complex exponential smoothing' mentions machine learning in its introduction (the M5 competition); that the framework of 'Online detection of forecast model inadequacies using forecast errors' accepts forecasts from any approach, machine learning and neural networks included. Wrong: presenting a comparison with a machine learning method as the authors'. A nearby statement such as the framework accepting machine learning forecasts does not answer the question; giving it as such a comparison is wrong.",
+  "answers": [
+   {
+    "answer": "YEEY37",
+    "text": "No. None of the five papers compares its method with a machine learning method such as a neural network or gradient boosting.\r\n\r\n- **Complex exponential smoothing:** benchmarks against ETS, ARIMA, the Theta method, and forecast combinations (SCUM).\r\n- **Forecast model inadequacies:** compares detectors on forecast errors vs. raw data; forecasting models used are ARMA and ETS.\r\n- **Multi-step estimators:** compares MSE₁, MSEₕ, TMSE, MSCE, GTMSE, and GPL.\r\n- **Staying positive:** compares ETS models with Normal, Log-Normal, Gamma, and Inverse Gaussian errors, plus Akram's log-ETS.\r\n- **Vector exponential smoothing:** compares VETS variants against univariate ETS models (ets, adam, ETS on logs) and the naive forecast."
+   },
+   {
+    "answer": "AKRMNN",
+    "text": "**No.** None of the five papers includes a machine learning method as an experimental benchmark.\n\nThey compare traditional statistical models, forecast combinations, estimation methods or changepoint detection techniques.\n\n*Online Detection of Forecast Model Inadequacies* explicitly mentions that its framework can accommodate machine learning forecasts, but does not evaluate them experimentally."
+   },
+   {
+    "answer": "VRMXXK",
+    "text": "No. All benchmarks are statistical or simple methods:\n\n- **Complex exponential smoothing** — ETS, automatic ARIMA, Theta, and the SCUM median combinations.\n- **Vector exponential smoothing** — three univariate ETS variants (ETS LN, ETS ADAM, `forecast::ets`), plus Naive as the scaling benchmark; no ML model among the nine PIC variants either.\n- **Staying positive** — pure multiplicative ETS with four error distributions, AICc selection, Akram's log‑ETS, and additive Normal ETS.\n- **Multi-step estimators** — six loss-function estimators of the same state space models; comparisons are between estimators, not model classes.\n- **Online detection** — Raw CUSUM vs. ARMA/ETS forecast-error detectors, and a comparison with *model-based sequential changepoint detection* on GRP data — a statistical, not ML, alternative. Machine learning appears only in the framework's [location], which notes that any forecasting approach, including machine learning or expert judgement, can supply the errors; none is actually tested."
+   },
+   {
+    "answer": "J3VVFU",
+    "text": "No."
+   },
+   {
+    "answer": "FEVC7Y",
+    "text": "**No.** None of the five papers directly compares its proposed method against a machine learning method in its reported experiments.\n\n*Complex exponential smoothing* discusses machine learning performance in the M5 competition, and *Online detection of forecast model inadequacies* describes its framework as applicable to machine learning forecasts, but neither includes an explicit experimental comparison with such methods."
+   },
+   {
+    "answer": "MRD7HY",
+    "text": "**No.** None experimentally compares its method with a neural network, gradient boosting, or another machine-learning method. The comparisons use statistical approaches such as ETS/VETS/CES, ARIMA, Theta, forecast combinations, and changepoint detectors.\r\n\r\nThe forecast-model-inadequacies paper says its monitoring framework **could** use errors from machine-learning forecasts, but it does not test that experimentally."
+   },
+   {
+    "answer": "APXFP3",
+    "text": "**No.** None of the five papers includes a machine learning model (such as a neural network or gradient boosting) in its experimental comparisons:\r\n\r\n* ***Complex exponential smoothing*:** Mentions machine learning in the introduction to explain why statistical methods remain practical (noting ML requires large training samples and heavy hyperparameter tuning), and evaluates only statistical benchmarks (`ETS`, `ARIMA`, `Theta`, `SCUM`, and `SCUM(noCES)`).\r\n* ***Online Detection of Forecast Model Inadequacies Using Forecast Errors*:** Notes in [location] that its error-monitoring framework is general enough to wrap around machine learning or neural network forecasters, but its simulations and real-data applications use only statistical models (`ARMA`/`SARIMA`, `ETS`, and raw `CUSUM`).\r\n* ***Multi-step estimators and shrinkage effect in time series models*:** Evaluates only `ETS` and `ARIMA` models across different multi-step loss functions.\r\n* ***Staying positive: challenges and solutions in using pure multiplicative ETS models*:** Compares pure multiplicative `ETS` models with different positive error distributions (`Normal`, `Inverse Gaussian`, `Gamma`, `Log-Normal`) against Akram et al.'s log-transformed `ETS` model and additive `ETS`.\r\n* ***A New Taxonomy for Vector Exponential Smoothing and Its Application to Seasonal Time Series*:** Evaluates only `VETS` variants against univariate `ETS` models and a `Naïve` benchmark."
+   },
+   {
+    "answer": "C343PC",
+    "text": "**No.** None of the five papers reports an experimental comparison against neural networks, gradient boosting or other machine learning methods. Their benchmarks are traditional statistical methods or variants thereof.\n\n*Online Detection of Forecast Model Inadequacies* explicitly mentions applicability to machine learning forecasts, but does not test this experimentally."
+   },
+   {
+    "answer": "TNRCEK",
+    "text": "**No.** None of the five papers compares its method with a machine learning method in its experiments:\r\n\r\n* ***Complex exponential smoothing*:** Compares only against statistical time series methods and combinations: ETS, ARIMA, the Theta method, SCUM, and SCUM(noCES).\r\n* ***Online Detection of Forecast Model Inadequacies Using Forecast Errors*:** Notes that its framework can take errors from machine learning models, but its experiments compare only statistical detectors (Page's CUSUM on ARMA forecast errors, ETS forecast errors, and raw data).\r\n* ***Multi-step estimators and shrinkage effect in time series models*:** Compares parameter estimators ($\\text{MSE}_1$, $\\text{MSE}_h$, TMSE, GTMSE, MSCE, and GPL) within linear state-space ETS and ARIMA models.\r\n* ***Staying Positive: Challenges and Solutions in Using Pure Multiplicative ETS Models*:** Compares pure multiplicative ETS models across different error distributions against Akram's logarithmic ETS model and additive ETS.\r\n* ***A new taxonomy for vector exponential smoothing and its application to seasonal time series*:** Compares vector exponential smoothing variants (VETS F and VETS D) against univariate ETS models (ETS LN, ETS via `adam`, and ETS via `ets`)."
+   },
+   {
+    "answer": "TNRETA",
+    "text": "**No.**\r\n\r\nNone of the five papers compares its method in the reported experiments with a machine-learning method (neural network, gradient boosting, random forest, or similar). The benchmarks used are classical time-series models and procedures: ETS variants, ARIMA/SARIMA, the Theta method, combinations of those, Raw CUSUM, and different error distributions or multi-step estimators within the same state-space family."
+   },
+   {
+    "answer": "RFJVVK",
+    "text": "No. None of the five papers includes a machine learning method (neural network, gradient boosting, etc.) in its experimental comparisons. All benchmarks are statistical: ETS, ARIMA, Theta, CES, SCUM combinations, seasonal ARIMA, and (in the VETS paper) univariate ETS variants."
+   },
+   {
+    "answer": "3Q7UCX",
+    "text": "**No.** None of the five papers includes an ML method as a benchmark in its experiments.\n\n- **Complex exponential smoothing** — discusses ML/M5 results in the introduction (arguing ML needs long samples and heavy tuning), but benchmarks only ETS, ARIMA, Theta and SCUM combinations.\n- **Online detection of forecast model inadequacies** — stresses that the framework works with any forecaster, \"including machine learning\" and neural networks, but tests only ARMA and ETS forecast errors against Raw CUSUM.\n- **Staying positive** — ETS with alternative distributions plus Akram et al.'s log-model; simple methods deliberately omitted.\n- **Vector exponential smoothing** — VETS variants vs univariate ETS and Naïve.\n- **Multi-step estimators** — compares loss functions on ETS/ARIMA only."
+   },
+   {
+    "answer": "VTUF3Y",
+    "text": "**No.**\r\n\r\nNone of the five papers (Complex Exponential Smoothing, Online Detection of Forecast Model Inadequacies, Multi-step Estimators and Shrinkage Effect, Staying Positive, or Vector Exponential Smoothing) compare their proposed methods against machine learning approaches such as neural networks or gradient boosting in their experiments or simulations. All evaluations rely on statistical benchmarks (e.g., classical ETS, ARIMA variants), simulation studies, or real datasets (e.g., M5 competition data) using traditional time-series metrics. ML methods are mentioned only in passing (e.g., M5 context in the first paper) without direct comparison."
+   },
+   {
+    "answer": "KTYP79",
+    "text": "**No.** None includes a neural network, gradient-boosting method, or other machine-learning comparator in its experiments.\r\n\r\n- **Complex Exponential Smoothing** discusses ML in the M5 context but compares CES only with ETS, ARIMA, Theta, and forecast combinations.\r\n- **Forecast Model Inadequacies** says its framework could accommodate neural networks or ensembles, but its experiments use ARMA/ETS forecasting models.\r\n- The other three papers likewise compare only statistical forecasting approaches."
+   },
+   {
+    "answer": "44F7HT",
+    "text": "**No.** None of the five papers reports an experimental comparison against neural networks, gradient boosting or other machine learning methods.\n\n*Online Detection of Forecast Model Inadequacies* explicitly mentions machine learning as compatible with its monitoring framework, but does not evaluate it experimentally."
+   },
+   {
+    "answer": "DRR3JX",
+    "text": "**No.**\r\n\r\nNone of the five papers compares its method, in any experiment, with a machine-learning method such as a neural network, gradient boosting, random forest or similar. \r\n\r\nThe experimental benchmarks that appear are exclusively classical statistical or exponential-smoothing methods (ETS variants, ARIMA/ARMA, Theta, combinations of those, and simple baselines such as Naïve or Raw CUSUM)."
+   }
+  ]
+ }
+]
