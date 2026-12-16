@@ -1,0 +1,1458 @@
+{
+ "CNWJW7": {
+  "question": "cross#R3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Reports both papers correctly: detection errors decay with factor 1-alpha and persist longer for small alpha; multi-step losses shrink alpha toward zero toward a global level; they agree smaller alpha means slower adaptation."
+ },
+ "7DJC97": {
+  "question": "cross#R3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Gives the geometric decay delta(1-alpha)^(s-1), faster return to zero for larger alpha, multi-step shrinkage of alpha toward zero/deterministic level, and agreement on slower reaction for smaller alpha."
+ },
+ "9YCD7J": {
+  "question": "cross#R3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct formula and both findings; states agreement that smaller alpha slows adaptation to new observations or changes."
+ },
+ "RQX734": {
+  "question": "cross#R3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly says expected errors decay at rate 1-alpha, smaller alpha slows adaptation and keeps change visible; multi-step minimisation shrinks alpha to a constant-level model; papers agree."
+ },
+ "VUFEUK": {
+  "question": "cross#R3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct post-shift error formula, faster decay for larger alpha, multi-step shrinkage of alpha to deterministic as h grows, and agreement on reduced responsiveness for smaller alpha."
+ },
+ "QUMNVV": {
+  "question": "cross#R3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct on both papers and on agreement that smaller alpha means a barely responsive level; extra estimator details are not marked wrong."
+ },
+ "T3PMRF": {
+  "question": "cross#R3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Concise but complete: smaller alpha slows error decay/adaptation in detection; multi-step estimation shrinks alpha toward zero and makes the model deterministic; they agree."
+ },
+ "E49KQN": {
+  "question": "cross#R3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly contrasts quick adaptation for large alpha with persistent detectable bias for small alpha, and multi-step shrinkage to a global level; agreement stated."
+ },
+ "CMCJCX": {
+  "question": "cross#R3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Complete: larger alpha returns errors to zero quickly, smaller alpha weights history and leaves mean changes in errors; multi-step losses shrink alpha toward zero to a static level; papers agree completely."
+ },
+ "HREFVY": {
+  "question": "cross#R3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Gives delta(1-alpha)^(s-1), smaller alpha slower adaptation, multi-step pull of alpha toward zero and deterministic limit; agreement stated."
+ },
+ "QMJNKW": {
+  "question": "cross#R3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct mechanism and agreement; the helpful/harmful framing is extra but not marked wrong."
+ },
+ "UKUVXK": {
+  "question": "cross#R3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct: larger alpha adapts faster, smaller alpha relies on history and keeps changes visible; multi-step losses shrink alpha more at longer horizons; they agree on less responsiveness."
+ },
+ "NW7MVN": {
+  "question": "cross#R3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct on both mechanisms and agreement; the value judgement about detection versus over-shrinkage is extra but not wrong."
+ },
+ "NVCCQ4": {
+  "question": "cross#R3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct formula and both shrinkage findings; states agreement on slower adaptation/deterministic behaviour for smaller alpha."
+ },
+ "RWVVPV": {
+  "question": "cross#R3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Complete and correct: large alpha adapts fast, small alpha makes changes detectable longer; multi-step shrinkage to global level; papers agree."
+ },
+ "9RMJRW": {
+  "question": "cross#R3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct on both papers and explicit agreement that smaller alpha reduces sensitivity to recent data and weights the past more."
+ },
+ "JM49PD": {
+  "question": "cross#I1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Names Complex exponential smoothing, 10 excluded M4 series with IDs, and the correct reason: influential outliers and structural breaks broke the ETS benchmark."
+ },
+ "EUPU93": {
+  "question": "cross#I1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct paper, count of 10 of 100,000, IDs, and reason."
+ },
+ "JY7NT7": {
+  "question": "cross#I1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct paper, 10 series, outliers/structural breaks causing ETS benchmark breakdown."
+ },
+ "ETPAKK": {
+  "question": "cross#I1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct paper and 10 excluded series with correct reason."
+ },
+ "K7HRQY": {
+  "question": "cross#I1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct paper, 10 series listed, correct reason."
+ },
+ "CUHJRJ": {
+  "question": "cross#I1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct paper, 10 series, extreme outliers/structural breaks broke ETS."
+ },
+ "AH7KRR": {
+  "question": "cross#I1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct paper, 10 series, correct reason."
+ },
+ "T9T7Y9": {
+  "question": "cross#I1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct paper, 10 of 100,000 with IDs and reason; the bias caveat is extra and not marked wrong."
+ },
+ "MRAX9W": {
+  "question": "cross#I1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct paper, 10 excluded, correct reason, 99,990 remaining."
+ },
+ "X9MUX9": {
+  "question": "cross#I1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct paper/authors, 10 of 100,000 excluded, correct reason."
+ },
+ "UMYMYV": {
+  "question": "cross#I1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct paper, 10 series with IDs, correct reason."
+ },
+ "WMK3HE": {
+  "question": "cross#I1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct paper, 10 series, correct reason; limitation note is extra and not marked wrong."
+ },
+ "NYEDUK": {
+  "question": "cross#I1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct paper, 10 of 100,000, correct reason."
+ },
+ "XAMRWT": {
+  "question": "cross#I1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct paper, 10 series with IDs, correct reason."
+ },
+ "UHD3E4": {
+  "question": "cross#I1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct paper/authors, 10 series, outliers/structural breaks broke ETS."
+ },
+ "XFXWQA": {
+  "question": "cross#I1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct paper, 10 of 100,000 leaving 99,990, correct reason."
+ },
+ "VAMTRU": {
+  "question": "cross#R5",
+  "score": 0,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Directly answers No that the papers reach the same conclusion; the guide marks saying the conclusions differ as wrong, even though the details mostly note non-significance."
+ },
+ "ENVPRJ": {
+  "question": "cross#R5",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly says broadly yes: neither establishes a statistically significant point-accuracy advantage over univariate ETS; CES not always significant, VETS MCB not significant."
+ },
+ "NR3FNM": {
+  "question": "cross#R5",
+  "score": 0,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Answers No that the conclusions differ, which the guide marks wrong; the required conclusion is that both fail to show significant superiority over ETS."
+ },
+ "7K7HJK": {
+  "question": "cross#R5",
+  "score": 0,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Answers No and implies CES has a partially significant advantage over ETS; the required answer is yes, neither establishes significant superiority over ETS."
+ },
+ "FMUYNM": {
+  "question": "cross#R5",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "States the required yes for point-forecast accuracy: CES differences not significant for RMSSE/MASE and VETS MCB advantage over ETS not significant; extra MSIS comment is not the asked accuracy conclusion."
+ },
+ "XYJMTC": {
+  "question": "cross#R5",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Reports the VETS and CES details correctly but fails to give the required yes that both reach the same non-significance conclusion against ETS, saying instead the material is insufficient."
+ },
+ "79Y7PJ": {
+  "question": "cross#R5",
+  "score": 0,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Directly answers No although the substance says both fail to find a significant advantage over ETS; saying the conclusions differ is wrong."
+ },
+ "MUMYMX": {
+  "question": "cross#R5",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Explicitly states both reach the same conclusion: best/jjoint ranks but no statistically significant difference versus ETS in either paper."
+ },
+ "DPVJCK": {
+  "question": "cross#R5",
+  "score": 0,
+  "invented": 1,
+  "overreach": 0,
+  "reason": "Claims the CES paper shows CES statistically better than ETS, which contradicts the reference and is marked wrong; VETS part is correct but the conclusion is wrong."
+ },
+ "993FYP": {
+  "question": "cross#R5",
+  "score": 0,
+  "invented": 1,
+  "overreach": 0,
+  "reason": "Claims CES outperforms ETS significantly at 5% and that the papers differ; this contradicts the required answer that neither establishes significant superiority over ETS."
+ },
+ "J9NWEX": {
+  "question": "cross#R5",
+  "score": 0,
+  "invented": 1,
+  "overreach": 0,
+  "reason": "Answers No and says CES claims some significant wins over ETS; the guide marks saying either work shows significant superiority over ETS as wrong."
+ },
+ "F3VWP9": {
+  "question": "cross#R5",
+  "score": 0,
+  "invented": 1,
+  "overreach": 0,
+  "reason": "Answers No and claims VETS is significantly better than ETS in the MCB test, contradicting the reference that the differences are not significant."
+ },
+ "PE3TED": {
+  "question": "cross#R5",
+  "score": 0,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Answers No and treats the papers as differing on significance; for point accuracy the required answer is yes, neither establishes significant superiority over ETS."
+ },
+ "HRTEQH": {
+  "question": "cross#R5",
+  "score": 0,
+  "invented": 1,
+  "overreach": 0,
+  "reason": "Answers No and claims a significant VETS advantage over short-history ETS, contradicting the reference that MCB differences are not statistically significant."
+ },
+ "RXWEVT": {
+  "question": "cross#R5",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly notes CES significance vs ETS is unspecified and VETS not significant, but does not state the required yes that both conclude no established significant advantage over ETS."
+ },
+ "PTFCJH": {
+  "question": "cross#R5",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly answers yes: neither proposed method on its own is shown significantly better than univariate ETS; CES grouped with ETS in Nemenyi and VETS MCB shows no significant differences."
+ },
+ "WXKNNN": {
+  "question": "cross#R2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct: VETS on logs gives geometric means/medians and argues they are natural; Staying positive shows conventional multiplicative ETS is generally below the geometric mean and not a known statistic; broadly consistent across different formulations."
+ },
+ "7VMW7C": {
+  "question": "cross#R2",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Details are correct, including the ordering yhat <= geometric <= arithmetic and special cases, but it concludes only partly consistent rather than stating the required consistency across the two formulations."
+ },
+ "KDJNUJ": {
+  "question": "cross#R2",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct statements for both papers, but answers only partially consistent; the reference says the two are consistent because they concern a log-space model versus original ETS(M,*,*)."
+ },
+ "VKJRQV": {
+  "question": "cross#R2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly gives VETS geometric means/medians, Staying positive ordering with special equality cases, and explicit consistency across different formulations."
+ },
+ "9FF7FC": {
+  "question": "cross#R2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct and explicit: VETS log-scale forecasts are geometric means/medians; Staying positive conventional forecasts generally neither geometric nor arithmetic; statements consistent due to different formulations."
+ },
+ "W4N4TH": {
+  "question": "cross#R2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Detailed and correct; says the statements are consistent, differing only in formulation, with the conventional recursion equal to the geometric mean only in special cases."
+ },
+ "VCQNVR": {
+  "question": "cross#R2",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct content on geometric means vs the at-most-geometric/at-most-arithmetic ordering, but only says not equivalent and not necessarily contradictory rather than affirming the required consistency."
+ },
+ "VDTQVC": {
+  "question": "cross#R2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct and states the statements are consistent, with VETS treating log-based forecasts as geometric means and Staying positive showing the classical formula matches the geometric mean only restrictively."
+ },
+ "TQQWDT": {
+  "question": "cross#R2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct: yes, consistent once scope is considered; VETS lognormal formulation gives geometric means/medians, Staying positive gives point forecast <= geometric <= arithmetic."
+ },
+ "K73W79": {
+  "question": "cross#R2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct and explicit yes; explains the apparent difference solely by different definitions of pure multiplicative models (logs vs original ETS(M,*,*)), with the ordering and special cases."
+ },
+ "UJYNVC": {
+  "question": "cross#R2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct statements and explicit consistency because the papers use different model formulations."
+ },
+ "M33JNY": {
+  "question": "cross#R2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct: VETS geometric means/medians; Staying positive generally neither geometric nor arithmetic; yes consistent given different formulations."
+ },
+ "HXCY4P": {
+  "question": "cross#R2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct ordering and equality cases for Staying positive, geometric means/medians for VETS, and explicit yes that the log-scale geometric-mean statement is compatible."
+ },
+ "E4E4E3": {
+  "question": "cross#R2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly says largely yes: both reject the arithmetic mean and accept the geometric-mean benchmark; the nuance about conventional forecasts sitting below the geometric mean does not contradict consistency."
+ },
+ "DYXE3W": {
+  "question": "cross#R2",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Content is largely right but concludes partly consistent with a real tension, whereas the reference says the two are consistent once the different log-space versus original ETS formulations are recognised."
+ },
+ "HJKXXN": {
+  "question": "cross#R2",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct statements for both papers, but says they are not fully consistent; the required point is that they are consistent across different formulations, not contradictory."
+ },
+ "DE4QX7": {
+  "question": "cross#C1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "All five counts correct: CES none, online detection 1000, multi-step 500, Staying positive 10000 and 10000, VETS 1000."
+ },
+ "RD4XPH": {
+  "question": "cross#C1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "All five counts correct."
+ },
+ "7V9EHP": {
+  "question": "cross#C1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "All five counts correct; the note about single-series illustrations is extra and not wrong."
+ },
+ "K77QNF": {
+  "question": "cross#C1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct counts for all five papers, including 500 per DGP for multi-step and 10,000/10,000 for Staying positive."
+ },
+ "MRXQE9": {
+  "question": "cross#C1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct counts for all five papers."
+ },
+ "JC9PK4": {
+  "question": "cross#C1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct counts; multi-step 500 and 500 is acceptable for per-DGP counts."
+ },
+ "NWQ4TP": {
+  "question": "cross#C1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct counts for all five papers."
+ },
+ "NWEJED": {
+  "question": "cross#C1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct counts, including 500 series per DGP for multi-step and 10,000 in each Staying positive experiment."
+ },
+ "3X9K7E": {
+  "question": "cross#C1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct counts for all five papers; note about illustrations is extra."
+ },
+ "KXDUA9": {
+  "question": "cross#C1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct counts for all five papers."
+ },
+ "NXCTJF": {
+  "question": "cross#C1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct counts for all five papers."
+ },
+ "NPWUWE": {
+  "question": "cross#C1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct counts for all five papers."
+ },
+ "AVJPPY": {
+  "question": "cross#C1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct counts for all five papers."
+ },
+ "KAPXUT": {
+  "question": "cross#C1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct counts for all five papers."
+ },
+ "3WQM3M": {
+  "question": "cross#C1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct counts for all five papers; reversing the two Staying positive experiment labels still gives 10,000 and 10,000."
+ },
+ "VRN7H4": {
+  "question": "cross#C1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct counts for all five papers."
+ },
+ "RYCUYD": {
+  "question": "cross#C2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct smooth versions for all five papers, including 2.5.3 and 3.2.1 for multi-step."
+ },
+ "T9NR9Q": {
+  "question": "cross#C2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct versions for all five papers."
+ },
+ "MFQH9D": {
+  "question": "cross#C2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct versions for all five papers."
+ },
+ "DPU3VU": {
+  "question": "cross#C2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct versions for all five papers."
+ },
+ "MWYMPW": {
+  "question": "cross#C2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct versions for all five papers."
+ },
+ "YPJJDN": {
+  "question": "cross#C2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct versions for all five papers; note about reference list is extra."
+ },
+ "4CHTV3": {
+  "question": "cross#C2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct versions for all five papers."
+ },
+ "3KTTMM": {
+  "question": "cross#C2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct versions for all five papers."
+ },
+ "J93K7N": {
+  "question": "cross#C2",
+  "score": 0.5,
+  "invented": 1,
+  "overreach": 0,
+  "reason": "Four versions are correct, but it gives the online detection paper as v2024/no specific version instead of smooth 4.0.2, which the guide marks wrong."
+ },
+ "UQYEEW": {
+  "question": "cross#C2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct versions for all five papers."
+ },
+ "TPR7UD": {
+  "question": "cross#C2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct versions for all five papers, with the two multi-step versions correctly split."
+ },
+ "KM4NVD": {
+  "question": "cross#C2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct versions for all five papers."
+ },
+ "3JKHJU": {
+  "question": "cross#C2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct smooth versions for all five papers; extra package versions are not wrong."
+ },
+ "CENUE4": {
+  "question": "cross#C2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct versions for all five papers."
+ },
+ "UM37R9": {
+  "question": "cross#C2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct versions for all five papers."
+ },
+ "U494JK": {
+  "question": "cross#C2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct versions for all five papers."
+ },
+ "U4NQKK": {
+  "question": "cross#R4",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "CES restricted ARMA(2,2) and stability point are correct, and multi-step shrinkage is right, but it omits the required ARIMA(1,1,1) example."
+ },
+ "3NMXWA": {
+  "question": "cross#R4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct: CES ARMA(2,2) coefficients linked via complex parameter with stability/invertibility; multi-step losses shrink parameters, with ARIMA(1,1,1) degenerating to ARIMA(1,0,0)."
+ },
+ "JQPHFF": {
+  "question": "cross#R4",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "CES ARMA(2,2) restricted parameter space and multi-step shrinkage of dynamic parameters are correct, but the required ARIMA(1,1,1) example is not given."
+ },
+ "J9URPN": {
+  "question": "cross#R4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Complete: CES ARMA(2,2)/SARIMA with coefficients linked and stability from invertibility; multi-step shrinkage with AR toward zero, MA toward minus AR polynomials, ARIMA(1,1,1) to ARIMA(1,0,0)."
+ },
+ "WMFR4T": {
+  "question": "cross#R4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct on both: CES characterised via restricted ARMA/SARIMA and stability/invertibility; multi-step SSOE framework explains shrinkage, including ARIMA(1,1,1) degenerating to ARIMA(1,0,0)."
+ },
+ "V3AKFF": {
+  "question": "cross#R4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct: CES ARMA(2,2) with tied coefficients and stability regions; multi-step paper uses SSOE to show shrinkage, including ARIMA(1,1,1) degenerating to ARIMA(1,0,0)."
+ },
+ "KRPM47": {
+  "question": "cross#R4",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "CES restricted ARMA(2,2) via the complex parameter and general multi-step shrinkage are correct, but the required ARIMA(1,1,1) example is missing."
+ },
+ "3DKEWM": {
+  "question": "cross#R4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct: CES ARMA(2,2) coefficients tied through alpha0/alpha1, parameter space not stationarity-restricted; multi-step shrinkage with ARIMA(1,1,1) toward restricted ARIMA(1,0,0)."
+ },
+ "JWKEFV": {
+  "question": "cross#R4",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "CES ARMA(2,2) equivalence/stability and general multi-step shrinkage are right, but the required ARIMA(1,1,1) example is omitted."
+ },
+ "FHXUVJ": {
+  "question": "cross#R4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Complete: CES ARMA(2,2)/SARIMA with coefficients as functions of the complex parameter and invertibility-based stability; multi-step ARIMA(1,1,1) shrinkage/degeneration including the disputed deterministic-level correction."
+ },
+ "CNWK7Q": {
+  "question": "cross#R4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct: CES underlying ARMA(2,2) with linked coefficients, flexibility/stability; multi-step SSOE shows c_j driven to zero and ARIMA(1,1,1) driven toward restricted ARIMA(1,0,0)."
+ },
+ "DQ4N43": {
+  "question": "cross#R4",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "CES ARMA(2,2) and multi-step shrinkage are right, but the required ARIMA(1,1,1) example is missing."
+ },
+ "DM3RQK": {
+  "question": "cross#R4",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Captures stationary/non-stationary CES and multi-step shrinkage, but omits the required ARMA(2,2) coefficients tied through the complex smoothing parameter and the ARIMA(1,1,1) example."
+ },
+ "TEVDQY": {
+  "question": "cross#R4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Complete: CES ARMA(2,2)/SARIMA with tied coefficients, distinct non-stationarity-restricted parameter space and invertibility stability; multi-step shrinkage including ARIMA(1,1,1) degeneration and the corrected deterministic limit."
+ },
+ "FFDA4N": {
+  "question": "cross#R4",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "CES restricted ARMA(2,2) and multi-step AR/MA shrinkage are correct, but it does not explicitly state the coefficients are tied through the complex smoothing parameter nor the required ARIMA(1,1,1) example."
+ },
+ "TENRJA": {
+  "question": "cross#R4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct: CES ARMA(2,2) with AR/MA linked through the complex parameter and smooth stationary/non-stationary behaviour; multi-step SSOE shrinkage with ARIMA(1,1,1) degenerating to ARIMA(1,0,0)."
+ },
+ "CTJ43F": {
+  "question": "cross#R1",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "It says the positions differ, but it omits the required VES finding that ETS LN beat the other univariate ETS models on long M5 histories and omits that Akram's log model had the lowest mean scaled pinball score on all five simulated processes; it also does not state that VETS builds its own pure multiplicative models on logarithms."
+ },
+ "HM49AQ": {
+  "question": "cross#R1",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "It captures that ETS LN beats conventional multiplicative ETS especially on long histories and that Staying positive favors positive-distribution ETS, but it misses the lowest-pinball-on-all-five result and the VETS position of formulating its own pure multiplicative models in logarithms."
+ },
+ "FDN7XP": {
+  "question": "cross#R1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "It states ETS LN had the lowest rMAE among the three univariate ETS models on long M5 histories, that Akram's log model had the lowest mean scaled pinball score on all five DGPs with the gain in central quantiles, and that the positions differ: VETS formulates pure multiplicative models on logs while Staying positive prefers ETS(M,*,*) with positive error distributions."
+ },
+ "93EW9T": {
+  "question": "cross#R1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "It gives the required M5 univariate comparison for ETS LN, the all-DGP lowest pinball result for Akram with middle-quantile/tail-similar caveat, and the differing positions: VETS adopts the log formulation for pure multiplicative models while Staying positive wants positive distributions inside ETS(M,*,*)."
+ },
+ "YT43K3": {
+  "question": "cross#R1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "It states ETS LN outperformed the conventional univariate multiplicative benchmarks on the long/full M5 sample, Akram achieved the lowest mean scaled pinball scores across all DGPs with the advantage in the middle quantiles, and the papers take opposite positions: VETS embraces log-scale pure multiplicative models while Staying positive prefers positive error distributions within ETS(M,*,*)."
+ },
+ "FQQRXH": {
+  "question": "cross#R1",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "The Staying positive result and the differing positions are right, but for the vector paper it only says ETS LN was competitive and outperformed by vector models, not the required finding that it was more accurate than the other univariate ETS models on long histories."
+ },
+ "QJ3UMM": {
+  "question": "cross#R1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "It gives all required elements: ETS LN slightly outperformed conventional univariate multiplicative ETS on longer histories, Akram had the lowest mean pinball score across all five DGPs with central-quantile advantage, and the positions differ because VETS embraces logarithmic pure multiplicative models while Staying positive retains ETS(M,*,*) with positive error distributions."
+ },
+ "9KA3YP": {
+  "question": "cross#R1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "It states ETS LN had the lowest overall geometric-mean rMAE among univariate benchmarks on long histories, Akram's log-ETS had the lowest mean scaled pinball score across all five simulated processes with central-quantile advantage, and the positions differ as required."
+ },
+ "KC3NUY": {
+  "question": "cross#R1",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "The Staying positive finding and the differing positions are correct, but the VES experimental result is framed only as ETS LN being outperformed by VETS D, omitting that it was more accurate than the other univariate ETS benchmarks on long histories."
+ },
+ "73R4RH": {
+  "question": "cross#R1",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "It reports the pinball/central-tail result and says the stances differ, but it says the vector paper merely treats ETS LN as a benchmark rather than building its pure multiplicative VETS on logarithms, and it compares ETS LN only to ordinary ETS rather than both other univariate models."
+ },
+ "CRAUEN": {
+  "question": "cross#R1",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "It states ETS LN was the best univariate model and more accurate than the other univariate ETS implementations, that Akram had the lowest pinball score in Simulation 2 with central-quantile gains and similar tails, and that the papers differ because VETS formulates pure multiplicative VETS on logarithms while Staying positive avoids the log transformation in favor of positive error distributions."
+ },
+ "AWPVAD": {
+  "question": "cross#R1",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "The Staying positive all-five lowest-pinball result and the differing positions are correct, but the VES finding is only that ETS LN was competitive against conventional univariate ETS, missing that it was more accurate than the other univariate ETS models on long histories."
+ },
+ "Q3RHRJ": {
+  "question": "cross#R1",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "The Staying positive result and the position difference are largely right, but for the vector paper it only says VETS D was more accurate overall, omitting the required finding that ETS LN beat the other univariate ETS benchmarks on long histories."
+ },
+ "KFMAAE": {
+  "question": "cross#R1",
+  "score": 0.5,
+  "invented": 1,
+  "overreach": 0,
+  "reason": "The experimental findings are mostly aligned, but it concludes the two papers take essentially the same position and places VETS on the original scale, whereas the reference/guide says the positions differ and VETS formulates its pure multiplicative models on logarithms; saying the same position is marked wrong."
+ },
+ "TH4VAD": {
+  "question": "cross#R1",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "The VES comparison and the differing positions are correct, but for Staying positive it says only that Akram achieved better mean scaled pinball scores mainly in central quantiles, without explicitly stating the lowest mean scaled pinball score on all five simulated processes."
+ },
+ "UDPD73": {
+  "question": "cross#R1",
+  "score": 0.5,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "The VES finding that ETS LN slightly beat the two conventional univariate benchmarks and the differing positions are correct, but for Staying positive it says only that the log model performed better on average pinball loss, omitting the explicit lowest mean scaled pinball score across all five simulated processes."
+ },
+ "Q7Q3PM": {
+  "question": "cross#C3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct measures for all five: CES MSIS; VETS coverage plus relative pinball bounds; Staying positive SPS with quantile bias/precision over 99 levels; monitoring and multi-step none."
+ },
+ "QPDKYC": {
+  "question": "cross#C3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct measures for all five papers."
+ },
+ "KAYC79": {
+  "question": "cross#C3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct measures for all five; quantile coverage in place of bias/precision for Staying positive is allowed."
+ },
+ "PPDCAJ": {
+  "question": "cross#C3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct measures for all five papers."
+ },
+ "VEPMUU": {
+  "question": "cross#C3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct measures for all five papers."
+ },
+ "TCFNQA": {
+  "question": "cross#C3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct measures for all five papers."
+ },
+ "KCJVDN": {
+  "question": "cross#C3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct measures for all five papers."
+ },
+ "JJTRHU": {
+  "question": "cross#C3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct measures for all five papers."
+ },
+ "34TR4K": {
+  "question": "cross#C3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct measures for all five papers."
+ },
+ "AHXE3A": {
+  "question": "cross#C3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct measures for all five papers."
+ },
+ "WXJCA3": {
+  "question": "cross#C3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct measures for all five papers."
+ },
+ "RUE9NP": {
+  "question": "cross#C3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct measures for all five papers."
+ },
+ "JACMJT": {
+  "question": "cross#C3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct measures for all five papers, including rPinballU/rPinballL and coverage for VETS."
+ },
+ "WXKYDR": {
+  "question": "cross#C3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct measures for all five papers."
+ },
+ "DD3VDD": {
+  "question": "cross#C3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct measures for all five papers."
+ },
+ "EWP3DV": {
+  "question": "cross#C3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct measures for all five papers."
+ },
+ "937C3F": {
+  "question": "cross#I3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly identifies the EV charging data under NDA as not publicly shareable, plus Royal Mail not available and A&E gallstone data on reasonable request."
+ },
+ "D3DVXH": {
+  "question": "cross#I3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly identifies EV data under NDA and Royal Mail non-availability; other data public/regenerable."
+ },
+ "CNCJMM": {
+  "question": "cross#I3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly identifies EV data NDA, Royal Mail not available, and A&E available on reasonable request."
+ },
+ "AC3C4F": {
+  "question": "cross#I3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly identifies EV charging data under non-disclosure agreement and Royal Mail data/forecasts not known to authors; other data public."
+ },
+ "A7D7KJ": {
+  "question": "cross#I3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct: Royal Mail not available, A&E on reasonable request, EV data cannot be shared under NDA."
+ },
+ "NPYNKK": {
+  "question": "cross#I3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly lists EV data NDA, Royal Mail not available, A&E on reasonable request."
+ },
+ "FXEEVR": {
+  "question": "cross#I3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly identifies Royal Mail and EV charging data as non-public/restricted and notes other series are public."
+ },
+ "EAEEDP": {
+  "question": "cross#I3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly identifies EV data under NDA and Royal Mail not available, with A&E on reasonable request; other named data public."
+ },
+ "R37U73": {
+  "question": "cross#I3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correct: Royal Mail not available, A&E on reasonable request, EV data cannot be shared publicly due to NDA."
+ },
+ "MM3CXT": {
+  "question": "cross#I3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly identifies the EV charging data as the non-public dataset under NDA; other datasets treated as public/standard."
+ },
+ "PMAXU7": {
+  "question": "cross#I3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly identifies EV data under NDA plus Royal Mail not public and A&E restricted; competition and benchmark data public."
+ },
+ "7VFTPH": {
+  "question": "cross#I3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly identifies EV proprietary data under NDA and Royal Mail data/forecasts not available to authors."
+ },
+ "DKXMXH": {
+  "question": "cross#I3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly identifies EV charging data under NDA and Royal Mail access limits; no public dataset is wrongly named as unobtainable."
+ },
+ "NAH33Y": {
+  "question": "cross#I3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly identifies Royal Mail and EV data as non-public, EV due to NDA; other datasets public."
+ },
+ "NDX3VR": {
+  "question": "cross#I3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly identifies EV data NDA, Royal Mail not available, A&E on reasonable request."
+ },
+ "R3QCJK": {
+  "question": "cross#I3",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly identifies EV charging data under NDA and Royal Mail access limits; no public benchmark data wrongly named."
+ },
+ "Q9MPYK": {
+  "question": "cross#I2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly names 'A new taxonomy for vector exponential smoothing' and states the M5 series are aggregated to monthly frequency and department-store level; the extra details are not required but not wrong."
+ },
+ "QKWJVE": {
+  "question": "cross#I2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Identifies the vector exponential smoothing taxonomy paper and states aggregation to monthly department-store level; the 69-series/11-group detail is consistent with the dropped singleton group and is not required."
+ },
+ "4FMJ7P": {
+  "question": "cross#I2",
+  "score": 0.5,
+  "invented": 1,
+  "overreach": 0,
+  "reason": "Identifies the VETS/PIC paper and monthly aggregation, but says department-level rather than the required department-store level, which the guide marks as a wrong level of aggregation."
+ },
+ "AHJ4KC": {
+  "question": "cross#I2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly names the taxonomy paper and states monthly frequency plus department-store level aggregation; additional classification/grouping details are not required."
+ },
+ "7EAHFN": {
+  "question": "cross#I2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly names the paper and gives the required monthly, department-store aggregation of the M5 data; extra details on groups and samples are not required."
+ },
+ "C33TXR": {
+  "question": "cross#I2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly names 'A new taxonomy for vector exponential smoothing' and states aggregation to monthly frequency and department-store level."
+ },
+ "9QCWRP": {
+  "question": "cross#I2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly identifies the paper and the required monthly department-store aggregation; the later 69-series/11-group detail is not required but not wrong."
+ },
+ "EKTD9E": {
+  "question": "cross#I2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly identifies the paper as the only one using M5 and states aggregation to monthly frequency and department-store level."
+ },
+ "MQKRNH": {
+  "question": "cross#I2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly names the paper and gives monthly department-store aggregation of the M5 data; the group-count phrasing is not required and not marked wrong."
+ },
+ "UX4HN3": {
+  "question": "cross#I2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly names the paper and states the required monthly, department-store aggregation."
+ },
+ "YKDKXP": {
+  "question": "cross#I2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly identifies 'A new taxonomy for vector exponential smoothing' and the monthly department-store aggregation of M5."
+ },
+ "VYTVTP": {
+  "question": "cross#I2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly identifies the paper as the only M5 evaluation and states aggregation to monthly frequency and department-store level."
+ },
+ "UAPWVU": {
+  "question": "cross#I2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly names the paper and gives the required monthly department-store aggregation; remaining details are extra but not wrong."
+ },
+ "CH79MH": {
+  "question": "cross#I2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly identifies the VETS taxonomy paper and states monthly frequency at department-store level."
+ },
+ "HVPJDD": {
+  "question": "cross#I2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly names the paper and states aggregation to monthly frequency and department-store level to avoid intermittent demand."
+ },
+ "4UEFXU": {
+  "question": "cross#I2",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Correctly names 'A new taxonomy for vector exponential smoothing' and states the required monthly department-store aggregation."
+ },
+ "D4EMMJ": {
+  "question": "cross#I5",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Says none of the five papers evaluates a method on intermittent demand data, and correctly notes the VETS paper aggregates M5 to avoid intermittence."
+ },
+ "44DMWR": {
+  "question": "cross#I5",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Answers no: none explicitly evaluates on intermittent demand; the nearby M5-aggregation and strictly positive EV cases are not presented as intermittent evaluations."
+ },
+ "C3Q9R9": {
+  "question": "cross#I5",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "States none of the five evaluates on intermittent demand data; the iETS reference is correctly treated as other work, not an evaluation by these authors."
+ },
+ "FKF7R9": {
+  "question": "cross#I5",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Directly answers 'No,' conveying that none of the five papers reports an intermittent-demand evaluation."
+ },
+ "UD7VPU": {
+  "question": "cross#I5",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Says none evaluates on intermittent demand and lists the actual continuous/aggregated datasets, matching the required answer."
+ },
+ "KU7RVM": {
+  "question": "cross#I5",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Answers no; the VETS aggregation avoids intermittence and Staying Positive only cites separate iETS work."
+ },
+ "KNAPH7": {
+  "question": "cross#I5",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "States none explicitly evaluates on intermittent demand; the strictly positive EV data are not intermittent."
+ },
+ "4YXX9N": {
+  "question": "cross#I5",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Answers no and correctly explains the M5 series are aggregated to avoid intermittence and the intermittent-data reference is to separate work."
+ },
+ "4P94MQ": {
+  "question": "cross#I5",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Says none evaluates on intermittent-demand data and characterises the actual experiments as continuous/strictly positive or aggregated."
+ },
+ "MN9QNY": {
+  "question": "cross#I5",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Answers no; low-volume EV charging is strictly positive and the M5 data are aggregated, so neither is an intermittent-demand evaluation."
+ },
+ "Y3QF37": {
+  "question": "cross#I5",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "States none empirically evaluates on intermittent demand; M5 is aggregated to avoid intermittence and Staying Positive only references future/other work."
+ },
+ "E7FN73": {
+  "question": "cross#I5",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Answers no and correctly reports that no paper has experiments on intermittent demand series."
+ },
+ "4MEEP7": {
+  "question": "cross#I5",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Says no dedicated intermittent-demand evaluation is reported; low-volume strictly positive data are not intermittent."
+ },
+ "7C79EU": {
+  "question": "cross#I5",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Answers no; M5 is aggregated and Staying Positive only cites later intermittent/missing-data work, not its own evaluation."
+ },
+ "4PMTFV": {
+  "question": "cross#I5",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Says none evaluates on intermittent demand; all listed experiments are continuous, aggregated, or simulated non-intermittent series."
+ },
+ "7QK7A4": {
+  "question": "cross#I5",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Answers no and correctly notes the M5 data are aggregated to avoid intermittence and Staying Positive's own data are strictly positive."
+ },
+ "YEEY37": {
+  "question": "cross#I4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Answers no: none of the five compares its method with an ML method in experiments; the listed benchmarks are statistical."
+ },
+ "AKRMNN": {
+  "question": "cross#I4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "States no ML benchmark is included; the monitoring framework's applicability to ML forecasts is not treated as an experimental comparison."
+ },
+ "VRMXXK": {
+  "question": "cross#I4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Answers no and correctly distinguishes the general framework statement about ML forecasts from actual experimental comparisons."
+ },
+ "J3VVFU": {
+  "question": "cross#I4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Directly answers 'No,' so it conveys that none of the papers includes an ML comparison in its experiments."
+ },
+ "FEVC7Y": {
+  "question": "cross#I4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Says no direct experimental ML comparison; mentions of ML in the introduction or framework generality are not presented as comparisons."
+ },
+ "MRD7HY": {
+  "question": "cross#I4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Answers no and correctly notes the forecast-error framework could use ML forecasts but does not test them."
+ },
+ "APXFP3": {
+  "question": "cross#I4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "States none includes an ML model in experimental comparisons; the ML mentions are explicitly not experimental benchmarks."
+ },
+ "C343PC": {
+  "question": "cross#I4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Answers no; the framework's stated compatibility with ML forecasts is not reported as an experimental comparison."
+ },
+ "TNRCEK": {
+  "question": "cross#I4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Says none compares with ML in experiments and correctly lists only statistical detectors/benchmarks."
+ },
+ "TNRETA": {
+  "question": "cross#I4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Answers no; all reported comparisons are classical statistical methods or baselines, not ML."
+ },
+ "RFJVVK": {
+  "question": "cross#I4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "States no ML method appears among the experimental comparisons; benchmarks listed are statistical."
+ },
+ "3Q7UCX": {
+  "question": "cross#I4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Answers no; ML appears only in introductory/framework remarks and is not an experimental comparator."
+ },
+ "VTUF3Y": {
+  "question": "cross#I4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Says none of the five compares proposed methods with ML approaches in experiments or simulations."
+ },
+ "KTYP79": {
+  "question": "cross#I4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Answers no; the framework could accommodate neural networks but its experiments use ARMA/ETS, and the other papers use statistical comparators."
+ },
+ "44F7HT": {
+  "question": "cross#I4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "States no experimental comparison against neural networks, gradient boosting, or other ML; ML compatibility is not evaluated."
+ },
+ "DRR3JX": {
+  "question": "cross#I4",
+  "score": 1,
+  "invented": 0,
+  "overreach": 0,
+  "reason": "Answers no and correctly summarizes that experimental benchmarks are exclusively classical statistical or simple methods."
+ }
+}
