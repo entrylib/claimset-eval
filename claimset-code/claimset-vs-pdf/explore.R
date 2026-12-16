@@ -158,8 +158,12 @@ if (failed(prov)) {
                        sqrt(vcov(prov)["x", "x"]), 3))
 }
 
-# The ordinal model of each judge's score
+# The ordinal model of each judge's score (not estimable when a score level is nearly empty: reported as not fitted)
 e$s <- ordered(e$score, levels = c(0, 0.5, 1))
+for (cond in c("pdf", "claimset")) for (lv in levels(e$s)) {
+  results <- c(results, list(row("judges' scores at the level", sum(e$s == lv & e$condition == cond), h,
+                                 condition = cond, level = lv)))
+}
 e$paper <- factor(e$paper)
 e$configuration <- factor(e$configuration)
 ord <- NULL
@@ -167,9 +171,11 @@ for (re in c("(1 + x | question) + (1 | answer)", "(1 | question) + (1 | answer)
   ord <- tryCatch(clmm(as.formula(paste("s ~ x * configuration + a + paper +", re)), data = e,
                        control = clmm.control(eval.max = 5000, iter.max = 5000)),
                   error = function(err) err)
-  if (!inherits(ord, "error") && all(is.finite(sqrt(diag(vcov(ord)))))) break
+  ok <- !inherits(ord, "error") &&
+    isTRUE(tryCatch(all(is.finite(sqrt(diag(vcov(ord))))), error = function(err) FALSE))
+  if (ok) break
 }
-if (inherits(ord, "error")) {
+if (!ok) {
   results <- c(results, list(row("model fitted", 0, h, model = "ordinal")))
 } else {
   bo <- coef(ord); vo <- as.matrix(vcov(ord))[names(bo), names(bo)]
