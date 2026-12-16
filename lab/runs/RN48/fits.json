@@ -1,0 +1,947 @@
+[
+  {
+    "variable": "t of the averaged claimset effect, decision model",
+    "value": 0.0878394659077497,
+    "conditions": {
+      "hypothesis": "H10"
+    }
+  },
+  {
+    "variable": "averaged claimset effect, decision model",
+    "value": 0.109887924795338,
+    "conditions": {
+      "hypothesis": "H10"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 1.25100857182742
+      }
+    ]
+  },
+  {
+    "variable": "degrees of freedom of the test",
+    "value": 74,
+    "conditions": {
+      "hypothesis": "H10"
+    }
+  },
+  {
+    "variable": "odds ratio of the averaged claimset effect, decision model",
+    "value": 1.1161529703761,
+    "conditions": {
+      "hypothesis": "H10"
+    },
+    "interval": {
+      "level": 0.95,
+      "lower": 0.0922916998396077,
+      "upper": 13.4984777119118,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "averaged claimset effect, sum-coded refit",
+    "value": 0.110528123106299,
+    "conditions": {
+      "hypothesis": "H10",
+      "refit": "converged"
+    }
+  },
+  {
+    "variable": "sum-coded refit agrees with the decision model",
+    "value": 1,
+    "conditions": {
+      "hypothesis": "H10"
+    }
+  },
+  {
+    "variable": "decision model random effects dropped",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H10",
+      "kept": "(1 + x | question)"
+    }
+  },
+  {
+    "variable": "decision model converged",
+    "value": 1,
+    "conditions": {
+      "hypothesis": "H10",
+      "lme4": "none"
+    }
+  },
+  {
+    "variable": "decision model scaled gradient",
+    "value": 0.000938373870954447,
+    "conditions": {
+      "hypothesis": "H10"
+    }
+  },
+  {
+    "variable": "decision model singular",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H10"
+    }
+  },
+  {
+    "variable": "mean predicted, decision model",
+    "value": 0.996584897801171,
+    "conditions": {
+      "hypothesis": "H10",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "mean predicted, decision model",
+    "value": 0.997030909449448,
+    "conditions": {
+      "hypothesis": "H10",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "difference in mean predicted, claimset minus pdf, decision model",
+    "value": 0.000446011648276956,
+    "conditions": {
+      "hypothesis": "H10"
+    }
+  },
+  {
+    "variable": "answers in the decision model",
+    "value": 1200,
+    "conditions": {
+      "hypothesis": "H10"
+    }
+  },
+  {
+    "variable": "judges pooled",
+    "value": 1,
+    "conditions": {
+      "hypothesis": "H10"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0.92,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "chatgpt-fast",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0.946666666666667,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "chatgpt-fast",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": 0.0266666666666666,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "chatgpt-fast"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0.933333333333333,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "chatgpt-reasoning",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0.933333333333333,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "chatgpt-reasoning",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "chatgpt-reasoning"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0.886666666666667,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "gemini-fast",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0.946666666666667,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "gemini-fast",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": 0.0599999999999999,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "gemini-fast"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0.96,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "grok-fast",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0.953333333333333,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "grok-fast",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": -0.0066666666666666,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "grok-fast"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0.926666666666667,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "grok-reasoning",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0.953333333333333,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "grok-reasoning",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": 0.0266666666666667,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "grok-reasoning"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0.92,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "kimi-fast",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0.913333333333333,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "kimi-fast",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": -0.00666666666666671,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "kimi-fast"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0.94,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "kimi-reasoning",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0.953333333333333,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "kimi-reasoning",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": 0.0133333333333334,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "kimi-reasoning"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0.926666666666667,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "qwen-fast",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0.92,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "qwen-fast",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": -0.0066666666666666,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "qwen-fast"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf, averaged over configurations",
+    "value": 0.0133333333333333,
+    "conditions": {
+      "hypothesis": "H10"
+    }
+  },
+  {
+    "variable": "raw mean with the pdf",
+    "value": 0.926666666666667,
+    "conditions": {
+      "hypothesis": "H10"
+    }
+  },
+  {
+    "variable": "t of the averaged claimset effect, decision model",
+    "value": 1,
+    "conditions": {
+      "hypothesis": "H11",
+      "method": "paired t-test (fallback)"
+    }
+  },
+  {
+    "variable": "averaged claimset effect, paired t-test",
+    "value": 0.005,
+    "conditions": {
+      "hypothesis": "H11"
+    },
+    "unit": "difference in rate",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.005
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -0.00531949280814013,
+      "upper": 0.0153194928081401,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "degrees of freedom of the test",
+    "value": 24,
+    "conditions": {
+      "hypothesis": "H11"
+    }
+  },
+  {
+    "variable": "pairs in the paired t-test",
+    "value": 200,
+    "conditions": {
+      "hypothesis": "H11"
+    }
+  },
+  {
+    "variable": "decision model fallback",
+    "value": 1,
+    "conditions": {
+      "hypothesis": "H11",
+      "reason": "the model failed at every structure"
+    }
+  },
+  {
+    "variable": "decision model converged",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11"
+    }
+  },
+  {
+    "variable": "decision model singular",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11"
+    }
+  },
+  {
+    "variable": "answers in the decision model",
+    "value": 400,
+    "conditions": {
+      "hypothesis": "H11"
+    }
+  },
+  {
+    "variable": "judges pooled",
+    "value": 1,
+    "conditions": {
+      "hypothesis": "H11"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "chatgpt-fast",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "chatgpt-fast",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "chatgpt-fast"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "chatgpt-reasoning",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "chatgpt-reasoning",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "chatgpt-reasoning"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "gemini-fast",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "gemini-fast",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "gemini-fast"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "grok-fast",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "grok-fast",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "grok-fast"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "grok-reasoning",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "grok-reasoning",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "grok-reasoning"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "kimi-fast",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "kimi-fast",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "kimi-fast"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "kimi-reasoning",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0.04,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "kimi-reasoning",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": 0.04,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "kimi-reasoning"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "qwen-fast",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "qwen-fast",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11",
+      "configuration": "qwen-fast"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf, averaged over configurations",
+    "value": 0.005,
+    "conditions": {
+      "hypothesis": "H11"
+    }
+  },
+  {
+    "variable": "raw mean with the pdf",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H11"
+    }
+  },
+  {
+    "variable": "t of the averaged claimset effect, decision model",
+    "value": 0.624695047554424,
+    "conditions": {
+      "hypothesis": "H12",
+      "method": "paired t-test (fallback)"
+    }
+  },
+  {
+    "variable": "averaged claimset effect, paired t-test",
+    "value": 0.01,
+    "conditions": {
+      "hypothesis": "H12"
+    },
+    "unit": "difference in rate",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.0160078105935821
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -0.023038497258908,
+      "upper": 0.043038497258908,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "degrees of freedom of the test",
+    "value": 24,
+    "conditions": {
+      "hypothesis": "H12"
+    }
+  },
+  {
+    "variable": "pairs in the paired t-test",
+    "value": 200,
+    "conditions": {
+      "hypothesis": "H12"
+    }
+  },
+  {
+    "variable": "decision model fallback",
+    "value": 1,
+    "conditions": {
+      "hypothesis": "H12",
+      "reason": "the model failed at every structure"
+    }
+  },
+  {
+    "variable": "decision model converged",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H12"
+    }
+  },
+  {
+    "variable": "decision model singular",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H12"
+    }
+  },
+  {
+    "variable": "answers in the decision model",
+    "value": 400,
+    "conditions": {
+      "hypothesis": "H12"
+    }
+  },
+  {
+    "variable": "judges pooled",
+    "value": 1,
+    "conditions": {
+      "hypothesis": "H12"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "chatgpt-fast",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "chatgpt-fast",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "chatgpt-fast"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "chatgpt-reasoning",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "chatgpt-reasoning",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "chatgpt-reasoning"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "gemini-fast",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "gemini-fast",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "gemini-fast"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "grok-fast",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0.04,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "grok-fast",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": 0.04,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "grok-fast"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "grok-reasoning",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0.04,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "grok-reasoning",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": 0.04,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "grok-reasoning"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0.04,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "kimi-fast",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "kimi-fast",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": -0.04,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "kimi-fast"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "kimi-reasoning",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0.04,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "kimi-reasoning",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": 0.04,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "kimi-reasoning"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "qwen-fast",
+      "condition": "pdf"
+    }
+  },
+  {
+    "variable": "raw mean",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "qwen-fast",
+      "condition": "claimset"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H12",
+      "configuration": "qwen-fast"
+    }
+  },
+  {
+    "variable": "raw difference, claimset minus pdf, averaged over configurations",
+    "value": 0.01,
+    "conditions": {
+      "hypothesis": "H12"
+    }
+  },
+  {
+    "variable": "raw mean with the pdf",
+    "value": 0.005,
+    "conditions": {
+      "hypothesis": "H12"
+    }
+  }
+]
