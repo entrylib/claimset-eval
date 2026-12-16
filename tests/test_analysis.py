@@ -55,6 +55,15 @@ class RowsTest(unittest.TestCase):
         self.assertEqual(lost["H10"], 1)
         self.assertNotIn("app-b-pdf-Q1", {r["answer"] for r in data})
 
+    def test_leave_out_drops_the_chats_answers(self):
+        k = key()
+        for c, v in k.items():
+            v["chat"] = "W" if v["configuration"] == "app-b" else "C"
+        g = {c: grade() for c in k}
+        data, lost = analysis.rows(k, QS, [g], H, leave_out={"W"})
+        self.assertEqual({r["configuration"] for r in data}, {"app-a"})
+        self.assertEqual(lost, {"H10": 0, "H11": 0, "H12": 0})
+
     def test_missing_grade_is_an_error(self):
         k = key()
         g = {c: grade() for c in k}

@@ -1,7 +1,7 @@
 """claimset-vs-pdf: the planned analysis of H1-H3 (plan §9), and made-up grades to rehearse it on.
 
     python3 analysis.py fit --key answer-key.json --questions DIR --grades FILE [FILE] --hypotheses H1 H2 H3
-                            [--out DIR]
+                            [--leave-out FILE] [--out DIR]
         The decision model (TM24) for each hypothesis, fitted by decision_model.R (R with lme4): H1 on the score of
         the answerable questions, H2 on the invented flag of the absent questions, H3 on the overreach flag of the
         scope questions, each judge's points pooled; with one grades file (a judge dropped by the judge check), on
@@ -13,7 +13,8 @@
         sum-coded refit and whether it agrees, the random effects kept, whether the fit converged and whether it
         is singular, the difference in mean predicted score or rate, the raw mean per configuration and condition
         with its difference per configuration and averaged, the mean with the PDF (for the ceiling rule) and the
-        pairs left out. When the model fails at every structure (rare flags), a paired t-test decides instead, and
+        pairs left out. --leave-out (webpairs.json, from webpairs.py) leaves out every answer of the chats it lists
+        (the analysis without web use, DC16). When the model fails at every structure (rare flags), a paired t-test decides instead, and
         Firth's logistic regression gives the effect as an odds ratio if it rejects (see decision_model.R).
     python3 analysis.py fake --key answer-key.json --questions DIR --seed SEED [--judges 2] [--out DIR]
         Made-up grades for every answer of the key, drawn at random, unrelated to the answers and to their
@@ -50,11 +51,13 @@ def points(grade, field, per_judge):
     return round(v * per_judge)
 
 
-def rows(key, qs, grades, hypotheses):
-    """(rows of data.csv, {hypothesis: pairs left out}). grades: one {answer code: grade} per judge."""
+def rows(key, qs, grades, hypotheses, leave_out=()):
+    """(rows of data.csv, {hypothesis: pairs left out}). grades: one {answer code: grade} per judge; leave_out:
+    chats whose answers are left out."""
     out, lost = [], {}
     for h, (kinds, field, per_judge) in zip(hypotheses, OUTCOMES):
-        mine = {c: k for c, k in key.items() if qs[k["paper"]][k["question"]]["type"] in kinds}
+        mine = {c: k for c, k in key.items()
+                if qs[k["paper"]][k["question"]]["type"] in kinds and k["chat"] not in leave_out}
         seen = {}
         for c, k in mine.items():
             seen.setdefault((k["configuration"], k["paper"], k["question"]), set()).add(k["condition"])
@@ -88,7 +91,8 @@ def fit(args):
     grades = [load(p) for p in args.grades]
     if len(grades) not in (1, 2) or len(args.hypotheses) != 3:
         sys.exit("one or two grades files, and three hypotheses")
-    data, lost = rows(key, qs, grades, args.hypotheses)
+    leave_out = set(load(args.leave_out)["leave_out"]) if args.leave_out else set()
+    data, lost = rows(key, qs, grades, args.hypotheses, leave_out)
     write_csv(os.path.join(out, "data.csv"), data)
     fitted = os.path.join(out, "fits.json")
     subprocess.run(["Rscript", R_SCRIPT, os.path.join(out, "data.csv"), fitted], check=True)
@@ -135,6 +139,7 @@ def main(argv=None):
     f.add_argument("--questions", required=True)
     f.add_argument("--grades", nargs="+", required=True)
     f.add_argument("--hypotheses", nargs=3, required=True)
+    f.add_argument("--leave-out")
     f.add_argument("--out")
     k = sub.add_parser("fake")
     k.add_argument("--key", required=True)
