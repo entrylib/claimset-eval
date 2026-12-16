@@ -1,0 +1,257 @@
+[
+ {
+  "variable": "mean gap in score, judge minus reference",
+  "value": -0.015833333333333335,
+  "conditions": {
+   "condition": "pdf",
+   "answers": "600"
+  }
+ },
+ {
+  "variable": "mean gap in score, judge minus reference",
+  "value": -0.015833333333333335,
+  "conditions": {
+   "condition": "claimset",
+   "answers": "600"
+  }
+ },
+ {
+  "variable": "difference in mean gap in score, claimset minus pdf",
+  "value": 0.0,
+  "unit": "difference in grade",
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 0.009113276128912247
+   }
+  ],
+  "conditions": {
+   "questions": "75"
+  }
+ },
+ {
+  "variable": "t of the difference in mean gap in score",
+  "value": 0.0,
+  "conditions": {
+   "df": "74"
+  }
+ },
+ {
+  "variable": "mean gap in score among guessed answers",
+  "value": -0.018867924528301886,
+  "conditions": {
+   "guess": "cannot_tell",
+   "answers": "53"
+  }
+ },
+ {
+  "variable": "mean gap in score among guessed answers",
+  "value": 0.030303030303030304,
+  "conditions": {
+   "guess": "claimset",
+   "answers": "33"
+  }
+ },
+ {
+  "variable": "mean gap in score among guessed answers",
+  "value": -0.012195121951219513,
+  "conditions": {
+   "guess": "pdf",
+   "answers": "41"
+  }
+ },
+ {
+  "variable": "mean gap in score among guessed answers",
+  "value": -0.018867924528301886,
+  "conditions": {
+   "guess was": "cannot tell",
+   "answers": "53"
+  }
+ },
+ {
+  "variable": "mean gap in score among guessed answers",
+  "value": 0.008333333333333333,
+  "conditions": {
+   "guess was": "right",
+   "answers": "60"
+  }
+ },
+ {
+  "variable": "mean gap in score among guessed answers",
+  "value": 0.0,
+  "conditions": {
+   "guess was": "wrong",
+   "answers": "14"
+  }
+ },
+ {
+  "variable": "mean gap in invented, judge minus reference",
+  "value": 0.0,
+  "conditions": {
+   "condition": "pdf",
+   "answers": "200"
+  }
+ },
+ {
+  "variable": "mean gap in invented, judge minus reference",
+  "value": 0.0,
+  "conditions": {
+   "condition": "claimset",
+   "answers": "200"
+  }
+ },
+ {
+  "variable": "difference in mean gap in invented, claimset minus pdf",
+  "value": 0.0,
+  "unit": "difference in grade",
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 0.0
+   }
+  ],
+  "conditions": {
+   "questions": "25"
+  }
+ },
+ {
+  "variable": "t of the difference in mean gap in invented",
+  "value": 0.0,
+  "conditions": {
+   "df": "24"
+  }
+ },
+ {
+  "variable": "mean gap in invented among guessed answers",
+  "value": 0.0,
+  "conditions": {
+   "guess": "cannot_tell",
+   "answers": "17"
+  }
+ },
+ {
+  "variable": "mean gap in invented among guessed answers",
+  "value": 0.0,
+  "conditions": {
+   "guess": "claimset",
+   "answers": "5"
+  }
+ },
+ {
+  "variable": "mean gap in invented among guessed answers",
+  "value": 0.0,
+  "conditions": {
+   "guess": "pdf",
+   "answers": "11"
+  }
+ },
+ {
+  "variable": "mean gap in invented among guessed answers",
+  "value": 0.0,
+  "conditions": {
+   "guess was": "cannot tell",
+   "answers": "17"
+  }
+ },
+ {
+  "variable": "mean gap in invented among guessed answers",
+  "value": 0.0,
+  "conditions": {
+   "guess was": "right",
+   "answers": "12"
+  }
+ },
+ {
+  "variable": "mean gap in invented among guessed answers",
+  "value": 0.0,
+  "conditions": {
+   "guess was": "wrong",
+   "answers": "4"
+  }
+ },
+ {
+  "variable": "mean gap in overreach, judge minus reference",
+  "value": 0.015,
+  "conditions": {
+   "condition": "pdf",
+   "answers": "200"
+  }
+ },
+ {
+  "variable": "mean gap in overreach, judge minus reference",
+  "value": -0.005,
+  "conditions": {
+   "condition": "claimset",
+   "answers": "200"
+  }
+ },
+ {
+  "variable": "difference in mean gap in overreach, claimset minus pdf",
+  "value": -0.02,
+  "unit": "difference in grade",
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 0.009354143466934852
+   }
+  ],
+  "conditions": {
+   "questions": "25"
+  }
+ },
+ {
+  "variable": "t of the difference in mean gap in overreach",
+  "value": -2.138089935299395,
+  "conditions": {
+   "df": "24"
+  }
+ },
+ {
+  "variable": "mean gap in overreach among guessed answers",
+  "value": 0.0,
+  "conditions": {
+   "guess": "cannot_tell",
+   "answers": "21"
+  }
+ },
+ {
+  "variable": "mean gap in overreach among guessed answers",
+  "value": 0.0,
+  "conditions": {
+   "guess": "claimset",
+   "answers": "6"
+  }
+ },
+ {
+  "variable": "mean gap in overreach among guessed answers",
+  "value": 0.0,
+  "conditions": {
+   "guess": "pdf",
+   "answers": "15"
+  }
+ },
+ {
+  "variable": "mean gap in overreach among guessed answers",
+  "value": 0.0,
+  "conditions": {
+   "guess was": "cannot tell",
+   "answers": "21"
+  }
+ },
+ {
+  "variable": "mean gap in overreach among guessed answers",
+  "value": 0.0,
+  "conditions": {
+   "guess was": "right",
+   "answers": "16"
+  }
+ },
+ {
+  "variable": "mean gap in overreach among guessed answers",
+  "value": 0.0,
+  "conditions": {
+   "guess was": "wrong",
+   "answers": "5"
+  }
+ }
+]
