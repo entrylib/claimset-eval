@@ -1,0 +1,914 @@
+[
+  {
+    "variable": "model converged",
+    "value": 1,
+    "conditions": {
+      "hypothesis": "H10",
+      "model": "decision model",
+      "kept": "(1 + x | question) + (1 | answer)"
+    }
+  },
+  {
+    "variable": "model singular",
+    "value": 1,
+    "conditions": {
+      "hypothesis": "H10",
+      "model": "decision model"
+    }
+  },
+  {
+    "variable": "claimset effect of the configuration",
+    "value": 0.981911115248681,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "chatgpt-fast"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.702192919796928
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -0.417238819454794,
+      "upper": 2.38106104995216,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "t of claimset effect of the configuration",
+    "value": 1.39834949565234,
+    "conditions": {
+      "hypothesis": "H10",
+      "df": "74",
+      "configuration": "chatgpt-fast"
+    }
+  },
+  {
+    "variable": "mean score with the pdf",
+    "value": 0.903333333333333,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "chatgpt-fast",
+      "ceiling": "at the ceiling"
+    }
+  },
+  {
+    "variable": "claimset effect of the configuration",
+    "value": 0.181101268400328,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "chatgpt-reasoning"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.706893034246218
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -1.22741384877569,
+      "upper": 1.58961638557634,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "t of claimset effect of the configuration",
+    "value": 0.256193313028529,
+    "conditions": {
+      "hypothesis": "H10",
+      "df": "74",
+      "configuration": "chatgpt-reasoning"
+    }
+  },
+  {
+    "variable": "mean score with the pdf",
+    "value": 0.93,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "chatgpt-reasoning",
+      "ceiling": "at the ceiling"
+    }
+  },
+  {
+    "variable": "claimset effect of the configuration",
+    "value": 1.2911660139317,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "gemini-fast"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.703912065886281
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -0.111409394129381,
+      "upper": 2.69374142199278,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "t of claimset effect of the configuration",
+    "value": 1.83427174572724,
+    "conditions": {
+      "hypothesis": "H10",
+      "df": "74",
+      "configuration": "gemini-fast"
+    }
+  },
+  {
+    "variable": "mean score with the pdf",
+    "value": 0.893333333333333,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "gemini-fast",
+      "ceiling": "below the ceiling"
+    }
+  },
+  {
+    "variable": "claimset effect of the configuration",
+    "value": -0.0745528786593928,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "grok-fast"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.751071574830579
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -1.57109565950336,
+      "upper": 1.42198990218458,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "t of claimset effect of the configuration",
+    "value": -0.0992620159752549,
+    "conditions": {
+      "hypothesis": "H10",
+      "df": "74",
+      "configuration": "grok-fast"
+    }
+  },
+  {
+    "variable": "mean score with the pdf",
+    "value": 0.956666666666667,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "grok-fast",
+      "ceiling": "at the ceiling"
+    }
+  },
+  {
+    "variable": "claimset effect of the configuration",
+    "value": 0.927371070757783,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "grok-reasoning"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.724262782938236
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -0.515754026187439,
+      "upper": 2.370496167703,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "t of claimset effect of the configuration",
+    "value": 1.28043452266809,
+    "conditions": {
+      "hypothesis": "H10",
+      "df": "74",
+      "configuration": "grok-reasoning"
+    }
+  },
+  {
+    "variable": "mean score with the pdf",
+    "value": 0.92,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "grok-reasoning",
+      "ceiling": "at the ceiling"
+    }
+  },
+  {
+    "variable": "claimset effect of the configuration",
+    "value": 0.5735444051461,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "kimi-fast"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.680566720715335
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -0.782514387251859,
+      "upper": 1.92960319754406,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "t of claimset effect of the configuration",
+    "value": 0.8427452998925,
+    "conditions": {
+      "hypothesis": "H10",
+      "df": "74",
+      "configuration": "kimi-fast"
+    }
+  },
+  {
+    "variable": "mean score with the pdf",
+    "value": 0.896666666666667,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "kimi-fast",
+      "ceiling": "below the ceiling"
+    }
+  },
+  {
+    "variable": "claimset effect of the configuration",
+    "value": 0.74047281596103,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "kimi-reasoning"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.728523812273595
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -0.711142567269136,
+      "upper": 2.1920881991912,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "t of claimset effect of the configuration",
+    "value": 1.01640166523884,
+    "conditions": {
+      "hypothesis": "H10",
+      "df": "74",
+      "configuration": "kimi-reasoning"
+    }
+  },
+  {
+    "variable": "mean score with the pdf",
+    "value": 0.936666666666667,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "kimi-reasoning",
+      "ceiling": "at the ceiling"
+    }
+  },
+  {
+    "variable": "claimset effect of the configuration",
+    "value": 0.255568020761344,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "qwen-fast"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.687354898689907
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -1.11401651150398,
+      "upper": 1.62515255302667,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "t of claimset effect of the configuration",
+    "value": 0.371813776621734,
+    "conditions": {
+      "hypothesis": "H10",
+      "df": "74",
+      "configuration": "qwen-fast"
+    }
+  },
+  {
+    "variable": "mean score with the pdf",
+    "value": 0.913333333333333,
+    "conditions": {
+      "hypothesis": "H10",
+      "configuration": "qwen-fast",
+      "ceiling": "at the ceiling"
+    }
+  },
+  {
+    "variable": "claimset effect, reasoning minus fast",
+    "value": 0.122680837794584,
+    "conditions": {
+      "hypothesis": "H10",
+      "configurations": "providers with both: chatgpt, grok, kimi"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.309351796110145
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -0.493716071267223,
+      "upper": 0.739077746856391,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "t of claimset effect, reasoning minus fast",
+    "value": 0.396573866184709,
+    "conditions": {
+      "hypothesis": "H10",
+      "df": "74",
+      "configurations": "providers with both: chatgpt, grok, kimi"
+    }
+  },
+  {
+    "variable": "claimset effect, reasoning minus fast",
+    "value": 0.0107877164206939,
+    "conditions": {
+      "hypothesis": "H10",
+      "configurations": "all"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.275647398583143
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -0.538451714589693,
+      "upper": 0.560027147431081,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "t of claimset effect, reasoning minus fast",
+    "value": 0.0391359268258795,
+    "conditions": {
+      "hypothesis": "H10",
+      "df": "74",
+      "configurations": "all"
+    }
+  },
+  {
+    "variable": "interaction model fitted",
+    "value": 1,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "paper"
+    }
+  },
+  {
+    "variable": "likelihood ratio chi-square of the interaction",
+    "value": 11.8237958292975,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "paper",
+      "df": "4"
+    }
+  },
+  {
+    "variable": "p of the interaction (likelihood ratio test)",
+    "value": 0.0187108136435079,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "paper"
+    }
+  },
+  {
+    "variable": "averaged claimset effect at the level",
+    "value": 1.11702936610936,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "paper",
+      "level": "doi-10-1002-nav-22074"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.709547389638547
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -0.296774669637538,
+      "upper": 2.53083340185626,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "t of averaged claimset effect at the level",
+    "value": 1.57428437116567,
+    "conditions": {
+      "hypothesis": "H10",
+      "df": "74",
+      "term": "paper",
+      "level": "doi-10-1002-nav-22074"
+    }
+  },
+  {
+    "variable": "averaged claimset effect at the level",
+    "value": -0.266854749259345,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "paper",
+      "level": "doi-10-1007-s00180-023-01377-x"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.735356331336689
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -1.73208422390438,
+      "upper": 1.19837472538569,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "t of averaged claimset effect at the level",
+    "value": -0.362891754497132,
+    "conditions": {
+      "hypothesis": "H10",
+      "df": "74",
+      "term": "paper",
+      "level": "doi-10-1007-s00180-023-01377-x"
+    }
+  },
+  {
+    "variable": "averaged claimset effect at the level",
+    "value": 0.534422580974014,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "paper",
+      "level": "doi-10-1016-j-ejor-2022-04-040"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.688228202197989
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -0.836902046515656,
+      "upper": 1.90574720846368,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "t of averaged claimset effect at the level",
+    "value": 0.776519444084437,
+    "conditions": {
+      "hypothesis": "H10",
+      "df": "74",
+      "term": "paper",
+      "level": "doi-10-1016-j-ejor-2022-04-040"
+    }
+  },
+  {
+    "variable": "averaged claimset effect at the level",
+    "value": -0.657284989244194,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "paper",
+      "level": "doi-10-1093-imaman-dpad028"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.810663851873981
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -2.27256797407401,
+      "upper": 0.957997995585626,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "t of averaged claimset effect at the level",
+    "value": -0.810798443429755,
+    "conditions": {
+      "hypothesis": "H10",
+      "df": "74",
+      "term": "paper",
+      "level": "doi-10-1093-imaman-dpad028"
+    }
+  },
+  {
+    "variable": "averaged claimset effect at the level",
+    "value": 2.91365841886797,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "paper",
+      "level": "doi-10-1111-jtsa-12843"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 1.19037456666376
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": 0.541785319233268,
+      "upper": 5.28553151850267,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "t of averaged claimset effect at the level",
+    "value": 2.44768201578266,
+    "conditions": {
+      "hypothesis": "H10",
+      "df": "74",
+      "term": "paper",
+      "level": "doi-10-1111-jtsa-12843"
+    }
+  },
+  {
+    "variable": "interaction model fitted",
+    "value": 1,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "qtype"
+    }
+  },
+  {
+    "variable": "likelihood ratio chi-square of the interaction",
+    "value": 0.388477533484092,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "qtype",
+      "df": "2"
+    }
+  },
+  {
+    "variable": "p of the interaction (likelihood ratio test)",
+    "value": 0.823461265630532,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "qtype"
+    }
+  },
+  {
+    "variable": "averaged claimset effect at the level",
+    "value": 0.615254129723692,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "qtype",
+      "level": "evidence"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.560417045400261
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -0.501401208677114,
+      "upper": 1.7319094681245,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "t of averaged claimset effect at the level",
+    "value": 1.09785049325947,
+    "conditions": {
+      "hypothesis": "H10",
+      "df": "74",
+      "term": "qtype",
+      "level": "evidence"
+    }
+  },
+  {
+    "variable": "averaged claimset effect at the level",
+    "value": 0.351232504681723,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "qtype",
+      "level": "lookup"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.80379300451232
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -1.25036001793124,
+      "upper": 1.95282502729468,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "t of averaged claimset effect at the level",
+    "value": 0.436968849828226,
+    "conditions": {
+      "hypothesis": "H10",
+      "df": "74",
+      "term": "qtype",
+      "level": "lookup"
+    }
+  },
+  {
+    "variable": "averaged claimset effect at the level",
+    "value": 0.889150928223746,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "qtype",
+      "level": "scope"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.779757335657627
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -0.664549478760473,
+      "upper": 2.44285133520797,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "t of averaged claimset effect at the level",
+    "value": 1.14029184153024,
+    "conditions": {
+      "hypothesis": "H10",
+      "df": "74",
+      "term": "qtype",
+      "level": "scope"
+    }
+  },
+  {
+    "variable": "interaction model fitted",
+    "value": 1,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "claims"
+    }
+  },
+  {
+    "variable": "likelihood ratio chi-square of the interaction",
+    "value": 0.506227880636288,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "claims",
+      "df": "1"
+    }
+  },
+  {
+    "variable": "p of the interaction (likelihood ratio test)",
+    "value": 0.476776352895386,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "claims"
+    }
+  },
+  {
+    "variable": "change in the claimset effect per unit",
+    "value": 0.173002004760995,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "claims"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.236097188374306
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -0.297431912164736,
+      "upper": 0.643435921686727,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "t of change in the claimset effect per unit",
+    "value": 0.732757581537649,
+    "conditions": {
+      "hypothesis": "H10",
+      "df": "74",
+      "term": "claims"
+    }
+  },
+  {
+    "variable": "interaction model fitted",
+    "value": 1,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "a"
+    }
+  },
+  {
+    "variable": "likelihood ratio chi-square of the interaction",
+    "value": 0.312834682431685,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "a",
+      "df": "1"
+    }
+  },
+  {
+    "variable": "p of the interaction (likelihood ratio test)",
+    "value": 0.575945897977953,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "a"
+    }
+  },
+  {
+    "variable": "change in the claimset effect per unit",
+    "value": -0.0138665120742328,
+    "conditions": {
+      "hypothesis": "H10",
+      "term": "a"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.0247741866419914
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -0.0632301565161312,
+      "upper": 0.0354971323676655,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "t of change in the claimset effect per unit",
+    "value": -0.55971613819723,
+    "conditions": {
+      "hypothesis": "H10",
+      "df": "74",
+      "term": "a"
+    }
+  },
+  {
+    "variable": "model converged",
+    "value": 1,
+    "conditions": {
+      "hypothesis": "H10",
+      "model": "random effects with provider",
+      "kept": "(1 + x | provider) + (1 + x | configuration) + (1 + x | question) + (1 | answer)"
+    }
+  },
+  {
+    "variable": "model singular",
+    "value": 1,
+    "conditions": {
+      "hypothesis": "H10",
+      "model": "random effects with provider"
+    }
+  },
+  {
+    "variable": "claimset effect, random effects with provider",
+    "value": 0.598780393277158,
+    "conditions": {
+      "hypothesis": "H10"
+    },
+    "unit": "log odds ratio",
+    "uncertainty": [
+      {
+        "kind": "se",
+        "value": 0.622888367265559
+      }
+    ],
+    "interval": {
+      "level": 0.95,
+      "lower": -1.38352838973132,
+      "upper": 2.58108917628564,
+      "kind": "confidence"
+    }
+  },
+  {
+    "variable": "t of claimset effect, random effects with provider",
+    "value": 0.961296477418204,
+    "conditions": {
+      "hypothesis": "H10",
+      "df": "3"
+    }
+  },
+  {
+    "variable": "judges' scores at the level",
+    "value": 7,
+    "conditions": {
+      "hypothesis": "H10",
+      "condition": "pdf",
+      "level": "0"
+    }
+  },
+  {
+    "variable": "judges' scores at the level",
+    "value": 181,
+    "conditions": {
+      "hypothesis": "H10",
+      "condition": "pdf",
+      "level": "0.5"
+    }
+  },
+  {
+    "variable": "judges' scores at the level",
+    "value": 1012,
+    "conditions": {
+      "hypothesis": "H10",
+      "condition": "pdf",
+      "level": "1"
+    }
+  },
+  {
+    "variable": "judges' scores at the level",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H10",
+      "condition": "claimset",
+      "level": "0"
+    }
+  },
+  {
+    "variable": "judges' scores at the level",
+    "value": 163,
+    "conditions": {
+      "hypothesis": "H10",
+      "condition": "claimset",
+      "level": "0.5"
+    }
+  },
+  {
+    "variable": "judges' scores at the level",
+    "value": 1037,
+    "conditions": {
+      "hypothesis": "H10",
+      "condition": "claimset",
+      "level": "1"
+    }
+  },
+  {
+    "variable": "model fitted",
+    "value": 0,
+    "conditions": {
+      "hypothesis": "H10",
+      "model": "ordinal"
+    }
+  }
+]
