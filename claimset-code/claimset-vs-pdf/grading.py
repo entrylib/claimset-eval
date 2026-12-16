@@ -2,10 +2,11 @@
 look (plan §3.3 and §9).
 
     python3 grading.py build --key KEY --packs PACKS --chats CHATS [...] --questions DIR --configuration NAME [...]
-                             --seed SEED [--batch 10] [--out DIR]
+                             --seed SEED [--batch 10] [--cross FILE] [--used KEY ...] [--out DIR]
         CHATS: the folders of the intake runs that hold the chats (CODE.json), each chat in exactly one of them.
         Splits the per-paper chats of the configurations into answers (the follow-ups F1-F3 and the cross chats
-        are left out), masks each (mask.py) and gives it a random answer code. Writes:
+        are left out; with --cross FILE, the cross questions, the cross chats instead, their questions labelled
+        cross#ID; --used KEY [...]: answer keys whose codes are not given again), masks each (mask.py) and gives it a random answer code. Writes:
           answers.json        [{answer, question, text}]: the masked answers, by answer code
           answer-key.json     answer code -> chat, configuration, condition, paper, question, turn: read only by
                               the look and the analysis
@@ -147,13 +148,16 @@ def chat_file(chats, code):
     return found[0]
 
 
-def build(key, packs, chats, qs, configurations, seed, batch=10):
-    """(answers, answer_key, batches) for the per-paper chats of the configurations."""
+def build(key, packs, chats, qs, configurations, seed, batch=10, cross=None, used=()):
+    """(answers, answer_key, batches) for the per-paper chats of the configurations; with cross (the cross
+    questions, id -> question), for their cross chats instead. used: answer codes not to give again."""
     rng = random.Random(f"{seed}:answers")
+    if cross is not None:
+        qs = dict(qs, cross=cross)
     raw = []
     for chat_code in sorted(key):
         k = key[chat_code]
-        if k["configuration"] not in configurations or k["paper"] == "cross":
+        if k["configuration"] not in configurations or (k["paper"] == "cross") != (cross is not None):
             continue
         ids = [m["id"] for m in load(os.path.join(packs, chat_code + ".json"))["messages"]]
         turns = load(chat_file(chats, chat_code))["turns"]
@@ -162,7 +166,7 @@ def build(key, packs, chats, qs, configurations, seed, batch=10):
         for n, (qid, t) in enumerate(zip(ids, turns), 1):
             if qid not in FOLLOW_UPS:
                 raw.append((chat_code, k, qid, n, t["assistant"]))
-    codes = new_codes(rng, len(raw), 6)
+    codes = new_codes(rng, len(raw), 6, used)
     answers, answer_key, by_question = [], {}, {}
     for code, (chat_code, k, qid, n, text) in zip(codes, raw):
         label = f"{k['paper']}#{qid}"
@@ -883,6 +887,8 @@ def main(argv=None):
     b.add_argument("--configuration", action="append", required=True)
     b.add_argument("--seed", required=True)
     b.add_argument("--batch", type=int, default=10)
+    b.add_argument("--cross")
+    b.add_argument("--used", nargs="+", default=[])
     b.add_argument("--out")
     pr = sub.add_parser("prompt")
     pr.add_argument("instructions")
@@ -949,8 +955,10 @@ def main(argv=None):
         return 0
     out = out_dir(args.out)
     if args.command == "build":
+        cross = {q["id"]: q for q in load(args.cross)["questions"]} if args.cross else None
+        used = [c for path in args.used for c in load(path)]
         answers, answer_key, batches = build(load(args.key), args.packs, args.chats, questions(args.questions),
-                                             set(args.configuration), args.seed, args.batch)
+                                             set(args.configuration), args.seed, args.batch, cross, used)
         dump(os.path.join(out, "answers.json"), answers)
         dump(os.path.join(out, "answer-key.json"), answer_key)
         os.makedirs(os.path.join(out, "batches"), exist_ok=True)

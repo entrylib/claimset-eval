@@ -66,6 +66,16 @@ class GradingTest(unittest.TestCase):
         with self.assertRaises(ValueError):  # a chat in neither
             grading.build(*args, [a], self.qs, {"kimi-fast"}, "s1")
 
+    def test_build_with_cross_takes_the_cross_chats_only(self):
+        cross = {q["id"]: q for q in grading.load(os.path.join(QUESTIONS, "cross-pilot.json"))["questions"]}
+        answers, akey, batches = grading.build(self.key, os.path.join(self.d, "packs"), os.path.join(self.d, "chats"),
+                                               self.qs, {"kimi-fast"}, "s1", cross=cross, used=self.akey)
+        self.assertEqual(len(answers), 2 * len(cross))  # one cross chat per condition, no follow-ups
+        self.assertEqual({k["paper"] for k in akey.values()}, {"cross"})
+        self.assertEqual({a["question"] for a in answers}, {f"cross#{q}" for q in cross})
+        self.assertFalse(set(akey) & set(self.akey))
+        self.assertEqual({item["reference"] for b in batches for item in b}, {q["answer"] for q in cross.values()})
+
     def test_answer_code_names_the_right_answer(self):
         for a in self.answers:
             k = self.akey[a["answer"]]
