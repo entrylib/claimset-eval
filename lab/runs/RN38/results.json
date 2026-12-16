@@ -1,0 +1,32 @@
+[
+ {
+  "variable": "share of the judge's grades the second moderator approved",
+  "value": 1.0,
+  "n": 25,
+  "conditions": {
+   "judge": "fable"
+  }
+ },
+ {
+  "variable": "grades the second moderator disputed",
+  "value": 0,
+  "conditions": {
+   "judge": "fable"
+  }
+ },
+ {
+  "variable": "share of the judge's grades the second moderator approved",
+  "value": 0.96,
+  "n": 25,
+  "conditions": {
+   "judge": "mistral"
+  }
+ },
+ {
+  "variable": "grades the second moderator disputed",
+  "value": 1,
+  "conditions": {
+   "judge": "mistral"
+  }
+ }
+]
