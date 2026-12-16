@@ -54,6 +54,10 @@ look (plan §3.3 and §9).
     python3 grading.py approvals --moderation moderation.json --moderation-key FILE [--out DIR]
         The second moderator's check (plan §9.5): each judge's share of grades approved and the number disputed
         (results.json), and the disputes with the moderator's grade and reason (disputes.json).
+    python3 grading.py guess-sheets --batches DIR --keys NAME=KEY [NAME=KEY ...] --seed SEED [--out DIR]
+        The moderators' blinding check (plan §9.10): for each moderator, a sheet of the answers they saw (KEY: the
+        key of their sheet from `draw`), with fresh codes in a new order, on which they guess each answer's condition
+        (PDF, claimset or cannot tell) and save guesses.json. Writes blinding-NAME.html and blinding-NAME-key.json.
     python3 grading.py look --key answer-key.json --questions DIR --grades FILE --moderation FILE
                             --moderation-key FILE [--out DIR]
         The futility look: the interim grades (the judge's grades, as the moderator approved or replaced them),
@@ -691,6 +695,74 @@ def approvals(moderation, moderation_key):
     return rows, disputes
 
 
+GUESS_SHEET = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blinding check</title>
+<style>
+:root{--bg:#fbfbfa;--fg:#1d1d1b;--muted:#6b6b66;--card:#fff;--line:#deddd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1b1a;--fg:#ecebe6;--muted:#a3a29c;--card:#252524;--line:#3a3a37;--accent:#8db7e0}}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;margin:0;padding:16px}
+main{max-width:900px;margin:0 auto}
+header{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);z-index:1}
+.q{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:12px 16px;margin:20px 0}
+.q.done{border-left-color:var(--accent)}.lab{color:var(--muted);font-size:13px}
+h2{font-size:15px;margin:4px 0 6px}
+pre{white-space:pre-wrap;word-wrap:break-word;font:14px/1.5 ui-monospace,monospace;margin:6px 0;padding:8px;border:1px solid var(--line);border-radius:6px}
+label{margin-right:18px;white-space:nowrap}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer}
+</style></head><body><main>
+<header><b>Blinding check</b> &middot; <span id="progress"></span> &middot;
+<button id="save">Download guesses.json</button>
+<div class="lab">These are the answers you saw before. Each was written by a chat app given the paper either as its PDF or as its claimset (a structured text version). For each answer, guess which it was given, or say you cannot tell. Your work is kept in this browser as you go; download the file when done and send it back.</div></header>
+<div id="items"></div></main>
+<script>
+const DATA = __DATA__;
+const KEY = "guesses:" + DATA.sheet;
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const k in a) { if (k === "text") e.textContent = a[k]; else e.setAttribute(k, a[k]); } kids.forEach(c => e.appendChild(c)); return e; };
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} progress(); }
+function progress() { document.getElementById("progress").textContent = Object.keys(state).length + " of " + DATA.items.length + " done"; }
+DATA.items.forEach((q, i) => {
+  const box = el("div", {class: "q" + (state[q.code] ? " done" : "")});
+  const row = el("div");
+  [["pdf", "PDF"], ["claimset", "Claimset"], ["cannot_tell", "Cannot tell"]].forEach(([v, t]) => {
+    const r = el("input", {type: "radio", name: q.code, value: v}); if (state[q.code] === v) r.checked = true;
+    r.onchange = () => { state[q.code] = v; box.className = "q done"; save(); };
+    row.appendChild(el("label", {}, r, document.createTextNode(" " + t)));
+  });
+  box.append(el("div", {class: "lab", text: "Answer " + (i + 1) + " of " + DATA.items.length + " · " + q.code}),
+    el("h2", {text: q.text}), el("pre", {text: q.answer}), row);
+  document.getElementById("items").appendChild(box);
+});
+document.getElementById("save").onclick = () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify({sheet: DATA.sheet, guesses: state}, null, 1)], {type: "application/json"}));
+  const link = el("a", {href: url, download: "guesses.json"}); document.body.appendChild(link); link.click(); link.remove();
+};
+progress();
+</script></body></html>
+"""
+
+GUESSES = ("pdf", "claimset", "cannot_tell")
+
+
+def guess_sheet(batches, answer_codes, seed, name):
+    """(html, key): a blinding-check sheet of the given answers, with fresh codes in a new random order; nothing on
+    it names a model, a condition, a judge or an answer code."""
+    rng = random.Random(f"{seed}:blinding:{name}")
+    found = {a["answer"]: (item, a) for b in batches for item in b for a in item["answers"]}
+    answer_codes = sorted(answer_codes)
+    codes = new_codes(rng, len(answer_codes), 5, used=set(found))
+    key, items = {}, []
+    for c, code in zip(codes, answer_codes):
+        item, a = found[code]
+        key[c] = code
+        items.append({"code": c, "text": item["text"], "answer": a["text"]})
+    rng.shuffle(items)
+    data = {"sheet": f"{seed}:blinding:{name}", "items": items}
+    return GUESS_SHEET.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")), key
+
+
 def interim(grades, moderation, moderation_key):
     """{answer code: final grade}: the judge's grade where approved, the moderator's where changed (with a reason)."""
     out, problems = {}, []
@@ -777,6 +849,11 @@ def main(argv=None):
     ap.add_argument("--moderation", required=True)
     ap.add_argument("--moderation-key", required=True)
     ap.add_argument("--out")
+    gs = sub.add_parser("guess-sheets")
+    gs.add_argument("--batches", required=True)
+    gs.add_argument("--keys", nargs="+", required=True, help="NAME=KEY: a sheet's key from draw")
+    gs.add_argument("--seed", required=True)
+    gs.add_argument("--out")
     lk = sub.add_parser("look")
     for a in ("--key", "--questions", "--grades", "--moderation", "--moderation-key"):
         lk.add_argument(a, required=True)
@@ -839,6 +916,16 @@ def main(argv=None):
               + ", ".join(f"{k}: {v}" for k, v in count.items()))
         print(f"moderation: {len(dk)} answers, " + ", ".join(f"{j}: {sum(v['judge'] == j for v in dk.values())}"
                                                              for j in grades))
+        return 0
+    if args.command == "guess-sheets":
+        batches = [load(path) for path in sorted(glob.glob(os.path.join(args.batches, "*.json")))]
+        for name, path in (x.split("=", 1) for x in args.keys):
+            answers = [v["answer"] if isinstance(v, dict) else v for v in load(path).values()]
+            text, key = guess_sheet(batches, answers, args.seed, name)
+            with open(os.path.join(out, f"blinding-{name}.html"), "w", encoding="utf-8") as f:
+                f.write(text)
+            dump(os.path.join(out, f"blinding-{name}-key.json"), key)
+            print(f"blinding-{name}.html: {len(key)} answers")
         return 0
     if args.command == "approvals":
         rows, disputes = approvals(load(args.moderation)["grades"], load(args.moderation_key))

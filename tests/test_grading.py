@@ -197,6 +197,16 @@ class GradingTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             grading.approvals(mod, key)
 
+    def test_guess_sheet_shows_the_answers_under_fresh_codes(self):
+        answers = [a["answer"] for item in self.batches[0] for a in item["answers"]][:6]
+        html, key = grading.guess_sheet(self.batches, answers, "s", "x")
+        self.assertEqual(sorted(key.values()), sorted(answers))
+        for code in answers:
+            self.assertNotIn(code, html)
+        for word in ("kimi", "pdf\"", "claimset\""):
+            self.assertNotIn(word, html.lower().split("const data")[1].split("const key")[0])
+        self.assertEqual(grading.guess_sheet(self.batches, answers, "s", "x")[1], key)
+
     def test_sheet_uses_fresh_codes_and_the_look_reads_only_the_pdf(self):
         grades = {}
         for b in self.batches:
