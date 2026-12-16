@@ -3,7 +3,8 @@
 #   Rscript decision_model.R data.csv fits.json
 #
 # Per hypothesis: glmer(cbind(y, n - y) ~ x * configuration + a + paper + (1 + x | question) + (1 | answer),
-# binomial), the answer intercept only when two judges' points are pooled (n of 4 or 2). If a fit fails (an
+# binomial), the answer intercept only when two judges' points are pooled (n of 4 or 2); the paper term only when
+# the data hold more than one paper (the cross questions, which span all five, have none). If a fit fails (an
 # error, an optimiser failure, or a Hessian that is not positive definite), the correlation of the question effects
 # is dropped, then the question slope, then the answer intercept; a singular fit is kept. Delta = b1 + (1/M) sum of
 # the M - 1 interactions, its SE from the covariance matrix, t = Delta / SE on (questions - 1) degrees of freedom,
@@ -45,10 +46,13 @@ scaled_gradient <- function(fit) {
   tryCatch(max(abs(solve(dv$Hessian, dv$gradient))), error = function(e) NA)
 }
 
+# The paper term, left out when the data hold one paper (the cross questions, which span all five)
+papers <- function(dd) if (length(unique(dd$paper)) > 1) "paper +" else ""
+
 fit_with <- function(dd, re, contrast) {
   dd$configuration <- factor(dd$configuration)
   contrasts(dd$configuration) <- contrast(nlevels(dd$configuration))
-  f <- as.formula(paste("cbind(y, n - y) ~ x * configuration + a + paper +", re))
+  f <- as.formula(paste("cbind(y, n - y) ~ x * configuration + a +", papers(dd), re))
   ctl <- glmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 2e5))
   fit <- tryCatch(glmer(f, data = dd, family = binomial, control = ctl), error = function(e) e)
   if (failed(fit) || isTRUE(scaled_gradient(fit) < 0.001)) return(fit)
@@ -84,7 +88,8 @@ paired <- function(dd) {
 # Firth's logistic regression with the decision model's fixed effects, standard errors clustered by question
 firth <- function(dd, m) {
   dd$configuration <- factor(dd$configuration)
-  fit <- glm(cbind(y, n - y) ~ x * configuration + a + paper, family = binomial, data = dd,
+  fit <- glm(as.formula(paste("cbind(y, n - y) ~ x * configuration + a", if (nzchar(papers(dd))) "+ paper")),
+             family = binomial, data = dd,
              method = brglm2::brglmFit)
   v <- as.matrix(clubSandwich::vcovCR(fit, cluster = dd$question, type = "CR2"))
   b <- coef(fit)

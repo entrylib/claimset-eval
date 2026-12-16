@@ -14,7 +14,9 @@
         is singular, the difference in mean predicted score or rate, the raw mean per configuration and condition
         with its difference per configuration and averaged, the mean with the PDF (for the ceiling rule) and the
         pairs left out. --leave-out (webpairs.json, from webpairs.py) leaves out every answer of the chats it lists
-        (the analysis without web use, DC16). When the model fails at every structure (rare flags), a paired t-test decides instead, and
+        (the analysis without web use, DC16). --cross FILE (the cross questions) with a cross answer key: the score
+        of the cross questions alone, under one label given as --hypotheses (exploration; no paper term). When the
+        model fails at every structure (rare flags), a paired t-test decides instead, and
         Firth's logistic regression gives the effect as an odds ratio if it rejects (see decision_model.R).
     python3 analysis.py judges --key answer-key.json --questions DIR --judge FILE --reference FILE [--guesses FILE]
                                [--out DIR]
@@ -66,11 +68,14 @@ def points(grade, field, per_judge):
     return round(v * per_judge)
 
 
-def rows(key, qs, grades, hypotheses, leave_out=()):
+CROSS_OUTCOMES = ((("cross",), "score", 2),)
+
+
+def rows(key, qs, grades, hypotheses, leave_out=(), outcomes=OUTCOMES):
     """(rows of data.csv, {hypothesis: pairs left out}). grades: one {answer code: grade} per judge; leave_out:
     chats whose answers are left out."""
     out, lost = [], {}
-    for h, (kinds, field, per_judge) in zip(hypotheses, OUTCOMES):
+    for h, (kinds, field, per_judge) in zip(hypotheses, outcomes):
         mine = {c: k for c, k in key.items()
                 if qs[k["paper"]][k["question"]]["type"] in kinds and k["chat"] not in leave_out}
         seen = {}
@@ -104,10 +109,14 @@ def fit(args):
     out = out_dir(args.out)
     key, qs = load(args.key), questions(args.questions)
     grades = [load(p) for p in args.grades]
-    if len(grades) not in (1, 2) or len(args.hypotheses) != 3:
-        sys.exit("one or two grades files, and three hypotheses")
+    outcomes = OUTCOMES
+    if args.cross:
+        qs = {"cross": {q["id"]: q for q in load(args.cross)["questions"]}}
+        outcomes = CROSS_OUTCOMES
+    if len(grades) not in (1, 2) or len(args.hypotheses) != len(outcomes):
+        sys.exit("one or two grades files, and one label per outcome (three, or one with --cross)")
     leave_out = set(load(args.leave_out)["leave_out"]) if args.leave_out else set()
-    data, lost = rows(key, qs, grades, args.hypotheses, leave_out)
+    data, lost = rows(key, qs, grades, args.hypotheses, leave_out, outcomes)
     write_csv(os.path.join(out, "data.csv"), data)
     fitted = os.path.join(out, "fits.json")
     subprocess.run(["Rscript", R_SCRIPT, os.path.join(out, "data.csv"), fitted], check=True)
@@ -335,7 +344,8 @@ def main(argv=None):
     f.add_argument("--key", required=True)
     f.add_argument("--questions", required=True)
     f.add_argument("--grades", nargs="+", required=True)
-    f.add_argument("--hypotheses", nargs=3, required=True)
+    f.add_argument("--hypotheses", nargs="+", required=True)
+    f.add_argument("--cross")
     f.add_argument("--leave-out")
     f.add_argument("--out")
     j = sub.add_parser("judges")

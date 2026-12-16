@@ -64,6 +64,16 @@ class RowsTest(unittest.TestCase):
         self.assertEqual({r["configuration"] for r in data}, {"app-a"})
         self.assertEqual(lost, {"H10": 0, "H11": 0, "H12": 0})
 
+    def test_cross_rows(self):
+        k = {f"{cf}-{cond}-{q}": {"chat": "X", "configuration": cf, "condition": cond, "paper": "cross",
+                                  "question": q, "turn": t}
+             for cf in ("app-a", "app-b") for cond in ("pdf", "claimset") for t, q in enumerate(("I1", "C1"), 1)}
+        qs = {"cross": {"I1": {"type": "cross"}, "C1": {"type": "cross"}}}
+        data, lost = analysis.rows(k, qs, [{c: grade(0.5) for c in k}], ["X1"], outcomes=analysis.CROSS_OUTCOMES)
+        self.assertEqual(len(data), 8)
+        self.assertEqual({(r["hypothesis"], r["question"], r["y"], r["n"]) for r in data},
+                         {("X1", "cross#I1", 1, 2), ("X1", "cross#C1", 1, 2)})
+
     def test_missing_grade_is_an_error(self):
         k = key()
         g = {c: grade() for c in k}
