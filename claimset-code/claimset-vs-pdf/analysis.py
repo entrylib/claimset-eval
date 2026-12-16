@@ -21,6 +21,11 @@
         Exploration of one judge against another (DC28: did Fable's ability to tell the conditions apart change
         its grading, Mistral being blind): the gap judge minus reference per answer, by condition, its difference
         claimset minus pdf tested per question, and the gap by the judge's guesses of the condition (see gaps).
+    python3 analysis.py explore --key answer-key.json --questions DIR --grades FILE [FILE] --hypothesis H1 [--out DIR]
+        The analyses of the score the plan lists as not decided, by explore.R (see there): the ordinal model,
+        configurations as random effects with provider, each configuration's own effect with its mean score with
+        the PDF, fast against reasoning, and interactions with paper and the item variables (question type, the
+        number of claims the reference answer rests on, the position in the chat). Writes explore.csv and the results.
     python3 analysis.py fake --key answer-key.json --questions DIR --seed SEED [--judges 2] [--out DIR]
         Made-up grades for every answer of the key, drawn at random, unrelated to the answers and to their
         condition, the flags rare (most questions never show them): grades-fake-N.json, in the judges' format. For
@@ -178,6 +183,47 @@ def judges(args):
             print(r["variable"], round(r["value"], 3), r["conditions"])
 
 
+EXPLORE_R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "explore.R")
+EXPLORE_COLUMNS = ("hypothesis", "answer", "judge", "score", "configuration", "provider", "tier", "condition", "x",
+                   "paper", "question", "qtype", "claims", "a")
+
+
+def explore_rows(key, qs, grades, hypothesis):
+    """Rows of explore.csv: one per judge and answer to an answerable question, with the item variables."""
+    out = []
+    for c in sorted(key):
+        k = key[c]
+        q = qs[k["paper"]][k["question"]]
+        if q["type"] not in ANSWERABLE:
+            continue
+        provider, tier = k["configuration"].rsplit("-", 1)
+        for j, g in enumerate(grades, start=1):
+            out.append({"hypothesis": hypothesis, "answer": c, "judge": j, "score": g[c]["score"],
+                        "configuration": k["configuration"], "provider": provider, "tier": tier,
+                        "condition": k["condition"], "x": int(k["condition"] == "claimset"), "paper": k["paper"],
+                        "question": f"{k['paper']}#{k['question']}", "qtype": q["type"],
+                        "claims": len(q.get("claims") or []), "a": k["turn"] - 1})
+    return out
+
+
+def explore(args):
+    out = out_dir(args.out)
+    key, qs = load(args.key), questions(args.questions)
+    data = explore_rows(key, qs, [load(p) for p in args.grades], args.hypothesis)
+    path = os.path.join(out, "explore.csv")
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=EXPLORE_COLUMNS)
+        w.writeheader()
+        w.writerows(data)
+    fitted = os.path.join(out, "explored.json")
+    subprocess.run(["Rscript", EXPLORE_R, path, fitted], check=True)
+    results = load(fitted)
+    dump(os.environ.get("CLAIMSET_RESULTS") or os.path.join(out, "results.json"), results)
+    for r in results:
+        if r["variable"].startswith("t of"):
+            print(r["variable"], r["value"] if isinstance(r["value"], str) else round(r["value"], 3), {k: v for k, v in r["conditions"].items() if k != "hypothesis"})
+
+
 def fake(args):
     out = out_dir(args.out)
     key, qs = load(args.key), questions(args.questions)
@@ -220,6 +266,12 @@ def main(argv=None):
     j.add_argument("--reference", required=True)
     j.add_argument("--guesses")
     j.add_argument("--out")
+    x = sub.add_parser("explore")
+    x.add_argument("--key", required=True)
+    x.add_argument("--questions", required=True)
+    x.add_argument("--grades", nargs="+", required=True)
+    x.add_argument("--hypothesis", required=True)
+    x.add_argument("--out")
     k = sub.add_parser("fake")
     k.add_argument("--key", required=True)
     k.add_argument("--questions", required=True)
@@ -227,7 +279,7 @@ def main(argv=None):
     k.add_argument("--judges", type=int, default=2)
     k.add_argument("--out")
     args = p.parse_args(argv)
-    {"fit": fit, "judges": judges, "fake": fake}[args.command](args)
+    {"fit": fit, "judges": judges, "explore": explore, "fake": fake}[args.command](args)
 
 
 if __name__ == "__main__":

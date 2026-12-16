@@ -101,6 +101,22 @@ class GapsTest(unittest.TestCase):
                               (("answers", "2"), ("condition", "pdf")))], 0)
 
 
+class ExploreRowsTest(unittest.TestCase):
+    def test_one_row_per_judge_and_answerable_answer(self):
+        k = key()
+        for v in k.values():
+            v["configuration"] = v["configuration"].replace("app-a", "kimi-fast").replace("app-b", "kimi-reasoning")
+        qs = {"p": {"Q1": {"type": "lookup", "claims": ["C1", "C2"]}, "Q2": {"type": "absent"},
+                    "Q3": {"type": "scope"}}}
+        g = {c: grade(0.5) for c in k}
+        rows = analysis.explore_rows(k, qs, [g, g], "H10")
+        self.assertEqual(len(rows), 16)  # 2 configurations x 2 conditions x 2 answerable questions x 2 judges
+        r = [r for r in rows if r["answer"] == "app-b-claimset-Q1" and r["judge"] == 2][0]
+        self.assertEqual((r["provider"], r["tier"], r["qtype"], r["claims"], r["a"], r["x"], r["score"]),
+                         ("kimi", "reasoning", "lookup", 2, 0, 1, 0.5))
+        self.assertEqual({r["qtype"] for r in rows}, {"lookup", "scope"})
+
+
 class FakeTest(unittest.TestCase):
     def test_fake_grades_cover_every_answer_and_repeat(self):
         k = key()

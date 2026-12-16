@@ -22,8 +22,6 @@
 # Writes the results as a JSON array in the form of a run's results.json.
 
 suppressMessages({library(lme4); library(jsonlite)})
-args <- commandArgs(TRUE)
-d <- read.csv(args[1], stringsAsFactors = FALSE)
 
 structures <- function(two) {
   s <- c("(1 + x | question)", "(1 + x || question)", "(1 | question)")
@@ -151,6 +149,10 @@ raw_results <- function(dd, h) {
     row("raw mean with the pdf", pdf_mean, h)))
 }
 
+# The functions above are also used by explore.R, which sources this file with DECISION_MODEL_LIB set
+if (!exists("DECISION_MODEL_LIB")) {
+args <- commandArgs(TRUE)
+d <- read.csv(args[1], stringsAsFactors = FALSE)
 results <- list()
 for (h in unique(d$hypothesis)) {
   dd <- d[d$hypothesis == h, ]
@@ -203,3 +205,4 @@ for (h in unique(d$hypothesis)) {
   results <- c(results, raw_results(dd, h))
 }
 writeLines(toJSON(results, auto_unbox = TRUE, digits = NA, pretty = TRUE), args[2])
+}
