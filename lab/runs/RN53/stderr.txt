@@ -1,0 +1,25 @@
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+Error in h(simpleError(msg, call)) : 
+  error in evaluating the argument 'x' in selecting a method for function 'diag': Cannot compute vcov: 
+Hessian is not positive definite
+Calls: diag -> vcov -> vcov.clmm -> vcov.clm
+Execution halted
+Traceback (most recent call last):
+  File "/home/user/claimset-eval/claimset-code/claimset-vs-pdf/analysis.py", line 286, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/claimset-eval/claimset-code/claimset-vs-pdf/analysis.py", line 282, in main
+    {"fit": fit, "judges": judges, "explore": explore, "fake": fake}[args.command](args)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/user/claimset-eval/claimset-code/claimset-vs-pdf/analysis.py", line 219, in explore
+    subprocess.run(["Rscript", EXPLORE_R, path, fitted], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['Rscript', '/home/user/claimset-eval/claimset-code/claimset-vs-pdf/explore.R', '/home/user/claimset-eval/claimset/claimset-vs-pdf/lab/runs/.pending-3fdc87519f844fb7a35247e2760c9c15/explore.csv', '/home/user/claimset-eval/claimset/claimset-vs-pdf/lab/runs/.pending-3fdc87519f844fb7a35247e2760c9c15/explored.json']' returned non-zero exit status 1.
