@@ -207,6 +207,14 @@ class GradingTest(unittest.TestCase):
             self.assertNotIn(word, html.lower().split("const data")[1].split("const key")[0])
         self.assertEqual(grading.guess_sheet(self.batches, answers, "s", "x")[1], key)
 
+    def test_bang_blinding_index(self):
+        conditions = {"a": "pdf", "b": "pdf", "c": "pdf", "d": "pdf", "e": "claimset", "f": "claimset"}
+        guesses = {"a": "pdf", "b": "pdf", "c": "claimset", "d": "cannot_tell", "e": "claimset", "f": "claimset"}
+        rows = {(r["variable"], r["conditions"]["condition"]): r["value"] for r in grading.blinding(guesses, conditions)}
+        self.assertAlmostEqual(rows[("Bang's blinding index", "pdf")], (2 - 1) / 4)
+        self.assertAlmostEqual(rows[("Bang's blinding index", "claimset")], 1.0)
+        self.assertEqual(rows[("guesses of the condition, cannot tell", "pdf")], 1)
+
     def test_sheet_uses_fresh_codes_and_the_look_reads_only_the_pdf(self):
         grades = {}
         for b in self.batches:

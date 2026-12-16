@@ -58,6 +58,10 @@ look (plan §3.3 and §9).
         The moderators' blinding check (plan §9.10): for each moderator, a sheet of the answers they saw (KEY: the
         key of their sheet from `draw`), with fresh codes in a new order, on which they guess each answer's condition
         (PDF, claimset or cannot tell) and save guesses.json. Writes blinding-NAME.html and blinding-NAME-key.json.
+    python3 grading.py blinding --key answer-key.json --guesses NAME=GUESSES[:SHEET_KEY] [...] [--out DIR]
+        The blinding check (plan §9.10): for each guesser and each true condition, Bang's blinding index and the
+        counts of correct, incorrect and 'cannot tell' guesses (totals only). A moderator's guesses.json is keyed by
+        its sheet's codes, mapped back with the sheet's key (from guess-sheets).
     python3 grading.py look --key answer-key.json --questions DIR --grades FILE --moderation FILE
                             --moderation-key FILE [--out DIR]
         The futility look: the interim grades (the judge's grades, as the moderator approved or replaced them),
@@ -763,6 +767,28 @@ def guess_sheet(batches, answer_codes, seed, name):
     return GUESS_SHEET.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")), key
 
 
+def blinding(guesses, conditions):
+    """Bang's blinding index per true condition (plan §9.10): (correct - incorrect) / n, where n counts every
+    answer of that condition, 'cannot tell' included; from -1 to 1, 0 when guesses are no better than chance or
+    withheld, 1 when every answer is recognised. guesses: answer code -> pdf, claimset or cannot_tell;
+    conditions: answer code -> its condition. Results only: totals, never which answer had which condition."""
+    rows = []
+    for arm in ("pdf", "claimset"):
+        mine = [g for c, g in guesses.items() if conditions[c] == arm]
+        if not mine:
+            continue
+        right = sum(g == arm for g in mine)
+        wrong = sum(g not in (arm, "cannot_tell") for g in mine)
+        cond = {"condition": arm}
+        rows += [{"variable": "Bang's blinding index", "value": (right - wrong) / len(mine), "n": len(mine),
+                  "conditions": cond},
+                 {"variable": "guesses of the condition, correct", "value": right, "conditions": cond},
+                 {"variable": "guesses of the condition, incorrect", "value": wrong, "conditions": cond},
+                 {"variable": "guesses of the condition, cannot tell", "value": len(mine) - right - wrong,
+                  "conditions": cond}]
+    return rows
+
+
 def interim(grades, moderation, moderation_key):
     """{answer code: final grade}: the judge's grade where approved, the moderator's where changed (with a reason)."""
     out, problems = {}, []
@@ -854,6 +880,10 @@ def main(argv=None):
     gs.add_argument("--keys", nargs="+", required=True, help="NAME=KEY: a sheet's key from draw")
     gs.add_argument("--seed", required=True)
     gs.add_argument("--out")
+    bl = sub.add_parser("blinding")
+    bl.add_argument("--key", required=True)
+    bl.add_argument("--guesses", nargs="+", required=True, help="NAME=GUESSES or NAME=GUESSES:SHEET_KEY")
+    bl.add_argument("--out")
     lk = sub.add_parser("look")
     for a in ("--key", "--questions", "--grades", "--moderation", "--moderation-key"):
         lk.add_argument(a, required=True)
@@ -926,6 +956,27 @@ def main(argv=None):
                 f.write(text)
             dump(os.path.join(out, f"blinding-{name}-key.json"), key)
             print(f"blinding-{name}.html: {len(key)} answers")
+        return 0
+    if args.command == "blinding":
+        conditions = {c: k["condition"] for c, k in load(args.key).items()}
+        rows = []
+        for name, spec in (x.split("=", 1) for x in args.guesses):
+            path, _, sheet_key = spec.partition(":")
+            g = load(path)
+            g = g.get("guesses", g)
+            if sheet_key:
+                key = load(sheet_key)
+                if set(g) != set(key):
+                    raise SystemExit(f"{name}: the guesses do not cover the sheet's answers")
+                g = {key[c]: v for c, v in g.items()}
+            bad = [v for v in g.values() if v not in GUESSES]
+            if bad:
+                raise SystemExit(f"{name}: guesses not in {GUESSES}: {bad[:3]}")
+            for r in blinding(g, conditions):
+                rows.append(dict(r, conditions=dict(r["conditions"], guesser=name)))
+        dump(os.environ.get("CLAIMSET_RESULTS") or os.path.join(out, "results.json"), rows)
+        for r in rows:
+            print(r["conditions"]["guesser"], r["conditions"]["condition"], r["variable"], round(r["value"], 3))
         return 0
     if args.command == "approvals":
         rows, disputes = approvals(load(args.moderation)["grades"], load(args.moderation_key))
