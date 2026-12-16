@@ -1,0 +1,27 @@
+{
+ "attempts": [
+  {
+   "models": [
+    "mistral-large-4-0"
+   ],
+   "usage": {
+    "prompt_tokens": 8407,
+    "total_tokens": 17608,
+    "completion_tokens": 9201,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 5974
+    },
+    "service_tier": "standard"
+   },
+   "finish": "stop",
+   "seconds": 81.6
+  }
+ ],
+ "request": {
+  "model": "mistral-large-4-0",
+  "reasoning_effort": "high"
+ }
+}

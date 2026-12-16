@@ -1,0 +1,68 @@
+{
+ "attempts": [
+  {
+   "models": [
+    "mistral-large-4-0"
+   ],
+   "usage": {
+    "prompt_tokens": 34470,
+    "total_tokens": 60681,
+    "completion_tokens": 26211,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 15586
+    },
+    "service_tier": "standard"
+   },
+   "finish": "stop",
+   "problem": "grade for an answer not in the batch: UPDP73; no grade for UDPD73",
+   "seconds": 264.9
+  },
+  {
+   "models": [
+    "mistral-large-4-0"
+   ],
+   "usage": {
+    "prompt_tokens": 34470,
+    "total_tokens": 64795,
+    "completion_tokens": 30325,
+    "prompt_tokens_details": {
+     "cached_tokens": 34304
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 20207
+    },
+    "service_tier": "standard"
+   },
+   "finish": "stop",
+   "problem": "grade for an answer not in the batch: UPDP73; no grade for UDPD73",
+   "seconds": 242.2
+  },
+  {
+   "models": [
+    "mistral-large-4-0"
+   ],
+   "usage": {
+    "prompt_tokens": 34470,
+    "total_tokens": 61888,
+    "completion_tokens": 27418,
+    "prompt_tokens_details": {
+     "cached_tokens": 34304
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 17716
+    },
+    "service_tier": "standard"
+   },
+   "finish": "stop",
+   "problem": "no grade for CTJ43F; no grade for HM49AQ; no grade for FDN7XP; no grade for 93EW9T; no grade for YT43K3; no grade for FQQRXH; no grade for QJ3UMM; no grade for 9KA3YP; no grade for KC3NUY; no grade fo",
+   "seconds": 217.2
+  }
+ ],
+ "request": {
+  "model": "mistral-large-4-0",
+  "reasoning_effort": "high"
+ }
+}
