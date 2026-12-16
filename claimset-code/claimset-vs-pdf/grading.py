@@ -18,11 +18,16 @@ look (plan §3.3 and §9).
         Reads each batch's judge output (OUTPUTS/NN.txt, a JSON object as the instructions ask) and checks it: one
         grade for every answer, score 0, 0.5 or 1, flags 0 or 1, a reason. A grade under a miscopied answer code is
         given to the answer only when that cannot be wrong (the only unknown code and the only ungraded answer of a
-        question, one letter apart). With several folders (earlier runs of the same judge, in the order they were
-        made), each batch takes the first output that passes. Writes grades-JUDGE.json, the outputs as given to
+        question, at most two edits apart, such as UPDP73 for UDPD73). With several folders (runs of the same judge,
+        in the order given), and each folder's earlier attempts (NN-attemptK.txt) after its output, each batch
+        takes the first output that passes; if none passes for the whole batch, each question takes the first
+        output that grades all its answers. Writes grades-JUDGE.json, the outputs as given to
         outputs-JUDGE/, and sources-JUDGE.json (which output each batch took, and the codes matched).
     python3 grading.py judge --batches DIR --instructions FILE --judge NAME --model MODEL [--provider claude|mistral]
-                             [--effort high] [--workers 5] [--out DIR]
+                             [--effort high] [--workers 5] [--questions Q ...] [--after DIR ...] [--out DIR]
+        --questions: only these questions are put to the judge (their batches, cut to them); --after: earlier
+        output folders of the same judge, whose grades the new outputs are combined with, as `grades` combines them.
+        Every attempt's output is kept (NN-attemptK.txt for the earlier ones).
         Mistral as the judge (--provider mistral): each batch's prompt is one request to Mistral's chat completions API
         (api.mistral.ai), with the model's reasoning effort set; only the reply's text is kept, its thinking left out.
         The reply is streamed, which keeps the connection busy while the model thinks. The key is $MISTRAL_API_KEY,
@@ -231,19 +236,24 @@ def check_grades(batch, output):
 
 
 def one_edit_apart(a, b):
-    """Whether two codes differ by one letter left out, added or changed."""
-    if a == b or abs(len(a) - len(b)) > 1:
+    """Whether two different codes are at most two edits apart (a letter left out, added or changed, or two adjacent
+    letters swapped, counted as one edit): the miscopies judges make, such as UPDP73 for UDPD73."""
+    if a == b or abs(len(a) - len(b)) > 2:
         return False
-    if len(a) == len(b):
-        return sum(x != y for x, y in zip(a, b)) == 1
-    short, long_ = sorted((a, b), key=len)
-    return any(long_[:i] + long_[i + 1:] == short for i in range(len(long_)))
+    d = [[i + j if i * j == 0 else 0 for j in range(len(b) + 1)] for i in range(len(a) + 1)]
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] != b[j - 1]))
+            if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]:
+                d[i][j] = min(d[i][j], d[i - 2][j - 2] + 1)
+    return d[-1][-1] <= 2
 
 
 def match_codes(batch, output):
     """(output, matches): a grade whose answer code is not in the batch is given to the batch's answer it miscopies,
     when that cannot be wrong: under the same question, it is the only grade with an unknown code and the answer is
-    the only one without a grade, and the two codes are one letter apart. Nothing else changes."""
+    the only one without a grade, and the two codes are at most two edits apart (one_edit_apart). Nothing else
+    changes."""
     want = {a["answer"]: item["question"] for item in batch for a in item["answers"]}
     grades = output.get("grades", [])
     if not isinstance(grades, list):
@@ -313,6 +323,7 @@ def ask_mistral(text, model, effort="high", attempts=3, post=None, check=None):
             d = post(MISTRAL, body)
             choice = d["choices"][0]
             out = mistral_text(choice["message"].get("content"))
+            meta.setdefault("texts", []).append(out)  # every attempt's output, written out by the caller
             note.update(models=[d.get("model")], usage=d.get("usage"), finish=choice.get("finish_reason"))
             output = parse_output(out)
             bad = check(output) if check else []
@@ -372,28 +383,64 @@ def collect(batches_dir, outputs, out, judge):
     kept = os.path.join(out, f"outputs-{judge}")
     os.makedirs(kept, exist_ok=True)
     for path in sorted(glob.glob(os.path.join(batches_dir, "*.json"))):
-        name, batch, tried = os.path.basename(path)[:-5], load(path), []
+        name, batch = os.path.basename(path)[:-5], load(path)
+        files = []  # (label, file): each folder's output, then its earlier attempts
         for folder in outputs:
+            files.append((folder, os.path.join(folder, name + ".txt")))
+            files += [(f"{folder} ({os.path.basename(f)[:-4]})", f)
+                      for f in sorted(glob.glob(os.path.join(folder, name + "-attempt*.txt")))]
+        parsed = []
+        for label, f in files:
             try:
-                raw = open(os.path.join(folder, name + ".txt"), encoding="utf-8").read()
-                output, matches = match_codes(batch, parse_output(raw))
+                raw = open(f, encoding="utf-8").read()
+                parsed.append((label, f, raw, parse_output(raw), None))
             except (OSError, ValueError) as e:
-                tried.append(f"{folder}: {e}")
-                continue
-            got, bad = check_grades(batch, output)
-            if bad:
-                tried.append(f"{folder}: " + "; ".join(bad))
-                continue
-            if os.path.abspath(folder) != os.path.abspath(kept):
-                with open(os.path.join(kept, name + ".txt"), "w", encoding="utf-8") as f:
-                    f.write(raw)  # the judge's output as given, kept with the run
-            grades.update(got)
-            sources[name] = {"output": folder, "matched": matches, "passed over": tried}
-            break
-        else:
-            problems += [f"batch {name}: {x}" for x in tried]
+                parsed.append((label, f, None, None, str(e)))
+        whole = None  # the first output that passes for the whole batch, as before
+        for label, f, raw, output, err in parsed:
+            if output is not None:
+                o, m = match_codes(batch, output)
+                if not check_grades(batch, o)[1]:
+                    whole = (label, f, raw, o, m)
+                    break
+        if whole:
+            label, f, raw, o, m = whole
+            grades.update(check_grades(batch, o)[0])
+            use = {label: (f, raw)}
+            sources[name] = {"output": label, "matched": m}
+        else:  # question by question: each takes the first output that grades all its answers
+            use, per_q = {}, {}
+            for item in batch:
+                one, tried = [item], []
+                for label, f, raw, output, err in parsed:
+                    if output is None:
+                        tried.append(f"{label}: {err}")
+                        continue
+                    mine = [g for g in output.get("grades", []) if isinstance(g, dict)
+                            and g.get("question") == item["question"]]
+                    o, m = match_codes(one, dict(output, grades=mine))
+                    got, bad = check_grades(one, o)
+                    if bad:
+                        tried.append(f"{label}: " + "; ".join(bad))
+                        continue
+                    grades.update(got)
+                    use[label] = (f, raw)
+                    per_q[item["question"]] = {"output": label, "matched": m}
+                    break
+                else:
+                    problems += [f"batch {name}, {item['question']}: {x}" for x in tried]
+            sources[name] = {"by question": per_q,
+                             "matched": [x for v in per_q.values() for x in v["matched"]]}
+        for label, (f, raw) in use.items():
+            if os.path.dirname(os.path.abspath(f)) != os.path.abspath(kept):
+                target = os.path.join(kept, os.path.basename(f))
+                if os.path.exists(target) and open(target, encoding="utf-8").read() != raw:
+                    i = next(i for i, folder in enumerate(outputs) if label == folder or label.startswith(folder + " ("))
+                    target = target[:-4] + f"-output{i + 1}.txt"  # never over this run's own output
+                with open(target, "w", encoding="utf-8") as fh:
+                    fh.write(raw)  # the judge's output as given, kept with the run
     dump(os.path.join(out, f"grades-{judge}.json"), grades)
-    if len(outputs) > 1 or any(v["matched"] for v in sources.values()):
+    if len(outputs) > 1 or any(v["matched"] or "by question" in v for v in sources.values()):
         dump(os.path.join(out, f"sources-{judge}.json"), sources)
     print(f"{len(grades)} grades; " + ("no problems" if not problems else f"{len(problems)} problem(s)"))
     for name, v in sources.items():
@@ -906,6 +953,8 @@ def main(argv=None):
     j.add_argument("--provider", choices=("claude", "mistral"), default="claude")
     j.add_argument("--effort", default="high")
     j.add_argument("--workers", type=int, default=5)
+    j.add_argument("--questions", nargs="+")
+    j.add_argument("--after", nargs="+")
     j.add_argument("--out")
     s = sub.add_parser("sheet")
     s.add_argument("--batches", required=True)
@@ -974,9 +1023,14 @@ def main(argv=None):
         os.makedirs(kept, exist_ok=True)
         paths = sorted(glob.glob(os.path.join(args.batches, "*.json")))
 
+        if args.questions:
+            paths = [p for p in paths if any(i["question"] in args.questions for i in load(p))]
+
         def one(path):
             name = os.path.basename(path)[:-5]
             batch = load(path)
+            if args.questions:
+                batch = [i for i in batch if i["question"] in args.questions]
             text_in = prompt(instructions, batch)
             def check(o):
                 return check_grades(batch, match_codes(batch, o)[0])[1]
@@ -985,6 +1039,9 @@ def main(argv=None):
                           else ask_claude(text_in, args.model))
             with open(os.path.join(kept, name + ".txt"), "w", encoding="utf-8") as f:
                 f.write(text)
+            for i, t in enumerate(meta.pop("texts", [])[:-1], 1):  # the earlier attempts, kept for `grades`
+                with open(os.path.join(kept, f"{name}-attempt{i}.txt"), "w", encoding="utf-8") as f:
+                    f.write(t)
             dump(os.path.join(kept, name + ".json"), meta)
             return name, meta
 
@@ -992,7 +1049,7 @@ def main(argv=None):
             for name, meta in pool.map(one, paths):
                 a = meta["attempts"]
                 print(f"batch {name}: {len(a)} attempt(s), models {a[-1].get('models')}, {a[-1]['seconds']} s")
-        return collect(args.batches, kept, out, args.judge)
+        return collect(args.batches, [kept] + (args.after or []), out, args.judge)
     if args.command == "draw":
         batches = [load(path) for path in sorted(glob.glob(os.path.join(args.batches, "*.json")))]
         grades = {j: load(f) for j, f in (x.split("=", 1) for x in args.grades)}

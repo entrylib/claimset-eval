@@ -5,6 +5,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "claimset-code", "claimset-vs-pdf"))
 import grading  # noqa: E402
@@ -119,7 +120,7 @@ class GradingTest(unittest.TestCase):
         self.assertEqual(matches, [{"question": "p#Q1", "written": "CCCFW", "answer": "CCCCFW"}])
         self.assertEqual(grading.check_grades(batch, out)[1], [])
         for wrong in ([g("CCCFW", "p#Q2"), g("ABCDEF", "p#Q1"), g("XYZXYZ", "p#Q2")],   # under another question
-                      [g("CCXXFW", "p#Q1"), g("ABCDEF", "p#Q1"), g("XYZXYZ", "p#Q2")],  # two letters apart
+                      [g("CXXXFW", "p#Q1"), g("ABCDEF", "p#Q1"), g("XYZXYZ", "p#Q2")],  # three letters apart
                       [g("CCCFW", "p#Q1"), g("CCCFX", "p#Q1"), g("XYZXYZ", "p#Q2")]):   # two unknown, two ungraded
             self.assertEqual(grading.match_codes(batch, {"grades": wrong})[1], [])
 
@@ -143,6 +144,75 @@ class GradingTest(unittest.TestCase):
             self.assertTrue(all(sources[n]["output"] == first for n in names[1:]))
             grades = grading.load(os.path.join(out, "grades-j.json"))
             self.assertEqual({g["score"] for g in grades.values()}, {0.5, 1})
+
+    def test_a_miscopy_is_at_most_two_edits(self):
+        for written, code in (("UPDP73", "UDPD73"), ("CCCFW", "CCCCFW"), ("UDDP73", "UDPD73"), ("UDPD37", "UDPD73"),
+                              ("CCXXFW", "CCCCFW")):
+            self.assertTrue(grading.one_edit_apart(written, code), written)
+        for written, code in (("UDPD73", "UDPD73"), ("XYZD73", "UDPD73"), ("UDPD7", "UDPD7345"), ("ABCDEF", "UDPD73")):
+            self.assertFalse(grading.one_edit_apart(written, code), written)
+
+    def test_grades_are_combined_question_by_question_when_no_output_grades_the_whole_batch(self):
+        b = self.batches[0]
+        self.assertGreater(len(b), 1)
+        first_q = b[0]["question"]
+        with tempfile.TemporaryDirectory() as tmp:
+            batch_dir, new, old = (os.path.join(tmp, x) for x in ("batches", "new", "old"))
+            for d in (batch_dir, new, old):
+                os.makedirs(d)
+            grading.dump(os.path.join(batch_dir, "01.json"), b)
+            full = self.grades_for(b)
+            with open(os.path.join(new, "01.txt"), "w") as f:  # the new run: the first question alone
+                f.write(json.dumps({"grades": [g for g in full["grades"] if g["question"] == first_q]}))
+            with open(os.path.join(old, "01.txt"), "w") as f:  # the earlier run: every question but the first
+                f.write(json.dumps({"grades": [dict(g, score=0.5) for g in full["grades"]
+                                               if g["question"] != first_q]}))
+            with open(os.path.join(old, "01-attempt1.txt"), "w") as f:
+                f.write("not json")
+            out = os.path.join(tmp, "graded")
+            self.assertEqual(grading.collect(batch_dir, [new, old], out, "j"), 0)
+            grades = grading.load(os.path.join(out, "grades-j.json"))
+            self.assertEqual(set(grades), {a["answer"] for item in b for a in item["answers"]})
+            firsts = {a["answer"] for a in b[0]["answers"]}
+            self.assertTrue(all(g["score"] == (1 if c in firsts else 0.5) for c, g in grades.items()))
+            per_q = grading.load(os.path.join(out, "sources-j.json"))["01"]["by question"]
+            self.assertEqual(per_q[first_q]["output"], new)
+            self.assertTrue(all(v["output"] == old for q, v in per_q.items() if q != first_q))
+            kept = sorted(os.listdir(os.path.join(out, "outputs-j")))
+            self.assertEqual(kept, ["01-output2.txt", "01.txt"])  # neither overwrites the other
+            self.assertEqual(grading.main(["grades", "--batches", batch_dir, "--outputs", new,
+                                           "--judge", "j", "--out", os.path.join(tmp, "g2")]), 1)
+
+    def test_the_judge_keeps_every_attempt_and_puts_only_the_chosen_questions(self):
+        b = self.batches[0]
+        q = b[0]["question"]
+        good = json.dumps(self.grades_for([b[0]]))
+        seen = []
+
+        def fake_mistral(text, model, effort="high", check=None):
+            seen.append(text)
+            return good, {"attempts": [{"seconds": 1, "models": ["m"]}] * 2, "texts": ["first try", good]}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            batch_dir, out = os.path.join(tmp, "batches"), os.path.join(tmp, "out")
+            os.makedirs(batch_dir)
+            grading.dump(os.path.join(batch_dir, "01.json"), b)
+            grading.dump(os.path.join(batch_dir, "02.json"), self.batches[1])
+            instr = os.path.join(tmp, "i.md")
+            with open(instr, "w") as f:
+                f.write("Grade.")
+            with mock.patch.object(grading, "ask_mistral", fake_mistral):
+                grading.main(["judge", "--batches", batch_dir, "--instructions", instr, "--judge", "j",
+                              "--provider", "mistral", "--model", "m", "--workers", "1", "--questions", q,
+                              "--out", out])
+            self.assertEqual(len(seen), 1)
+            for item in b[1:] + self.batches[1]:
+                self.assertNotIn(item["question"], seen[0])
+            kept = os.path.join(out, "outputs-j")
+            for f, want in (("01-attempt1.txt", "first try"), ("01.txt", good)):
+                with open(os.path.join(kept, f)) as fh:
+                    self.assertEqual(fh.read(), want)
+            self.assertNotIn("texts", grading.load(os.path.join(kept, "01.json")))
 
     def test_judge_check_draws_two_blind_samples_on_different_questions(self):
         items = [item for b in self.batches for item in b]
