@@ -16,6 +16,11 @@
         pairs left out. --leave-out (webpairs.json, from webpairs.py) leaves out every answer of the chats it lists
         (the analysis without web use, DC16). When the model fails at every structure (rare flags), a paired t-test decides instead, and
         Firth's logistic regression gives the effect as an odds ratio if it rejects (see decision_model.R).
+    python3 analysis.py judges --key answer-key.json --questions DIR --judge FILE --reference FILE [--guesses FILE]
+                               [--out DIR]
+        Exploration of one judge against another (DC28: did Fable's ability to tell the conditions apart change
+        its grading, Mistral being blind): the gap judge minus reference per answer, by condition, its difference
+        claimset minus pdf tested per question, and the gap by the judge's guesses of the condition (see gaps).
     python3 analysis.py fake --key answer-key.json --questions DIR --seed SEED [--judges 2] [--out DIR]
         Made-up grades for every answer of the key, drawn at random, unrelated to the answers and to their
         condition, the flags rare (most questions never show them): grades-fake-N.json, in the judges' format. For
@@ -106,6 +111,73 @@ def fit(args):
             print(r["conditions"]["hypothesis"], "fitted")
 
 
+def mean_sd(xs):
+    m = sum(xs) / len(xs)
+    sd = (sum((x - m) ** 2 for x in xs) / (len(xs) - 1)) ** 0.5 if len(xs) > 1 else 0.0
+    return m, sd
+
+
+def gaps(key, qs, judge, reference, guesses=None):
+    """Results: how judge's grades differ from reference's, by condition, and by judge's guesses of it.
+
+    For each outcome (score on the answerable questions, invented on the absent ones, overreach on the scope
+    ones) the gap is judge minus reference per answer. Its mean per condition; the difference claimset minus pdf,
+    tested as the fallback tests the effect: per question, the mean gap with the claimset minus that with the
+    PDF over the configurations that have both, then t = mean / (sd / sqrt(Q)) on Q - 1 degrees of freedom.
+    With guesses ({answer: "pdf" | "claimset" | "cannot_tell"}): the mean gap by guess and by whether the guess
+    was right, over the guessed answers of each outcome."""
+    out = []
+    names = ("score", "invented", "overreach")
+    for (kinds, field, _), name in zip(OUTCOMES, names):
+        mine = {c: k for c, k in key.items() if qs[k["paper"]][k["question"]]["type"] in kinds}
+        gap = {c: judge[c][field] - reference[c][field] for c in mine}
+        for cond in CONDITIONS:
+            xs = [g for c, g in gap.items() if mine[c]["condition"] == cond]
+            out.append({"variable": f"mean gap in {name}, judge minus reference", "value": mean_sd(xs)[0],
+                        "conditions": {"condition": cond, "answers": str(len(xs))}})
+        cell = {}
+        for c, g in gap.items():
+            k = mine[c]
+            cell.setdefault((k["paper"], k["question"]), {}).setdefault(k["configuration"], {}) \
+                .setdefault(k["condition"], []).append(g)
+        diffs = []
+        for by_cf in cell.values():
+            d = [sum(v["claimset"]) / len(v["claimset"]) - sum(v["pdf"]) / len(v["pdf"])
+                 for v in by_cf.values() if set(v) == set(CONDITIONS)]
+            if d:
+                diffs.append(sum(d) / len(d))
+        m, sd = mean_sd(diffs)
+        se = sd / len(diffs) ** 0.5
+        out.append({"variable": f"difference in mean gap in {name}, claimset minus pdf", "value": m,
+                    "unit": "difference in grade", "uncertainty": [{"kind": "se", "value": se}],
+                    "conditions": {"questions": str(len(diffs))}})
+        out.append({"variable": f"t of the difference in mean gap in {name}",
+                    "value": m / se if se else 0.0, "conditions": {"df": str(len(diffs) - 1)}})
+        if guesses:
+            seen = [c for c in gap if c in guesses]
+            groups = {}
+            for c in seen:
+                g, truth = guesses[c], mine[c]["condition"]
+                right = "cannot tell" if g == "cannot_tell" else ("right" if g == truth else "wrong")
+                groups.setdefault(("guess", g), []).append(gap[c])
+                groups.setdefault(("guess was", right), []).append(gap[c])
+            for (kind, v), xs in sorted(groups.items()):
+                out.append({"variable": f"mean gap in {name} among guessed answers", "value": mean_sd(xs)[0],
+                            "conditions": {kind: v, "answers": str(len(xs))}})
+    return out
+
+
+def judges(args):
+    out = out_dir(args.out)
+    key, qs = load(args.key), questions(args.questions)
+    guesses = load(args.guesses) if args.guesses else None
+    results = gaps(key, qs, load(args.judge), load(args.reference), guesses)
+    dump(os.environ.get("CLAIMSET_RESULTS") or os.path.join(out, "results.json"), results)
+    for r in results:
+        if r["variable"].startswith("t of"):
+            print(r["variable"], round(r["value"], 3), r["conditions"])
+
+
 def fake(args):
     out = out_dir(args.out)
     key, qs = load(args.key), questions(args.questions)
@@ -141,6 +213,13 @@ def main(argv=None):
     f.add_argument("--hypotheses", nargs=3, required=True)
     f.add_argument("--leave-out")
     f.add_argument("--out")
+    j = sub.add_parser("judges")
+    j.add_argument("--key", required=True)
+    j.add_argument("--questions", required=True)
+    j.add_argument("--judge", required=True)
+    j.add_argument("--reference", required=True)
+    j.add_argument("--guesses")
+    j.add_argument("--out")
     k = sub.add_parser("fake")
     k.add_argument("--key", required=True)
     k.add_argument("--questions", required=True)
@@ -148,7 +227,7 @@ def main(argv=None):
     k.add_argument("--judges", type=int, default=2)
     k.add_argument("--out")
     args = p.parse_args(argv)
-    {"fit": fit, "fake": fake}[args.command](args)
+    {"fit": fit, "judges": judges, "fake": fake}[args.command](args)
 
 
 if __name__ == "__main__":

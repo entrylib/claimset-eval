@@ -78,6 +78,29 @@ class RowsTest(unittest.TestCase):
             analysis.rows(k, QS, [g], H)
 
 
+class GapsTest(unittest.TestCase):
+    def test_gap_by_condition_and_guess(self):
+        k = key()
+        ref = {c: grade(0.5) for c in k}
+        judge = {c: grade(1 if k[c]["condition"] == "claimset" else 0.5) for c in k}
+        guesses = {"app-a-claimset-Q1": "claimset", "app-a-pdf-Q1": "claimset", "app-b-pdf-Q1": "cannot_tell"}
+        res = analysis.gaps(k, QS, judge, ref, guesses)
+        val = {(r["variable"], tuple(sorted(r["conditions"].items()))): r["value"] for r in res}
+        self.assertEqual(val[("mean gap in score, judge minus reference",
+                              (("answers", "4"), ("condition", "claimset")))], 0.5)
+        self.assertEqual(val[("mean gap in score, judge minus reference",
+                              (("answers", "4"), ("condition", "pdf")))], 0)
+        self.assertEqual(val[("difference in mean gap in score, claimset minus pdf", (("questions", "2"),))], 0.5)
+        self.assertEqual(val[("mean gap in score among guessed answers", (("answers", "1"), ("guess was", "right")))],
+                         0.5)
+        self.assertEqual(val[("mean gap in score among guessed answers", (("answers", "1"), ("guess was", "wrong")))],
+                         0)
+        self.assertEqual(val[("mean gap in score among guessed answers",
+                              (("answers", "1"), ("guess", "cannot_tell")))], 0)
+        self.assertEqual(val[("mean gap in invented, judge minus reference",
+                              (("answers", "2"), ("condition", "pdf")))], 0)
+
+
 class FakeTest(unittest.TestCase):
     def test_fake_grades_cover_every_answer_and_repeat(self):
         k = key()
