@@ -9,8 +9,17 @@
 # the M - 1 interactions, its SE from the covariance matrix, t = Delta / SE on (questions - 1) degrees of freedom,
 # checked against a refit with sum-coded configurations, whose x coefficient is Delta. A fit has converged when its
 # optimiser ended normally and its scaled gradient is below 0.001; a fit that has not is restarted once from its
-# estimates (kept if its deviance is no higher). lme4's own messages are reported with it. Writes the results as a JSON
-# array in the form of a run's results.json.
+# estimates (kept if its deviance is no higher). lme4's own messages are reported with it.
+#
+# Fallback, when the model fails at every structure (rare flags that some questions or cells never show, so that
+# maximum likelihood has no finite estimate): a paired t-test decides. For each configuration and question, the
+# claimset answer's rate (its points over n) minus the PDF answer's; their mean over configurations for each question;
+# t = mean / (sd / sqrt(questions)) on (questions - 1) degrees of freedom, reported under the decision model's t so
+# that the plan's rule reads it. Only if it rejects H0 at the plan's level (|t| above the one-sided critical value at
+# 0.05/3), Firth's penalised logistic regression (brglm2) with the model's fixed effects, standard errors clustered by
+# question (clubSandwich, CR2), gives the effect as an odds ratio: reported, not deciding.
+#
+# Writes the results as a JSON array in the form of a run's results.json.
 
 suppressMessages({library(lme4); library(jsonlite)})
 args <- commandArgs(TRUE)
@@ -61,6 +70,87 @@ row <- function(variable, value, h, ...) {
   c(list(variable = variable, value = value, conditions = c(list(hypothesis = h), list(...))))
 }
 
+# The paired t-test: per question, the mean over configurations of (claimset rate - PDF rate)
+paired <- function(dd) {
+  rate <- dd$y / dd$n
+  pair <- paste(dd$configuration, dd$question, sep = "|")
+  pc <- tapply(rate[dd$x == 1], pair[dd$x == 1], mean)
+  pp <- tapply(rate[dd$x == 0], pair[dd$x == 0], mean)
+  both <- intersect(names(pc), names(pp))
+  dq <- tapply(pc[both] - pp[both], sub("^[^|]*\\|", "", both), mean)
+  est <- mean(dq); se <- sd(dq) / sqrt(length(dq))
+  tval <- if (se > 0) est / se else 0
+  list(est = est, se = se, t = tval, df = length(dq) - 1, pairs = length(both))
+}
+
+# Firth's logistic regression with the decision model's fixed effects, standard errors clustered by question
+firth <- function(dd, m) {
+  dd$configuration <- factor(dd$configuration)
+  fit <- glm(cbind(y, n - y) ~ x * configuration + a + paper, family = binomial, data = dd,
+             method = brglm2::brglmFit)
+  v <- as.matrix(clubSandwich::vcovCR(fit, cluster = dd$question, type = "CR2"))
+  b <- coef(fit)
+  l <- setNames(numeric(length(b)), names(b))
+  l["x"] <- 1
+  l[grep("^x:configuration", names(b))] <- 1 / m
+  list(est = sum(l * b), se = sqrt(drop(t(l) %*% v %*% l)), converged = fit$converged)
+}
+
+fallback_results <- function(dd, h, m, df, last) {
+  pt <- paired(dd)
+  crit <- qt(1 - 0.05 / 3, pt$df)
+  out <- list(
+    row("t of the averaged claimset effect, decision model", pt$t, h, method = "paired t-test (fallback)"),
+    c(row("averaged claimset effect, paired t-test", pt$est, h), list(unit = "difference in rate",
+      uncertainty = list(list(kind = "se", value = pt$se)),
+      interval = list(level = 0.95, lower = pt$est - qt(0.975, pt$df) * pt$se,
+                      upper = pt$est + qt(0.975, pt$df) * pt$se, kind = "confidence"))),
+    row("degrees of freedom of the test", pt$df, h),
+    row("pairs in the paired t-test", pt$pairs, h),
+    row("decision model fallback", 1, h, reason = "the model failed at every structure"),
+    row("decision model converged", 0, h),
+    row("decision model singular", if (inherits(last, "error")) 0 else as.integer(isSingular(last)), h),
+    row("answers in the decision model", nrow(dd), h),
+    row("judges pooled", dd$judges[1], h))
+  if (abs(pt$t) > crit) {
+    fr <- tryCatch(firth(dd, m), error = function(e) NULL)
+    if (is.null(fr)) {
+      out <- c(out, list(row("Firth logistic regression fitted", 0, h)))
+    } else {
+      ci <- fr$est + c(-1, 1) * qt(0.975, df) * fr$se
+      out <- c(out, list(
+        row("Firth logistic regression fitted", as.integer(fr$converged), h),
+        c(row("averaged claimset effect, Firth logistic regression", fr$est, h), list(unit = "log odds ratio",
+          uncertainty = list(list(kind = "se", value = fr$se)))),
+        c(row("odds ratio of the averaged claimset effect, Firth logistic regression", exp(fr$est), h),
+          list(interval = list(level = 0.95, lower = exp(ci[1]), upper = exp(ci[2]), kind = "confidence"))),
+        row("t of the averaged claimset effect, Firth logistic regression (reported, not deciding)",
+            fr$est / fr$se, h)))
+    }
+  }
+  out
+}
+
+raw_results <- function(dd, h) {
+  raw <- aggregate(cbind(y, n) ~ configuration + condition, dd, sum)
+  raw$mean <- raw$y / raw$n
+  out <- list()
+  diffs <- c()
+  for (cf in sort(unique(raw$configuration))) {
+    mp <- raw$mean[raw$configuration == cf & raw$condition == "pdf"]
+    mc <- raw$mean[raw$configuration == cf & raw$condition == "claimset"]
+    diffs <- c(diffs, mc - mp)
+    out <- c(out, list(
+      row("raw mean", mp, h, configuration = cf, condition = "pdf"),
+      row("raw mean", mc, h, configuration = cf, condition = "claimset"),
+      row("raw difference, claimset minus pdf", mc - mp, h, configuration = cf)))
+  }
+  pdf_mean <- sum(dd$y[dd$x == 0]) / sum(dd$n[dd$x == 0])
+  c(out, list(
+    row("raw difference, claimset minus pdf, averaged over configurations", mean(diffs), h),
+    row("raw mean with the pdf", pdf_mean, h)))
+}
+
 results <- list()
 for (h in unique(d$hypothesis)) {
   dd <- d[d$hypothesis == h, ]
@@ -74,7 +164,10 @@ for (h in unique(d$hypothesis)) {
     fit <- fit_with(dd, re, contr.treatment)
     if (!failed(fit)) break
   }
-  if (failed(fit)) stop(h, ": every structure failed")
+  if (failed(fit)) {
+    results <- c(results, fallback_results(dd, h, m, df, fit), raw_results(dd, h))
+    next
+  }
   msgs <- fit@optinfo$conv$lme4$messages
   sg <- scaled_gradient(fit)
   est <- delta(fit, m)
@@ -107,21 +200,6 @@ for (h in unique(d$hypothesis)) {
     row("difference in mean predicted, claimset minus pdf, decision model", p1 - p0, h),
     row("answers in the decision model", nrow(dd), h),
     row("judges pooled", dd$judges[1], h)))
-  raw <- aggregate(cbind(y, n) ~ configuration + condition, dd, sum)
-  raw$mean <- raw$y / raw$n
-  diffs <- c()
-  for (cf in sort(unique(raw$configuration))) {
-    mp <- raw$mean[raw$configuration == cf & raw$condition == "pdf"]
-    mc <- raw$mean[raw$configuration == cf & raw$condition == "claimset"]
-    diffs <- c(diffs, mc - mp)
-    results <- c(results, list(
-      row("raw mean", mp, h, configuration = cf, condition = "pdf"),
-      row("raw mean", mc, h, configuration = cf, condition = "claimset"),
-      row("raw difference, claimset minus pdf", mc - mp, h, configuration = cf)))
-  }
-  pdf_mean <- sum(dd$y[dd$x == 0]) / sum(dd$n[dd$x == 0])
-  results <- c(results, list(
-    row("raw difference, claimset minus pdf, averaged over configurations", mean(diffs), h),
-    row("raw mean with the pdf", pdf_mean, h)))
+  results <- c(results, raw_results(dd, h))
 }
 writeLines(toJSON(results, auto_unbox = TRUE, digits = NA, pretty = TRUE), args[2])

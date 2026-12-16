@@ -13,11 +13,12 @@
         sum-coded refit and whether it agrees, the random effects kept, whether the fit converged and whether it
         is singular, the difference in mean predicted score or rate, the raw mean per configuration and condition
         with its difference per configuration and averaged, the mean with the PDF (for the ceiling rule) and the
-        pairs left out.
+        pairs left out. When the model fails at every structure (rare flags), a paired t-test decides instead, and
+        Firth's logistic regression gives the effect as an odds ratio if it rejects (see decision_model.R).
     python3 analysis.py fake --key answer-key.json --questions DIR --seed SEED [--judges 2] [--out DIR]
         Made-up grades for every answer of the key, drawn at random, unrelated to the answers and to their
-        condition: grades-fake-N.json, in the judges' format. For rehearsing `fit` before its deciding run; they
-        say nothing about the study.
+        condition, the flags rare (most questions never show them): grades-fake-N.json, in the judges' format. For
+        rehearsing `fit` before its deciding run; they say nothing about the study.
 
 --out defaults to $CLAIMSET_RUN_DIR. Standard library only; `fit` runs Rscript.
 """
@@ -110,7 +111,9 @@ def fake(args):
         k = key[c]
         q = (k["paper"], k["question"])
         if q not in level:
-            level[q] = (rng.random(), rng.uniform(0, 0.4), rng.uniform(0, 0.4))
+            # flags as rare as real ones can be: most questions never show them
+            level[q] = (rng.random(), 0 if rng.random() < 0.6 else rng.uniform(0, 0.15),
+                        0 if rng.random() < 0.6 else rng.uniform(0, 0.15))
     for j in range(1, args.judges + 1):
         g = {}
         for c in sorted(key):
