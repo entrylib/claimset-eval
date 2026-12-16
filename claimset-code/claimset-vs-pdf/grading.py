@@ -62,6 +62,12 @@ look (plan §3.3 and §9).
         The blinding check (plan §9.10): for each guesser and each true condition, Bang's blinding index and the
         counts of correct, incorrect and 'cannot tell' guesses (totals only). A moderator's guesses.json is keyed by
         its sheet's codes, mapped back with the sheet's key (from guess-sheets).
+    python3 grading.py judge-guess --batches DIR --instructions FILE --seed SEED --judge NAME --model MODEL
+                                   [--provider claude|mistral] [--effort high] [--out DIR]
+        The judges' blinding check (plan §9.10): a random 10% of the answers, the same for every judge with the same
+        seed, as numbered items with their questions, in batches of 80; the judge guesses each one's condition (pdf,
+        claimset or cannot_tell). Writes blinding-JUDGE/NN.txt and NN.json (outputs and meta) and guesses-JUDGE.json
+        (answer code -> guess), for `blinding`.
     python3 grading.py look --key answer-key.json --questions DIR --grades FILE --moderation FILE
                             --moderation-key FILE [--out DIR]
         The futility look: the interim grades (the judge's grades, as the moderator approved or replaced them),
@@ -789,6 +795,45 @@ def blinding(guesses, conditions):
     return rows
 
 
+def guess_batches(batches, seed, share=0.1, size=80):
+    """The judges' blinding check (plan §9.10): a random share of all answers, the same for both judges, in batches
+    of numbered items. Returns ([batch: [{item, text, answer}]], {batch number: {item: answer code}})."""
+    rng = random.Random(f"{seed}:judge-blinding")
+    every = [(item, a) for b in batches for item in b for a in item["answers"]]
+    every.sort(key=lambda x: x[1]["answer"])
+    sample = rng.sample(every, round(share * len(every)))
+    out, key = [], {}
+    for start in range(0, len(sample), size):
+        part = sample[start:start + size]
+        out.append([{"item": i, "text": item["text"], "answer": a["text"]} for i, (item, a) in enumerate(part, 1)])
+        key[len(out)] = {i: a["answer"] for i, (_, a) in enumerate(part, 1)}
+    return out, key
+
+
+def guess_prompt(instructions, batch):
+    parts = [instructions.rstrip(), "", "## The answers", ""]
+    for x in batch:
+        parts += [f"### Answer {x['item']}", "", "Question: " + x["text"], "", x["answer"], ""]
+    return "\n".join(parts)
+
+
+def check_guesses(batch, output):
+    """({item: guess}, problems) for one batch of the blinding check and the judge's parsed output."""
+    want, got, problems = {x["item"] for x in batch}, {}, []
+    for g in output.get("guesses", []):
+        i, v = g.get("item"), g.get("guess")
+        if i not in want:
+            problems.append(f"guess for an item not in the batch: {i}")
+        elif v not in GUESSES:
+            problems.append(f"item {i}: guess {v!r}")
+        elif i in got:
+            problems.append(f"two guesses for item {i}")
+        else:
+            got[i] = v
+    problems += [f"no guess for item {i}" for i in sorted(want - set(got))]
+    return got, problems
+
+
 def interim(grades, moderation, moderation_key):
     """{answer code: final grade}: the judge's grade where approved, the moderator's where changed (with a reason)."""
     out, problems = {}, []
@@ -884,6 +929,15 @@ def main(argv=None):
     bl.add_argument("--key", required=True)
     bl.add_argument("--guesses", nargs="+", required=True, help="NAME=GUESSES or NAME=GUESSES:SHEET_KEY")
     bl.add_argument("--out")
+    jg = sub.add_parser("judge-guess")
+    jg.add_argument("--batches", required=True)
+    jg.add_argument("--instructions", required=True)
+    jg.add_argument("--seed", required=True)
+    jg.add_argument("--judge", required=True)
+    jg.add_argument("--model", required=True)
+    jg.add_argument("--provider", choices=("claude", "mistral"), default="claude")
+    jg.add_argument("--effort", default="high")
+    jg.add_argument("--out")
     lk = sub.add_parser("look")
     for a in ("--key", "--questions", "--grades", "--moderation", "--moderation-key"):
         lk.add_argument(a, required=True)
@@ -957,6 +1011,33 @@ def main(argv=None):
             dump(os.path.join(out, f"blinding-{name}-key.json"), key)
             print(f"blinding-{name}.html: {len(key)} answers")
         return 0
+    if args.command == "judge-guess":
+        batches = [load(path) for path in sorted(glob.glob(os.path.join(args.batches, "*.json")))]
+        parts, key = guess_batches(batches, args.seed)
+        instructions = open(args.instructions, encoding="utf-8").read()
+        kept = os.path.join(out, f"blinding-{args.judge}")
+        os.makedirs(kept, exist_ok=True)
+        guesses, problems = {}, []
+        for n, batch in enumerate(parts, 1):
+            def check(o, batch=batch):
+                return check_guesses(batch, o)[1]
+            text_in = guess_prompt(instructions, batch)
+            text, meta = (ask_mistral(text_in, args.model, args.effort, check=check) if args.provider == "mistral"
+                          else ask_claude(text_in, args.model))
+            with open(os.path.join(kept, f"{n:02d}.txt"), "w", encoding="utf-8") as f:
+                f.write(text)
+            dump(os.path.join(kept, f"{n:02d}.json"), meta)
+            try:
+                got, bad = check_guesses(batch, parse_output(text))
+            except ValueError as e:
+                got, bad = {}, [str(e)]
+            problems += [f"batch {n:02d}: {x}" for x in bad]
+            guesses.update({key[n][i]: g for i, g in got.items()})
+        dump(os.path.join(out, f"guesses-{args.judge}.json"), guesses)
+        print(f"{len(guesses)} guesses; " + ("no problems" if not problems else f"{len(problems)} problem(s)"))
+        for x in problems:
+            print("  " + x)
+        return 1 if problems else 0
     if args.command == "blinding":
         conditions = {c: k["condition"] for c, k in load(args.key).items()}
         rows = []

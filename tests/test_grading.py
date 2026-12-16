@@ -215,6 +215,21 @@ class GradingTest(unittest.TestCase):
         self.assertAlmostEqual(rows[("Bang's blinding index", "claimset")], 1.0)
         self.assertEqual(rows[("guesses of the condition, cannot tell", "pdf")], 1)
 
+    def test_judge_guesses_are_numbered_and_checked(self):
+        parts, key = grading.guess_batches(self.batches, "s", share=0.5, size=7)
+        every = [a["answer"] for b in self.batches for item in b for a in item["answers"]]
+        codes = [c for k in key.values() for c in k.values()]
+        self.assertEqual(len(codes), round(0.5 * len(every)))
+        self.assertEqual(len(set(codes)), len(codes))
+        self.assertEqual(grading.guess_batches(self.batches, "s", share=0.5, size=7)[1], key)
+        text = grading.guess_prompt("INSTRUCTIONS", parts[0])
+        for c in codes:
+            self.assertNotIn(c, text)
+        got, bad = grading.check_guesses(parts[0], {"guesses": [{"item": x["item"], "guess": "pdf"} for x in parts[0]]})
+        self.assertEqual((len(got), bad), (len(parts[0]), []))
+        _, bad = grading.check_guesses(parts[0], {"guesses": [{"item": 1, "guess": "maybe"}]})
+        self.assertTrue(any("maybe" in b for b in bad) and any(b.startswith("no guess") for b in bad))
+
     def test_sheet_uses_fresh_codes_and_the_look_reads_only_the_pdf(self):
         grades = {}
         for b in self.batches:
