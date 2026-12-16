@@ -51,6 +51,9 @@ look (plan §3.3 and §9).
         kappa (linear weights) for the score and kappa for each flag (also on the questions where the flag is
         analysed), the shares of answers on which they agree, and whether the judge is dropped (weighted kappa of the
         score below 0.6, unless both judges are below it: then both are kept). Writes results.json ($CLAIMSET_RESULTS when set).
+    python3 grading.py approvals --moderation moderation.json --moderation-key FILE [--out DIR]
+        The second moderator's check (plan §9.5): each judge's share of grades approved and the number disputed
+        (results.json), and the disputes with the moderator's grade and reason (disputes.json).
     python3 grading.py look --key answer-key.json --questions DIR --grades FILE --moderation FILE
                             --moderation-key FILE [--out DIR]
         The futility look: the interim grades (the judge's grades, as the moderator approved or replaced them),
@@ -664,6 +667,30 @@ def agreement(marks, marking_key, grades, kinds):
     return rows
 
 
+def approvals(moderation, moderation_key):
+    """The second moderator's check (plan §9.5): for each judge, the share of its grades approved and how many were
+    disputed (results), and the disputes with their reasons."""
+    rows, disputes = [], []
+    for judge in sorted({v["judge"] for v in moderation_key.values()}):
+        mine = [c for c, v in moderation_key.items() if v["judge"] == judge]
+        missing = [c for c in mine if c not in moderation]
+        if missing:
+            raise ValueError(f"not moderated: {', '.join(missing)}")
+        approved = [c for c in mine if moderation[c].get("approved")]
+        for c in mine:
+            m = moderation[c]
+            if not m.get("approved"):
+                if not str(m.get("reason", "")).strip():
+                    raise ValueError(f"{c}: disputed without a reason")
+                disputes.append({"code": c, "judge": judge, "answer": moderation_key[c]["answer"],
+                                 "moderator": {x: m[x] for x in ("score", "invented", "overreach", "reason")}})
+        rows.append({"variable": "share of the judge's grades the second moderator approved",
+                     "value": len(approved) / len(mine), "n": len(mine), "conditions": {"judge": judge}})
+        rows.append({"variable": "grades the second moderator disputed", "value": len(mine) - len(approved),
+                     "conditions": {"judge": judge}})
+    return rows, disputes
+
+
 def interim(grades, moderation, moderation_key):
     """{answer code: final grade}: the judge's grade where approved, the moderator's where changed (with a reason)."""
     out, problems = {}, []
@@ -746,6 +773,10 @@ def main(argv=None):
         ag.add_argument(a, required=True)
     ag.add_argument("--grades", nargs="+", required=True, help="JUDGE=FILE")
     ag.add_argument("--out")
+    ap = sub.add_parser("approvals")
+    ap.add_argument("--moderation", required=True)
+    ap.add_argument("--moderation-key", required=True)
+    ap.add_argument("--out")
     lk = sub.add_parser("look")
     for a in ("--key", "--questions", "--grades", "--moderation", "--moderation-key"):
         lk.add_argument(a, required=True)
@@ -808,6 +839,15 @@ def main(argv=None):
               + ", ".join(f"{k}: {v}" for k, v in count.items()))
         print(f"moderation: {len(dk)} answers, " + ", ".join(f"{j}: {sum(v['judge'] == j for v in dk.values())}"
                                                              for j in grades))
+        return 0
+    if args.command == "approvals":
+        rows, disputes = approvals(load(args.moderation)["grades"], load(args.moderation_key))
+        dump(os.environ.get("CLAIMSET_RESULTS") or os.path.join(out, "results.json"), rows)
+        dump(os.path.join(out, "disputes.json"), disputes)
+        for r in rows:
+            print(r["conditions"]["judge"], r["variable"], round(r["value"], 3))
+        for d in disputes:
+            print(f"disputed ({d['judge']}): {d['moderator']['reason']}")
         return 0
     if args.command == "agree":
         qs, akey = questions(args.questions), load(args.key)

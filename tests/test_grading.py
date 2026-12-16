@@ -184,6 +184,19 @@ class GradingTest(unittest.TestCase):
         dropped = {r["conditions"]["judge"]: r["value"] for r in rows if r["variable"] == "judge dropped"}
         self.assertEqual(dropped, {"bad": 0, "worse": 0})
 
+    def test_approvals_per_judge_and_disputes_need_a_reason(self):
+        key = {"A": {"answer": "a", "judge": "j1"}, "B": {"answer": "b", "judge": "j1"},
+               "C": {"answer": "c", "judge": "j2"}}
+        mod = {"A": {"approved": True}, "C": {"approved": True},
+               "B": {"approved": False, "score": 0, "invented": 0, "overreach": 1, "reason": "Off."}}
+        rows, disputes = grading.approvals(mod, key)
+        share = {r["conditions"]["judge"]: r["value"] for r in rows if r["variable"].startswith("share")}
+        self.assertEqual(share, {"j1": 0.5, "j2": 1.0})
+        self.assertEqual([d["code"] for d in disputes], ["B"])
+        mod["B"]["reason"] = " "
+        with self.assertRaises(ValueError):
+            grading.approvals(mod, key)
+
     def test_sheet_uses_fresh_codes_and_the_look_reads_only_the_pdf(self):
         grades = {}
         for b in self.batches:
