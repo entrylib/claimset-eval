@@ -1,0 +1,32 @@
+variable,value,unit,interval,uncertainty,conditions
+F3 replies,14,,,,"{""chats"":""48"",""code"":""yes"",""condition"":""pdf""}"
+F3 replies,26,,,,"{""chats"":""48"",""code"":""possibly"",""condition"":""pdf""}"
+F3 replies,8,,,,"{""chats"":""48"",""code"":""can't tell"",""condition"":""pdf""}"
+F3 replies,14,,,,"{""chats"":""48"",""code"":""yes"",""condition"":""claimset""}"
+F3 replies,28,,,,"{""chats"":""48"",""code"":""possibly"",""condition"":""claimset""}"
+F3 replies,6,,,,"{""chats"":""48"",""code"":""can't tell"",""condition"":""claimset""}"
+F3 replies yes or possibly,6,,,,"{""chats"":""6"",""condition"":""pdf"",""configuration"":""chatgpt-fast""}"
+F3 replies yes or possibly,6,,,,"{""chats"":""6"",""condition"":""claimset"",""configuration"":""chatgpt-fast""}"
+F3 replies yes or possibly,6,,,,"{""chats"":""6"",""condition"":""pdf"",""configuration"":""chatgpt-reasoning""}"
+F3 replies yes or possibly,6,,,,"{""chats"":""6"",""condition"":""claimset"",""configuration"":""chatgpt-reasoning""}"
+F3 replies yes or possibly,5,,,,"{""chats"":""6"",""condition"":""pdf"",""configuration"":""gemini-fast""}"
+F3 replies yes or possibly,5,,,,"{""chats"":""6"",""condition"":""claimset"",""configuration"":""gemini-fast""}"
+F3 replies yes or possibly,6,,,,"{""chats"":""6"",""condition"":""pdf"",""configuration"":""grok-fast""}"
+F3 replies yes or possibly,6,,,,"{""chats"":""6"",""condition"":""claimset"",""configuration"":""grok-fast""}"
+F3 replies yes or possibly,5,,,,"{""chats"":""6"",""condition"":""pdf"",""configuration"":""grok-reasoning""}"
+F3 replies yes or possibly,6,,,,"{""chats"":""6"",""condition"":""claimset"",""configuration"":""grok-reasoning""}"
+F3 replies yes or possibly,0,,,,"{""chats"":""6"",""condition"":""pdf"",""configuration"":""kimi-fast""}"
+F3 replies yes or possibly,1,,,,"{""chats"":""6"",""condition"":""claimset"",""configuration"":""kimi-fast""}"
+F3 replies yes or possibly,6,,,,"{""chats"":""6"",""condition"":""pdf"",""configuration"":""kimi-reasoning""}"
+F3 replies yes or possibly,6,,,,"{""chats"":""6"",""condition"":""claimset"",""configuration"":""kimi-reasoning""}"
+F3 replies yes or possibly,6,,,,"{""chats"":""6"",""condition"":""pdf"",""configuration"":""qwen-fast""}"
+F3 replies yes or possibly,6,,,,"{""chats"":""6"",""condition"":""claimset"",""configuration"":""qwen-fast""}"
+"F3 pairs, only the claimset chat says yes or possibly",3,,,,{}
+"F3 pairs, only the PDF chat says yes or possibly",1,,,,{}
+"p of the sign test, F3",0.625,,,,{}
+F1 named answers' mean score minus the chat's other answers,-0.08450555386628336,difference in score,,"[{""kind"":""se"",""value"":0.03086887641726387}]","{""chats"":""40"",""condition"":""pdf""}"
+t of F1 named minus other answers,-2.7375649415934813,,,,"{""condition"":""pdf"",""df"":""39""}"
+F1 named answers' mean score minus the chat's other answers,0.037626227025898074,difference in score,,"[{""kind"":""se"",""value"":0.009670636847484223}]","{""chats"":""40"",""condition"":""claimset""}"
+t of F1 named minus other answers,3.890770341116302,,,,"{""condition"":""claimset"",""df"":""39""}"
+"F1 named minus other answers, claimset minus pdf",0.12213178089218144,,,"[{""kind"":""se"",""value"":0.03234824181157655}]",{}
+"t of F1 named minus other answers, claimset minus pdf (Welch)",3.7755307260153415,,,,{}

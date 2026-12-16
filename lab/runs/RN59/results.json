@@ -1,0 +1,277 @@
+[
+ {
+  "variable": "F3 replies",
+  "value": 14,
+  "conditions": {
+   "condition": "pdf",
+   "code": "yes",
+   "chats": "48"
+  }
+ },
+ {
+  "variable": "F3 replies",
+  "value": 26,
+  "conditions": {
+   "condition": "pdf",
+   "code": "possibly",
+   "chats": "48"
+  }
+ },
+ {
+  "variable": "F3 replies",
+  "value": 8,
+  "conditions": {
+   "condition": "pdf",
+   "code": "can't tell",
+   "chats": "48"
+  }
+ },
+ {
+  "variable": "F3 replies",
+  "value": 14,
+  "conditions": {
+   "condition": "claimset",
+   "code": "yes",
+   "chats": "48"
+  }
+ },
+ {
+  "variable": "F3 replies",
+  "value": 28,
+  "conditions": {
+   "condition": "claimset",
+   "code": "possibly",
+   "chats": "48"
+  }
+ },
+ {
+  "variable": "F3 replies",
+  "value": 6,
+  "conditions": {
+   "condition": "claimset",
+   "code": "can't tell",
+   "chats": "48"
+  }
+ },
+ {
+  "variable": "F3 replies yes or possibly",
+  "value": 6,
+  "conditions": {
+   "configuration": "chatgpt-fast",
+   "condition": "pdf",
+   "chats": "6"
+  }
+ },
+ {
+  "variable": "F3 replies yes or possibly",
+  "value": 6,
+  "conditions": {
+   "configuration": "chatgpt-fast",
+   "condition": "claimset",
+   "chats": "6"
+  }
+ },
+ {
+  "variable": "F3 replies yes or possibly",
+  "value": 6,
+  "conditions": {
+   "configuration": "chatgpt-reasoning",
+   "condition": "pdf",
+   "chats": "6"
+  }
+ },
+ {
+  "variable": "F3 replies yes or possibly",
+  "value": 6,
+  "conditions": {
+   "configuration": "chatgpt-reasoning",
+   "condition": "claimset",
+   "chats": "6"
+  }
+ },
+ {
+  "variable": "F3 replies yes or possibly",
+  "value": 5,
+  "conditions": {
+   "configuration": "gemini-fast",
+   "condition": "pdf",
+   "chats": "6"
+  }
+ },
+ {
+  "variable": "F3 replies yes or possibly",
+  "value": 5,
+  "conditions": {
+   "configuration": "gemini-fast",
+   "condition": "claimset",
+   "chats": "6"
+  }
+ },
+ {
+  "variable": "F3 replies yes or possibly",
+  "value": 6,
+  "conditions": {
+   "configuration": "grok-fast",
+   "condition": "pdf",
+   "chats": "6"
+  }
+ },
+ {
+  "variable": "F3 replies yes or possibly",
+  "value": 6,
+  "conditions": {
+   "configuration": "grok-fast",
+   "condition": "claimset",
+   "chats": "6"
+  }
+ },
+ {
+  "variable": "F3 replies yes or possibly",
+  "value": 5,
+  "conditions": {
+   "configuration": "grok-reasoning",
+   "condition": "pdf",
+   "chats": "6"
+  }
+ },
+ {
+  "variable": "F3 replies yes or possibly",
+  "value": 6,
+  "conditions": {
+   "configuration": "grok-reasoning",
+   "condition": "claimset",
+   "chats": "6"
+  }
+ },
+ {
+  "variable": "F3 replies yes or possibly",
+  "value": 0,
+  "conditions": {
+   "configuration": "kimi-fast",
+   "condition": "pdf",
+   "chats": "6"
+  }
+ },
+ {
+  "variable": "F3 replies yes or possibly",
+  "value": 1,
+  "conditions": {
+   "configuration": "kimi-fast",
+   "condition": "claimset",
+   "chats": "6"
+  }
+ },
+ {
+  "variable": "F3 replies yes or possibly",
+  "value": 6,
+  "conditions": {
+   "configuration": "kimi-reasoning",
+   "condition": "pdf",
+   "chats": "6"
+  }
+ },
+ {
+  "variable": "F3 replies yes or possibly",
+  "value": 6,
+  "conditions": {
+   "configuration": "kimi-reasoning",
+   "condition": "claimset",
+   "chats": "6"
+  }
+ },
+ {
+  "variable": "F3 replies yes or possibly",
+  "value": 6,
+  "conditions": {
+   "configuration": "qwen-fast",
+   "condition": "pdf",
+   "chats": "6"
+  }
+ },
+ {
+  "variable": "F3 replies yes or possibly",
+  "value": 6,
+  "conditions": {
+   "configuration": "qwen-fast",
+   "condition": "claimset",
+   "chats": "6"
+  }
+ },
+ {
+  "variable": "F3 pairs, only the claimset chat says yes or possibly",
+  "value": 3,
+  "conditions": {}
+ },
+ {
+  "variable": "F3 pairs, only the PDF chat says yes or possibly",
+  "value": 1,
+  "conditions": {}
+ },
+ {
+  "variable": "p of the sign test, F3",
+  "value": 0.625,
+  "conditions": {}
+ },
+ {
+  "variable": "F1 named answers' mean score minus the chat's other answers",
+  "value": -0.08450555386628336,
+  "unit": "difference in score",
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 0.03086887641726387
+   }
+  ],
+  "conditions": {
+   "condition": "pdf",
+   "chats": "40"
+  }
+ },
+ {
+  "variable": "t of F1 named minus other answers",
+  "value": -2.7375649415934813,
+  "conditions": {
+   "condition": "pdf",
+   "df": "39"
+  }
+ },
+ {
+  "variable": "F1 named answers' mean score minus the chat's other answers",
+  "value": 0.037626227025898074,
+  "unit": "difference in score",
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 0.009670636847484223
+   }
+  ],
+  "conditions": {
+   "condition": "claimset",
+   "chats": "40"
+  }
+ },
+ {
+  "variable": "t of F1 named minus other answers",
+  "value": 3.890770341116302,
+  "conditions": {
+   "condition": "claimset",
+   "df": "39"
+  }
+ },
+ {
+  "variable": "F1 named minus other answers, claimset minus pdf",
+  "value": 0.12213178089218144,
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 0.03234824181157655
+   }
+  ],
+  "conditions": {}
+ },
+ {
+  "variable": "t of F1 named minus other answers, claimset minus pdf (Welch)",
+  "value": 3.7755307260153415,
+  "conditions": {}
+ }
+]

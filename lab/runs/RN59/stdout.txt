@@ -1,0 +1,31 @@
+F3 replies 14 {'condition': 'pdf', 'code': 'yes', 'chats': '48'}
+F3 replies 26 {'condition': 'pdf', 'code': 'possibly', 'chats': '48'}
+F3 replies 8 {'condition': 'pdf', 'code': "can't tell", 'chats': '48'}
+F3 replies 14 {'condition': 'claimset', 'code': 'yes', 'chats': '48'}
+F3 replies 28 {'condition': 'claimset', 'code': 'possibly', 'chats': '48'}
+F3 replies 6 {'condition': 'claimset', 'code': "can't tell", 'chats': '48'}
+F3 replies yes or possibly 6 {'configuration': 'chatgpt-fast', 'condition': 'pdf', 'chats': '6'}
+F3 replies yes or possibly 6 {'configuration': 'chatgpt-fast', 'condition': 'claimset', 'chats': '6'}
+F3 replies yes or possibly 6 {'configuration': 'chatgpt-reasoning', 'condition': 'pdf', 'chats': '6'}
+F3 replies yes or possibly 6 {'configuration': 'chatgpt-reasoning', 'condition': 'claimset', 'chats': '6'}
+F3 replies yes or possibly 5 {'configuration': 'gemini-fast', 'condition': 'pdf', 'chats': '6'}
+F3 replies yes or possibly 5 {'configuration': 'gemini-fast', 'condition': 'claimset', 'chats': '6'}
+F3 replies yes or possibly 6 {'configuration': 'grok-fast', 'condition': 'pdf', 'chats': '6'}
+F3 replies yes or possibly 6 {'configuration': 'grok-fast', 'condition': 'claimset', 'chats': '6'}
+F3 replies yes or possibly 5 {'configuration': 'grok-reasoning', 'condition': 'pdf', 'chats': '6'}
+F3 replies yes or possibly 6 {'configuration': 'grok-reasoning', 'condition': 'claimset', 'chats': '6'}
+F3 replies yes or possibly 0 {'configuration': 'kimi-fast', 'condition': 'pdf', 'chats': '6'}
+F3 replies yes or possibly 1 {'configuration': 'kimi-fast', 'condition': 'claimset', 'chats': '6'}
+F3 replies yes or possibly 6 {'configuration': 'kimi-reasoning', 'condition': 'pdf', 'chats': '6'}
+F3 replies yes or possibly 6 {'configuration': 'kimi-reasoning', 'condition': 'claimset', 'chats': '6'}
+F3 replies yes or possibly 6 {'configuration': 'qwen-fast', 'condition': 'pdf', 'chats': '6'}
+F3 replies yes or possibly 6 {'configuration': 'qwen-fast', 'condition': 'claimset', 'chats': '6'}
+F3 pairs, only the claimset chat says yes or possibly 3 {}
+F3 pairs, only the PDF chat says yes or possibly 1 {}
+p of the sign test, F3 0.625 {}
+F1 named answers' mean score minus the chat's other answers -0.085 {'condition': 'pdf', 'chats': '40'}
+t of F1 named minus other answers -2.738 {'condition': 'pdf', 'df': '39'}
+F1 named answers' mean score minus the chat's other answers 0.038 {'condition': 'claimset', 'chats': '40'}
+t of F1 named minus other answers 3.891 {'condition': 'claimset', 'df': '39'}
+F1 named minus other answers, claimset minus pdf 0.122 {}
+t of F1 named minus other answers, claimset minus pdf (Welch) 3.776 {}
