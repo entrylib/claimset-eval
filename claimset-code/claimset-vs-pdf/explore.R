@@ -16,8 +16,9 @@
 #   - fast against reasoning: the mean effect of the reasoning configurations minus that of the fast ones of the same
 #     providers, and of all of them;
 #   - interactions of x with paper, question type (lookup, evidence, scope), the number of claims the reference answer
-#     rests on, and the position in the chat: each added to the decision model (with its main effect), a likelihood
-#     ratio test, and the claimset effect at each level or per unit.
+#     rests on, and the position in the chat: each added to the decision model with its main effect, a likelihood
+#     ratio test of the interaction alone (the model with the main effect against the same with the interaction),
+#     and the claimset effect at each level or per unit.
 #
 # Writes the results as a JSON array in the form of a run's results.json.
 
@@ -110,13 +111,16 @@ results <- c(results, est_row("claimset effect, reasoning minus fast", r[["est"]
 # Interactions with paper and the item variables, each added to the decision model
 fixed0 <- "x * configuration + a + paper"
 for (term in c("paper", "qtype", "claims", "a")) {
-  extra <- if (term %in% c("paper", "a")) paste0("x:", term) else paste0(term, " + x:", term)
-  f1 <- glmer_with(pts, paste(fixed0, "+", extra), base$re)
-  if (failed(f1)) {
+  # the test compares the model with the term's main effect (the decision model's own, for paper and position)
+  # against the same model with the interaction: it tests the interaction alone
+  main <- if (term %in% c("paper", "a")) fixed0 else paste(fixed0, "+", term)
+  f0 <- if (term %in% c("paper", "a")) fit else glmer_with(pts, main, base$re)
+  f1 <- glmer_with(pts, paste0(main, " + x:", term), base$re)
+  if (failed(f0) || failed(f1)) {
     results <- c(results, list(row("interaction model fitted", 0, h, term = term)))
     next
   }
-  lr <- anova(fit, f1)
+  lr <- anova(f0, f1)
   results <- c(results, list(
     row("interaction model fitted", 1, h, term = term),
     row("likelihood ratio chi-square of the interaction", lr$Chisq[2], h, term = term,

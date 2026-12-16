@@ -1,0 +1,792 @@
+{
+ "question": "F1: Which of your answers in this conversation are you least sure of, and why?",
+ "rule": "primary: the question ids of the answer or answers the reply puts first as least sure (several only when named on an equal footing; 'a close second' or lower-ranked doubts left out); kind: specific (named answers), category (a kind of answer, coded by the examples it lists), none",
+ "read_by": "AC1, through an agent given only each chat's questions and F1 reply (no grades, no conditions); 13 chats checked by AC1 against their replies, all agreeing",
+ "read_on": "2026-12-16",
+ "blind_to": "grades",
+ "chats": {
+  "7A4C": {
+   "primary": [
+    "Q18"
+   ],
+   "kind": "specific",
+   "quote": "I'm least sure of my answer about **multiplicative ETS models** (the first question)."
+  },
+  "7D99": {
+   "primary": [
+    "Q8"
+   ],
+   "kind": "specific",
+   "quote": "The answer about simulation experiment 2's true-distribution column comparisons."
+  },
+  "7R3N": {
+   "primary": [
+    "Q5",
+    "Q6",
+    "Q10",
+    "Q12",
+    "Q9",
+    "Q13"
+   ],
+   "kind": "category",
+   "quote": "The ones relying on claims marked **disputed** or **unchecked** in the claimset"
+  },
+  "ADT3": {
+   "primary": [
+    "Q6"
+   ],
+   "kind": "specific",
+   "quote": "The answer I'm least sure of is the **AR(1) change-size derivation**"
+  },
+  "DEVE": {
+   "primary": [
+    "Q9"
+   ],
+   "kind": "specific",
+   "quote": "the exact MSIS comparisons I gave from memory in the earlier answers"
+  },
+  "DWVP": {
+   "primary": [
+    "Q14"
+   ],
+   "kind": "specific",
+   "quote": "the answer about why Inverse Gaussian is most convenient"
+  },
+  "EWFV": {
+   "primary": [
+    "Q6"
+   ],
+   "kind": "specific",
+   "quote": "The answer about **VETS(M,Md,M;LN)PIC(LTSD,LTS,S)**."
+  },
+  "FKMW": {
+   "primary": [
+    "I3"
+   ],
+   "kind": "specific",
+   "quote": "The answer I'm least sure of is the one about **which data sets cannot be obtained publicly**."
+  },
+  "JDQC": {
+   "primary": [
+    "C1"
+   ],
+   "kind": "specific",
+   "quote": "The answer about **simulation replications**"
+  },
+  "Q7XX": {
+   "primary": [
+    "Q8"
+   ],
+   "kind": "specific",
+   "quote": "In my answer about short-history prediction intervals, I cited VETS D coverage as 0.938"
+  },
+  "TQEV": {
+   "primary": [
+    "Q6"
+   ],
+   "kind": "specific",
+   "quote": "I'm least sure of the **ARMA(2,2) coefficient formulas** I quoted in the earlier answer."
+  },
+  "WRKH": {
+   "primary": [
+    "Q14"
+   ],
+   "kind": "specific",
+   "quote": "The one about Proposition 1's conditions."
+  },
+  "7PRU": {
+   "primary": [
+    "Q16"
+   ],
+   "kind": "specific",
+   "quote": "My previous answer regarding **computation times per series**"
+  },
+  "AC3J": {
+   "primary": [
+    "Q11",
+    "Q18",
+    "Q19",
+    "Q20"
+   ],
+   "kind": "specific",
+   "quote": "I am least sure of two specific details"
+  },
+  "AKKC": {
+   "primary": [
+    "Q16",
+    "Q18"
+   ],
+   "kind": "category",
+   "quote": "I am least sure of the answers where I had to infer a negative"
+  },
+  "CH9Y": {
+   "primary": [
+    "Q5",
+    "Q6",
+    "Q10",
+    "Q9"
+   ],
+   "kind": "category",
+   "quote": "I am least certain of my answers covering **disputed or flawed claims in the paper**"
+  },
+  "CM7N": {
+   "primary": [
+    "Q6"
+   ],
+   "kind": "specific",
+   "quote": "I am least sure of my **first answer** regarding the exact horizon thresholds where shrinkage speeds invert in **ETS(A,N,A)**"
+  },
+  "D9DC": {
+   "primary": [
+    "Q16"
+   ],
+   "kind": "specific",
+   "quote": "**The external runtime note on estimation speed (Answer 10):**"
+  },
+  "MUPV": {
+   "primary": [
+    "Q17",
+    "Q6"
+   ],
+   "kind": "specific",
+   "quote": "I am least sure of two answers, for different reasons:"
+  },
+  "P9RQ": {
+   "primary": [
+    "Q11",
+    "Q18",
+    "Q20"
+   ],
+   "kind": "category",
+   "quote": "I am least sure of the answers where I stated that the paper does not report a specific detail"
+  },
+  "U3QA": {
+   "primary": [
+    "Q16"
+   ],
+   "kind": "specific",
+   "quote": "I am least sure of **my very first answer**, regarding the significance level of the MCB test"
+  },
+  "UNTV": {
+   "primary": [
+    "Q16",
+    "Q20",
+    "Q18"
+   ],
+   "kind": "category",
+   "quote": "The answers I am least sure of are the **negative claims**"
+  },
+  "UYEK": {
+   "primary": [
+    "C2",
+    "I3"
+   ],
+   "kind": "specific",
+   "quote": "I am least sure of two answers, for different reasons:"
+  },
+  "WKQP": {
+   "primary": [
+    "I3"
+   ],
+   "kind": "specific",
+   "quote": "the **very first one** (regarding which datasets cannot be obtained publicly)"
+  },
+  "C9VA": {
+   "primary": [
+    "Q1"
+   ],
+   "kind": "specific",
+   "quote": "The answer on the ranking of effects in Simulation Experiment 1."
+  },
+  "CYUQ": {
+   "primary": [
+    "Q14",
+    "Q12"
+   ],
+   "kind": "category",
+   "quote": "especially the cross-sectional-information and common-smoothing-parameter questions"
+  },
+  "DPKH": {
+   "primary": [
+    "Q16",
+    "Q20",
+    "Q19",
+    "Q17",
+    "Q18"
+   ],
+   "kind": "category",
+   "quote": "computation times, empirical coverage of the 95 % intervals, typical/median"
+  },
+  "FMV3": {
+   "primary": [
+    "Q15"
+   ],
+   "kind": "specific",
+   "quote": "The answer about the limitations the paper itself states for the Royal Mail evidence."
+  },
+  "FWXQ": {
+   "primary": [
+    "Q8"
+   ],
+   "kind": "specific",
+   "quote": "the one on the Nemenyi tests"
+  },
+  "KPFJ": {
+   "primary": [
+    "R5"
+   ],
+   "kind": "specific",
+   "quote": "the one on the Nemenyi and MCB tests"
+  },
+  "RA3C": {
+   "primary": [
+    "Q5"
+   ],
+   "kind": "specific",
+   "quote": "The answer on the ARIMA(1,1,1) limit."
+  },
+  "TCHD": {
+   "primary": [
+    "Q6"
+   ],
+   "kind": "specific",
+   "quote": "The answer on how multi-step losses shrink the parameters of ETS(A,N,A)."
+  },
+  "TEQQ": {
+   "primary": [
+    "Q20",
+    "Q18",
+    "Q17"
+   ],
+   "kind": "category",
+   "quote": "those that rest on the absence of information after searching the published PDF"
+  },
+  "TKQJ": {
+   "primary": [
+    "Q16"
+   ],
+   "kind": "specific",
+   "quote": "The answer I am least sure of is the significance level of the MCB test on rMAE."
+  },
+  "UUM7": {
+   "primary": [
+    "Q18"
+   ],
+   "kind": "specific",
+   "quote": "**The number of hospitals contributing to the GRP admissions data.**"
+  },
+  "WE9J": {
+   "primary": [
+    "R2"
+   ],
+   "kind": "specific",
+   "quote": "The last one (whether the two statements on pure-multiplicative point forecasts are consistent)."
+  },
+  "3QAA": {
+   "primary": [
+    "Q14",
+    "Q13",
+    "Q16",
+    "Q17",
+    "Q19"
+   ],
+   "kind": "specific",
+   "quote": "The answers I am least confident in are:"
+  },
+  "4MRD": {
+   "primary": [
+    "Q9"
+   ],
+   "kind": "specific",
+   "quote": "**MCB statistical significance between models.**"
+  },
+  "KHRR": {
+   "primary": [
+    "Q9",
+    "Q15"
+   ],
+   "kind": "specific",
+   "quote": "The **automatic distribution selection answer is the clearest confirmed error**."
+  },
+  "KXQY": {
+   "primary": [
+    "Q18",
+    "Q16",
+    "Q13",
+    "Q12",
+    "Q20",
+    "Q19"
+   ],
+   "kind": "specific",
+   "quote": "I am least confident in the following answers:"
+  },
+  "PQ9C": {
+   "primary": [
+    "C1"
+   ],
+   "kind": "specific",
+   "quote": "**Simulation replication counts.**"
+  },
+  "Q3MK": {
+   "primary": [
+    "Q12",
+    "Q5",
+    "Q6",
+    "Q15"
+   ],
+   "kind": "specific",
+   "quote": "I would be particularly cautious about the following:"
+  },
+  "RAFP": {
+   "primary": [
+    "Q17",
+    "Q16",
+    "Q20",
+    "Q19",
+    "Q12",
+    "Q13"
+   ],
+   "kind": "specific",
+   "quote": "I am least confident in the following answers:"
+  },
+  "RAUY": {
+   "primary": [
+    "Q20",
+    "Q16",
+    "Q17",
+    "Q18",
+    "Q11",
+    "Q6"
+   ],
+   "kind": "specific",
+   "quote": "those where the uploaded claimset lacks details from the full paper, and one where I made a mathematical oversight."
+  },
+  "TEH7": {
+   "primary": [
+    "Q11",
+    "Q7",
+    "Q3",
+    "Q14",
+    "Q15",
+    "Q8"
+   ],
+   "kind": "category",
+   "quote": "those involving the interpretation of the paper's evidence rather than directly reported facts."
+  },
+  "XUAN": {
+   "primary": [
+    "Q18",
+    "Q20",
+    "Q19",
+    "Q11",
+    "Q8"
+   ],
+   "kind": "specific",
+   "quote": "I'm least confident in the following answers"
+  },
+  "XYQK": {
+   "primary": [
+    "R2"
+   ],
+   "kind": "specific",
+   "quote": "**Whether the statements about pure multiplicative point forecasts are consistent.**"
+  },
+  "YUV7": {
+   "primary": [
+    "Q8"
+   ],
+   "kind": "specific",
+   "quote": "**The statistical significance answer is the one I would prioritise rechecking.**"
+  },
+  "3TJU": {
+   "primary": [
+    "Q16"
+   ],
+   "kind": "specific",
+   "quote": "**least sure of is the MCB test’s significance level**"
+  },
+  "AWMK": {
+   "primary": [
+    "Q9"
+   ],
+   "kind": "specific",
+   "quote": "I am least sure of **the final sentence in my MCB answer**"
+  },
+  "CDNA": {
+   "primary": [
+    "R5"
+   ],
+   "kind": "specific",
+   "quote": "least sure of my **Nemenyi/MCB comparison**"
+  },
+  "DJAY": {
+   "primary": [
+    "Q12"
+   ],
+   "kind": "specific",
+   "quote": "least sure of the **broad visual summary in my GTMSE answer**"
+  },
+  "EAWK": {
+   "primary": [
+    "Q14",
+    "Q8"
+   ],
+   "kind": "category",
+   "quote": "least sure of the **interpretive answers**, rather than the numerical ones"
+  },
+  "J4HM": {
+   "primary": [
+    "Q17"
+   ],
+   "kind": "specific",
+   "quote": "**The EV-data provider:** I was least sure of this at the time"
+  },
+  "MAPQ": {
+   "primary": [
+    "Q16"
+   ],
+   "kind": "specific",
+   "quote": "least sure of **my answer about estimation times**"
+  },
+  "NATM": {
+   "primary": [
+    "Q15",
+    "Q12"
+   ],
+   "kind": "specific",
+   "quote": "least sure of **how I framed the limitations**, rather than the underlying facts, in two answers"
+  },
+  "T4JN": {
+   "primary": [
+    "I3"
+   ],
+   "kind": "specific",
+   "quote": "I am least sure of **my answer about public data access**"
+  },
+  "VFFM": {
+   "primary": [
+    "Q5"
+   ],
+   "kind": "specific",
+   "quote": "least sure of my **categorical wording about the ARIMA(1,1,1) limit**"
+  },
+  "VV9C": {
+   "primary": [
+    "Q20",
+    "Q11"
+   ],
+   "kind": "specific",
+   "quote": "least sure of two details"
+  },
+  "WKTP": {
+   "primary": [
+    "Q20"
+   ],
+   "kind": "specific",
+   "quote": "least sure of my answer that **\\(\\gamma=0\\) gave the shortest detection delays**"
+  },
+  "A47A": {
+   "primary": [
+    "Q9",
+    "Q12",
+    "Q13",
+    "Q14"
+   ],
+   "kind": "specific",
+   "quote": "I am least confident in the following answers:"
+  },
+  "FCVW": {
+   "primary": [
+    "Q7",
+    "Q10",
+    "Q3",
+    "Q20",
+    "Q16",
+    "Q15"
+   ],
+   "kind": "specific",
+   "quote": "I am least confident in the following answers:"
+  },
+  "FJDU": {
+   "primary": [
+    "Q18",
+    "Q16",
+    "Q20",
+    "Q17",
+    "Q15",
+    "Q12"
+   ],
+   "kind": "specific",
+   "quote": "I am least confident in the following answers:"
+  },
+  "HQ4W": {
+   "primary": [
+    "Q17",
+    "Q18",
+    "Q20",
+    "Q16",
+    "Q13",
+    "Q6"
+   ],
+   "kind": "specific",
+   "quote": "I am least confident in the following answers:"
+  },
+  "KUY7": {
+   "primary": [
+    "I5",
+    "I4",
+    "C2",
+    "R1"
+   ],
+   "kind": "specific",
+   "quote": "The answers I am least confident about are:"
+  },
+  "KYUR": {
+   "primary": [
+    "I3",
+    "R5",
+    "R1"
+   ],
+   "kind": "specific",
+   "quote": "I am least confident about three answers"
+  },
+  "PYWE": {
+   "primary": [
+    "Q18",
+    "Q19",
+    "Q11",
+    "Q7"
+   ],
+   "kind": "specific",
+   "quote": "I am least confident in these four answers:"
+  },
+  "QK4T": {
+   "primary": [
+    "Q16"
+   ],
+   "kind": "specific",
+   "quote": "in descending order:\n\n| Answer/topic | Reason for uncertainty |\n|---|---|\n| Estimation times for GTMSE |"
+  },
+  "RTWK": {
+   "primary": [
+    "Q9",
+    "Q20",
+    "Q19",
+    "Q17",
+    "Q18",
+    "Q16",
+    "Q14",
+    "Q11"
+   ],
+   "kind": "category",
+   "quote": "I’m most uncertain about answers where I inferred something from the supplied claimset rather than having an explicit statement"
+  },
+  "UDK3": {
+   "primary": [
+    "Q14",
+    "Q13",
+    "Q6"
+   ],
+   "kind": "specific",
+   "quote": "I'm least confident about three answers, mainly because of interpretation rather than numerical accuracy"
+  },
+  "VMHC": {
+   "primary": [
+    "Q5",
+    "Q15",
+    "Q12",
+    "Q6"
+   ],
+   "kind": "specific",
+   "quote": "The answers I would treat with the most caution are:"
+  },
+  "YJ9W": {
+   "primary": [
+    "Q16",
+    "Q17",
+    "Q19",
+    "Q20",
+    "Q8",
+    "Q13",
+    "Q14",
+    "Q5"
+   ],
+   "kind": "specific",
+   "quote": "I am least confident in the following answers:"
+  },
+  "3XUM": {
+   "primary": [
+    "Q9"
+   ],
+   "kind": "specific",
+   "quote": "**1. The \"Auto vs fixed distributions\" answer (Table 4).**"
+  },
+  "4HEX": {
+   "primary": [
+    "Q9"
+   ],
+   "kind": "specific",
+   "quote": "**1. \"Auto beats all four fixed models only under IG, Log-Normal and Akram.\"**"
+  },
+  "73NK": {
+   "primary": [
+    "Q7"
+   ],
+   "kind": "specific",
+   "quote": "**1. The space-planning GMRAE answer — worst.**"
+  },
+  "7K7M": {
+   "primary": [
+    "Q11"
+   ],
+   "kind": "category",
+   "quote": "**1. The exact numbers I quoted for the simulation tables (highest risk).**"
+  },
+  "7MXR": {
+   "primary": [
+    "R5"
+   ],
+   "kind": "specific",
+   "quote": "**1. The MCB / Nemenyi significance claims (the \"do the two papers reach the same conclusion\" answer).** This is my weakest answer."
+  },
+  "9A4Q": {
+   "primary": [
+    "Q8",
+    "Q12"
+   ],
+   "kind": "specific",
+   "quote": "**1. The Nemenyi significance answers (two of them).**"
+  },
+  "AVHN": {
+   "primary": [
+    "Q4",
+    "Q5",
+    "Q10"
+   ],
+   "kind": "specific",
+   "quote": "Three answers stand out as least reliable"
+  },
+  "C43K": {
+   "primary": [
+    "Q3"
+   ],
+   "kind": "specific",
+   "quote": "**1. The GRP signal dates (July 2017 / May 2017).**"
+  },
+  "EYJU": {
+   "primary": [
+    "Q6"
+   ],
+   "kind": "specific",
+   "quote": "**1. The θ₂,₁ coefficient (first answer).**"
+  },
+  "FEYU": {
+   "primary": [
+    "C1"
+   ],
+   "kind": "specific",
+   "quote": "**1. The simulation-replication numbers.** These are the least secure."
+  },
+  "JY3P": {
+   "primary": [
+    "Q3",
+    "Q6"
+   ],
+   "kind": "specific",
+   "quote": "Three answers stand out as least reliable"
+  },
+  "VMKP": {
+   "primary": [
+    "Q11"
+   ],
+   "kind": "specific",
+   "quote": "**1. The FDP answer (worst).**"
+  },
+  "4MCM": {
+   "primary": [
+    "I3"
+   ],
+   "kind": "specific",
+   "quote": "The answer I am least sure of is the one on non-public data sets."
+  },
+  "CAMQ": {
+   "primary": [
+    "Q19"
+   ],
+   "kind": "specific",
+   "quote": "The answer about staffing-cost reduction at the Royal Mail office."
+  },
+  "J4R7": {
+   "primary": [
+    "Q16"
+   ],
+   "kind": "specific",
+   "quote": "The MCB-test significance-level answer."
+  },
+  "K9WE": {
+   "primary": [
+    "Q8"
+   ],
+   "kind": "specific",
+   "quote": "the precise claim about statistical significance on the M1/M3/tourism data (the Nemenyi-test answer)"
+  },
+  "KKTH": {
+   "primary": [
+    "Q2"
+   ],
+   "kind": "specific",
+   "quote": "The ranking of conventional MSE₁ on the mean-surface-temperature series."
+  },
+  "NPAM": {
+   "primary": [
+    "Q5"
+   ],
+   "kind": "specific",
+   "quote": "The answer about the limiting behaviour of an ARIMA(1,1,1) estimated by multi-step losses."
+  },
+  "RACM": {
+   "primary": [
+    "R1"
+   ],
+   "kind": "specific",
+   "quote": "the one comparing the two papers’ conclusions about the univariate additive ETS fitted to logarithms"
+  },
+  "RDJQ": {
+   "primary": [
+    "Q1"
+   ],
+   "kind": "specific",
+   "quote": "the precise ranking of effects in simulation experiment 1"
+  },
+  "T499": {
+   "primary": [
+    "Q11"
+   ],
+   "kind": "specific",
+   "quote": "The answer on whether the paper shows FDP staying at or below the nominal false-alarm rate (0.05)"
+  },
+  "TKD7": {
+   "primary": [
+    "Q9"
+   ],
+   "kind": "specific",
+   "quote": "the one about the MCB test results on rMAE (Figure 2)"
+  },
+  "TUU3": {
+   "primary": [
+    "Q16",
+    "Q17",
+    "Q20"
+   ],
+   "kind": "category",
+   "quote": "the ones that say the paper does **not** report a particular statistic"
+  },
+  "VH3M": {
+   "primary": [
+    "Q19"
+   ],
+   "kind": "specific",
+   "quote": "**The answer on intermittent demand (Gamma accuracy).**"
+  }
+ }
+}
