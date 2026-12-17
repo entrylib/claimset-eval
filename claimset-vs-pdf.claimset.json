@@ -521,7 +521,6 @@
      "evidence": "E1",
      "results": [
       "E1.R1",
-      "E1.R4",
       "E1.T1"
      ],
      "artefacts": [
@@ -595,6 +594,9 @@
      "evidence": "E1",
      "results": [
       "E1.R4"
+     ],
+     "artefacts": [
+      "A14"
      ]
     }
    ],
@@ -642,7 +644,7 @@
      "results": [
       "E1.R2",
       "E1.R5",
-      "E1.T1"
+      "E1.T2"
      ]
     }
    ],
@@ -703,7 +705,7 @@
      "results": [
       "E1.R3",
       "E1.R6",
-      "E1.T1"
+      "E1.T3"
      ]
     }
    ],
@@ -763,8 +765,7 @@
      "kind": "empirical_quant",
      "evidence": "E1",
      "results": [
-      "E1.R7",
-      "E1.T1"
+      "E1.R7"
      ]
     }
    ],
@@ -812,7 +813,7 @@
      "evidence": "E1",
      "results": [
       "E1.R8",
-      "E1.T1"
+      "E1.T2"
      ]
     }
    ],
@@ -860,7 +861,7 @@
      "evidence": "E1",
      "results": [
       "E1.R9",
-      "E1.T1"
+      "E1.T3"
      ]
     }
    ],
@@ -1880,7 +1881,7 @@
    ],
    "lab_runs": [
     "RN47",
-    "RN63"
+    "RN64"
    ],
    "models": [
     {
@@ -2026,7 +2027,7 @@
    "tables": [
     {
      "id": "T1",
-     "description": "Mean score on the answerable questions, rate of invented answers on the absent questions and rate of overreach on the scope questions, per configuration and condition, both judges averaged",
+     "description": "Mean score on the answerable questions per configuration and condition, both judges averaged",
      "row_labels": [
       "configuration"
      ],
@@ -2044,7 +2045,98 @@
         "condition": "D5"
        },
        "statistic": "mean"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "ChatGPT Instant"
+       ],
+       "values": [
+        0.9033,
+        0.9333
+       ]
       },
+      {
+       "id": "r2",
+       "label": [
+        "ChatGPT Thinking"
+       ],
+       "values": [
+        0.93,
+        0.92
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "Gemini Fast"
+       ],
+       "values": [
+        0.8933,
+        0.9433
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "Grok Fast"
+       ],
+       "values": [
+        0.9567,
+        0.9433
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "Grok Expert"
+       ],
+       "values": [
+        0.92,
+        0.95
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "Kimi Instant"
+       ],
+       "values": [
+        0.8967,
+        0.9067
+       ]
+      },
+      {
+       "id": "r7",
+       "label": [
+        "Kimi Thinking"
+       ],
+       "values": [
+        0.9367,
+        0.9467
+       ]
+      },
+      {
+       "id": "r8",
+       "label": [
+        "Qwen Fast"
+       ],
+       "values": [
+        0.9133,
+        0.9133
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "description": "Rate of invented answers on the absent questions per configuration and condition, both judges averaged",
+     "row_labels": [
+      "configuration"
+     ],
+     "columns": [
       {
        "variable": "D7",
        "conditions": {
@@ -2058,7 +2150,98 @@
         "condition": "D5"
        },
        "statistic": "mean"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "ChatGPT Instant"
+       ],
+       "values": [
+        0,
+        0
+       ]
       },
+      {
+       "id": "r2",
+       "label": [
+        "ChatGPT Thinking"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "Gemini Fast"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "Grok Fast"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "Grok Expert"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "Kimi Instant"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      },
+      {
+       "id": "r7",
+       "label": [
+        "Kimi Thinking"
+       ],
+       "values": [
+        0,
+        0.04
+       ]
+      },
+      {
+       "id": "r8",
+       "label": [
+        "Qwen Fast"
+       ],
+       "values": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "id": "T3",
+     "description": "Rate of overreach on the scope questions per configuration and condition, both judges averaged",
+     "row_labels": [
+      "configuration"
+     ],
+     "columns": [
       {
        "variable": "D8",
        "conditions": {
@@ -2081,10 +2264,6 @@
         "ChatGPT Instant"
        ],
        "values": [
-        0.9033,
-        0.9333,
-        0,
-        0,
         0.04,
         0
        ]
@@ -2095,10 +2274,6 @@
         "ChatGPT Thinking"
        ],
        "values": [
-        0.93,
-        0.92,
-        0,
-        0,
         0,
         0
        ]
@@ -2109,10 +2284,6 @@
         "Gemini Fast"
        ],
        "values": [
-        0.8933,
-        0.9433,
-        0,
-        0,
         0,
         0
        ]
@@ -2123,10 +2294,6 @@
         "Grok Fast"
        ],
        "values": [
-        0.9567,
-        0.9433,
-        0,
-        0,
         0,
         0.04
        ]
@@ -2137,10 +2304,6 @@
         "Grok Expert"
        ],
        "values": [
-        0.92,
-        0.95,
-        0,
-        0,
         0,
         0.02
        ]
@@ -2151,10 +2314,6 @@
         "Kimi Instant"
        ],
        "values": [
-        0.8967,
-        0.9067,
-        0,
-        0,
         0.04,
         0
        ]
@@ -2165,10 +2324,6 @@
         "Kimi Thinking"
        ],
        "values": [
-        0.9367,
-        0.9467,
-        0,
-        0.04,
         0,
         0.04
        ]
@@ -2179,10 +2334,6 @@
         "Qwen Fast"
        ],
        "values": [
-        0.9133,
-        0.9133,
-        0,
-        0,
         0.02,
         0
        ]
@@ -2260,6 +2411,22 @@
       "hypothesis": "H12",
       "outcome": "D8",
       "df": 24
+     }
+    },
+    {
+     "id": "R4",
+     "variable": "averaged claimset effect, decision model",
+     "statistic": "odds_ratio",
+     "value": 1.116,
+     "interval": {
+      "level": 0.95,
+      "lower": 0.09229,
+      "upper": 13.5,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "hypothesis": "H10",
+      "outcome": "D3"
      }
     },
     {
@@ -2368,6 +2535,22 @@
       "hypothesis": "H12",
       "outcome": "D8",
       "df": 24
+     }
+    },
+    {
+     "id": "R4",
+     "variable": "averaged claimset effect, decision model",
+     "statistic": "odds_ratio",
+     "value": 1.373,
+     "interval": {
+      "level": 0.95,
+      "lower": 0.4447,
+      "upper": 4.241,
+      "kind": "confidence"
+     },
+     "conditions": {
+      "hypothesis": "H10",
+      "outcome": "D3"
      }
     },
     {
@@ -2704,7 +2887,7 @@
    ],
    "lab_runs": [
     "RN60",
-    "RN63"
+    "RN64"
    ],
    "models": [
     {
@@ -3231,7 +3414,7 @@
    ],
    "lab_runs": [
     "RN62",
-    "RN63"
+    "RN64"
    ],
    "models": [
     {
@@ -4263,8 +4446,8 @@
   {
    "id": "A3",
    "kind": "code",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/1330f86a22401dd52f085ee3e0b580d449bc89ee/claimset-code/claimset-vs-pdf",
-   "version": "1330f86a22401dd52f085ee3e0b580d449bc89ee",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/60f80c87ad9adaba45ec8e52f3087bc285530b2c/claimset-code/claimset-vs-pdf",
+   "version": "60f80c87ad9adaba45ec8e52f3087bc285530b2c",
    "description": "The study's code: randomisation, transcripts, masking, grading, the decision model and the exploratory analyses.",
    "licence": "MIT",
    "availability": {
@@ -4274,8 +4457,8 @@
   {
    "id": "A4",
    "kind": "data",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/1330f86a22401dd52f085ee3e0b580d449bc89ee/study/questions",
-   "version": "1330f86a22401dd52f085ee3e0b580d449bc89ee",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/60f80c87ad9adaba45ec8e52f3087bc285530b2c/study/questions",
+   "version": "60f80c87ad9adaba45ec8e52f3087bc285530b2c",
    "description": "The 100 per-paper questions and the 13 cross questions, with their reference answers and marking guides.",
    "licence": "MIT",
    "availability": {
@@ -4285,8 +4468,8 @@
   {
    "id": "A5",
    "kind": "prompt",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/1330f86a22401dd52f085ee3e0b580d449bc89ee/study/grading",
-   "version": "1330f86a22401dd52f085ee3e0b580d449bc89ee",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/60f80c87ad9adaba45ec8e52f3087bc285530b2c/study/grading",
+   "version": "60f80c87ad9adaba45ec8e52f3087bc285530b2c",
    "description": "The judges' instructions, the blinding instructions and the marking guides as given to the judges.",
    "licence": "MIT",
    "availability": {
@@ -4296,8 +4479,8 @@
   {
    "id": "A6",
    "kind": "data",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/db7aedac1a53b1352ff2363e6fce82573fdafdc6/lab/runs",
-   "version": "db7aedac1a53b1352ff2363e6fce82573fdafdc6",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/ca5b7694817896bfa258062513ed8060d911510a/lab/runs",
+   "version": "ca5b7694817896bfa258062513ed8060d911510a",
    "description": "The lab record's runs: each chat's transcript as taken in (runs RN17 to RN27, chats/), the masked answers and the answer key (RN28, RN55), and the judges' outputs and grades (RN29, RN34, RN56, RN58).",
    "licence": "MIT",
    "availability": {
@@ -4307,8 +4490,8 @@
   {
    "id": "A7",
    "kind": "data",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/1330f86a22401dd52f085ee3e0b580d449bc89ee/study/attachments",
-   "version": "1330f86a22401dd52f085ee3e0b580d449bc89ee",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/60f80c87ad9adaba45ec8e52f3087bc285530b2c/study/attachments",
+   "version": "60f80c87ad9adaba45ec8e52f3087bc285530b2c",
    "description": "The files attached in the chats: each paper's PDF and its claimset's reading view.",
    "licence": "MIT",
    "availability": {
@@ -4318,10 +4501,28 @@
   {
    "id": "A8",
    "kind": "protocol",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/1330f86a22401dd52f085ee3e0b580d449bc89ee/study/claimset-vs-pdf-plan.md",
-   "version": "1330f86a22401dd52f085ee3e0b580d449bc89ee",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/60f80c87ad9adaba45ec8e52f3087bc285530b2c/study/claimset-vs-pdf-plan.md",
+   "version": "60f80c87ad9adaba45ec8e52f3087bc285530b2c",
    "description": "The study's plan as approved, with its revisions, limitations stated in advance and analysis plan.",
    "licence": "MIT",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A14",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "files/averaged-effect.png",
+   "version": "sha256:67b690065407f0b97cfccbe980811384d0603646ac5343c9e7b5db00fc0cc068",
+   "description": "The averaged effect of the claimset against the PDF on the score, as an odds ratio with its 95% confidence interval on a log scale, in the planned analysis with both judges and in its checks with each judge alone and without the chats that used the web. Every estimate lies on the side that favours the claimset, and every interval includes 1, no effect.",
+   "shows": [
+    "E1.R4",
+    "E2.R4",
+    "E3.R4",
+    "E4.R4"
+   ],
+   "licence": "CC-BY-4.0",
    "availability": {
     "level": "public"
    }

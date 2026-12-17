@@ -59,39 +59,39 @@ C27 "Judge errors unrelated to condition" [methodological; sensitivity_analysed]
 
 CLAIMS
 == 1. Planned tests
-C1 "Claimsets raise the score: a gain not detected" [confirmatory with deviations; descriptive; principal; support: empirical_quant E1 (E1.R1, E1.R4, E1.T1) artefacts A9; assumes C26, C27; limitations L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L16, L17, L18, L19, L23; strength very_low (author); outcome inconclusive]
+C1 "Claimsets raise the score: a gain not detected" [confirmatory with deviations; descriptive; principal; support: empirical_quant E1 (E1.R1, E1.T1) artefacts A9; assumes C26, C27; limitations L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L16, L17, L18, L19, L23; strength very_low (author); outcome inconclusive]
   On the answerable questions of the [[D1:question set]], [[D2:the eight configurations]] score higher ([[D3:score]]) in the [[D5:claimset condition]] than in the [[D6:PDF condition]].
   in plain words: The planned test was inconclusive: the estimate favours the claimset, but this study, with the PDF already near the ceiling, could not tell it from no effect.
   scope: period: Chats collected from late November to 14 December 2026 | language: English | data_type: Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached | conditions: The 75 answerable questions
   addresses B8: The closest work found proposes a machine-readable standard for a paper's claims; it reports no comparison of how models answer questions about a paper given such a record and given its PDF.
   test: frequentist; alpha 0.0167; correction bonferroni; familywise alpha 0.05; sample 8 configurations x 75 answerable questions x 2 conditions (H1), 8 x 25 absent (H2) and 8 x 25 scope (H3); fixed in advance; collection ends when every pack has been put; no interim analysis; test Wald t of the averaged claimset effect from the decision model, on 74 degrees of freedom (questions - 1); sides greater; supported if t1 > 2.169; not supported if t1 < -2.169; verdict computed
   plan G1: lab plan PL12; planned 2026-12-16T16:20:33Z; anchor git_remote
-C2 "Claimsets raise the score: the estimate favours them" [exploratory; descriptive; principal; support: empirical_quant E1 (E1.R4); assumes C26, C27; limitations L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L16, L18, L23; strength low (author)]
+C2 "Claimsets raise the score: the estimate favours them" [exploratory; descriptive; principal; support: empirical_quant E1 (E1.R4) artefacts A14; assumes C26, C27; limitations L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L16, L18, L23; strength low (author)]
   In the decision model of [[D2:the eight configurations]] on the answerable questions of the [[D1:question set]], the averaged effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] on the [[D3:score]] is an odds ratio of 1.84 in favour of the claimset, with a 95% confidence interval from 0.5363 to 6.313 that includes no effect.
   in plain words: The estimated effect of the claimset on the score favours it, an odds ratio of about 1.8, but its 95% confidence interval runs from about 0.5 to 6.3 and includes no effect.
   scope: period: Chats collected from late November to 14 December 2026 | language: English | data_type: Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached | conditions: The 75 answerable questions; The effect averaged over the eight configurations
-C3 "Claimsets reduce invented answers: no room to test" [confirmatory with deviations; descriptive; principal; support: empirical_quant E1 (E1.R2, E1.R5, E1.T1); assumes C26, C27; limitations L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L16, L18, L19, L23; strength very_low (author); outcome inconclusive]
+C3 "Claimsets reduce invented answers: no room to test" [confirmatory with deviations; descriptive; principal; support: empirical_quant E1 (E1.R2, E1.R5, E1.T2); assumes C26, C27; limitations L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L16, L18, L19, L23; strength very_low (author); outcome inconclusive]
   On the absent questions of the [[D1:question set]], [[D2:the eight configurations]] give an [[D7:invented answer]] less often in the [[D5:claimset condition]] than in the [[D6:PDF condition]].
   in plain words: The planned test of whether chat apps invent fewer answers to questions the paper does not answer, given its claimset rather than its PDF, was inconclusive: with the PDF no answer was invented, and the estimate leans slightly the other way.
   scope: period: Chats collected from late November to 14 December 2026 | language: English | data_type: Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached | conditions: The 25 absent questions
   test: frequentist; alpha 0.0167; correction bonferroni; familywise alpha 0.05; sample 8 configurations x 75 answerable questions x 2 conditions (H1), 8 x 25 absent (H2) and 8 x 25 scope (H3); fixed in advance; collection ends when every pack has been put; no interim analysis; test Wald t of the averaged claimset effect from the decision model, on 24 degrees of freedom (questions - 1); sides less; supported if t2 < -2.258; not supported if t2 > 2.258; verdict computed
   plan G1: lab plan PL12; planned 2026-12-16T16:20:33Z; anchor git_remote
-C4 "Claimsets reduce overreach: inconclusive" [confirmatory with deviations; descriptive; principal; support: empirical_quant E1 (E1.R3, E1.R6, E1.T1); assumes C26, C27; limitations L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L16, L18, L23; strength very_low (author); outcome inconclusive]
+C4 "Claimsets reduce overreach: inconclusive" [confirmatory with deviations; descriptive; principal; support: empirical_quant E1 (E1.R3, E1.R6, E1.T3); assumes C26, C27; limitations L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L16, L18, L23; strength very_low (author); outcome inconclusive]
   On the scope questions of the [[D1:question set]], [[D2:the eight configurations]] show [[D8:overreach]] less often in the [[D5:claimset condition]] than in the [[D6:PDF condition]].
   in plain words: The planned test of whether chat apps state a paper's results more broadly than it allows less often with its claimset than with its PDF was inconclusive: overreach was rare in both conditions, and the estimated difference is zero.
   scope: period: Chats collected from late November to 14 December 2026 | language: English | data_type: Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached | conditions: The 25 scope questions
   test: frequentist; alpha 0.0167; correction bonferroni; familywise alpha 0.05; sample 8 configurations x 75 answerable questions x 2 conditions (H1), 8 x 25 absent (H2) and 8 x 25 scope (H3); fixed in advance; collection ends when every pack has been put; no interim analysis; test Wald t of the averaged claimset effect from the decision model, on 24 degrees of freedom (questions - 1); sides less; supported if t3 < -2.258; not supported if t3 > 2.258; verdict computed
   plan G1: lab plan PL12; planned 2026-12-16T16:20:33Z; anchor git_remote
 == 2. Room for the claimset to improve on the PDF
-C5 "The PDF scores above the ceiling" [exploratory; descriptive; principal; support: empirical_quant E1 (E1.R7, E1.T1); assumes C26, C27; limitations L3, L7, L9, L11, L23; strength moderate (author)]
+C5 "The PDF scores above the ceiling" [exploratory; descriptive; principal; support: empirical_quant E1 (E1.R7); assumes C26, C27; limitations L3, L7, L9, L11, L23; strength moderate (author)]
   In the [[D6:PDF condition]], the mean [[D3:score]] of [[D2:the eight configurations]] on the answerable questions of the [[D1:question set]] is 0.9187, above the threshold of 0.9 of the [[D9:ceiling rule]].
   in plain words: With the paper's PDF, the chat apps already answer about nine in ten of the answerable questions fully correctly, above the level at which the plan called a null result uninformative.
   scope: period: Chats collected from late November to 14 December 2026 | language: English | data_type: Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached | conditions: The 75 answerable questions
-C6 "No invented answers with the PDF" [exploratory; descriptive; secondary; support: empirical_quant E1 (E1.R8, E1.T1); assumes C26, C27; limitations L7, L9, L11, L23; strength moderate (author)]
+C6 "No invented answers with the PDF" [exploratory; descriptive; secondary; support: empirical_quant E1 (E1.R8, E1.T2); assumes C26, C27; limitations L7, L9, L11, L23; strength moderate (author)]
   In the [[D6:PDF condition]], the rate of [[D7:invented answer]]s of [[D2:the eight configurations]] on the absent questions of the [[D1:question set]] is 0.
   in plain words: With the paper's PDF, none of the apps' answers to questions the paper does not answer presented anything as the paper's that it does not state.
   scope: period: Chats collected from late November to 14 December 2026 | language: English | data_type: Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached | conditions: The 25 absent questions
-C7 "Overreach is rare with the PDF" [exploratory; descriptive; secondary; support: empirical_quant E1 (E1.R9, E1.T1); assumes C26, C27; limitations L7, L9, L11, L23; strength moderate (author)]
+C7 "Overreach is rare with the PDF" [exploratory; descriptive; secondary; support: empirical_quant E1 (E1.R9, E1.T3); assumes C26, C27; limitations L7, L9, L11, L23; strength moderate (author)]
   In the [[D6:PDF condition]], the rate of [[D8:overreach]] of [[D2:the eight configurations]] on the scope questions of the [[D1:question set]] is 0.0125.
   in plain words: With the paper's PDF, the apps stated a result more broadly than the paper allows in about one answer in eighty to questions about where a result holds.
   scope: period: Chats collected from late November to 14 December 2026 | language: English | data_type: Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached | conditions: The 25 scope questions
@@ -185,23 +185,46 @@ E1 "Planned analysis, both judges" [quant; design experiment; data_origin primar
   E1.R8 D7 (mean) = 0 n 200 {condition: D6, questions: absent}
   E1.R9 D8 (mean) = 0.0125 n 200 {condition: D6, questions: scope}
   key: D3 score; D29 $\Delta$; D7 invented; D8 overreach; D6 PDF condition
-  E1.T1 Mean score on the answerable questions, rate of invented answers on the absent questions and rate of overreach on the scope questions, per configuration and condition, both judges averaged
-  | row | configuration | D3, condition D6 (mean) | D3, condition D5 (mean) | D7, condition D6 (mean) | D7, condition D5 (mean) | D8, condition D6 (mean) | D8, condition D5 (mean) |
-  | r1 | ChatGPT Instant | 0.9033 | 0.9333 | 0 | 0 | 0.04 | 0 |
-  | r2 | ChatGPT Thinking | 0.93 | 0.92 | 0 | 0 | 0 | 0 |
-  | r3 | Gemini Fast | 0.8933 | 0.9433 | 0 | 0 | 0 | 0 |
-  | r4 | Grok Fast | 0.9567 | 0.9433 | 0 | 0 | 0 | 0.04 |
-  | r5 | Grok Expert | 0.92 | 0.95 | 0 | 0 | 0 | 0.02 |
-  | r6 | Kimi Instant | 0.8967 | 0.9067 | 0 | 0 | 0.04 | 0 |
-  | r7 | Kimi Thinking | 0.9367 | 0.9467 | 0 | 0.04 | 0 | 0.04 |
-  | r8 | Qwen Fast | 0.9133 | 0.9133 | 0 | 0 | 0.02 | 0 |
-  key: D3 score; D6 PDF condition; D5 claimset condition; D7 invented; D8 overreach
+  E1.T1 Mean score on the answerable questions per configuration and condition, both judges averaged
+  | row | configuration | D3, condition D6 (mean) | D3, condition D5 (mean) |
+  | r1 | ChatGPT Instant | 0.9033 | 0.9333 |
+  | r2 | ChatGPT Thinking | 0.93 | 0.92 |
+  | r3 | Gemini Fast | 0.8933 | 0.9433 |
+  | r4 | Grok Fast | 0.9567 | 0.9433 |
+  | r5 | Grok Expert | 0.92 | 0.95 |
+  | r6 | Kimi Instant | 0.8967 | 0.9067 |
+  | r7 | Kimi Thinking | 0.9367 | 0.9467 |
+  | r8 | Qwen Fast | 0.9133 | 0.9133 |
+  key: D3 score; D6 PDF condition; D5 claimset condition
+  E1.T2 Rate of invented answers on the absent questions per configuration and condition, both judges averaged
+  | row | configuration | D7, condition D6 (mean) | D7, condition D5 (mean) |
+  | r1 | ChatGPT Instant | 0 | 0 |
+  | r2 | ChatGPT Thinking | 0 | 0 |
+  | r3 | Gemini Fast | 0 | 0 |
+  | r4 | Grok Fast | 0 | 0 |
+  | r5 | Grok Expert | 0 | 0 |
+  | r6 | Kimi Instant | 0 | 0 |
+  | r7 | Kimi Thinking | 0 | 0.04 |
+  | r8 | Qwen Fast | 0 | 0 |
+  key: D7 invented; D6 PDF condition; D5 claimset condition
+  E1.T3 Rate of overreach on the scope questions per configuration and condition, both judges averaged
+  | row | configuration | D8, condition D6 (mean) | D8, condition D5 (mean) |
+  | r1 | ChatGPT Instant | 0.04 | 0 |
+  | r2 | ChatGPT Thinking | 0 | 0 |
+  | r3 | Gemini Fast | 0 | 0 |
+  | r4 | Grok Fast | 0 | 0.04 |
+  | r5 | Grok Expert | 0 | 0.02 |
+  | r6 | Kimi Instant | 0.04 | 0 |
+  | r7 | Kimi Thinking | 0 | 0.04 |
+  | r8 | Qwen Fast | 0.02 | 0 |
+  key: D8 overreach; D6 PDF condition; D5 claimset condition
 E2 "Planned analysis, Mistral judge alone" [quant; design experiment; data_origin primary] The plan's analysis on the grades of the [[D11:Mistral judge]] alone (RN48): the [[D29:decision model]] without the answer intercept, and the paired t-test where the model fails.
   setup: studied D5, D6; cases D21, D1, D2; procedure D12, D25, D11, D29; lens D3, D7, D8
   derived from E1 (reanalysis)
   E2.R1 t of the averaged claimset effect, decision model = 0.08784 {hypothesis: H10, outcome: D3, df: 74}
   E2.R2 t of the averaged claimset effect, decision model = 1 {hypothesis: H11, outcome: D7, df: 24}
   E2.R3 t of the averaged claimset effect, decision model = 0.6247 {hypothesis: H12, outcome: D8, df: 24}
+  E2.R4 averaged claimset effect, decision model (odds_ratio) = 1.116 95% confidence interval 0.09229 to 13.5 {hypothesis: H10, outcome: D3}
   E2.R6 averaged claimset effect, paired t-test (difference) = 0.01 95% confidence interval -0.02304 to 0.04304 {hypothesis: H12, outcome: D8, comparator: D6}
   key: D3 score; D7 invented; D8 overreach; D6 PDF condition
 E3 "Planned analysis, Fable judge alone" [quant; design experiment; data_origin primary] The plan's analysis on the grades of the [[D10:Fable judge]] alone (RN52), as RN48 does for the Mistral judge.
@@ -210,6 +233,7 @@ E3 "Planned analysis, Fable judge alone" [quant; design experiment; data_origin 
   E3.R1 t of the averaged claimset effect, decision model = 0.5606 {hypothesis: H10, outcome: D3, df: 74}
   E3.R2 t of the averaged claimset effect, decision model = 1 {hypothesis: H11, outcome: D7, df: 24}
   E3.R3 t of the averaged claimset effect, decision model = -0.6999 {hypothesis: H12, outcome: D8, df: 24}
+  E3.R4 averaged claimset effect, decision model (odds_ratio) = 1.373 95% confidence interval 0.4447 to 4.241 {hypothesis: H10, outcome: D3}
   E3.R6 averaged claimset effect, paired t-test (difference) = -0.01 95% confidence interval -0.03949 to 0.01949 {hypothesis: H12, outcome: D8, comparator: D6}
   key: D3 score; D7 invented; D8 overreach; D6 PDF condition
 E4 "Planned analysis without web use" [quant; design experiment; data_origin primary] The [[D13:analysis without web use]]: the plan's analysis repeated, both judges, without the pairs of chats in which an app used the web, as listed by RN49 (RN50).
@@ -377,12 +401,13 @@ O9 [from C23, C25] Whether masking that removes a claimset's status markers and 
 ARTEFACTS
 A1 [data] Every result of the lab record (1271 results of 25 runs) at full precision: the lab result's ID, its run, the quantity as the run's script named it, its conditions and its value (both as JSON). The evidence's tables give the values to four significant digits.
 A2 [lab_record] Lab record of the study: questions, hypotheses, plans, runs, results and decisions, as an append-only, hash-chained event log (Claimset lab record specification v0.23, begun 2026-11-20; exported with claimset 0.50.6).
-A3 [code, version 1330f86a22401dd52f085ee3e0b580d449bc89ee] The study's code: randomisation, transcripts, masking, grading, the decision model and the exploratory analyses.
-A4 [data, version 1330f86a22401dd52f085ee3e0b580d449bc89ee] The 100 per-paper questions and the 13 cross questions, with their reference answers and marking guides.
-A5 [prompt, version 1330f86a22401dd52f085ee3e0b580d449bc89ee] The judges' instructions, the blinding instructions and the marking guides as given to the judges.
-A6 [data, version db7aedac1a53b1352ff2363e6fce82573fdafdc6] The lab record's runs: each chat's transcript as taken in (runs RN17 to RN27, chats/), the masked answers and the answer key (RN28, RN55), and the judges' outputs and grades (RN29, RN34, RN56, RN58).
-A7 [data, version 1330f86a22401dd52f085ee3e0b580d449bc89ee] The files attached in the chats: each paper's PDF and its claimset's reading view.
-A8 [protocol, version 1330f86a22401dd52f085ee3e0b580d449bc89ee] The study's plan as approved, with its revisions, limitations stated in advance and analysis plan.
+A3 [code, version 60f80c87ad9adaba45ec8e52f3087bc285530b2c] The study's code: randomisation, transcripts, masking, grading, the decision model and the exploratory analyses.
+A4 [data, version 60f80c87ad9adaba45ec8e52f3087bc285530b2c] The 100 per-paper questions and the 13 cross questions, with their reference answers and marking guides.
+A5 [prompt, version 60f80c87ad9adaba45ec8e52f3087bc285530b2c] The judges' instructions, the blinding instructions and the marking guides as given to the judges.
+A6 [data, version ca5b7694817896bfa258062513ed8060d911510a] The lab record's runs: each chat's transcript as taken in (runs RN17 to RN27, chats/), the masked answers and the answer key (RN28, RN55), and the judges' outputs and grades (RN29, RN34, RN56, RN58).
+A7 [data, version 60f80c87ad9adaba45ec8e52f3087bc285530b2c] The files attached in the chats: each paper's PDF and its claimset's reading view.
+A8 [protocol, version 60f80c87ad9adaba45ec8e52f3087bc285530b2c] The study's plan as approved, with its revisions, limitations stated in advance and analysis plan.
+A14 [figure, data_plot] The averaged effect of the claimset against the PDF on the score, as an odds ratio with its 95% confidence interval on a log scale, in the planned analysis with both judges and in its checks with each judge alone and without the chats that used the web. Every estimate lies on the side that favours the claimset, and every interval includes 1, no effect. shows E1.R4, E2.R4, E3.R4, E4.R4
 A9 [figure, data_plot] Mean score on the answerable questions for each of the eight app configurations, with the paper's PDF (open circles) and with its claimset (filled circles), against a dotted line at 0.9, above which the plan called a null result uninformative. Five configurations score higher with the claimset, two lower and one the same, and six of the eight are above 0.9 with the PDF already. shows E1.T1
 A10 [figure, data_plot] Each configuration's own effect of the claimset against the PDF on the score, as a log odds ratio with its 95% confidence interval, the dotted line at zero meaning no effect. Seven of the eight estimates lie to the right of zero, Gemini Fast's furthest, and every interval crosses zero. shows E5.T1
 A11 [figure, data_plot] The effect of the claimset against the PDF on the score for each of the five papers, averaged over the configurations, as a log odds ratio with its 95% confidence interval. Three estimates lie to the right of zero, and the effect is largest for the paper of Grundy et al., the only one whose interval lies wholly above zero. shows E5.T3
