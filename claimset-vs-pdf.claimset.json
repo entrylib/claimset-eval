@@ -175,17 +175,16 @@
      "C17",
      "C18",
      "C19",
-     "C20",
-     "C21"
+     "C20"
     ]
    },
    {
     "title": "The judges",
     "claims": [
+     "C21",
      "C22",
      "C23",
-     "C24",
-     "C25"
+     "C24"
     ]
    }
   ],
@@ -529,8 +528,8 @@
     }
    ],
    "assumptions": [
-    "C26",
-    "C27"
+    "C25",
+    "C26"
    ],
    "assessments": [
     {
@@ -602,8 +601,8 @@
     }
    ],
    "assumptions": [
-    "C26",
-    "C27"
+    "C25",
+    "C26"
    ],
    "assessments": [
     {
@@ -653,8 +652,8 @@
     }
    ],
    "assumptions": [
-    "C26",
-    "C27"
+    "C25",
+    "C26"
    ],
    "assessments": [
     {
@@ -717,8 +716,8 @@
     }
    ],
    "assumptions": [
-    "C26",
-    "C27"
+    "C25",
+    "C26"
    ],
    "assessments": [
     {
@@ -777,14 +776,14 @@
     }
    ],
    "assumptions": [
-    "C26",
-    "C27"
+    "C25",
+    "C26"
    ],
    "assessments": [
     {
      "by": "author",
      "strength": "moderate",
-     "rationale": "A direct mean of 1200 graded answers on fixed questions; the grades agree only moderately with the supervisor's (C22, L7), which could move the mean by a few hundredths."
+     "rationale": "A direct mean of 1200 graded answers on fixed questions; the grades agree only moderately with the supervisor's (C21, L7), which could move the mean by a few hundredths."
     }
    ],
    "provenance": "author_stated"
@@ -824,8 +823,8 @@
     }
    ],
    "assumptions": [
-    "C26",
-    "C27"
+    "C25",
+    "C26"
    ],
    "assessments": [
     {
@@ -871,8 +870,8 @@
     }
    ],
    "assumptions": [
-    "C26",
-    "C27"
+    "C25",
+    "C26"
    ],
    "assessments": [
     {
@@ -928,13 +927,13 @@
     }
    ],
    "assumptions": [
-    "C26"
+    "C25"
    ],
    "assessments": [
     {
      "by": "author",
      "strength": "low",
-     "rationale": "A check of the planned tests with one judge, required by the plan for a judge that could tell the conditions apart; both judges agree only moderately with the supervisor (C22)."
+     "rationale": "A check of the planned tests with one judge, required by the plan for a judge that could tell the conditions apart; both judges agree only moderately with the supervisor (C21)."
     }
    ],
    "provenance": "author_stated"
@@ -984,13 +983,13 @@
     }
    ],
    "assumptions": [
-    "C26"
+    "C25"
    ],
    "assessments": [
     {
      "by": "author",
      "strength": "low",
-     "rationale": "A check of the planned tests with one judge, required by the plan for a judge that could tell the conditions apart; both judges agree only moderately with the supervisor (C22)."
+     "rationale": "A check of the planned tests with one judge, required by the plan for a judge that could tell the conditions apart; both judges agree only moderately with the supervisor (C21)."
     }
    ],
    "provenance": "author_stated"
@@ -1088,8 +1087,8 @@
     }
    ],
    "assumptions": [
-    "C26",
-    "C27"
+    "C25",
+    "C26"
    ],
    "assessments": [
     {
@@ -1143,8 +1142,8 @@
     }
    ],
    "assumptions": [
-    "C26",
-    "C27"
+    "C25",
+    "C26"
    ],
    "assessments": [
     {
@@ -1191,8 +1190,8 @@
     }
    ],
    "assumptions": [
-    "C26",
-    "C27"
+    "C25",
+    "C26"
    ],
    "assessments": [
     {
@@ -1244,8 +1243,8 @@
     }
    ],
    "assumptions": [
-    "C26",
-    "C27"
+    "C25",
+    "C26"
    ],
    "assessments": [
     {
@@ -1295,8 +1294,8 @@
     }
    ],
    "assumptions": [
-    "C26",
-    "C27"
+    "C25",
+    "C26"
    ],
    "assessments": [
     {
@@ -1346,8 +1345,8 @@
     }
    ],
    "assumptions": [
-    "C26",
-    "C27"
+    "C25",
+    "C26"
    ],
    "assessments": [
     {
@@ -1399,8 +1398,8 @@
     }
    ],
    "assumptions": [
-    "C26",
-    "C27"
+    "C25",
+    "C26"
    ],
    "assessments": [
     {
@@ -1452,8 +1451,8 @@
     }
    ],
    "assumptions": [
-    "C26",
-    "C27"
+    "C25",
+    "C26"
    ],
    "assessments": [
     {
@@ -1517,16 +1516,16 @@
   },
   {
    "id": "C20",
-   "name": "Doubts point at weak answers with the PDF",
-   "summary": "With the PDF, the answers an app names as the ones it is least sure of are indeed slightly worse than its other answers.",
-   "statement": "In the [[D6:PDF condition]], the answers that an app of [[D2:the eight configurations]] names in reply to F1 of the [[D24:follow-up questions]] as those it is least sure of score on average 0.08451 lower ([[D3:score]]) than its other answers in the chat (t -2.738 on 39 degrees of freedom), statistically significant at the 5% level, uncorrected.",
+   "name": "Doubts point at weak answers only with the PDF",
+   "summary": "The answers an app names as the ones it is least sure of are worse than its other answers with the PDF and slightly better with the claimset, a difference between the conditions statistically significant at the 5% level without correction.",
+   "statement": "Measured against its other answers in the chat, the answers that an app of [[D2:the eight configurations]] names in reply to F1 of the [[D24:follow-up questions]] as those it is least sure of score 0.1221 higher ([[D3:score]]) in the [[D5:claimset condition]] than in the [[D6:PDF condition]] (Welch t 3.776), statistically significant at the 5% level, uncorrected: 0.08451 lower than the other answers with the PDF and 0.03763 higher with the claimset.",
    "about": {
-    "subject": "D2",
-    "relation": "name as least sure answers that score lower",
+    "subject": "D5",
+    "relation": "raises the score of the answers an app doubts, against its other answers, relative to",
     "object": "D3",
-    "comparator": "the other answers of the chat",
+    "comparator": "D6",
     "conditions": [
-     "D6",
+     "D2",
      "D24"
     ]
    },
@@ -1537,7 +1536,7 @@
     "language": "English",
     "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
     "conditions": [
-     "The 40 per-paper chats in the PDF condition",
+     "The 40 per-paper chats in each condition",
      "Exploratory tests two-sided at the 5% level"
     ]
    },
@@ -1547,7 +1546,9 @@
      "evidence": "E8",
      "results": [
       "E8.R4",
-      "E8.R5"
+      "E8.R6",
+      "E8.R8",
+      "E8.R9"
      ],
      "artefacts": [
       "A20"
@@ -1555,8 +1556,8 @@
     }
    ],
    "assumptions": [
-    "C26",
-    "C27"
+    "C25",
+    "C26"
    ],
    "assessments": [
     {
@@ -1569,58 +1570,6 @@
   },
   {
    "id": "C21",
-   "name": "Doubts do not point at weak answers with the claimset",
-   "summary": "With the claimset, the answers an app names as the ones it is least sure of are slightly better than its other answers.",
-   "statement": "In the [[D5:claimset condition]], the answers that an app of [[D2:the eight configurations]] names in reply to F1 of the [[D24:follow-up questions]] as those it is least sure of score on average 0.03763 higher ([[D3:score]]) than its other answers in the chat (t 3.891 on 39 degrees of freedom), statistically significant at the 5% level, uncorrected.",
-   "about": {
-    "subject": "D2",
-    "relation": "name as least sure answers that score higher",
-    "object": "D3",
-    "comparator": "the other answers of the chat",
-    "conditions": [
-     "D5",
-     "D24"
-    ]
-   },
-   "type": "descriptive",
-   "novelty": "no_prior_found",
-   "scope": {
-    "period": "Chats collected from late November to 14 December 2026",
-    "language": "English",
-    "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
-    "conditions": [
-     "The 40 per-paper chats in the claimset condition",
-     "Exploratory tests two-sided at the 5% level"
-    ]
-   },
-   "support": [
-    {
-     "kind": "empirical_quant",
-     "evidence": "E8",
-     "results": [
-      "E8.R6",
-      "E8.R7"
-     ],
-     "artefacts": [
-      "A20"
-     ]
-    }
-   ],
-   "assumptions": [
-    "C26",
-    "C27"
-   ],
-   "assessments": [
-    {
-     "by": "author",
-     "strength": "low",
-     "rationale": "Exploratory, uncorrected, near the ceiling; F1 coded by one reader (L26)."
-    }
-   ],
-   "provenance": "author_stated"
-  },
-  {
-   "id": "C22",
    "name": "Both judges below the planned agreement",
    "summary": "Both AI judges agree with the supervisor's blind marks less than the plan required, so both were kept, as the plan says when both fall short.",
    "statement": "Against the supervisor's blind marks on a sample of answers under the [[D25:blind grading]], the [[D26:weighted kappa]] of the [[D3:score]] of both [[D27:judges]] is below the 0.6 the plan set: 0.4898 for the [[D10:Fable judge]] and 0.5479 for the [[D11:Mistral judge]].",
@@ -1663,7 +1612,7 @@
    "provenance": "author_stated"
   },
   {
-   "id": "C23",
+   "id": "C22",
    "name": "Fable can tell the condition",
    "summary": "Shown masked answers, the Fable judge guesses whether an answer came from the claimset or the PDF well enough to pass the threshold the plan set for blinding.",
    "statement": "The [[D10:Fable judge]]'s guesses of the condition of masked answers have [[D28:Bang's blinding index]] 0.4533 for answers of the [[D6:PDF condition]] and 0.2353 for answers of the [[D5:claimset condition]], above the threshold at which the [[D25:blind grading]] calls for the other judge's grades alone.",
@@ -1709,7 +1658,7 @@
    "provenance": "author_stated"
   },
   {
-   "id": "C24",
+   "id": "C23",
    "name": "Mistral cannot tell the condition",
    "summary": "Shown masked answers, the Mistral judge guesses whether an answer came from the claimset or the PDF too poorly to pass the threshold the plan set for blinding.",
    "statement": "The [[D11:Mistral judge]]'s guesses of the condition of masked answers have [[D28:Bang's blinding index]] 0.05333 for answers of the [[D6:PDF condition]] and 0.02353 for answers of the [[D5:claimset condition]], below the threshold at which the [[D25:blind grading]] calls for the other judge's grades alone.",
@@ -1755,7 +1704,7 @@
    "provenance": "author_stated"
   },
   {
-   "id": "C25",
+   "id": "C24",
    "name": "Fable scores the conditions alike",
    "summary": "Compared with the judge that cannot tell the conditions apart, the Fable judge scores answers in the same way in both conditions, while its overreach flags differ a little between them, statistically significantly at the 5% level without correction.",
    "statement": "Measured against the [[D11:Mistral judge]], the [[D10:Fable judge]]'s mean gap in [[D3:score]] is -0.01583 in the [[D6:PDF condition]] and -0.01583 in the [[D5:claimset condition]], and its gap in [[D8:overreach]] differs between the conditions by -0.02 (paired t -2.138 on 24 degrees of freedom), statistically significant at the 5% level, uncorrected.",
@@ -1797,17 +1746,17 @@
     {
      "by": "author",
      "strength": "low",
-     "rationale": "Mistral is the reference only because it could not tell the conditions apart (C24); its own errors are in the gap."
+     "rationale": "Mistral is the reference only because it could not tell the conditions apart (C23); its own errors are in the gap."
     }
    ],
    "provenance": "author_stated",
    "depends_on": [
-    "C23",
-    "C24"
+    "C22",
+    "C23"
    ]
   },
   {
-   "id": "C26",
+   "id": "C25",
    "name": "Reference answers are correct",
    "summary": "The answers the author wrote for each question, against which every answer is graded, are correct and complete.",
    "statement": "The reference answers and marking guides of the [[D1:question set]], written by the author of the [[D21:pilot papers]], are correct and complete.",
@@ -1822,7 +1771,7 @@
    "provenance": "author_stated"
   },
   {
-   "id": "C27",
+   "id": "C26",
    "name": "Judge errors unrelated to condition",
    "summary": "Where the AI judges misgrade, they misgrade answers from the claimset and the PDF alike.",
    "statement": "The errors of the [[D27:judges]] in grading an answer are unrelated to the condition the answer came from.",
@@ -3829,6 +3778,26 @@
       "condition": "D5",
       "df": 39
      }
+    },
+    {
+     "id": "R8",
+     "variable": "F1 named answers' mean score minus the chat's other answers",
+     "statistic": "difference",
+     "n": 80,
+     "value": 0.1221,
+     "conditions": {
+      "condition": "D5",
+      "comparator": "D6"
+     }
+    },
+    {
+     "id": "R9",
+     "variable": "Welch t of F1 named answers' mean score minus the chat's other answers",
+     "value": 3.776,
+     "conditions": {
+      "condition": "D5",
+      "comparator": "D6"
+     }
     }
    ],
    "tables": [
@@ -4181,8 +4150,7 @@
     "C15",
     "C16",
     "C18",
-    "C20",
-    "C21"
+    "C20"
    ],
    "impact": "reduces_precision",
    "mitigation": "partial",
@@ -4264,8 +4232,7 @@
     "C14",
     "C15",
     "C18",
-    "C20",
-    "C21"
+    "C20"
    ],
    "impact": "reduces_precision",
    "mitigation": "none"
@@ -4304,7 +4271,7 @@
    "category": "researcher_position",
    "statement": "The supervisor saw Kimi Instant's answers in the futility look's moderation before marking the judge-check sample; the supervisor's later guesses of the condition were at chance.",
    "affects": [
-    "C22"
+    "C21"
    ],
    "impact": "could_bias_magnitude",
    "mitigation": "partial",
@@ -4343,7 +4310,7 @@
     "C2",
     "C3",
     "C4",
-    "C25"
+    "C24"
    ],
    "impact": "could_bias_magnitude",
    "mitigation": "partial",
@@ -4387,8 +4354,8 @@
    "category": "deviation",
    "statement": "The second moderator did not guess the conditions of the answers checked, as the plan asked.",
    "affects": [
-    "C23",
-    "C24"
+    "C22",
+    "C23"
    ],
    "impact": "reduces_precision",
    "mitigation": "none"
@@ -4411,8 +4378,7 @@
     "C15",
     "C16",
     "C18",
-    "C20",
-    "C21"
+    "C20"
    ],
    "impact": "could_bias_magnitude",
    "mitigation": "partial",
@@ -4445,8 +4411,7 @@
    "statement": "The replies to the follow-up questions were coded by one reader, blind to grades, with no second coder.",
    "affects": [
     "C19",
-    "C20",
-    "C21"
+    "C20"
    ],
    "impact": "could_bias_magnitude",
    "mitigation": "none"
@@ -4862,8 +4827,7 @@
    "id": "O6",
    "question": "How the format of a document affects a model's calibration about its own answers, and why the apps' doubts point at their weaker answers with the PDF but not with the claimset, is not known.",
    "claims": [
-    "C20",
-    "C21"
+    "C20"
    ]
   },
   {
@@ -4884,8 +4848,8 @@
    "id": "O9",
    "question": "Whether masking that removes a claimset's status markers and notation from answers, or judges given every answer in one normalised form, stops a judge from telling the conditions apart is not known.",
    "claims": [
-    "C23",
-    "C25"
+    "C22",
+    "C24"
    ]
   }
  ]
