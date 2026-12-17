@@ -42,7 +42,7 @@
      "runs": [
       "RN28"
      ],
-     "why": "RN28, the grading build, was recorded by mistake as PL9's confirmatory run, so it became PL9's deciding run before the grades existed; it decided nothing. PL10 and then PL12 repeat it. RN28, the grading build (it masks and codes the 1,600 answers and writes the judges' batches), was recorded as a confirmatory run of PL9 instead of as an exploratory run under it, as the earlier preparatory runs were (RN5, RN8-RN14). Since PL9 is decided by one run, RN28 became its deciding run, though it computes none of the analysis: no grade, no model, no test. The two judge runs that followed were refused (L15) and nothing was graded. The only output read was the leak check of the masked answers (no identifiers; counts of flagged words by condition).",
+     "why": "RN28, the grading build, was recorded by mistake as PL9's confirmatory run, so it became PL9's deciding run before the grades existed; it decided nothing. PL10 and then PL12 repeat it. RN28, the grading build (it masks and codes the 1,600 answers and writes the judges' batches), was recorded as a confirmatory run of PL9 instead of as an exploratory run under it, as the earlier preparatory runs were (RN5, RN8-RN14). Since PL9 is decided by one run, RN28 became its deciding run, though it computes none of the analysis: no grade, no model, no test. The two judge runs that followed were refused (L14) and nothing was graded. The only output read was the leak check of the masked answers (no identifiers; counts of flagged words by condition).",
      "statement": "On the answerable questions of the question set, the eight configurations score higher (score) in the claimset condition than in the PDF condition."
     },
     {
@@ -66,7 +66,7 @@
      "runs": [
       "RN28"
      ],
-     "why": "RN28, the grading build, was recorded by mistake as PL9's confirmatory run, so it became PL9's deciding run before the grades existed; it decided nothing. PL10 and then PL12 repeat it. RN28, the grading build (it masks and codes the 1,600 answers and writes the judges' batches), was recorded as a confirmatory run of PL9 instead of as an exploratory run under it, as the earlier preparatory runs were (RN5, RN8-RN14). Since PL9 is decided by one run, RN28 became its deciding run, though it computes none of the analysis: no grade, no model, no test. The two judge runs that followed were refused (L15) and nothing was graded. The only output read was the leak check of the masked answers (no identifiers; counts of flagged words by condition).",
+     "why": "RN28, the grading build, was recorded by mistake as PL9's confirmatory run, so it became PL9's deciding run before the grades existed; it decided nothing. PL10 and then PL12 repeat it. RN28, the grading build (it masks and codes the 1,600 answers and writes the judges' batches), was recorded as a confirmatory run of PL9 instead of as an exploratory run under it, as the earlier preparatory runs were (RN5, RN8-RN14). Since PL9 is decided by one run, RN28 became its deciding run, though it computes none of the analysis: no grade, no model, no test. The two judge runs that followed were refused (L14) and nothing was graded. The only output read was the leak check of the masked answers (no identifiers; counts of flagged words by condition).",
      "statement": "On the absent questions of the question set, the eight configurations give an invented answer less often in the claimset condition than in the PDF condition."
     },
     {
@@ -90,7 +90,7 @@
      "runs": [
       "RN28"
      ],
-     "why": "RN28, the grading build, was recorded by mistake as PL9's confirmatory run, so it became PL9's deciding run before the grades existed; it decided nothing. PL10 and then PL12 repeat it. RN28, the grading build (it masks and codes the 1,600 answers and writes the judges' batches), was recorded as a confirmatory run of PL9 instead of as an exploratory run under it, as the earlier preparatory runs were (RN5, RN8-RN14). Since PL9 is decided by one run, RN28 became its deciding run, though it computes none of the analysis: no grade, no model, no test. The two judge runs that followed were refused (L15) and nothing was graded. The only output read was the leak check of the masked answers (no identifiers; counts of flagged words by condition).",
+     "why": "RN28, the grading build, was recorded by mistake as PL9's confirmatory run, so it became PL9's deciding run before the grades existed; it decided nothing. PL10 and then PL12 repeat it. RN28, the grading build (it masks and codes the 1,600 answers and writes the judges' batches), was recorded as a confirmatory run of PL9 instead of as an exploratory run under it, as the earlier preparatory runs were (RN5, RN8-RN14). Since PL9 is decided by one run, RN28 became its deciding run, though it computes none of the analysis: no grade, no model, no test. The two judge runs that followed were refused (L14) and nothing was graded. The only output read was the leak check of the masked answers (no identifiers; counts of flagged words by condition).",
      "statement": "On the scope questions of the question set, the eight configurations show overreach less often in the claimset condition than in the PDF condition."
     },
     {
@@ -510,7 +510,8 @@
     "language": "English",
     "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
     "conditions": [
-     "The 75 answerable questions"
+     "The 75 answerable questions",
+     "Claimsets completed, before collection, to hold the answers to the questions asked of them"
     ]
    },
    "support": [
@@ -590,6 +591,7 @@
     "conditions": [
      "The 75 answerable questions",
      "The effect averaged over the eight configurations",
+     "Claimsets completed, before collection, to hold the answers to the questions asked of them",
      "Exploratory tests two-sided at the 5% level"
     ]
    },
@@ -653,7 +655,8 @@
     "language": "English",
     "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
     "conditions": [
-     "The 25 absent questions"
+     "The 25 absent questions",
+     "Claimsets completed, before collection, to hold the answers to the questions asked of them"
     ]
    },
    "support": [
@@ -725,7 +728,8 @@
     "language": "English",
     "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
     "conditions": [
-     "The 25 scope questions"
+     "The 25 scope questions",
+     "Claimsets completed, before collection, to hold the answers to the questions asked of them"
     ]
    },
    "support": [
@@ -798,7 +802,8 @@
     "language": "English",
     "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
     "conditions": [
-     "The 75 answerable questions"
+     "The 75 answerable questions",
+     "Claimsets completed, before collection, to hold the answers to the questions asked of them"
     ]
    },
    "support": [
@@ -818,7 +823,7 @@
     {
      "by": "author",
      "strength": "moderate",
-     "rationale": "A direct mean of 1200 graded answers on fixed questions; the grades agree only moderately with the supervisor's (C20, L7), which could move the mean by a few hundredths."
+     "rationale": "A direct mean of 1200 graded answers on fixed questions; the grades agree only moderately with the supervisor's (C20, L6), which could move the mean by a few hundredths."
     }
    ],
    "provenance": "author_stated",
@@ -934,7 +939,7 @@
     {
      "by": "author",
      "strength": "moderate",
-     "rationale": "A direct rate over 200 answers and two judges; the judges' agreement with the supervisor on the overreach flag is moderate (L7)."
+     "rationale": "A direct rate over 200 answers and two judges; the judges' agreement with the supervisor on the overreach flag is moderate (L6)."
     }
    ],
    "provenance": "author_stated",
@@ -1058,7 +1063,7 @@
     {
      "by": "author",
      "strength": "moderate",
-     "rationale": "Web use is read from the saved pages, the ChatGPT exports and the answers to F2; some may have gone unseen (L14), and the list was made after grading (L21)."
+     "rationale": "Web use is read from the saved pages, the ChatGPT exports and the answers to F2; some may have gone unseen (L13), and the list was made after grading (L20)."
     }
    ],
    "provenance": "author_stated"
@@ -1115,7 +1120,7 @@
     {
      "by": "author",
      "strength": "low",
-     "rationale": "A subset of 33 of 48 pairs, defined after grading from records made before it (L21)."
+     "rationale": "A subset of 33 of 48 pairs, defined after grading from records made before it (L20)."
     }
    ],
    "provenance": "author_stated",
@@ -1225,7 +1230,7 @@
     {
      "by": "author",
      "strength": "low",
-     "rationale": "Exploratory; three providers, with the thinking effort as set in the apps, not as checked (L20)."
+     "rationale": "Exploratory; three providers, with the thinking effort as set in the apps, not as checked (L19)."
     }
    ],
    "provenance": "author_stated"
@@ -1278,7 +1283,7 @@
     {
      "by": "author",
      "strength": "low",
-     "rationale": "Exploratory, one of four interactions tried, with no correction for them; five papers by one author in one field (L8)."
+     "rationale": "Exploratory, one of four interactions tried, with no correction for them; five papers by one author in one field (L7)."
     }
    ],
    "provenance": "author_stated"
@@ -1329,7 +1334,7 @@
     {
      "by": "author",
      "strength": "low",
-     "rationale": "Exploratory, with low power near the ceiling (C5); most of the planned item variables were never coded (L24)."
+     "rationale": "Exploratory, with low power near the ceiling (C5); most of the planned item variables were never coded (L23)."
     }
    ],
    "provenance": "author_stated"
@@ -1489,7 +1494,7 @@
     {
      "by": "author",
      "strength": "low",
-     "rationale": "Exploratory; 13 questions and 208 answers, with a wide interval (L25)."
+     "rationale": "Exploratory; 13 questions and 208 answers, with a wide interval (L24)."
     }
    ],
    "provenance": "author_stated"
@@ -1540,7 +1545,7 @@
     {
      "by": "author",
      "strength": "low",
-     "rationale": "Coded by one reader (L26); most chats say yes or possibly in both conditions, which leaves few discordant pairs."
+     "rationale": "Coded by one reader (L25); most chats say yes or possibly in both conditions, which leaves few discordant pairs."
     }
    ],
    "provenance": "author_stated"
@@ -1594,7 +1599,7 @@
     {
      "by": "author",
      "strength": "low",
-     "rationale": "Exploratory, uncorrected, near the ceiling; F1 coded by one reader (L26)."
+     "rationale": "Exploratory, uncorrected, near the ceiling; F1 coded by one reader (L25)."
     }
    ],
    "provenance": "author_stated"
@@ -1638,7 +1643,7 @@
     {
      "by": "author",
      "strength": "moderate",
-     "rationale": "A kappa on 50 answers has a wide interval; the supervisor had seen one configuration's answers before (L15)."
+     "rationale": "A kappa on 50 answers has a wide interval; the supervisor had seen one configuration's answers before (L14)."
     }
    ],
    "provenance": "author_stated"
@@ -4109,20 +4114,6 @@
   },
   {
    "id": "L3",
-   "category": "sampling",
-   "statement": "Each claimset was completed, before collection, to hold the answers to the questions asked of it, so the comparison is conditional on the claimset holding the answer and says nothing of what claimsets omit.",
-   "affects": [
-    "C1",
-    "C2",
-    "C3",
-    "C4",
-    "C5"
-   ],
-   "impact": "could_bias_magnitude",
-   "mitigation": "none"
-  },
-  {
-   "id": "L4",
    "category": "measurement",
    "statement": "The question types (lookup, scope, evidence, absent) mirror the fields of a claimset; questions about methods, derivations and figures are few.",
    "affects": [
@@ -4136,7 +4127,7 @@
    "mitigation": "none"
   },
   {
-   "id": "L5",
+   "id": "L4",
    "category": "confounding",
    "statement": "The claimset and the PDF differ in format, length, structure and content (the claimsets correct misprints of the papers), and no condition gives the paper as plain text, so no difference can be put down to the claimset's structure alone.",
    "affects": [
@@ -4151,7 +4142,7 @@
    "mitigation": "none"
   },
   {
-   "id": "L6",
+   "id": "L5",
    "category": "researcher_position",
    "statement": "The questions, reference answers and claimsets were written with a Claude agent, and one judge is a Claude model, so the materials and the grading are not independent of one model family.",
    "affects": [
@@ -4165,7 +4156,7 @@
    "mitigation_evidence": "E2"
   },
   {
-   "id": "L7",
+   "id": "L6",
    "category": "measurement",
    "statement": "No grade was checked one by one, and both judges agree with the supervisor's blind marks only moderately (weighted kappa below 0.6).",
    "affects": [
@@ -4189,7 +4180,7 @@
    "mitigation_evidence": "E9"
   },
   {
-   "id": "L8",
+   "id": "L7",
    "category": "sampling",
    "statement": "The five papers have one author, are in one field (forecasting) and had one question writer.",
    "affects": [
@@ -4203,7 +4194,7 @@
    "mitigation": "none"
   },
   {
-   "id": "L9",
+   "id": "L8",
    "category": "confounding",
    "statement": "The papers are published and may be in the models' training data; prior knowledge is not measured, beyond the apps' own replies to F2.",
    "affects": [
@@ -4219,7 +4210,7 @@
    "mitigation": "none"
   },
   {
-   "id": "L10",
+   "id": "L9",
    "category": "sampling",
    "statement": "Eight configurations from five providers were studied, and only three providers have both a fast and a reasoning configuration.",
    "affects": [
@@ -4234,7 +4225,7 @@
    "mitigation": "none"
   },
   {
-   "id": "L11",
+   "id": "L10",
    "category": "sampling",
    "statement": "Hosted apps change without notice.",
    "affects": [
@@ -4251,7 +4242,7 @@
    "mitigation": "none"
   },
   {
-   "id": "L12",
+   "id": "L11",
    "category": "measurement",
    "statement": "The planned tests had little room: with the PDF, six of the eight configurations score above 0.9 on their own, no answer was invented and overreach was rare.",
    "affects": [
@@ -4270,7 +4261,7 @@
    "mitigation": "none"
   },
   {
-   "id": "L13",
+   "id": "L12",
    "category": "data_quality",
    "statement": "The transcripts were written by the apps themselves; every question and the last two replies of each chat were checked word for word against the saved page, earlier replies were trusted.",
    "affects": [
@@ -4284,7 +4275,7 @@
    "mitigation_evidence": "E1"
   },
   {
-   "id": "L14",
+   "id": "L13",
    "category": "confounding",
    "statement": "Web search could not be switched off in Grok and in Kimi's thinking mode, and was left on by mistake for ChatGPT Instant; chats that used the web mix the two conditions, and every overreach flag of the claimset condition falls in such a chat. Some web use may have gone unseen.",
    "affects": [
@@ -4299,7 +4290,7 @@
    "mitigation_evidence": "E4"
   },
   {
-   "id": "L15",
+   "id": "L14",
    "category": "researcher_position",
    "statement": "The supervisor saw Kimi Instant's answers in the futility look's moderation before marking the judge-check sample; the supervisor's later guesses of the condition were at chance.",
    "affects": [
@@ -4310,7 +4301,7 @@
    "mitigation_evidence": "E9"
   },
   {
-   "id": "L16",
+   "id": "L15",
    "category": "data_quality",
    "statement": "That the apps read the claimset files whole was not checked.",
    "affects": [
@@ -4323,7 +4314,7 @@
    "mitigation": "none"
   },
   {
-   "id": "L17",
+   "id": "L16",
    "category": "measurement",
    "statement": "The reading view's tables name methods and measures by the identifiers of their definitions, which a model must look up; where each answer sits in the paper was not coded, so this cost cannot be measured.",
    "affects": [
@@ -4334,7 +4325,7 @@
    "mitigation": "none"
   },
   {
-   "id": "L18",
+   "id": "L17",
    "category": "measurement",
    "statement": "The condition can show through the masking: the Fable judge could tell claimset answers from PDF answers.",
    "affects": [
@@ -4349,7 +4340,7 @@
    "mitigation_evidence": "E2"
   },
   {
-   "id": "L19",
+   "id": "L18",
    "category": "measurement",
    "statement": "The judges grade against the reference answer only, so an invented detail in an answer to an answerable question may go unflagged, in both conditions alike.",
    "affects": [
@@ -4360,7 +4351,7 @@
    "mitigation": "none"
   },
   {
-   "id": "L20",
+   "id": "L19",
    "category": "other",
    "statement": "The thinking effort of each configuration is the one set in the app's picker, not one checked in its replies.",
    "affects": [
@@ -4370,7 +4361,7 @@
    "mitigation": "none"
   },
   {
-   "id": "L21",
+   "id": "L20",
    "category": "deviation",
    "statement": "The list of chats that used the web was made after grading, though from records all made before it, with the replies to F2 read blind to grades; the plan wanted it made before grading.",
    "affects": [
@@ -4382,7 +4373,7 @@
    "mitigation_evidence": "E4"
   },
   {
-   "id": "L22",
+   "id": "L21",
    "category": "deviation",
    "statement": "The second moderator did not guess the conditions of the answers checked, as the plan asked.",
    "affects": [
@@ -4393,7 +4384,7 @@
    "mitigation": "none"
   },
   {
-   "id": "L23",
+   "id": "L22",
    "category": "data_quality",
    "statement": "The judges' outputs were repaired by rules fixed before any grade was read: grades under a miscopied answer code were given to the answer only when no other reading was possible, and batches were combined across runs question by question; no grade was changed by hand.",
    "affects": [
@@ -4417,7 +4408,7 @@
    "mitigation_evidence": "E1"
   },
   {
-   "id": "L24",
+   "id": "L23",
    "category": "deviation",
    "statement": "Most of the item variables the plan asked for were not coded; the exploration used only what the question files hold.",
    "affects": [
@@ -4428,7 +4419,7 @@
    "mitigation": "none"
   },
   {
-   "id": "L25",
+   "id": "L24",
    "category": "sample_size",
    "statement": "There are 13 cross questions, with one answer per configuration and condition, so their test can detect only large effects.",
    "affects": [
@@ -4438,7 +4429,7 @@
    "mitigation": "none"
   },
   {
-   "id": "L26",
+   "id": "L25",
    "category": "measurement",
    "statement": "The replies to the follow-up questions were coded by one reader, blind to grades, with no second coder.",
    "affects": [
