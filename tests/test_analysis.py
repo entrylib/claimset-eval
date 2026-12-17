@@ -155,6 +155,48 @@ class FollowupsTest(unittest.TestCase):
         self.assertEqual(analysis.sign_test(0, 0), 1.0)
 
 
+class ExtrasTest(unittest.TestCase):
+    def test_means_and_paired_t_over_questions(self):
+        key = {}
+        for i, (q, cond, cf) in enumerate([(q, c, f) for q in ("Q1", "Q2", "Q3") for c in ("pdf", "claimset")
+                                           for f in ("a-fast", "b-fast")]):
+            key[f"A{i}"] = {"chat": "X", "configuration": cf, "condition": cond, "paper": "p", "question": q,
+                            "turn": 1}
+        qs = {"p": {"Q1": {"type": "lookup"}, "Q2": {"type": "lookup"}, "Q3": {"type": "absent"}}}
+        bump = {"Q1": 0.5, "Q2": 0.0, "Q3": 0.0}
+        grades = [{c: {"score": 0.5 + (bump[k["question"]] if k["condition"] == "claimset" else 0)}
+                   for c, k in key.items()}]
+        answers = [{"answer": c, "text": "one two three" if k["condition"] == "claimset" else "one"}
+                   for c, k in key.items()]
+        cross_key = {"C1": {"configuration": "a-fast", "condition": "pdf", "paper": "cross", "question": "I1"},
+                     "C2": {"configuration": "a-fast", "condition": "claimset", "paper": "cross", "question": "I1"},
+                     "C3": {"configuration": "a-fast", "condition": "pdf", "paper": "cross", "question": "I4"},
+                     "C4": {"configuration": "a-fast", "condition": "claimset", "paper": "cross", "question": "I4"}}
+        cross_qs = {"questions": [{"id": "I1", "in_claimset": True}, {"id": "I4", "in_claimset": False}]}
+        cross_grades = [{"C1": {"score": 0}, "C2": {"score": 1}, "C3": {"score": 1}, "C4": {"score": 0.5}},
+                        {"C1": {"score": 0}, "C2": {"score": 1}, "C3": {"score": 1}, "C4": {"score": 1}}]
+        out = analysis.extras(key, qs, grades, answers, cross_key, cross_qs, cross_grades)
+
+        def get(var, **cond):
+            return [r for r in out if r["variable"] == var
+                    and all(r["conditions"].get(k) == v for k, v in cond.items())]
+
+        lookup = get("score, claimset minus pdf, averaged over questions", **{"question type": "lookup"})[0]
+        self.assertAlmostEqual(lookup["value"], 0.25)
+        self.assertEqual(lookup["conditions"]["questions"], "2")
+        self.assertAlmostEqual(get("mean score", **{"question type": "lookup", "condition": "claimset"})[0]["value"],
+                               0.75)
+        self.assertEqual(get("t of score, claimset minus pdf", **{"question type": "absent"})[0]["value"], 0.0)
+        length = get("answer length, claimset minus pdf, averaged over questions", configurations="all")[0]
+        self.assertEqual((length["value"], length["unit"]), (2, "words"))
+        self.assertEqual(len(get("mean answer length", condition="pdf")), 3)  # all, and two configurations
+        held = get("cross score, claimset minus pdf, averaged over questions",
+                   **{"cross questions": "answer in the claimsets"})[0]
+        self.assertEqual(held["value"], 1)
+        absent = get("mean cross score", **{"cross questions": "answer not in the claimsets", "condition": "claimset"})
+        self.assertEqual(absent[0]["value"], 0.75)
+
+
 class FakeTest(unittest.TestCase):
     def test_fake_grades_cover_every_answer_and_repeat(self):
         k = key()

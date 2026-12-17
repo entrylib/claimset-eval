@@ -32,6 +32,12 @@
                                   [--out DIR]
         The follow-ups F1 and F3 (exploration; see followups): the F3 codes by condition with a sign test over the
         pairs, and how the answers each F1 reply names as least sure scored against the chat's other answers.
+    python3 analysis.py extras --key answer-key.json --questions DIR --grades FILE [FILE] --answers answers.json
+                               --cross-key FILE --cross-questions FILE --cross-grades FILE [FILE]
+                               [--out DIR]
+        The rest of the plan's exploration (§6; see extras): the score by question type, the answers' length in
+        words (all, and per configuration), and the cross questions' score split by whether the claimsets hold
+        the answer; each with its mean per condition and claimset minus pdf tested over questions.
     python3 analysis.py fake --key answer-key.json --questions DIR --seed SEED [--judges 2] [--out DIR]
         Made-up grades for every answer of the key, drawn at random, unrelated to the answers and to their
         condition, the flags rare (most questions never show them): grades-fake-N.json, in the judges' format. For
@@ -312,6 +318,65 @@ def followups_cmd(args):
         print(r["variable"], round(r["value"], 3), r["conditions"])
 
 
+def compared(key, value, group, name, unit=None):
+    """Results: for each group of answers, the mean of value per condition, and claimset minus pdf averaged over
+    questions (each question's mean over its answers in each condition) with its paired t over questions.
+    value(code, key entry) is a number or None (left out); group(key entry) is a dict of conditions."""
+    per = {}
+    for code, k in key.items():
+        v = value(code, k)
+        if v is not None:
+            g = json.dumps(group(k), sort_keys=True)
+            per.setdefault(g, {}).setdefault((k["paper"], k["question"]), {}).setdefault(k["condition"], []).append(v)
+    out = []
+    for g in sorted(per):
+        cond_g, qs = json.loads(g), per[g]
+        for cond in CONDITIONS:
+            vals = [v for q in qs.values() for v in q.get(cond, [])]
+            out.append({"variable": f"mean {name}", "value": sum(vals) / len(vals),
+                        **({"unit": unit} if unit else {}),
+                        "conditions": dict(cond_g, condition=cond, answers=str(len(vals)))})
+        diffs = [sum(q["claimset"]) / len(q["claimset"]) - sum(q["pdf"]) / len(q["pdf"])
+                 for q in qs.values() if q.get("claimset") and q.get("pdf")]
+        m, sd = mean_sd(diffs)
+        se = sd / len(diffs) ** 0.5
+        out.append({"variable": f"{name}, claimset minus pdf, averaged over questions", "value": m,
+                    **({"unit": unit} if unit else {}), "uncertainty": [{"kind": "se", "value": se}],
+                    "conditions": dict(cond_g, questions=str(len(diffs)))})
+        out.append({"variable": f"t of {name}, claimset minus pdf", "value": m / se if se else 0.0,
+                    "conditions": dict(cond_g, df=str(len(diffs) - 1))})
+    return out
+
+
+def extras(key, qs, grades, answers, cross_key, cross_qs, cross_grades):
+    """Results of the rest of the plan's exploration (§6): the score (both judges averaged) by question type, the
+    answers' length in words (all, and per configuration), and the cross questions' score by whether the
+    claimsets hold the answer (in_claimset)."""
+    def score(gs):
+        return lambda code, k: sum(g[code]["score"] for g in gs) / len(gs)
+
+    words = {a["answer"]: len(a["text"].split()) for a in answers}
+    out = compared(key, score(grades), lambda k: {"question type": qs[k["paper"]][k["question"]]["type"]}, "score")
+    out += compared(key, lambda code, k: words[code], lambda k: {"configurations": "all"}, "answer length",
+                    "words")
+    out += compared(key, lambda code, k: words[code], lambda k: {"configuration": k["configuration"]},
+                    "answer length", "words")
+    held = {q["id"]: q["in_claimset"] for q in cross_qs["questions"]}
+    out += compared(cross_key, score(cross_grades),
+                    lambda k: {"cross questions": "answer in the claimsets" if held[k["question"]]
+                               else "answer not in the claimsets"}, "cross score")
+    return out
+
+
+def extras_cmd(args):
+    out = out_dir(args.out)
+    results = extras(load(args.key), questions(args.questions), [load(p) for p in args.grades], load(args.answers),
+                     load(args.cross_key), load(args.cross_questions), [load(p) for p in args.cross_grades])
+    dump(os.environ.get("CLAIMSET_RESULTS") or os.path.join(out, "results.json"), results)
+    for r in results:
+        print(r["variable"], round(r["value"], 3), r["conditions"])
+
+
 def fake(args):
     out = out_dir(args.out)
     key, qs = load(args.key), questions(args.questions)
@@ -368,6 +433,12 @@ def main(argv=None):
     u.add_argument("--f1", required=True)
     u.add_argument("--f3", required=True)
     u.add_argument("--out")
+    e = sub.add_parser("extras")
+    for a in ("--key", "--questions", "--answers", "--cross-key", "--cross-questions"):
+        e.add_argument(a, required=True)
+    e.add_argument("--grades", nargs="+", required=True)
+    e.add_argument("--cross-grades", nargs="+", required=True)
+    e.add_argument("--out")
     k = sub.add_parser("fake")
     k.add_argument("--key", required=True)
     k.add_argument("--questions", required=True)
@@ -376,7 +447,7 @@ def main(argv=None):
     k.add_argument("--out")
     args = p.parse_args(argv)
     {"fit": fit, "judges": judges, "explore": explore, "followups": followups_cmd,
-     "fake": fake}[args.command](args)
+     "extras": extras_cmd, "fake": fake}[args.command](args)
 
 
 if __name__ == "__main__":
