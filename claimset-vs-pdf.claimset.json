@@ -24,7 +24,7 @@
    },
    "runs": {
     "confirmatory": 3,
-    "exploratory": 63,
+    "exploratory": 64,
     "failed": 5
    },
    "stages": [
@@ -1489,6 +1489,9 @@
       "E10.R3",
       "E10.T1.r5",
       "E10.T1.r4"
+     ],
+     "artefacts": [
+      "A22"
      ]
     }
    ],
@@ -4163,7 +4166,7 @@
    "name": "Input tokens of the attached files",
    "profile": "quant",
    "design": "other",
-   "description": "A count made after the collection (RN66): each of the ten files attached in the chats, the PDF and the claimset's reading view of each of the five [[D23:pilot papers]], was sent once to Mistral's API and its [[D30:input tokens]] read from the usage the API reports. The hosted apps report no token counts.",
+   "description": "A count made after the collection (RN66): each of the ten files attached in the chats, the PDF and the claimset's reading view of each of the five [[D23:pilot papers]], was sent once to Mistral's API with the message \"Reply with the word ok.\" and its [[D30:input tokens]] read from the usage the API reports. The hosted apps report no token counts.",
    "setup": {
     "studied": [
      "D5",
@@ -4187,7 +4190,8 @@
     "A7"
    ],
    "lab_runs": [
-    "RN66"
+    "RN66",
+    "RN67"
    ],
    "models": [
     {
@@ -4746,8 +4750,8 @@
   {
    "id": "A2",
    "kind": "lab_record",
-   "uri": "https://github.com/entrylib/claimset-eval/blob/b6df367bfd776e70ce73d4e3ca5737e9bd27dcf0/lab/lab.jsonl",
-   "version": "sha256:1afd8489c64c1912eea9ffc6013f3e55901447dcd196a2cb3c192791145c2312",
+   "uri": "https://github.com/entrylib/claimset-eval/blob/a415627f57a3ef8920e5e1d28c8beeb9f709f118/lab/lab.jsonl",
+   "version": "sha256:344c30f24cb280e2c30d3fe2db77bb0f7dffe39823f9d7cb6a8fa31c2cf2b601",
    "availability": {
     "level": "public"
    },
@@ -4757,9 +4761,9 @@
   {
    "id": "A3",
    "kind": "code",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/f3c375351cda2fef1137d01ad11d7424130983c5/claimset-code/claimset-vs-pdf",
-   "version": "f3c375351cda2fef1137d01ad11d7424130983c5",
-   "description": "The study's code: randomisation, transcripts, masking, grading, the decision model the exploratory analyses and the count of the files' input tokens.",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/9d1d802925fd1e1b4e7e44fb91de6da5666a8979/claimset-code/claimset-vs-pdf",
+   "version": "9d1d802925fd1e1b4e7e44fb91de6da5666a8979",
+   "description": "The study's code: randomisation, transcripts, masking, grading, the decision model, the exploratory analyses and the count of the files' input tokens.",
    "licence": "MIT",
    "availability": {
     "level": "public"
@@ -4768,8 +4772,8 @@
   {
    "id": "A4",
    "kind": "data",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/f3c375351cda2fef1137d01ad11d7424130983c5/study/questions",
-   "version": "f3c375351cda2fef1137d01ad11d7424130983c5",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/9d1d802925fd1e1b4e7e44fb91de6da5666a8979/study/questions",
+   "version": "9d1d802925fd1e1b4e7e44fb91de6da5666a8979",
    "description": "The 100 per-paper questions and the 13 cross questions, with their reference answers and marking guides.",
    "licence": "MIT",
    "availability": {
@@ -4779,8 +4783,8 @@
   {
    "id": "A5",
    "kind": "prompt",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/f3c375351cda2fef1137d01ad11d7424130983c5/study/grading",
-   "version": "f3c375351cda2fef1137d01ad11d7424130983c5",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/9d1d802925fd1e1b4e7e44fb91de6da5666a8979/study/grading",
+   "version": "9d1d802925fd1e1b4e7e44fb91de6da5666a8979",
    "description": "The judges' instructions, the blinding instructions and the marking guides as given to the judges.",
    "licence": "MIT",
    "availability": {
@@ -4790,8 +4794,8 @@
   {
    "id": "A6",
    "kind": "data",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/b6df367bfd776e70ce73d4e3ca5737e9bd27dcf0/lab/runs",
-   "version": "b6df367bfd776e70ce73d4e3ca5737e9bd27dcf0",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/a415627f57a3ef8920e5e1d28c8beeb9f709f118/lab/runs",
+   "version": "a415627f57a3ef8920e5e1d28c8beeb9f709f118",
    "description": "The lab record's runs: each chat's transcript as taken in (runs RN17 to RN27, chats/), the masked answers and the answer key (RN28, RN55), and the judges' outputs and grades (RN29, RN34, RN56, RN58).",
    "licence": "MIT",
    "availability": {
@@ -4801,8 +4805,8 @@
   {
    "id": "A7",
    "kind": "data",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/f3c375351cda2fef1137d01ad11d7424130983c5/study/attachments",
-   "version": "f3c375351cda2fef1137d01ad11d7424130983c5",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/9d1d802925fd1e1b4e7e44fb91de6da5666a8979/study/attachments",
+   "version": "9d1d802925fd1e1b4e7e44fb91de6da5666a8979",
    "description": "The files attached in the chats: each paper's PDF and its claimset's reading view.",
    "licence": "MIT",
    "availability": {
@@ -4812,8 +4816,8 @@
   {
    "id": "A8",
    "kind": "protocol",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/f3c375351cda2fef1137d01ad11d7424130983c5/study/claimset-vs-pdf-plan.md",
-   "version": "f3c375351cda2fef1137d01ad11d7424130983c5",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/9d1d802925fd1e1b4e7e44fb91de6da5666a8979/study/claimset-vs-pdf-plan.md",
+   "version": "9d1d802925fd1e1b4e7e44fb91de6da5666a8979",
    "description": "The study's plan as approved, with its revisions, limitations stated in advance and analysis plan.",
    "licence": "MIT",
    "availability": {
@@ -5023,6 +5027,21 @@
    "description": "Bang's blinding index of each grader's guesses of the condition of masked answers, for answers from the PDF (open circles) and from the claimset (filled circles), where 0 means guesses no better than chance and the dashed line marks the plan's threshold of 0.2. The Fable judge lies above the threshold for both conditions, while the Mistral judge lies close to 0.",
    "shows": [
     "E9.T2"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A22",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "files/input-tokens.png",
+   "version": "sha256:41a61a43f16687a2b31444836dc5ea2e281db0080cc2df7616e8562d4e822e70",
+   "description": "Input tokens of the file attached in the chats for each of the five papers, counted by Mistral's API: the paper's PDF (open circles) and its claimset's reading view (filled circles), with the claimset's tokens over the PDF's written beside each pair. The claimset takes fewer tokens than the PDF for four of the five papers, about half for the multi-step estimators paper, and about as many as the PDF for the paper of Grundy et al.",
+   "shows": [
+    "E10.T1"
    ],
    "licence": "CC-BY-4.0",
    "availability": {

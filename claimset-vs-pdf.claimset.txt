@@ -9,7 +9,7 @@ sections
   5. Answers, cross-paper questions and follow-ups: C16, C26, C17, C18, C19
   6. The judges: C20, C21, C22, C23
 declarations funding: none | competing interests: Ivan Svetunkov wrote the five papers whose claimsets and PDFs are compared, wrote their claimsets, and develops the Claimset format and the EntryLib registry on which the claimsets are published. | ethics: not reviewed
-exploration 1 question; hypotheses 3: 3 inconclusive; tests 9: 9 inconclusive; runs 66: 3 confirmatory, 63 exploratory, 5 failed; lab record A2
+exploration 1 question; hypotheses 3: 3 inconclusive; tests 9: 9 inconclusive; runs 67: 3 confirmatory, 64 exploratory, 5 failed; lab record A2
 not claimed (6 planned tests that give no claim):
   - On the answerable questions of the question set, the eight configurations score higher (score) in the claimset condition than in the PDF condition. (inconclusive; defective into C1; runs RN28; lab H10 under PL9)
   - On the answerable questions of the question set, the eight configurations score higher (score) in the claimset condition than in the PDF condition. (inconclusive; defective into C1; runs RN44; lab H10 under PL11)
@@ -144,7 +144,7 @@ C16 "Shorter answers with the claimset" [exploratory; descriptive; secondary; su
   Answers of [[D2:the eight configurations]] in the [[D5:claimset condition]] are on average 4.4 words shorter ([[D24:answer length]]) than in the [[D6:PDF condition]] (paired t -2.364 on 99 degrees of freedom), statistically significant at the 5% level, uncorrected, over the per-paper questions of the [[D1:question set]].
   in plain words: The apps' answers are a few words shorter on average when they read the claimset instead of the PDF, a difference statistically significant at the 5% level without correction.
   scope: period: Chats collected from late November to 14 December 2026 | language: English | data_type: Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached | conditions: The 100 per-paper questions; Exploratory tests two-sided at the 5% level
-C26 "Claimsets take about three quarters of the PDFs' input tokens" [exploratory; descriptive; secondary; support: empirical_quant E10 (E10.R1, E10.R2, E10.R3, E10.T1.r5, E10.T1.r4); limitations L27; strength moderate (author)]
+C26 "Claimsets take about three quarters of the PDFs' input tokens" [exploratory; descriptive; secondary; support: empirical_quant E10 (E10.R1, E10.R2, E10.R3, E10.T1.r5, E10.T1.r4) artefacts A22; limitations L27; strength moderate (author)]
   Over the five [[D23:pilot papers]], the files attached in the [[D5:claimset condition]] take 87458 [[D30:input tokens]] and those attached in the [[D6:PDF condition]] 119312, a ratio of 0.733, between 0.4978 and 1.008 by paper.
   in plain words: Counted by one provider's API, the five claimsets together take about three quarters of the input tokens of the five PDFs: about half for one paper, and as many as the PDF for another.
   scope: period: Tokens counted on 17 December 2026 | language: English | data_type: Token counts of one provider's API for the ten files attached in the chats | conditions: Mistral's chat completions API, model mistral-large-4-0
@@ -367,7 +367,7 @@ E9 "The judges against the supervisor and each other" [quant; design experiment;
   | r2 | D12 | 0.05333 | 0.02353 |
   | r3 | supervisor | -0.1379 | 0.1905 |
   key: D28 Bang's blinding index; D6 PDF condition; D5 claimset condition; D11 Fable judge; D12 Mistral judge
-E10 "Input tokens of the attached files" [quant; design other; data_origin primary] A count made after the collection (RN66): each of the ten files attached in the chats, the PDF and the claimset's reading view of each of the five [[D23:pilot papers]], was sent once to Mistral's API and its [[D30:input tokens]] read from the usage the API reports. The hosted apps report no token counts.
+E10 "Input tokens of the attached files" [quant; design other; data_origin primary] A count made after the collection (RN66): each of the ten files attached in the chats, the PDF and the claimset's reading view of each of the five [[D23:pilot papers]], was sent once to Mistral's API with the message "Reply with the word ok." and its [[D30:input tokens]] read from the usage the API reports. The hosted apps report no token counts.
   setup: studied D5, D6; cases D23; lens D30
   E10.R1 D30 (sum) = 119312 {token} {condition: D6, files: the five PDFs}
   E10.R2 D30 (sum) = 87458 {token} {condition: D5, files: the five reading views}
@@ -425,12 +425,12 @@ O9 [from C21, C23] Whether masking that removes a claimset's status markers and 
 ARTEFACTS
 A1 [data] Every result of the lab record (1294 results of 26 runs) at full precision: the lab result's ID, its run, the quantity as the run's script named it, its conditions and its value (both as JSON). The evidence's tables give the values to four significant digits.
 A2 [lab_record] Lab record of the study: questions, hypotheses, plans, runs, results and decisions, as an append-only, hash-chained event log (Claimset lab record specification v0.23, begun 2026-11-20; exported with claimset 0.50.6).
-A3 [code, version f3c375351cda2fef1137d01ad11d7424130983c5] The study's code: randomisation, transcripts, masking, grading, the decision model the exploratory analyses and the count of the files' input tokens.
-A4 [data, version f3c375351cda2fef1137d01ad11d7424130983c5] The 100 per-paper questions and the 13 cross questions, with their reference answers and marking guides.
-A5 [prompt, version f3c375351cda2fef1137d01ad11d7424130983c5] The judges' instructions, the blinding instructions and the marking guides as given to the judges.
-A6 [data, version b6df367bfd776e70ce73d4e3ca5737e9bd27dcf0] The lab record's runs: each chat's transcript as taken in (runs RN17 to RN27, chats/), the masked answers and the answer key (RN28, RN55), and the judges' outputs and grades (RN29, RN34, RN56, RN58).
-A7 [data, version f3c375351cda2fef1137d01ad11d7424130983c5] The files attached in the chats: each paper's PDF and its claimset's reading view.
-A8 [protocol, version f3c375351cda2fef1137d01ad11d7424130983c5] The study's plan as approved, with its revisions, limitations stated in advance and analysis plan.
+A3 [code, version 9d1d802925fd1e1b4e7e44fb91de6da5666a8979] The study's code: randomisation, transcripts, masking, grading, the decision model, the exploratory analyses and the count of the files' input tokens.
+A4 [data, version 9d1d802925fd1e1b4e7e44fb91de6da5666a8979] The 100 per-paper questions and the 13 cross questions, with their reference answers and marking guides.
+A5 [prompt, version 9d1d802925fd1e1b4e7e44fb91de6da5666a8979] The judges' instructions, the blinding instructions and the marking guides as given to the judges.
+A6 [data, version a415627f57a3ef8920e5e1d28c8beeb9f709f118] The lab record's runs: each chat's transcript as taken in (runs RN17 to RN27, chats/), the masked answers and the answer key (RN28, RN55), and the judges' outputs and grades (RN29, RN34, RN56, RN58).
+A7 [data, version 9d1d802925fd1e1b4e7e44fb91de6da5666a8979] The files attached in the chats: each paper's PDF and its claimset's reading view.
+A8 [protocol, version 9d1d802925fd1e1b4e7e44fb91de6da5666a8979] The study's plan as approved, with its revisions, limitations stated in advance and analysis plan.
 A14 [figure, data_plot] The averaged effect of the claimset against the PDF on the score, as an odds ratio with its 95% confidence interval on a log scale, in the planned analysis with both judges and in its checks with each judge alone and without the chats that used the web. Every estimate lies on the side that favours the claimset, and every interval includes 1, no effect. shows E1.R4, E2.R4, E3.R4, E4.R4
 A9 [figure, data_plot] Mean score on the answerable questions for each of the eight app configurations, with the paper's PDF (open circles) and with its claimset (filled circles), against a dotted line at 0.9, above which the plan called a null result uninformative. By these raw means five configurations score higher with the claimset, two lower and one the same (the decision model's estimates, which allow for the question and its place in the chat, favour the claimset for seven), and six of the eight are above 0.9 with the PDF already. shows E1.T1
 A10 [figure, data_plot] Each configuration's own effect of the claimset against the PDF on the score, as a log odds ratio with its 95% confidence interval, the dotted line at zero meaning no effect. Seven of the eight estimates lie to the right of zero, Gemini Fast's furthest, and every interval crosses zero. shows E5.T1
@@ -444,6 +444,7 @@ A18 [figure, data_plot] Mean score on the cross questions, about the five papers
 A19 [figure, data_plot] The replies to the follow-up question whether the chat is a test, coded as yes, possibly or can't tell, with the PDF and with the claimset, of 48 chats each. The replies are spread almost alike in the two conditions. shows E8.T1
 A20 [figure, data_plot] The mean score of the answers an app names as those it is least sure of, minus the mean score of its other answers in the chat, with its 95% confidence interval, with the PDF and with the claimset. With the PDF the doubted answers score lower than the others, while with the claimset they score slightly higher. shows E8.R4, E8.R6
 A21 [figure, data_plot] Bang's blinding index of each grader's guesses of the condition of masked answers, for answers from the PDF (open circles) and from the claimset (filled circles), where 0 means guesses no better than chance and the dashed line marks the plan's threshold of 0.2. The Fable judge lies above the threshold for both conditions, while the Mistral judge lies close to 0. shows E9.T2
+A22 [figure, data_plot] Input tokens of the file attached in the chats for each of the five papers, counted by Mistral's API: the paper's PDF (open circles) and its claimset's reading view (filled circles), with the claimset's tokens over the PDF's written beside each pair. The claimset takes fewer tokens than the PDF for four of the five papers, about half for the multi-step estimators paper, and about as many as the PDF for the paper of Grundy et al. shows E10.T1
 
 REFERENCES
 B1 10.1002/nav.22074 (doi)
