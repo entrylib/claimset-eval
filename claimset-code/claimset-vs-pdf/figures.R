@@ -1,14 +1,15 @@
 # claimset-vs-pdf: the claimset's figures, drawn from the recorded results of runs RN47 (planned analysis),
 # RN48, RN52 and RN50 (its checks), RN60
 # (exploration of the score effect), RN62 (question type, answer length, cross questions), RN49 (web use), RN59
-# (follow-up questions) and RN40 and RN43 (blinding checks).
+# (follow-up questions), RN40 and RN43 (blinding checks) and RN66 (input tokens).
 #
 #   Rscript figures.R RUNS_DIR [OUT_DIR]
 #
 # OUT_DIR defaults to $CLAIMSET_RUN_DIR, the directory of the lab run that draws them.
 # Writes averaged-effect.png, invented-and-overreach.png, planned-tests-in-checks.png, web-use.png,
 # cross-questions.png, test-suspected.png, doubted-answers.png, blinding-index.png, score-by-configuration.png,
-# effect-by-configuration.png, effect-by-paper.png, score-by-question-type.png and answer-length.png. Base graphics; jsonlite reads the results' conditions.
+# effect-by-configuration.png, effect-by-paper.png, score-by-question-type.png, answer-length.png and
+# input-tokens.png. Base graphics; jsonlite reads the results' conditions.
 suppressMessages(library(jsonlite))
 args <- commandArgs(TRUE)
 runs <- args[1]; out <- if (length(args) > 1) args[2] else Sys.getenv("CLAIMSET_RUN_DIR")
@@ -239,4 +240,22 @@ abline(v = 0, lty = 3); abline(v = 0.2, lty = 2, col = "grey45")
 text(0.2, 3.45, "threshold, 0.2", pos = 4, cex = 0.8)
 points(bi[, 2], y, pch = 19, col = CS); points(bi[, 1], y, pch = 1, col = PDF, cex = 1.5)
 legend2("bottomright")
+invisible(dev.off())
+
+# 14. Input tokens of the attached file, PDF and claimset, by paper (C26)
+r66 <- results("RN66")
+TPAPERS <- c("complex-exponential-smoothing", "vector-exponential-smoothing", "staying-positive",
+             "forecast-model-inadequacies", "multi-step-estimators")
+tk <- t(sapply(TPAPERS, function(p) c(
+  value(pick(r66, "input tokens of the attached file", paper = p, condition = "pdf")),
+  value(pick(r66, "input tokens of the attached file", paper = p, condition = "claimset")))))
+png1("input-tokens.png", h = 3.4, left = 14)
+y <- rev(seq_along(TPAPERS))
+plot(NA, xlim = c(0, 32000), ylim = c(0.5, length(y) + 0.5), yaxt = "n", ylab = "",
+     xlab = "Input tokens of the attached file (Mistral Large)", main = "Input tokens of the PDF and of the claimset, by paper")
+axis(2, y, PNAMES, tick = FALSE)
+segments(tk[, 1], y, tk[, 2], y, col = "grey70")
+points(tk[, 2], y, pch = 19, col = CS); points(tk[, 1], y, pch = 1, col = PDF, cex = 1.5)
+text(pmax(tk[, 1], tk[, 2]), y, sprintf("%.2f", tk[, 2] / tk[, 1]), pos = 4, cex = 0.8, col = "grey30")
+legend2("bottomleft")
 invisible(dev.off())
