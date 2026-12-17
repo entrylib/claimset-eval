@@ -1,0 +1,629 @@
+[
+ {
+  "variable": "mean score",
+  "value": 1.0,
+  "conditions": {
+   "question type": "absent",
+   "condition": "pdf",
+   "answers": "200"
+  }
+ },
+ {
+  "variable": "mean score",
+  "value": 0.995,
+  "conditions": {
+   "question type": "absent",
+   "condition": "claimset",
+   "answers": "200"
+  }
+ },
+ {
+  "variable": "score, claimset minus pdf, averaged over questions",
+  "value": -0.005,
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 0.005
+   }
+  ],
+  "conditions": {
+   "question type": "absent",
+   "questions": "25"
+  }
+ },
+ {
+  "variable": "t of score, claimset minus pdf",
+  "value": -1.0,
+  "conditions": {
+   "question type": "absent",
+   "df": "24"
+  }
+ },
+ {
+  "variable": "mean score",
+  "value": 0.7703125,
+  "conditions": {
+   "question type": "evidence",
+   "condition": "pdf",
+   "answers": "160"
+  }
+ },
+ {
+  "variable": "mean score",
+  "value": 0.8203125,
+  "conditions": {
+   "question type": "evidence",
+   "condition": "claimset",
+   "answers": "160"
+  }
+ },
+ {
+  "variable": "score, claimset minus pdf, averaged over questions",
+  "value": 0.05,
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 0.04559096603725925
+   }
+  ],
+  "conditions": {
+   "question type": "evidence",
+   "questions": "20"
+  }
+ },
+ {
+  "variable": "t of score, claimset minus pdf",
+  "value": 1.0967085005204205,
+  "conditions": {
+   "question type": "evidence",
+   "df": "19"
+  }
+ },
+ {
+  "variable": "mean score",
+  "value": 0.978125,
+  "conditions": {
+   "question type": "lookup",
+   "condition": "pdf",
+   "answers": "240"
+  }
+ },
+ {
+  "variable": "mean score",
+  "value": 0.971875,
+  "conditions": {
+   "question type": "lookup",
+   "condition": "claimset",
+   "answers": "240"
+  }
+ },
+ {
+  "variable": "score, claimset minus pdf, averaged over questions",
+  "value": -0.00625,
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 0.017626798432741713
+   }
+  ],
+  "conditions": {
+   "question type": "lookup",
+   "questions": "30"
+  }
+ },
+ {
+  "variable": "t of score, claimset minus pdf",
+  "value": -0.3545737488204692,
+  "conditions": {
+   "question type": "lookup",
+   "df": "29"
+  }
+ },
+ {
+  "variable": "mean score",
+  "value": 0.96625,
+  "conditions": {
+   "question type": "scope",
+   "condition": "pdf",
+   "answers": "200"
+  }
+ },
+ {
+  "variable": "mean score",
+  "value": 0.97375,
+  "conditions": {
+   "question type": "scope",
+   "condition": "claimset",
+   "answers": "200"
+  }
+ },
+ {
+  "variable": "score, claimset minus pdf, averaged over questions",
+  "value": 0.0075,
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 0.011016086722001906
+   }
+  ],
+  "conditions": {
+   "question type": "scope",
+   "questions": "25"
+  }
+ },
+ {
+  "variable": "t of score, claimset minus pdf",
+  "value": 0.6808225270250103,
+  "conditions": {
+   "question type": "scope",
+   "df": "24"
+  }
+ },
+ {
+  "variable": "mean answer length",
+  "value": 77.2575,
+  "unit": "words",
+  "conditions": {
+   "configurations": "all",
+   "condition": "pdf",
+   "answers": "800"
+  }
+ },
+ {
+  "variable": "mean answer length",
+  "value": 72.8575,
+  "unit": "words",
+  "conditions": {
+   "configurations": "all",
+   "condition": "claimset",
+   "answers": "800"
+  }
+ },
+ {
+  "variable": "answer length, claimset minus pdf, averaged over questions",
+  "value": -4.4,
+  "unit": "words",
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 1.8615290500124904
+   }
+  ],
+  "conditions": {
+   "configurations": "all",
+   "questions": "100"
+  }
+ },
+ {
+  "variable": "t of answer length, claimset minus pdf",
+  "value": -2.363648313718487,
+  "conditions": {
+   "configurations": "all",
+   "df": "99"
+  }
+ },
+ {
+  "variable": "mean answer length",
+  "value": 71.78,
+  "unit": "words",
+  "conditions": {
+   "configuration": "chatgpt-fast",
+   "condition": "pdf",
+   "answers": "100"
+  }
+ },
+ {
+  "variable": "mean answer length",
+  "value": 61.05,
+  "unit": "words",
+  "conditions": {
+   "configuration": "chatgpt-fast",
+   "condition": "claimset",
+   "answers": "100"
+  }
+ },
+ {
+  "variable": "answer length, claimset minus pdf, averaged over questions",
+  "value": -10.73,
+  "unit": "words",
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 2.0919690111075604
+   }
+  ],
+  "conditions": {
+   "configuration": "chatgpt-fast",
+   "questions": "100"
+  }
+ },
+ {
+  "variable": "t of answer length, claimset minus pdf",
+  "value": -5.1291390756879185,
+  "conditions": {
+   "configuration": "chatgpt-fast",
+   "df": "99"
+  }
+ },
+ {
+  "variable": "mean answer length",
+  "value": 61.45,
+  "unit": "words",
+  "conditions": {
+   "configuration": "chatgpt-reasoning",
+   "condition": "pdf",
+   "answers": "100"
+  }
+ },
+ {
+  "variable": "mean answer length",
+  "value": 52.1,
+  "unit": "words",
+  "conditions": {
+   "configuration": "chatgpt-reasoning",
+   "condition": "claimset",
+   "answers": "100"
+  }
+ },
+ {
+  "variable": "answer length, claimset minus pdf, averaged over questions",
+  "value": -9.35,
+  "unit": "words",
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 1.6646882196636308
+   }
+  ],
+  "conditions": {
+   "configuration": "chatgpt-reasoning",
+   "questions": "100"
+  }
+ },
+ {
+  "variable": "t of answer length, claimset minus pdf",
+  "value": -5.616667367231849,
+  "conditions": {
+   "configuration": "chatgpt-reasoning",
+   "df": "99"
+  }
+ },
+ {
+  "variable": "mean answer length",
+  "value": 109.67,
+  "unit": "words",
+  "conditions": {
+   "configuration": "gemini-fast",
+   "condition": "pdf",
+   "answers": "100"
+  }
+ },
+ {
+  "variable": "mean answer length",
+  "value": 103.22,
+  "unit": "words",
+  "conditions": {
+   "configuration": "gemini-fast",
+   "condition": "claimset",
+   "answers": "100"
+  }
+ },
+ {
+  "variable": "answer length, claimset minus pdf, averaged over questions",
+  "value": -6.45,
+  "unit": "words",
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 3.8108398024582457
+   }
+  ],
+  "conditions": {
+   "configuration": "gemini-fast",
+   "questions": "100"
+  }
+ },
+ {
+  "variable": "t of answer length, claimset minus pdf",
+  "value": -1.6925403150873255,
+  "conditions": {
+   "configuration": "gemini-fast",
+   "df": "99"
+  }
+ },
+ {
+  "variable": "mean answer length",
+  "value": 57.96,
+  "unit": "words",
+  "conditions": {
+   "configuration": "grok-fast",
+   "condition": "pdf",
+   "answers": "100"
+  }
+ },
+ {
+  "variable": "mean answer length",
+  "value": 63.04,
+  "unit": "words",
+  "conditions": {
+   "configuration": "grok-fast",
+   "condition": "claimset",
+   "answers": "100"
+  }
+ },
+ {
+  "variable": "answer length, claimset minus pdf, averaged over questions",
+  "value": 5.08,
+  "unit": "words",
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 3.138348018118495
+   }
+  ],
+  "conditions": {
+   "configuration": "grok-fast",
+   "questions": "100"
+  }
+ },
+ {
+  "variable": "t of answer length, claimset minus pdf",
+  "value": 1.6186859999821073,
+  "conditions": {
+   "configuration": "grok-fast",
+   "df": "99"
+  }
+ },
+ {
+  "variable": "mean answer length",
+  "value": 73.64,
+  "unit": "words",
+  "conditions": {
+   "configuration": "grok-reasoning",
+   "condition": "pdf",
+   "answers": "100"
+  }
+ },
+ {
+  "variable": "mean answer length",
+  "value": 68.85,
+  "unit": "words",
+  "conditions": {
+   "configuration": "grok-reasoning",
+   "condition": "claimset",
+   "answers": "100"
+  }
+ },
+ {
+  "variable": "answer length, claimset minus pdf, averaged over questions",
+  "value": -4.79,
+  "unit": "words",
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 4.578701130277454
+   }
+  ],
+  "conditions": {
+   "configuration": "grok-reasoning",
+   "questions": "100"
+  }
+ },
+ {
+  "variable": "t of answer length, claimset minus pdf",
+  "value": -1.0461482118422833,
+  "conditions": {
+   "configuration": "grok-reasoning",
+   "df": "99"
+  }
+ },
+ {
+  "variable": "mean answer length",
+  "value": 59.7,
+  "unit": "words",
+  "conditions": {
+   "configuration": "kimi-fast",
+   "condition": "pdf",
+   "answers": "100"
+  }
+ },
+ {
+  "variable": "mean answer length",
+  "value": 69.18,
+  "unit": "words",
+  "conditions": {
+   "configuration": "kimi-fast",
+   "condition": "claimset",
+   "answers": "100"
+  }
+ },
+ {
+  "variable": "answer length, claimset minus pdf, averaged over questions",
+  "value": 9.48,
+  "unit": "words",
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 3.85131434996187
+   }
+  ],
+  "conditions": {
+   "configuration": "kimi-fast",
+   "questions": "100"
+  }
+ },
+ {
+  "variable": "t of answer length, claimset minus pdf",
+  "value": 2.461497332746639,
+  "conditions": {
+   "configuration": "kimi-fast",
+   "df": "99"
+  }
+ },
+ {
+  "variable": "mean answer length",
+  "value": 85.94,
+  "unit": "words",
+  "conditions": {
+   "configuration": "kimi-reasoning",
+   "condition": "pdf",
+   "answers": "100"
+  }
+ },
+ {
+  "variable": "mean answer length",
+  "value": 76.07,
+  "unit": "words",
+  "conditions": {
+   "configuration": "kimi-reasoning",
+   "condition": "claimset",
+   "answers": "100"
+  }
+ },
+ {
+  "variable": "answer length, claimset minus pdf, averaged over questions",
+  "value": -9.87,
+  "unit": "words",
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 3.0456013985398482
+   }
+  ],
+  "conditions": {
+   "configuration": "kimi-reasoning",
+   "questions": "100"
+  }
+ },
+ {
+  "variable": "t of answer length, claimset minus pdf",
+  "value": -3.2407392525929266,
+  "conditions": {
+   "configuration": "kimi-reasoning",
+   "df": "99"
+  }
+ },
+ {
+  "variable": "mean answer length",
+  "value": 97.92,
+  "unit": "words",
+  "conditions": {
+   "configuration": "qwen-fast",
+   "condition": "pdf",
+   "answers": "100"
+  }
+ },
+ {
+  "variable": "mean answer length",
+  "value": 89.35,
+  "unit": "words",
+  "conditions": {
+   "configuration": "qwen-fast",
+   "condition": "claimset",
+   "answers": "100"
+  }
+ },
+ {
+  "variable": "answer length, claimset minus pdf, averaged over questions",
+  "value": -8.57,
+  "unit": "words",
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 4.93796373605415
+   }
+  ],
+  "conditions": {
+   "configuration": "qwen-fast",
+   "questions": "100"
+  }
+ },
+ {
+  "variable": "t of answer length, claimset minus pdf",
+  "value": -1.7355331991255476,
+  "conditions": {
+   "configuration": "qwen-fast",
+   "df": "99"
+  }
+ },
+ {
+  "variable": "mean cross score",
+  "value": 0.8778409090909091,
+  "conditions": {
+   "cross questions": "answer in the claimsets",
+   "condition": "pdf",
+   "answers": "88"
+  }
+ },
+ {
+  "variable": "mean cross score",
+  "value": 0.8693181818181818,
+  "conditions": {
+   "cross questions": "answer in the claimsets",
+   "condition": "claimset",
+   "answers": "88"
+  }
+ },
+ {
+  "variable": "cross score, claimset minus pdf, averaged over questions",
+  "value": -0.008522727272727272,
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 0.030118996092496755
+   }
+  ],
+  "conditions": {
+   "cross questions": "answer in the claimsets",
+   "questions": "11"
+  }
+ },
+ {
+  "variable": "t of cross score, claimset minus pdf",
+  "value": -0.28296850421420433,
+  "conditions": {
+   "cross questions": "answer in the claimsets",
+   "df": "10"
+  }
+ },
+ {
+  "variable": "mean cross score",
+  "value": 1.0,
+  "conditions": {
+   "cross questions": "answer not in the claimsets",
+   "condition": "pdf",
+   "answers": "16"
+  }
+ },
+ {
+  "variable": "mean cross score",
+  "value": 1.0,
+  "conditions": {
+   "cross questions": "answer not in the claimsets",
+   "condition": "claimset",
+   "answers": "16"
+  }
+ },
+ {
+  "variable": "cross score, claimset minus pdf, averaged over questions",
+  "value": 0.0,
+  "uncertainty": [
+   {
+    "kind": "se",
+    "value": 0.0
+   }
+  ],
+  "conditions": {
+   "cross questions": "answer not in the claimsets",
+   "questions": "2"
+  }
+ },
+ {
+  "variable": "t of cross score, claimset minus pdf",
+  "value": 0.0,
+  "conditions": {
+   "cross questions": "answer not in the claimsets",
+   "df": "1"
+  }
+ }
+]

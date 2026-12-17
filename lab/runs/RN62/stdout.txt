@@ -1,0 +1,60 @@
+mean score 1.0 {'question type': 'absent', 'condition': 'pdf', 'answers': '200'}
+mean score 0.995 {'question type': 'absent', 'condition': 'claimset', 'answers': '200'}
+score, claimset minus pdf, averaged over questions -0.005 {'question type': 'absent', 'questions': '25'}
+t of score, claimset minus pdf -1.0 {'question type': 'absent', 'df': '24'}
+mean score 0.77 {'question type': 'evidence', 'condition': 'pdf', 'answers': '160'}
+mean score 0.82 {'question type': 'evidence', 'condition': 'claimset', 'answers': '160'}
+score, claimset minus pdf, averaged over questions 0.05 {'question type': 'evidence', 'questions': '20'}
+t of score, claimset minus pdf 1.097 {'question type': 'evidence', 'df': '19'}
+mean score 0.978 {'question type': 'lookup', 'condition': 'pdf', 'answers': '240'}
+mean score 0.972 {'question type': 'lookup', 'condition': 'claimset', 'answers': '240'}
+score, claimset minus pdf, averaged over questions -0.006 {'question type': 'lookup', 'questions': '30'}
+t of score, claimset minus pdf -0.355 {'question type': 'lookup', 'df': '29'}
+mean score 0.966 {'question type': 'scope', 'condition': 'pdf', 'answers': '200'}
+mean score 0.974 {'question type': 'scope', 'condition': 'claimset', 'answers': '200'}
+score, claimset minus pdf, averaged over questions 0.007 {'question type': 'scope', 'questions': '25'}
+t of score, claimset minus pdf 0.681 {'question type': 'scope', 'df': '24'}
+mean answer length 77.257 {'configurations': 'all', 'condition': 'pdf', 'answers': '800'}
+mean answer length 72.858 {'configurations': 'all', 'condition': 'claimset', 'answers': '800'}
+answer length, claimset minus pdf, averaged over questions -4.4 {'configurations': 'all', 'questions': '100'}
+t of answer length, claimset minus pdf -2.364 {'configurations': 'all', 'df': '99'}
+mean answer length 71.78 {'configuration': 'chatgpt-fast', 'condition': 'pdf', 'answers': '100'}
+mean answer length 61.05 {'configuration': 'chatgpt-fast', 'condition': 'claimset', 'answers': '100'}
+answer length, claimset minus pdf, averaged over questions -10.73 {'configuration': 'chatgpt-fast', 'questions': '100'}
+t of answer length, claimset minus pdf -5.129 {'configuration': 'chatgpt-fast', 'df': '99'}
+mean answer length 61.45 {'configuration': 'chatgpt-reasoning', 'condition': 'pdf', 'answers': '100'}
+mean answer length 52.1 {'configuration': 'chatgpt-reasoning', 'condition': 'claimset', 'answers': '100'}
+answer length, claimset minus pdf, averaged over questions -9.35 {'configuration': 'chatgpt-reasoning', 'questions': '100'}
+t of answer length, claimset minus pdf -5.617 {'configuration': 'chatgpt-reasoning', 'df': '99'}
+mean answer length 109.67 {'configuration': 'gemini-fast', 'condition': 'pdf', 'answers': '100'}
+mean answer length 103.22 {'configuration': 'gemini-fast', 'condition': 'claimset', 'answers': '100'}
+answer length, claimset minus pdf, averaged over questions -6.45 {'configuration': 'gemini-fast', 'questions': '100'}
+t of answer length, claimset minus pdf -1.693 {'configuration': 'gemini-fast', 'df': '99'}
+mean answer length 57.96 {'configuration': 'grok-fast', 'condition': 'pdf', 'answers': '100'}
+mean answer length 63.04 {'configuration': 'grok-fast', 'condition': 'claimset', 'answers': '100'}
+answer length, claimset minus pdf, averaged over questions 5.08 {'configuration': 'grok-fast', 'questions': '100'}
+t of answer length, claimset minus pdf 1.619 {'configuration': 'grok-fast', 'df': '99'}
+mean answer length 73.64 {'configuration': 'grok-reasoning', 'condition': 'pdf', 'answers': '100'}
+mean answer length 68.85 {'configuration': 'grok-reasoning', 'condition': 'claimset', 'answers': '100'}
+answer length, claimset minus pdf, averaged over questions -4.79 {'configuration': 'grok-reasoning', 'questions': '100'}
+t of answer length, claimset minus pdf -1.046 {'configuration': 'grok-reasoning', 'df': '99'}
+mean answer length 59.7 {'configuration': 'kimi-fast', 'condition': 'pdf', 'answers': '100'}
+mean answer length 69.18 {'configuration': 'kimi-fast', 'condition': 'claimset', 'answers': '100'}
+answer length, claimset minus pdf, averaged over questions 9.48 {'configuration': 'kimi-fast', 'questions': '100'}
+t of answer length, claimset minus pdf 2.461 {'configuration': 'kimi-fast', 'df': '99'}
+mean answer length 85.94 {'configuration': 'kimi-reasoning', 'condition': 'pdf', 'answers': '100'}
+mean answer length 76.07 {'configuration': 'kimi-reasoning', 'condition': 'claimset', 'answers': '100'}
+answer length, claimset minus pdf, averaged over questions -9.87 {'configuration': 'kimi-reasoning', 'questions': '100'}
+t of answer length, claimset minus pdf -3.241 {'configuration': 'kimi-reasoning', 'df': '99'}
+mean answer length 97.92 {'configuration': 'qwen-fast', 'condition': 'pdf', 'answers': '100'}
+mean answer length 89.35 {'configuration': 'qwen-fast', 'condition': 'claimset', 'answers': '100'}
+answer length, claimset minus pdf, averaged over questions -8.57 {'configuration': 'qwen-fast', 'questions': '100'}
+t of answer length, claimset minus pdf -1.736 {'configuration': 'qwen-fast', 'df': '99'}
+mean cross score 0.878 {'cross questions': 'answer in the claimsets', 'condition': 'pdf', 'answers': '88'}
+mean cross score 0.869 {'cross questions': 'answer in the claimsets', 'condition': 'claimset', 'answers': '88'}
+cross score, claimset minus pdf, averaged over questions -0.009 {'cross questions': 'answer in the claimsets', 'questions': '11'}
+t of cross score, claimset minus pdf -0.283 {'cross questions': 'answer in the claimsets', 'df': '10'}
+mean cross score 1.0 {'cross questions': 'answer not in the claimsets', 'condition': 'pdf', 'answers': '16'}
+mean cross score 1.0 {'cross questions': 'answer not in the claimsets', 'condition': 'claimset', 'answers': '16'}
+cross score, claimset minus pdf, averaged over questions 0.0 {'cross questions': 'answer not in the claimsets', 'questions': '2'}
+t of cross score, claimset minus pdf 0.0 {'cross questions': 'answer not in the claimsets', 'df': '1'}
