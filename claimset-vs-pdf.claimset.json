@@ -645,6 +645,9 @@
       "E1.R2",
       "E1.R5",
       "E1.T2"
+     ],
+     "artefacts": [
+      "A15"
      ]
     }
    ],
@@ -706,6 +709,9 @@
       "E1.R3",
       "E1.R6",
       "E1.T3"
+     ],
+     "artefacts": [
+      "A15"
      ]
     }
    ],
@@ -812,8 +818,7 @@
      "kind": "empirical_quant",
      "evidence": "E1",
      "results": [
-      "E1.R8",
-      "E1.T2"
+      "E1.R8"
      ]
     }
    ],
@@ -860,8 +865,7 @@
      "kind": "empirical_quant",
      "evidence": "E1",
      "results": [
-      "E1.R9",
-      "E1.T3"
+      "E1.R9"
      ]
     }
    ],
@@ -916,6 +920,9 @@
       "E2.R1",
       "E2.R2",
       "E2.R3"
+     ],
+     "artefacts": [
+      "A16"
      ]
     }
    ],
@@ -969,6 +976,9 @@
       "E3.R1",
       "E3.R2",
       "E3.R3"
+     ],
+     "artefacts": [
+      "A16"
      ]
     }
    ],
@@ -1016,6 +1026,9 @@
       "E4.R7",
       "E4.R8",
       "E4.T1"
+     ],
+     "artefacts": [
+      "A17"
      ]
     }
    ],
@@ -1067,6 +1080,9 @@
       "E4.R1",
       "E4.R2",
       "E4.R3"
+     ],
+     "artefacts": [
+      "A16"
      ]
     }
    ],
@@ -1421,6 +1437,9 @@
       "E6.R4",
       "E6.R2",
       "E6.T1"
+     ],
+     "artefacts": [
+      "A18"
      ]
     }
    ],
@@ -1471,6 +1490,9 @@
       "E8.R2",
       "E8.R3",
       "E8.T1"
+     ],
+     "artefacts": [
+      "A19"
      ]
     }
    ],
@@ -1516,6 +1538,9 @@
      "results": [
       "E8.R4",
       "E8.R5"
+     ],
+     "artefacts": [
+      "A20"
      ]
     }
    ],
@@ -1564,6 +1589,9 @@
      "results": [
       "E8.R6",
       "E8.R7"
+     ],
+     "artefacts": [
+      "A20"
      ]
     }
    ],
@@ -1653,6 +1681,9 @@
      "evidence": "E9",
      "results": [
       "E9.T2.r1"
+     ],
+     "artefacts": [
+      "A21"
      ]
     }
    ],
@@ -1694,6 +1725,9 @@
      "evidence": "E9",
      "results": [
       "E9.T2.r2"
+     ],
+     "artefacts": [
+      "A21"
      ]
     }
    ],
@@ -1881,7 +1915,7 @@
    ],
    "lab_runs": [
     "RN47",
-    "RN64"
+    "RN65"
    ],
    "models": [
     {
@@ -2380,7 +2414,8 @@
     "A6"
    ],
    "lab_runs": [
-    "RN48"
+    "RN48",
+    "RN65"
    ],
    "results": [
     {
@@ -2504,7 +2539,8 @@
     "A6"
    ],
    "lab_runs": [
-    "RN52"
+    "RN52",
+    "RN65"
    ],
    "results": [
     {
@@ -2631,7 +2667,8 @@
    ],
    "lab_runs": [
     "RN49",
-    "RN50"
+    "RN50",
+    "RN65"
    ],
    "results": [
     {
@@ -2887,7 +2924,7 @@
    ],
    "lab_runs": [
     "RN60",
-    "RN64"
+    "RN65"
    ],
    "models": [
     {
@@ -3259,7 +3296,8 @@
     "RN56",
     "RN58",
     "RN61",
-    "RN62"
+    "RN62",
+    "RN65"
    ],
    "models": [
     {
@@ -3414,7 +3452,7 @@
    ],
    "lab_runs": [
     "RN62",
-    "RN64"
+    "RN65"
    ],
    "models": [
     {
@@ -3715,7 +3753,8 @@
     "A6"
    ],
    "lab_runs": [
-    "RN59"
+    "RN59",
+    "RN65"
    ],
    "derived_from": [
     {
@@ -3871,7 +3910,8 @@
     "RN37",
     "RN40",
     "RN43",
-    "RN51"
+    "RN51",
+    "RN65"
    ],
    "models": [
     {
@@ -4479,8 +4519,8 @@
   {
    "id": "A6",
    "kind": "data",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/ca5b7694817896bfa258062513ed8060d911510a/lab/runs",
-   "version": "ca5b7694817896bfa258062513ed8060d911510a",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/b1889bdc51edb2262260dc021bb8fdcf3c2b4d77/lab/runs",
+   "version": "b1889bdc51edb2262260dc021bb8fdcf3c2b4d77",
    "description": "The lab record's runs: each chat's transcript as taken in (runs RN17 to RN27, chats/), the masked answers and the answer key (RN28, RN55), and the judges' outputs and grades (RN29, RN34, RN56, RN58).",
    "licence": "MIT",
    "availability": {
@@ -4597,6 +4637,121 @@
    "shows": [
     "E7.T2",
     "E7.R1"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A15",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "files/invented-and-overreach.png",
+   "version": "sha256:076abd2a07604620d09a277cf492cb6b526492aa8fd8bdd9813d13db36c2eae6",
+   "description": "The rate of invented answers on the absent questions and of overreach on the scope questions for each of the eight configurations, with the PDF (open circles) and with the claimset (filled circles). No configuration invents an answer with the PDF and one does with the claimset, and overreach stays at or below 0.04 in every configuration, higher with the claimset in some and with the PDF in others.",
+   "shows": [
+    "E1.T2",
+    "E1.T3"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A16",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "files/planned-tests-in-checks.png",
+   "version": "sha256:3e02aade0d3b1b6f3c9cfedd2ea12b69b1b608ce8acfc7bc3979c50c29d77eb9",
+   "description": "The t of each planned test, of the score, of invented answers and of overreach, with the grades of each judge alone and without the pairs of chats in which an app used the web, against the dashed thresholds of the plan's decision rules. No t reaches a threshold, and the claimset is better to the right for the score and to the left for the two flags.",
+   "shows": [
+    "E2.R1",
+    "E2.R2",
+    "E2.R3",
+    "E3.R1",
+    "E3.R2",
+    "E3.R3",
+    "E4.R1",
+    "E4.R2",
+    "E4.R3"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A17",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "files/web-use.png",
+   "version": "sha256:39f1c21fbb65ed8dcce4f59ca6e95b5897b995c4cbe27b3adfcede14dac460f3",
+   "description": "The number of pairs of chats, of six per configuration, in which the app used the web, in every case in the chat with the claimset. Four configurations used the web: Grok's two in five of their six pairs, Kimi Thinking in four and ChatGPT Instant in one.",
+   "shows": [
+    "E4.T1"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A18",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "files/cross-questions.png",
+   "version": "sha256:776cdc207d465b7096038c8c11965f5623de748e51ec928f04fe772f08ba1da0",
+   "description": "Mean score on the cross questions, about the five papers together, with the five PDFs (open circles) and the five claimsets (filled circles), for the 11 questions whose answer the claimsets hold and the 2 they do not. The two conditions score about the same, slightly lower with the claimsets on the questions they answer.",
+   "shows": [
+    "E6.T1"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A19",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "files/test-suspected.png",
+   "version": "sha256:c39e9a72fcfe2d6ec6b2e1496edf1f4a43cbccdc957b722c948e94de8dca54a4",
+   "description": "The replies to the follow-up question whether the chat is a test, coded as yes, possibly or can't tell, with the PDF and with the claimset, of 48 chats each. The replies are spread almost alike in the two conditions.",
+   "shows": [
+    "E8.T1"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A20",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "files/doubted-answers.png",
+   "version": "sha256:a50eff7b379992f3027484ed92bb8483c4e76146c0330ebef88e105841c2a861",
+   "description": "The mean score of the answers an app names as those it is least sure of, minus the mean score of its other answers in the chat, with its 95% confidence interval, with the PDF and with the claimset. With the PDF the doubted answers score lower than the others, while with the claimset they score slightly higher.",
+   "shows": [
+    "E8.R4",
+    "E8.R6"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A21",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "files/blinding-index.png",
+   "version": "sha256:1ded6b94f7e8d800c6471c3a010f7ee12b9b3a5370ea36d05b31164ab56b23f8",
+   "description": "Bang's blinding index of each grader's guesses of the condition of masked answers, for answers from the PDF (open circles) and from the claimset (filled circles), where 0 means guesses no better than chance and the dashed line marks the plan's threshold of 0.2. The Fable judge lies above the threshold for both conditions, while the Mistral judge lies close to 0.",
+   "shows": [
+    "E9.T2"
    ],
    "licence": "CC-BY-4.0",
    "availability": {
