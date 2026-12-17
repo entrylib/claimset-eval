@@ -1,0 +1,205 @@
+[
+ {
+  "variable": "input tokens of the attached file",
+  "value": 27110,
+  "unit": "tokens",
+  "conditions": {
+   "paper": "complex-exponential-smoothing",
+   "condition": "pdf",
+   "model": "mistral-large-4-0"
+  }
+ },
+ {
+  "variable": "input tokens of the attached file",
+  "value": 20132,
+  "unit": "tokens",
+  "conditions": {
+   "paper": "complex-exponential-smoothing",
+   "condition": "claimset",
+   "model": "mistral-large-4-0"
+  }
+ },
+ {
+  "variable": "pages of the PDF",
+  "value": 16,
+  "conditions": {
+   "paper": "complex-exponential-smoothing"
+  }
+ },
+ {
+  "variable": "input tokens of the claimset over those of the PDF",
+  "value": 0.7426042050903725,
+  "conditions": {
+   "paper": "complex-exponential-smoothing",
+   "model": "mistral-large-4-0"
+  }
+ },
+ {
+  "variable": "input tokens of the attached file",
+  "value": 16607,
+  "unit": "tokens",
+  "conditions": {
+   "paper": "forecast-model-inadequacies",
+   "condition": "pdf",
+   "model": "mistral-large-4-0"
+  }
+ },
+ {
+  "variable": "input tokens of the attached file",
+  "value": 16743,
+  "unit": "tokens",
+  "conditions": {
+   "paper": "forecast-model-inadequacies",
+   "condition": "claimset",
+   "model": "mistral-large-4-0"
+  }
+ },
+ {
+  "variable": "pages of the PDF",
+  "value": 12,
+  "conditions": {
+   "paper": "forecast-model-inadequacies"
+  }
+ },
+ {
+  "variable": "input tokens of the claimset over those of the PDF",
+  "value": 1.008189317757572,
+  "conditions": {
+   "paper": "forecast-model-inadequacies",
+   "model": "mistral-large-4-0"
+  }
+ },
+ {
+  "variable": "input tokens of the attached file",
+  "value": 28791,
+  "unit": "tokens",
+  "conditions": {
+   "paper": "multi-step-estimators",
+   "condition": "pdf",
+   "model": "mistral-large-4-0"
+  }
+ },
+ {
+  "variable": "input tokens of the attached file",
+  "value": 14331,
+  "unit": "tokens",
+  "conditions": {
+   "paper": "multi-step-estimators",
+   "condition": "claimset",
+   "model": "mistral-large-4-0"
+  }
+ },
+ {
+  "variable": "pages of the PDF",
+  "value": 37,
+  "conditions": {
+   "paper": "multi-step-estimators"
+  }
+ },
+ {
+  "variable": "input tokens of the claimset over those of the PDF",
+  "value": 0.4977597165780973,
+  "conditions": {
+   "paper": "multi-step-estimators",
+   "model": "mistral-large-4-0"
+  }
+ },
+ {
+  "variable": "input tokens of the attached file",
+  "value": 18920,
+  "unit": "tokens",
+  "conditions": {
+   "paper": "staying-positive",
+   "condition": "pdf",
+   "model": "mistral-large-4-0"
+  }
+ },
+ {
+  "variable": "input tokens of the attached file",
+  "value": 11961,
+  "unit": "tokens",
+  "conditions": {
+   "paper": "staying-positive",
+   "condition": "claimset",
+   "model": "mistral-large-4-0"
+  }
+ },
+ {
+  "variable": "pages of the PDF",
+  "value": 24,
+  "conditions": {
+   "paper": "staying-positive"
+  }
+ },
+ {
+  "variable": "input tokens of the claimset over those of the PDF",
+  "value": 0.6321881606765327,
+  "conditions": {
+   "paper": "staying-positive",
+   "model": "mistral-large-4-0"
+  }
+ },
+ {
+  "variable": "input tokens of the attached file",
+  "value": 27884,
+  "unit": "tokens",
+  "conditions": {
+   "paper": "vector-exponential-smoothing",
+   "condition": "pdf",
+   "model": "mistral-large-4-0"
+  }
+ },
+ {
+  "variable": "input tokens of the attached file",
+  "value": 24291,
+  "unit": "tokens",
+  "conditions": {
+   "paper": "vector-exponential-smoothing",
+   "condition": "claimset",
+   "model": "mistral-large-4-0"
+  }
+ },
+ {
+  "variable": "pages of the PDF",
+  "value": 37,
+  "conditions": {
+   "paper": "vector-exponential-smoothing"
+  }
+ },
+ {
+  "variable": "input tokens of the claimset over those of the PDF",
+  "value": 0.8711447425046621,
+  "conditions": {
+   "paper": "vector-exponential-smoothing",
+   "model": "mistral-large-4-0"
+  }
+ },
+ {
+  "variable": "input tokens of the attached files, all papers",
+  "value": 119312,
+  "unit": "tokens",
+  "conditions": {
+   "condition": "pdf",
+   "model": "mistral-large-4-0",
+   "papers": "5"
+  }
+ },
+ {
+  "variable": "input tokens of the attached files, all papers",
+  "value": 87458,
+  "unit": "tokens",
+  "conditions": {
+   "condition": "claimset",
+   "model": "mistral-large-4-0",
+   "papers": "5"
+  }
+ },
+ {
+  "variable": "input tokens of the claimsets over those of the PDFs, all papers",
+  "value": 0.7330193107147647,
+  "conditions": {
+   "model": "mistral-large-4-0",
+   "papers": "5"
+  }
+ }
+]
