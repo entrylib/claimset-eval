@@ -187,7 +187,7 @@
     ]
    }
   ],
-  "summary": "Claimsets are research papers written as structured records for AI models to read. This study asked whether chat assistants answer questions about a paper better when given its claimset instead of its PDF. Eight configurations of five providers' chat apps each answered 100 questions about five forecasting papers, once with the PDF and once with the claimset, and two AI judges graded the answers without knowing which was which. The three planned tests, of correctness, of invented answers and of overstated scope, were all inconclusive. With the PDF the apps were already correct about nine times in ten, never invented an answer to a question the paper does not answer, and rarely overstated a result, so the claimset had little room to do better. The outcome was the same with either judge alone and without the chats in which an app went to the web. Exploratory analyses suggest that the effect differs between papers, that answers are slightly shorter with the claimset, and that the apps' doubts about their own answers point at their weaker answers only with the PDF. Harder questions, more papers and smaller models are needed to tell whether claimsets help."
+  "summary": "Claimsets are research papers written as structured records for AI models to read. This study asked whether chat assistants answer questions about a paper better when given its claimset instead of its PDF. Eight configurations of five providers' chat apps each answered 100 questions about five forecasting papers, once with the PDF and once with the claimset, and two AI judges graded the answers without knowing which was which. The three planned tests, of correctness, of invented answers and of overstated scope, were all inconclusive. With the PDF the apps were already correct about nine times in ten, never invented an answer to a question the paper does not answer, and rarely overstated a result, so the claimset had little room to do better. The outcome was the same with either judge alone and without the chats in which an app went to the web. Exploratory analyses suggest that the effect differs between papers, that answers are slightly shorter with the claimset, and that the apps' doubts about their own answers point at their weaker answers only with the PDF. It leaves questions for later work: whether claimsets help where the PDF leaves room (harder questions, harder-to-read papers, smaller models); which features of a paper decide the gain; whether the few overstated answers with the claimset come from apps fetching the paper from the web; why the apps' doubts point at their errors only with the PDF; and whether claimsets help with questions that span several papers."
  },
  "contributors": [
   {
@@ -933,7 +933,7 @@
   {
    "id": "C9",
    "name": "Web use only with the claimset",
-   "summary": "Some apps went to the web only when given the claimset, often to fetch the published paper; none did with the PDF.",
+   "summary": "Some apps went to the web when given the claimset; none did with the PDF.",
    "statement": "Under the [[D7:chat protocol]], an app of [[D6:the eight configurations]] used the web in 15 of the 48 chats of the [[D3:claimset condition]] and in 0 of the 48 chats of the [[D2:PDF condition]].",
    "about": {
     "subject": "D6",
@@ -1130,7 +1130,7 @@
   {
    "id": "C13",
    "name": "The effect differs between papers",
-   "summary": "How much the claimset helps seems to depend on the paper: the effect differs between the five papers, largest for the paper on monitoring forecast errors.",
+   "summary": "How much the claimset helps seems to depend on the paper: the effect differs between the five papers, in an exploratory test.",
    "statement": "The effect of the [[D3:claimset condition]] against the [[D2:PDF condition]] on the [[D8:score]] of [[D6:the eight configurations]] differs between the five [[D4:pilot papers]] (likelihood-ratio test p 0.01871, uncorrected).",
    "about": {
     "subject": "D3",
@@ -1228,7 +1228,7 @@
   },
   {
    "id": "C15",
-   "name": "Evidence questions gain most, not significantly",
+   "name": "Evidence questions: a small gain, not significant",
    "summary": "On questions about the evidence for a result, the only kind well below the ceiling, the claimset scores a little higher than the PDF, a difference that could be chance.",
    "statement": "On the evidence questions of the [[D5:question set]], the mean [[D8:score]] of [[D6:the eight configurations]] is 0.05 higher in the [[D3:claimset condition]] than in the [[D2:PDF condition]], a difference that is not statistically significant (paired t 1.097).",
    "about": {
