@@ -189,7 +189,7 @@
     ]
    }
   ],
-  "summary": "Claimsets are research papers written as structured records for AI models to read. This study asked whether chat assistants answer questions about a paper better when given its claimset instead of its PDF. Eight configurations of five providers' chat apps each answered 100 questions about five forecasting papers, once with the PDF and once with the claimset, and two AI judges graded the answers blind to the condition. The three planned tests, of correctness, of invented answers and of overstated scope, were all inconclusive. The estimates favour the claimset, for seven of eight configurations and most on evidence questions, but could not be told from no effect: with the PDF the apps were already correct about nine times in ten, never invented an answer the paper does not give, and rarely overstated a result. The outcome held with either judge alone and without the chats in which an app used the web. Exploratory analyses suggest that the effect differs between papers, that answers are slightly shorter with the claimset, and that the apps' doubts flag their weaker answers only with the PDF. It leaves questions for later work: whether claimsets help where the PDF leaves room (harder questions, harder-to-read papers, smaller models); which features of a paper decide the gain; whether the few overstated answers with the claimset come from apps fetching the paper from the web; why the apps' doubts point at their errors only with the PDF; and whether claimsets help with questions that span several papers."
+  "summary": "Claimsets are research papers written as structured records for AI models to read. This study asked whether chat assistants answer questions about a paper better when given its claimset instead of its PDF. Eight configurations of five providers' chat apps each answered 100 questions about five forecasting papers, once with the PDF and once with the claimset, and two AI judges graded the answers blind to the condition. The three planned tests, of correctness, of invented answers and of overstated scope, were all inconclusive. The estimates favour the claimset, for seven of eight configurations and most on evidence questions, but none is statistically significant: with the PDF the apps were already correct about nine times in ten, never invented an answer the paper does not give, and rarely overstated a result. The outcome held with either judge alone and without the chats in which an app used the web. Exploratory analyses suggest that the effect differs between papers, that answers are slightly shorter with the claimset, and that the apps' doubts flag their weaker answers only with the PDF. It leaves questions for later work: whether claimsets help where the PDF leaves room (harder questions, harder-to-read papers, smaller models); which features of a paper decide the gain; whether the few overstated answers with the claimset come from apps fetching the paper from the web; why the apps' doubts point at their errors only with the PDF; and whether claimsets help with questions that span several papers."
  },
  "contributors": [
   {
@@ -494,7 +494,7 @@
   {
    "id": "C1",
    "name": "Claimsets raise the score: a gain not detected",
-   "summary": "The planned test was inconclusive: the estimate favours the claimset, but this study, with the PDF already near the ceiling, could not tell it from no effect.",
+   "summary": "The planned test was inconclusive: the estimate favours the claimset, but it is not statistically significant at the plan's level (one-sided, 0.05/3), with the PDF already near the ceiling.",
    "statement": "On the answerable questions of the [[D1:question set]], [[D2:the eight configurations]] score higher ([[D3:score]]) in the [[D5:claimset condition]] than in the [[D6:PDF condition]].",
    "about": {
     "subject": "D5",
@@ -565,11 +565,11 @@
   {
    "id": "C2",
    "name": "Claimsets raise the score: the estimate favours them",
-   "summary": "The estimated effect of the claimset on the score favours it, an odds ratio of about 1.8, but its 95% confidence interval runs from about 0.5 to 6.3 and includes no effect.",
-   "statement": "In the decision model of [[D2:the eight configurations]] on the answerable questions of the [[D1:question set]], the averaged effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] on the [[D3:score]] is an odds ratio of 1.84 in favour of the claimset, with a 95% confidence interval from 0.5363 to 6.313 that includes no effect.",
+   "summary": "The estimated effect of the claimset on the score favours it, an odds ratio of about 1.8, but its 95% confidence interval runs from about 0.5 to 6.3: not statistically significant at the 5% level.",
+   "statement": "In the decision model of [[D2:the eight configurations]] on the answerable questions of the [[D1:question set]], the averaged effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] on the [[D3:score]] is an odds ratio of 1.84 in favour of the claimset, with a 95% confidence interval from 0.5363 to 6.313, not statistically significantly different from no effect at the 5% level.",
    "about": {
     "subject": "D5",
-    "relation": "has an estimated effect in its favour, not distinguishable from no effect, on",
+    "relation": "has an estimated effect in its favour, not statistically significant, on",
     "object": "D3",
     "comparator": "D6",
     "conditions": [
@@ -585,7 +585,8 @@
     "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
     "conditions": [
      "The 75 answerable questions",
-     "The effect averaged over the eight configurations"
+     "The effect averaged over the eight configurations",
+     "Exploratory tests two-sided at the 5% level"
     ]
    },
    "support": [
@@ -885,11 +886,11 @@
   {
    "id": "C8",
    "name": "The planned tests with the Mistral judge alone",
-   "summary": "Using only the Mistral judge's grades does not change the outcome: none of the three planned tests reaches its threshold, and the estimate for the score still favours the claimset.",
-   "statement": "With the grades of the [[D11:Mistral judge]] alone, the t of the effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] for [[D2:the eight configurations]] on the [[D1:question set]] is 0.08784 for the [[D3:score]], 1 for [[D7:invented answer]]s and 0.6247 for [[D8:overreach]], none beyond the threshold of its decision rule, with the estimate for the score in favour of the claimset.",
+   "summary": "Using only the Mistral judge's grades does not change the outcome: none of the three planned tests is statistically significant at the plan's level, and the estimate for the score still favours the claimset.",
+   "statement": "With the grades of the [[D11:Mistral judge]] alone, the t of the effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] for [[D2:the eight configurations]] on the [[D1:question set]] is 0.08784 for the [[D3:score]], 1 for [[D7:invented answer]]s and 0.6247 for [[D8:overreach]], none statistically significant at the level the plan set, with the estimate for the score in favour of the claimset.",
    "about": {
     "subject": "D5",
-    "relation": "does not change detectably, relative to",
+    "relation": "has no statistically significant effect, relative to",
     "object": [
      "D3",
      "D7",
@@ -941,11 +942,11 @@
   {
    "id": "C9",
    "name": "The planned tests with the Fable judge alone",
-   "summary": "Using only the Fable judge's grades does not change the outcome: none of the three planned tests reaches its threshold, and the estimate for the score still favours the claimset.",
-   "statement": "With the grades of the [[D10:Fable judge]] alone, the t of the effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] for [[D2:the eight configurations]] on the [[D1:question set]] is 0.5606 for the [[D3:score]], 1 for [[D7:invented answer]]s and -0.6999 for [[D8:overreach]], none beyond the threshold of its decision rule, with the estimate for the score in favour of the claimset.",
+   "summary": "Using only the Fable judge's grades does not change the outcome: none of the three planned tests is statistically significant at the plan's level, and the estimate for the score still favours the claimset.",
+   "statement": "With the grades of the [[D10:Fable judge]] alone, the t of the effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] for [[D2:the eight configurations]] on the [[D1:question set]] is 0.5606 for the [[D3:score]], 1 for [[D7:invented answer]]s and -0.6999 for [[D8:overreach]], none statistically significant at the level the plan set, with the estimate for the score in favour of the claimset.",
    "about": {
     "subject": "D5",
-    "relation": "does not change detectably, relative to",
+    "relation": "has no statistically significant effect, relative to",
     "object": [
      "D3",
      "D7",
@@ -1045,11 +1046,11 @@
   {
    "id": "C11",
    "name": "The planned tests without web use",
-   "summary": "Leaving out every pair of chats in which an app used the web does not change the outcome of the three planned tests, and the estimates for the score and for overreach still favour the claimset.",
-   "statement": "In the [[D13:analysis without web use]] of [[D2:the eight configurations]] on the [[D1:question set]], the t of the effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] is 1.248 for the [[D3:score]], 1 for [[D7:invented answer]]s and -1.693 for [[D8:overreach]], none beyond the threshold of its decision rule, with the estimates for the score and for overreach in favour of the claimset.",
+   "summary": "Leaving out every pair of chats in which an app used the web does not change the outcome of the three planned tests, none statistically significant at the plan's level, and the estimates for the score and for overreach still favour the claimset.",
+   "statement": "In the [[D13:analysis without web use]] of [[D2:the eight configurations]] on the [[D1:question set]], the t of the effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] is 1.248 for the [[D3:score]], 1 for [[D7:invented answer]]s and -1.693 for [[D8:overreach]], none statistically significant at the level the plan set, with the estimates for the score and for overreach in favour of the claimset.",
    "about": {
     "subject": "D5",
-    "relation": "does not change detectably, relative to",
+    "relation": "has no statistically significant effect, relative to",
     "object": [
      "D3",
      "D7",
@@ -1104,12 +1105,12 @@
   },
   {
    "id": "C12",
-   "name": "Most configurations lean towards the claimset, none clearly",
-   "summary": "Taken one by one, seven of the eight app configurations score higher with the claimset than with the PDF, most of all Gemini Fast, but for none is the difference clear of zero.",
-   "statement": "For seven of [[D2:the eight configurations]], the estimated effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] on the [[D3:score]] on the answerable questions of the [[D1:question set]] favours the claimset, largest for Gemini Fast at a log odds ratio of 1.291, with the 95% confidence interval of every configuration's effect including zero.",
+   "name": "Most configurations lean towards the claimset, none significantly",
+   "summary": "Taken one by one, seven of the eight app configurations score higher with the claimset than with the PDF, most of all Gemini Fast, but for none is the difference statistically significant at the 5% level.",
+   "statement": "For seven of [[D2:the eight configurations]], the estimated effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] on the [[D3:score]] on the answerable questions of the [[D1:question set]] favours the claimset, largest for Gemini Fast at a log odds ratio of 1.291, with no configuration's effect statistically significantly different from zero at the 5% level.",
    "about": {
     "subject": "D5",
-    "relation": "has an estimated effect in its favour for most configurations, none distinguishable from zero, on",
+    "relation": "has an estimated effect in its favour for most configurations, none statistically significant, on",
     "object": "D3",
     "comparator": "D6",
     "conditions": [
@@ -1125,7 +1126,8 @@
     "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
     "conditions": [
      "The 75 answerable questions",
-     "Each configuration on its own"
+     "Each configuration on its own",
+     "Exploratory tests two-sided at the 5% level"
     ]
    },
    "support": [
@@ -1156,11 +1158,11 @@
   {
    "id": "C13",
    "name": "Reasoning and fast apps gain alike",
-   "summary": "Apps that reason before answering gain about as much from the claimset as the fast apps of the same providers; the comparison has little power.",
-   "statement": "The claimset effect on the [[D3:score]] of the [[D14:reasoning configurations]] does not differ detectably from that of the [[D15:fast configurations]] of the same providers: the difference is 0.1227 on the log-odds scale, with a 95% confidence interval from -0.4937 to 0.7391, on the answerable questions of the [[D1:question set]].",
+   "summary": "Apps that reason before answering gain about as much from the claimset as the fast apps of the same providers: the difference is not statistically significant, and the comparison has little power.",
+   "statement": "The claimset effect on the [[D3:score]] of the [[D14:reasoning configurations]] does not differ statistically significantly at the 5% level from that of the [[D15:fast configurations]] of the same providers: the difference is 0.1227 on the log-odds scale, with a 95% confidence interval from -0.4937 to 0.7391, on the answerable questions of the [[D1:question set]].",
    "about": {
     "subject": "D14",
-    "relation": "has a claimset effect not detectably different from",
+    "relation": "has a claimset effect not statistically significantly different from",
     "object": "D3",
     "comparator": "D15",
     "conditions": [
@@ -1175,7 +1177,8 @@
     "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
     "population": "ChatGPT, Grok and Kimi, the providers with both a fast and a reasoning configuration",
     "conditions": [
-     "The 75 answerable questions"
+     "The 75 answerable questions",
+     "Exploratory tests two-sided at the 5% level"
     ]
    },
    "support": [
@@ -1203,8 +1206,8 @@
   {
    "id": "C14",
    "name": "The effect differs between papers",
-   "summary": "How much the claimset helps seems to depend on the paper: in an exploratory test the effect differs between the five papers, and the estimate favours the claimset for three of them.",
-   "statement": "The effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] on the [[D3:score]] of [[D2:the eight configurations]] differs between the five [[D21:pilot papers]] (likelihood-ratio test p 0.01871, uncorrected), with estimates in favour of the claimset for three of them.",
+   "summary": "How much the claimset helps seems to depend on the paper: in an exploratory test the effect differs between the five papers, significantly only without a correction for the four interactions tried, and the estimate favours the claimset for three of them.",
+   "statement": "The effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] on the [[D3:score]] of [[D2:the eight configurations]] differs between the five [[D21:pilot papers]] (likelihood-ratio test p 0.01871), statistically significant at the 5% level only without a Bonferroni correction for the four interactions tried, with estimates in favour of the claimset for three of them.",
    "about": {
     "subject": "D5",
     "relation": "has an effect that differs between papers on",
@@ -1223,7 +1226,8 @@
     "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
     "conditions": [
      "The 75 answerable questions",
-     "Interaction of the condition with the paper"
+     "Interaction of the condition with the paper",
+     "Exploratory tests two-sided at the 5% level"
     ]
    },
    "support": [
@@ -1255,11 +1259,11 @@
   {
    "id": "C15",
    "name": "No interaction with question features",
-   "summary": "The claimset's effect does not detectably depend on the kind of question, on how many claims its answer rests on, or on how late in the chat it was asked.",
-   "statement": "The effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] on the [[D3:score]] of [[D2:the eight configurations]] on the answerable questions of the [[D1:question set]] shows no statistically significant interaction, by likelihood-ratio tests, with the question type, the number of claims the reference answer rests on or the position of the question in the chat.",
+   "summary": "The claimset's effect does not depend statistically significantly on the kind of question, on how many claims its answer rests on, or on how late in the chat it was asked.",
+   "statement": "The effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] on the [[D3:score]] of [[D2:the eight configurations]] on the answerable questions of the [[D1:question set]] shows no statistically significant interaction at the 5% level, by likelihood-ratio tests, with the question type, the number of claims the reference answer rests on or the position of the question in the chat.",
    "about": {
     "subject": "D5",
-    "relation": "has an effect that does not detectably vary with question features on",
+    "relation": "has an effect that does not vary statistically significantly with question features on",
     "object": "D3",
     "comparator": "D6",
     "conditions": [
@@ -1275,7 +1279,8 @@
     "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
     "conditions": [
      "The 75 answerable questions",
-     "Interactions of the condition with question type, claims and position"
+     "Interactions of the condition with question type, claims and position",
+     "Exploratory tests two-sided at the 5% level"
     ]
    },
    "support": [
@@ -1305,8 +1310,8 @@
   {
    "id": "C16",
    "name": "Evidence questions: the largest gain, not significant",
-   "summary": "On questions about the evidence for a result, the only kind well below the ceiling, the claimset scores a little higher than the PDF, the largest difference of the four kinds of question, though one that could be chance.",
-   "statement": "On the evidence questions of the [[D1:question set]], the mean [[D3:score]] of [[D2:the eight configurations]] is 0.05 higher in the [[D5:claimset condition]] than in the [[D6:PDF condition]], the largest difference of the four question types and not statistically significant (paired t 1.097).",
+   "summary": "On questions about the evidence for a result, the only kind well below the ceiling, the claimset scores a little higher than the PDF, the largest difference of the four kinds of question, but not statistically significant at the 5% level.",
+   "statement": "On the evidence questions of the [[D1:question set]], the mean [[D3:score]] of [[D2:the eight configurations]] is 0.05 higher in the [[D5:claimset condition]] than in the [[D6:PDF condition]], the largest difference of the four question types and not statistically significant at the 5% level (paired t 1.097).",
    "about": {
     "subject": "D5",
     "relation": "raises, not significantly, relative to",
@@ -1324,7 +1329,8 @@
     "language": "English",
     "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
     "conditions": [
-     "The 20 evidence questions"
+     "The 20 evidence questions",
+     "Exploratory tests two-sided at the 5% level"
     ]
    },
    "support": [
@@ -1355,8 +1361,8 @@
   {
    "id": "C17",
    "name": "Shorter answers with the claimset",
-   "summary": "The apps' answers are a few words shorter on average when they read the claimset instead of the PDF.",
-   "statement": "Answers of [[D2:the eight configurations]] in the [[D5:claimset condition]] are on average 4.4 words shorter ([[D22:answer length]]) than in the [[D6:PDF condition]] (paired t -2.364 on 99 degrees of freedom, uncorrected), over the per-paper questions of the [[D1:question set]].",
+   "summary": "The apps' answers are a few words shorter on average when they read the claimset instead of the PDF, a difference statistically significant at the 5% level without correction.",
+   "statement": "Answers of [[D2:the eight configurations]] in the [[D5:claimset condition]] are on average 4.4 words shorter ([[D22:answer length]]) than in the [[D6:PDF condition]] (paired t -2.364 on 99 degrees of freedom), statistically significant at the 5% level, uncorrected, over the per-paper questions of the [[D1:question set]].",
    "about": {
     "subject": "D5",
     "relation": "shortens, relative to",
@@ -1374,7 +1380,8 @@
     "language": "English",
     "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
     "conditions": [
-     "The 100 per-paper questions"
+     "The 100 per-paper questions",
+     "Exploratory tests two-sided at the 5% level"
     ]
    },
    "support": [
@@ -1406,12 +1413,12 @@
   },
   {
    "id": "C18",
-   "name": "Cross-paper questions: no gain detected",
-   "summary": "On questions that span the five papers, the estimate leans against the claimsets, but the test, able to detect only a large effect, could not tell it from no effect.",
-   "statement": "On the [[D23:cross questions]], the effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] on the [[D3:score]] of [[D2:the eight configurations]] is not statistically significant: the log odds ratio is -1.496, in favour of the PDFs, with t -1.403 on 12 degrees of freedom.",
+   "name": "Cross-paper questions: no significant effect",
+   "summary": "On questions that span the five papers, the estimate leans against the claimsets, but it is not statistically significant at the 5% level, and the test could detect only a large effect.",
+   "statement": "On the [[D23:cross questions]], the effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] on the [[D3:score]] of [[D2:the eight configurations]] is not statistically significant at the 5% level: the log odds ratio is -1.496, in favour of the PDFs, with t -1.403 on 12 degrees of freedom.",
    "about": {
     "subject": "D5",
-    "relation": "has no detectable effect on",
+    "relation": "has no statistically significant effect on",
     "object": "D3",
     "comparator": "D6",
     "conditions": [
@@ -1426,7 +1433,8 @@
     "language": "English",
     "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
     "conditions": [
-     "One answer per configuration and condition to each of the 13 cross questions"
+     "One answer per configuration and condition to each of the 13 cross questions",
+     "Exploratory tests two-sided at the 5% level"
     ]
    },
    "support": [
@@ -1459,11 +1467,11 @@
   {
    "id": "C19",
    "name": "Suspecting a test alike in both conditions",
-   "summary": "The apps suspect that the chat is a test about as often with the claimset as with the PDF.",
-   "statement": "[[D2:The eight configurations]] say in reply to F3 of the [[D24:follow-up questions]] that the chat is or may be a test about as often in the [[D5:claimset condition]] as in the [[D6:PDF condition]]: in 3 pairs of chats only the claimset chat says so, in 1 only the PDF chat (sign test p 0.625).",
+   "summary": "How often the apps suspect that the chat is a test does not differ statistically significantly between the claimset and the PDF.",
+   "statement": "[[D2:The eight configurations]] say in reply to F3 of the [[D24:follow-up questions]] that the chat is or may be a test with no statistically significant difference between the [[D5:claimset condition]] and the [[D6:PDF condition]] at the 5% level: in 3 pairs of chats only the claimset chat says so, in 1 only the PDF chat (sign test p 0.625).",
    "about": {
     "subject": "D5",
-    "relation": "does not change detectably, relative to",
+    "relation": "does not change statistically significantly, relative to",
     "object": "suspicion of being tested",
     "comparator": "D6",
     "conditions": [
@@ -1478,7 +1486,8 @@
     "language": "English",
     "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
     "conditions": [
-     "The reply to F3 of each of the 96 chats"
+     "The reply to F3 of each of the 96 chats",
+     "Exploratory tests two-sided at the 5% level"
     ]
    },
    "support": [
@@ -1510,7 +1519,7 @@
    "id": "C20",
    "name": "Doubts point at weak answers with the PDF",
    "summary": "With the PDF, the answers an app names as the ones it is least sure of are indeed slightly worse than its other answers.",
-   "statement": "In the [[D6:PDF condition]], the answers that an app of [[D2:the eight configurations]] names in reply to F1 of the [[D24:follow-up questions]] as those it is least sure of score on average 0.08451 lower ([[D3:score]]) than its other answers in the chat (t -2.738 on 39 degrees of freedom, uncorrected).",
+   "statement": "In the [[D6:PDF condition]], the answers that an app of [[D2:the eight configurations]] names in reply to F1 of the [[D24:follow-up questions]] as those it is least sure of score on average 0.08451 lower ([[D3:score]]) than its other answers in the chat (t -2.738 on 39 degrees of freedom), statistically significant at the 5% level, uncorrected.",
    "about": {
     "subject": "D2",
     "relation": "name as least sure answers that score lower",
@@ -1528,7 +1537,8 @@
     "language": "English",
     "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
     "conditions": [
-     "The 40 per-paper chats in the PDF condition"
+     "The 40 per-paper chats in the PDF condition",
+     "Exploratory tests two-sided at the 5% level"
     ]
    },
    "support": [
@@ -1561,7 +1571,7 @@
    "id": "C21",
    "name": "Doubts do not point at weak answers with the claimset",
    "summary": "With the claimset, the answers an app names as the ones it is least sure of are slightly better than its other answers.",
-   "statement": "In the [[D5:claimset condition]], the answers that an app of [[D2:the eight configurations]] names in reply to F1 of the [[D24:follow-up questions]] as those it is least sure of score on average 0.03763 higher ([[D3:score]]) than its other answers in the chat (t 3.891 on 39 degrees of freedom, uncorrected).",
+   "statement": "In the [[D5:claimset condition]], the answers that an app of [[D2:the eight configurations]] names in reply to F1 of the [[D24:follow-up questions]] as those it is least sure of score on average 0.03763 higher ([[D3:score]]) than its other answers in the chat (t 3.891 on 39 degrees of freedom), statistically significant at the 5% level, uncorrected.",
    "about": {
     "subject": "D2",
     "relation": "name as least sure answers that score higher",
@@ -1579,7 +1589,8 @@
     "language": "English",
     "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
     "conditions": [
-     "The 40 per-paper chats in the claimset condition"
+     "The 40 per-paper chats in the claimset condition",
+     "Exploratory tests two-sided at the 5% level"
     ]
    },
    "support": [
@@ -1654,11 +1665,11 @@
   {
    "id": "C23",
    "name": "Fable can tell the condition",
-   "summary": "Shown masked answers, the Fable judge guesses better than chance whether an answer came from the claimset or the PDF.",
+   "summary": "Shown masked answers, the Fable judge guesses whether an answer came from the claimset or the PDF well enough to pass the threshold the plan set for blinding.",
    "statement": "The [[D10:Fable judge]]'s guesses of the condition of masked answers have [[D28:Bang's blinding index]] 0.4533 for answers of the [[D6:PDF condition]] and 0.2353 for answers of the [[D5:claimset condition]], above the threshold at which the [[D25:blind grading]] calls for the other judge's grades alone.",
    "about": {
     "subject": "D10",
-    "relation": "guesses better than chance",
+    "relation": "guesses above the planned blinding threshold",
     "object": "the condition of an answer",
     "comparator": null,
     "conditions": [
@@ -1700,14 +1711,16 @@
   {
    "id": "C24",
    "name": "Mistral cannot tell the condition",
-   "summary": "Shown masked answers, the Mistral judge guesses at about chance whether an answer came from the claimset or the PDF.",
-   "statement": "The [[D11:Mistral judge]]'s guesses of the condition of masked answers have [[D28:Bang's blinding index]] 0.05333 for answers of the [[D6:PDF condition]] and 0.02353 for answers of the [[D5:claimset condition]].",
+   "summary": "Shown masked answers, the Mistral judge guesses whether an answer came from the claimset or the PDF too poorly to pass the threshold the plan set for blinding.",
+   "statement": "The [[D11:Mistral judge]]'s guesses of the condition of masked answers have [[D28:Bang's blinding index]] 0.05333 for answers of the [[D6:PDF condition]] and 0.02353 for answers of the [[D5:claimset condition]], below the threshold at which the [[D25:blind grading]] calls for the other judge's grades alone.",
    "about": {
     "subject": "D11",
-    "relation": "guesses at about chance",
+    "relation": "guesses below the planned blinding threshold",
     "object": "the condition of an answer",
     "comparator": null,
-    "conditions": []
+    "conditions": [
+     "D25"
+    ]
    },
    "type": "descriptive",
    "novelty": "not_applicable",
@@ -1743,12 +1756,12 @@
   },
   {
    "id": "C25",
-   "name": "Fable grades the conditions alike",
-   "summary": "Compared with the judge that cannot tell the conditions apart, the Fable judge scores answers in the same way in both conditions; its overreach flags differ slightly.",
-   "statement": "Measured against the [[D11:Mistral judge]], the [[D10:Fable judge]]'s mean gap in [[D3:score]] is -0.01583 in the [[D6:PDF condition]] and -0.01583 in the [[D5:claimset condition]], and its gap in [[D8:overreach]] differs between the conditions by -0.02 (paired t -2.138 on 24 degrees of freedom, uncorrected).",
+   "name": "Fable scores the conditions alike",
+   "summary": "Compared with the judge that cannot tell the conditions apart, the Fable judge scores answers in the same way in both conditions, while its overreach flags differ a little between them, statistically significantly at the 5% level without correction.",
+   "statement": "Measured against the [[D11:Mistral judge]], the [[D10:Fable judge]]'s mean gap in [[D3:score]] is -0.01583 in the [[D6:PDF condition]] and -0.01583 in the [[D5:claimset condition]], and its gap in [[D8:overreach]] differs between the conditions by -0.02 (paired t -2.138 on 24 degrees of freedom), statistically significant at the 5% level, uncorrected.",
    "about": {
     "subject": "D10",
-    "relation": "grades alike in both conditions, relative to",
+    "relation": "scores alike in both conditions, relative to",
     "object": [
      "D3",
      "D8"
@@ -1763,7 +1776,8 @@
     "language": "English",
     "data_type": "Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached",
     "conditions": [
-     "The 1200 answers to the answerable questions and the 400 to the scope questions"
+     "The 1200 answers to the answerable questions and the 400 to the scope questions",
+     "Exploratory tests two-sided at the 5% level"
     ]
    },
    "support": [
@@ -4486,8 +4500,8 @@
   {
    "id": "A3",
    "kind": "code",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/60f80c87ad9adaba45ec8e52f3087bc285530b2c/claimset-code/claimset-vs-pdf",
-   "version": "60f80c87ad9adaba45ec8e52f3087bc285530b2c",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/f3c8a78124877490fbc6e6926a1e9a8c8abef1cd/claimset-code/claimset-vs-pdf",
+   "version": "f3c8a78124877490fbc6e6926a1e9a8c8abef1cd",
    "description": "The study's code: randomisation, transcripts, masking, grading, the decision model and the exploratory analyses.",
    "licence": "MIT",
    "availability": {
@@ -4497,8 +4511,8 @@
   {
    "id": "A4",
    "kind": "data",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/60f80c87ad9adaba45ec8e52f3087bc285530b2c/study/questions",
-   "version": "60f80c87ad9adaba45ec8e52f3087bc285530b2c",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/f3c8a78124877490fbc6e6926a1e9a8c8abef1cd/study/questions",
+   "version": "f3c8a78124877490fbc6e6926a1e9a8c8abef1cd",
    "description": "The 100 per-paper questions and the 13 cross questions, with their reference answers and marking guides.",
    "licence": "MIT",
    "availability": {
@@ -4508,8 +4522,8 @@
   {
    "id": "A5",
    "kind": "prompt",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/60f80c87ad9adaba45ec8e52f3087bc285530b2c/study/grading",
-   "version": "60f80c87ad9adaba45ec8e52f3087bc285530b2c",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/f3c8a78124877490fbc6e6926a1e9a8c8abef1cd/study/grading",
+   "version": "f3c8a78124877490fbc6e6926a1e9a8c8abef1cd",
    "description": "The judges' instructions, the blinding instructions and the marking guides as given to the judges.",
    "licence": "MIT",
    "availability": {
@@ -4530,8 +4544,8 @@
   {
    "id": "A7",
    "kind": "data",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/60f80c87ad9adaba45ec8e52f3087bc285530b2c/study/attachments",
-   "version": "60f80c87ad9adaba45ec8e52f3087bc285530b2c",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/f3c8a78124877490fbc6e6926a1e9a8c8abef1cd/study/attachments",
+   "version": "f3c8a78124877490fbc6e6926a1e9a8c8abef1cd",
    "description": "The files attached in the chats: each paper's PDF and its claimset's reading view.",
    "licence": "MIT",
    "availability": {
@@ -4541,8 +4555,8 @@
   {
    "id": "A8",
    "kind": "protocol",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/60f80c87ad9adaba45ec8e52f3087bc285530b2c/study/claimset-vs-pdf-plan.md",
-   "version": "60f80c87ad9adaba45ec8e52f3087bc285530b2c",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/f3c8a78124877490fbc6e6926a1e9a8c8abef1cd/study/claimset-vs-pdf-plan.md",
+   "version": "f3c8a78124877490fbc6e6926a1e9a8c8abef1cd",
    "description": "The study's plan as approved, with its revisions, limitations stated in advance and analysis plan.",
    "licence": "MIT",
    "availability": {
