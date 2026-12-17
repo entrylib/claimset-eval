@@ -1270,3 +1270,26 @@ RN62.57,RN62,mean cross score,"{""answers"": ""16"", ""condition"": ""pdf"", ""c
 RN62.58,RN62,mean cross score,"{""answers"": ""16"", ""condition"": ""claimset"", ""cross questions"": ""answer not in the claimsets""}",1.0
 RN62.59,RN62,"cross score, claimset minus pdf, averaged over questions","{""cross questions"": ""answer not in the claimsets"", ""questions"": ""2""}",0.0
 RN62.60,RN62,"t of cross score, claimset minus pdf","{""cross questions"": ""answer not in the claimsets"", ""df"": ""1""}",0.0
+RN66.1,RN66,input tokens of the attached file,"{""condition"": ""pdf"", ""model"": ""mistral-large-4-0"", ""paper"": ""complex-exponential-smoothing""}",27110
+RN66.2,RN66,input tokens of the attached file,"{""condition"": ""claimset"", ""model"": ""mistral-large-4-0"", ""paper"": ""complex-exponential-smoothing""}",20132
+RN66.3,RN66,pages of the PDF,"{""paper"": ""complex-exponential-smoothing""}",16
+RN66.4,RN66,input tokens of the claimset over those of the PDF,"{""model"": ""mistral-large-4-0"", ""paper"": ""complex-exponential-smoothing""}",0.7426042050903725
+RN66.5,RN66,input tokens of the attached file,"{""condition"": ""pdf"", ""model"": ""mistral-large-4-0"", ""paper"": ""forecast-model-inadequacies""}",16607
+RN66.6,RN66,input tokens of the attached file,"{""condition"": ""claimset"", ""model"": ""mistral-large-4-0"", ""paper"": ""forecast-model-inadequacies""}",16743
+RN66.7,RN66,pages of the PDF,"{""paper"": ""forecast-model-inadequacies""}",12
+RN66.8,RN66,input tokens of the claimset over those of the PDF,"{""model"": ""mistral-large-4-0"", ""paper"": ""forecast-model-inadequacies""}",1.008189317757572
+RN66.9,RN66,input tokens of the attached file,"{""condition"": ""pdf"", ""model"": ""mistral-large-4-0"", ""paper"": ""multi-step-estimators""}",28791
+RN66.10,RN66,input tokens of the attached file,"{""condition"": ""claimset"", ""model"": ""mistral-large-4-0"", ""paper"": ""multi-step-estimators""}",14331
+RN66.11,RN66,pages of the PDF,"{""paper"": ""multi-step-estimators""}",37
+RN66.12,RN66,input tokens of the claimset over those of the PDF,"{""model"": ""mistral-large-4-0"", ""paper"": ""multi-step-estimators""}",0.4977597165780973
+RN66.13,RN66,input tokens of the attached file,"{""condition"": ""pdf"", ""model"": ""mistral-large-4-0"", ""paper"": ""staying-positive""}",18920
+RN66.14,RN66,input tokens of the attached file,"{""condition"": ""claimset"", ""model"": ""mistral-large-4-0"", ""paper"": ""staying-positive""}",11961
+RN66.15,RN66,pages of the PDF,"{""paper"": ""staying-positive""}",24
+RN66.16,RN66,input tokens of the claimset over those of the PDF,"{""model"": ""mistral-large-4-0"", ""paper"": ""staying-positive""}",0.6321881606765327
+RN66.17,RN66,input tokens of the attached file,"{""condition"": ""pdf"", ""model"": ""mistral-large-4-0"", ""paper"": ""vector-exponential-smoothing""}",27884
+RN66.18,RN66,input tokens of the attached file,"{""condition"": ""claimset"", ""model"": ""mistral-large-4-0"", ""paper"": ""vector-exponential-smoothing""}",24291
+RN66.19,RN66,pages of the PDF,"{""paper"": ""vector-exponential-smoothing""}",37
+RN66.20,RN66,input tokens of the claimset over those of the PDF,"{""model"": ""mistral-large-4-0"", ""paper"": ""vector-exponential-smoothing""}",0.8711447425046621
+RN66.21,RN66,"input tokens of the attached files, all papers","{""condition"": ""pdf"", ""model"": ""mistral-large-4-0"", ""papers"": ""5""}",119312
+RN66.22,RN66,"input tokens of the attached files, all papers","{""condition"": ""claimset"", ""model"": ""mistral-large-4-0"", ""papers"": ""5""}",87458
+RN66.23,RN66,"input tokens of the claimsets over those of the PDFs, all papers","{""model"": ""mistral-large-4-0"", ""papers"": ""5""}",0.7330193107147647
