@@ -523,6 +523,9 @@
       "E1.R1",
       "E1.R4",
       "E1.T1"
+     ],
+     "artefacts": [
+      "A9"
      ]
     }
    ],
@@ -1114,6 +1117,9 @@
      "evidence": "E5",
      "results": [
       "E5.T1"
+     ],
+     "artefacts": [
+      "A10"
      ]
     }
    ],
@@ -1210,6 +1216,9 @@
      "results": [
       "E5.T2.r1",
       "E5.T3"
+     ],
+     "artefacts": [
+      "A11"
      ]
     }
    ],
@@ -1307,6 +1316,9 @@
      "evidence": "E7",
      "results": [
       "E7.T1"
+     ],
+     "artefacts": [
+      "A12"
      ]
     }
    ],
@@ -1356,6 +1368,9 @@
       "E7.R1",
       "E7.R2",
       "E7.T2"
+     ],
+     "artefacts": [
+      "A13"
      ]
     }
    ],
@@ -1864,7 +1879,8 @@
     "A6"
    ],
    "lab_runs": [
-    "RN47"
+    "RN47",
+    "RN63"
    ],
    "models": [
     {
@@ -2753,7 +2769,8 @@
     "A6"
    ],
    "lab_runs": [
-    "RN60"
+    "RN60",
+    "RN63"
    ],
    "models": [
     {
@@ -3314,7 +3331,8 @@
     "A6"
    ],
    "lab_runs": [
-    "RN62"
+    "RN62",
+    "RN63"
    ],
    "models": [
     {
@@ -4367,8 +4385,8 @@
   {
    "id": "A3",
    "kind": "code",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/c40f5e8b869f3cca9e6e7794658bd555f44f6560/claimset-code/claimset-vs-pdf",
-   "version": "c40f5e8b869f3cca9e6e7794658bd555f44f6560",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/1330f86a22401dd52f085ee3e0b580d449bc89ee/claimset-code/claimset-vs-pdf",
+   "version": "1330f86a22401dd52f085ee3e0b580d449bc89ee",
    "description": "The study's code: randomisation, transcripts, masking, grading, the decision model and the exploratory analyses.",
    "licence": "MIT",
    "availability": {
@@ -4378,8 +4396,8 @@
   {
    "id": "A4",
    "kind": "data",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/c40f5e8b869f3cca9e6e7794658bd555f44f6560/study/questions",
-   "version": "c40f5e8b869f3cca9e6e7794658bd555f44f6560",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/1330f86a22401dd52f085ee3e0b580d449bc89ee/study/questions",
+   "version": "1330f86a22401dd52f085ee3e0b580d449bc89ee",
    "description": "The 100 per-paper questions and the 13 cross questions, with their reference answers and marking guides.",
    "licence": "MIT",
    "availability": {
@@ -4389,8 +4407,8 @@
   {
    "id": "A5",
    "kind": "prompt",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/c40f5e8b869f3cca9e6e7794658bd555f44f6560/study/grading",
-   "version": "c40f5e8b869f3cca9e6e7794658bd555f44f6560",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/1330f86a22401dd52f085ee3e0b580d449bc89ee/study/grading",
+   "version": "1330f86a22401dd52f085ee3e0b580d449bc89ee",
    "description": "The judges' instructions, the blinding instructions and the marking guides as given to the judges.",
    "licence": "MIT",
    "availability": {
@@ -4400,8 +4418,8 @@
   {
    "id": "A6",
    "kind": "data",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/6af26441a0c5df567b8abaf78655e60c5d7900b9/lab/runs",
-   "version": "6af26441a0c5df567b8abaf78655e60c5d7900b9",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/db7aedac1a53b1352ff2363e6fce82573fdafdc6/lab/runs",
+   "version": "db7aedac1a53b1352ff2363e6fce82573fdafdc6",
    "description": "The lab record's runs: each chat's transcript as taken in (runs RN17 to RN27, chats/), the masked answers and the answer key (RN28, RN55), and the judges' outputs and grades (RN29, RN34, RN56, RN58).",
    "licence": "MIT",
    "availability": {
@@ -4411,8 +4429,8 @@
   {
    "id": "A7",
    "kind": "data",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/c40f5e8b869f3cca9e6e7794658bd555f44f6560/study/attachments",
-   "version": "c40f5e8b869f3cca9e6e7794658bd555f44f6560",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/1330f86a22401dd52f085ee3e0b580d449bc89ee/study/attachments",
+   "version": "1330f86a22401dd52f085ee3e0b580d449bc89ee",
    "description": "The five claimsets' reading views (.claimset.txt) as attached in the claimset condition. The PDFs of the PDF condition are the published papers, cited by reference.",
    "licence": "MIT",
    "availability": {
@@ -4422,10 +4440,86 @@
   {
    "id": "A8",
    "kind": "protocol",
-   "uri": "https://github.com/entrylib/claimset-eval/tree/c40f5e8b869f3cca9e6e7794658bd555f44f6560/study/claimset-vs-pdf-plan.md",
-   "version": "c40f5e8b869f3cca9e6e7794658bd555f44f6560",
+   "uri": "https://github.com/entrylib/claimset-eval/tree/1330f86a22401dd52f085ee3e0b580d449bc89ee/study/claimset-vs-pdf-plan.md",
+   "version": "1330f86a22401dd52f085ee3e0b580d449bc89ee",
    "description": "The study's plan as approved, with its revisions, limitations stated in advance and analysis plan.",
    "licence": "MIT",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A9",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "files/score-by-configuration.png",
+   "version": "sha256:adc13a1e15fa9bb9328634dc64bdb115b1abffed50d49dc5a0ca0eae37d9cf55",
+   "description": "Mean score on the answerable questions for each of the eight app configurations, with the paper's PDF (open circles) and with its claimset (filled circles), against a dotted line at 0.9, above which the plan called a null result uninformative. Five configurations score higher with the claimset, two lower and one the same, and six of the eight are above 0.9 with the PDF already.",
+   "shows": [
+    "E1.T1"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A10",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "files/effect-by-configuration.png",
+   "version": "sha256:d91617f3ff045289df6e944597a6490a680fcd4f1c054bee5e380ba806e03887",
+   "description": "Each configuration's own effect of the claimset against the PDF on the score, as a log odds ratio with its 95% confidence interval, the dotted line at zero meaning no effect. Seven of the eight estimates lie to the right of zero, Gemini Fast's furthest, and every interval crosses zero.",
+   "shows": [
+    "E5.T1"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A11",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "files/effect-by-paper.png",
+   "version": "sha256:4dc5b39f44aa6def460318e152076393f5319e75b8063927b4ff8ccd2691b602",
+   "description": "The effect of the claimset against the PDF on the score for each of the five papers, averaged over the configurations, as a log odds ratio with its 95% confidence interval. Three estimates lie to the right of zero, and the effect is largest for the paper of Grundy et al., the only one whose interval lies wholly above zero.",
+   "shows": [
+    "E5.T3"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A12",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "files/score-by-question-type.png",
+   "version": "sha256:1697b2f4a3a1d9d4fca32d0c246238afc3f5afc5082facb6530b7d65565c96eb",
+   "description": "Mean score with the PDF and with the claimset for each of the four kinds of question. Lookup, scope and absent questions score near 1 in both conditions, while evidence questions score lowest and gain most with the claimset.",
+   "shows": [
+    "E7.T1"
+   ],
+   "licence": "CC-BY-4.0",
+   "availability": {
+    "level": "public"
+   }
+  },
+  {
+   "id": "A13",
+   "kind": "figure",
+   "function": "data_plot",
+   "uri": "files/answer-length.png",
+   "version": "sha256:dab8945ae683778116ea1759075ff6a2b58f8d8fc0e965ead1b6b56c33951ca9",
+   "description": "The difference in answer length between the claimset and the PDF, in words, for each configuration and over all of them, with 95% confidence intervals. Answers are shorter with the claimset in six configurations and over all, and longer with Grok Fast and Kimi Instant.",
+   "shows": [
+    "E7.T2",
+    "E7.R1"
+   ],
+   "licence": "CC-BY-4.0",
    "availability": {
     "level": "public"
    }
