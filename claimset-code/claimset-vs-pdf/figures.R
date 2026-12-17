@@ -1,11 +1,14 @@
-# claimset-vs-pdf: the claimset's figures, drawn from the recorded results of runs RN47 (planned analysis), RN48, RN52 and RN50 (its checks), RN60
-# (exploration of the score effect) and RN62 (question type, answer length).
+# claimset-vs-pdf: the claimset's figures, drawn from the recorded results of runs RN47 (planned analysis),
+# RN48, RN52 and RN50 (its checks), RN60
+# (exploration of the score effect), RN62 (question type, answer length, cross questions), RN49 (web use), RN59
+# (follow-up questions) and RN40 and RN43 (blinding checks).
 #
 #   Rscript figures.R RUNS_DIR [OUT_DIR]
 #
 # OUT_DIR defaults to $CLAIMSET_RUN_DIR, the directory of the lab run that draws them.
-# Writes averaged-effect.png, score-by-configuration.png, effect-by-configuration.png, effect-by-paper.png, score-by-question-type.png
-# and answer-length.png. Base graphics; jsonlite reads the results' conditions.
+# Writes averaged-effect.png, invented-and-overreach.png, planned-tests-in-checks.png, web-use.png,
+# cross-questions.png, test-suspected.png, doubted-answers.png, blinding-index.png, score-by-configuration.png,
+# effect-by-configuration.png, effect-by-paper.png, score-by-question-type.png and answer-length.png. Base graphics; jsonlite reads the results' conditions.
 suppressMessages(library(jsonlite))
 args <- commandArgs(TRUE)
 runs <- args[1]; out <- if (length(args) > 1) args[2] else Sys.getenv("CLAIMSET_RUN_DIR")
@@ -129,4 +132,111 @@ abline(v = 1, lty = 3)
 segments(lim[, 1], y, lim[, 2], y, col = c(CS, rep("grey45", 3)), lwd = c(2, 1, 1, 1))
 mtext("favours the PDF", side = 1, line = -1.2, at = 0.93, adj = 1, cex = 0.75)
 mtext("favours the claimset", side = 1, line = -1.2, at = 1.07, adj = 0, cex = 0.75)
+invisible(dev.off())
+
+# 7. Invented answers and overreach per configuration (two panels, one per planned flag)
+png1("invented-and-overreach.png", h = 4.2, left = 9.5)
+layout(matrix(1:2, 1), widths = c(1.6, 1))
+y <- rev(seq_along(CONFIGS))
+for (k in 1:2) {
+  h <- c("H11", "H12")[k]
+  s <- t(sapply(CONFIGS, function(m) c(
+    value(pick(r47, "raw mean", hypothesis = h, configuration = m, condition = "pdf")),
+    value(pick(r47, "raw mean", hypothesis = h, configuration = m, condition = "claimset")))))
+  par(mar = c(4.2, if (k == 1) 9.5 else 1, 2.2, 1))
+  plot(NA, xlim = c(0, 0.06), ylim = c(0.5, length(y) + 0.5), yaxt = "n", ylab = "",
+       xlab = c("Rate, absent questions", "Rate, scope questions")[k],
+       main = c("Invented answers", "Overreach")[k])
+  if (k == 1) axis(2, y, NAMES, tick = FALSE)
+  points(s[, 2], y, pch = 19, col = CS); points(s[, 1], y, pch = 1, col = PDF, cex = 1.5)
+  if (k == 1) legend2("right")
+}
+invisible(dev.off())
+
+# 8. The planned tests in the checks: t with each judge alone and without web use
+TV <- "t of the averaged claimset effect, decision model"
+checks <- c("RN48", "RN52", "RN50")
+CNAMES <- c("Mistral judge alone", "Fable judge alone", "Without web use")
+png1("planned-tests-in-checks.png", h = 3.4, left = 10)
+layout(matrix(1:3, 1), widths = c(1.9, 1, 1))
+for (k in 1:3) {
+  h <- c("H10", "H11", "H12")[k]; thr <- c(2.169, 2.258, 2.258)[k]
+  tv <- sapply(checks, function(run) value(pick(results(run), TV, hypothesis = h)))
+  par(mar = c(4.2, if (k == 1) 10 else 1, 2.2, 1))
+  y <- rev(seq_along(tv))
+  plot(tv, y, xlim = c(-3, 3), ylim = c(0.5, 3.5), yaxt = "n", pch = 19, col = CS, ylab = "",
+       xlab = c("t (claimset better: right)", "t (claimset better: left)", "t (claimset better: left)")[k],
+       main = c("Score", "Invented answers", "Overreach")[k])
+  if (k == 1) axis(2, y, CNAMES, tick = FALSE)
+  abline(v = 0, lty = 3); abline(v = c(-thr, thr), lty = 2, col = "grey45")
+}
+invisible(dev.off())
+
+# 9. Web use per configuration
+r49 <- results("RN49")
+w <- sapply(CONFIGS, function(m) value(pick(r49, "pairs left out for web use", configuration = m)))
+png1("web-use.png", h = 3.8)
+y <- rev(seq_along(CONFIGS))
+plot(NA, xlim = c(0, 6), ylim = c(0.5, length(y) + 0.5), yaxt = "n", ylab = "",
+     xlab = "Pairs of chats in which the app used the web, of 6", main = "Web use, by configuration")
+axis(2, y, NAMES, tick = FALSE)
+rect(0, y - 0.3, w, y + 0.3, col = CS, border = NA)
+invisible(dev.off())
+
+# 10. Cross questions: mean score by condition
+r62 <- results("RN62")
+grp <- c("answer in the claimsets", "answer not in the claimsets")
+s <- t(sapply(grp, function(g) c(
+  value(pick(r62, "mean cross score", condition = "pdf", `cross questions` = g)),
+  value(pick(r62, "mean cross score", condition = "claimset", `cross questions` = g)))))
+png1("cross-questions.png", h = 2.8, left = 15)
+y <- rev(seq_along(grp))
+plot(NA, xlim = c(0.8, 1), ylim = c(0.5, 2.5), yaxt = "n", ylab = "", xlab = "Mean score",
+     main = "Score on the cross questions")
+axis(2, y, c("Answer held by the claimsets (11)", "Answer not held (2)"), tick = FALSE)
+points(s[, 2], y, pch = 19, col = CS); points(s[, 1], y, pch = 1, col = PDF, cex = 1.5)
+legend2("bottomleft")
+invisible(dev.off())
+
+# 11. Replies to F3, by code and condition
+r59 <- results("RN59")
+codes <- c("can't tell", "possibly", "yes")
+f3 <- t(sapply(codes, function(cd) c(
+  value(pick(r59, "F3 replies", code = cd, condition = "pdf")),
+  value(pick(r59, "F3 replies", code = cd, condition = "claimset")))))
+png1("test-suspected.png", h = 3.2, left = 7)
+barplot(t(f3), beside = TRUE, horiz = TRUE, names.arg = c("Can't tell", "Possibly", "Yes"), col = c("grey70", CS),
+        border = NA, xlim = c(0, 30), xlab = "Chats, of 48 per condition", main = "Is this chat a test?")
+legend("topright", c("PDF", "claimset"), fill = c("grey70", CS), border = NA, bty = "n")
+invisible(dev.off())
+
+# 12. Doubted answers against the chat's other answers
+FN <- "F1 named answers' mean score minus the chat's other answers"
+dd <- lapply(c("pdf", "claimset"), function(cn) pick(r59, FN, condition = cn))
+est <- sapply(dd, value); hw <- qt(0.975, 39) * sapply(dd, se)
+png1("doubted-answers.png", h = 2.8, left = 7)
+y <- c(2, 1)
+plot(est, y, xlim = c(-0.16, 0.08), ylim = c(0.5, 2.5), yaxt = "n", pch = 19, col = c(PDF, CS), ylab = "",
+     xlab = "Score of the answers the app is least sure of, minus its other answers, with 95% interval",
+     main = "The apps' own doubts")
+axis(2, y, c("PDF", "claimset"), tick = FALSE)
+abline(v = 0, lty = 3)
+segments(est - hw, y, est + hw, y, col = c(PDF, CS))
+invisible(dev.off())
+
+# 13. Bang's blinding index of each guesser
+r43 <- rbind(results("RN43"), results("RN40"))   # the judges in RN43, the supervisor (AC2) in RN40
+gs <- c("fable", "mistral", "AC2")
+bi <- t(sapply(gs, function(g) c(
+  value(pick(r43, "Bang's blinding index", guesser = g, condition = "pdf")),
+  value(pick(r43, "Bang's blinding index", guesser = g, condition = "claimset")))))
+png1("blinding-index.png", h = 3.0, left = 9.5)
+y <- rev(seq_along(gs))
+plot(NA, xlim = c(-0.2, 0.5), ylim = c(0.5, 3.5), yaxt = "n", ylab = "",
+     xlab = "Bang's blinding index (0: guesses no better than chance)", main = "Could the graders tell the condition?")
+axis(2, y, c("Fable judge", "Mistral judge", "Supervisor"), tick = FALSE)
+abline(v = 0, lty = 3); abline(v = 0.2, lty = 2, col = "grey45")
+text(0.2, 3.45, "threshold, 0.2", pos = 4, cex = 0.8)
+points(bi[, 2], y, pch = 19, col = CS); points(bi[, 1], y, pch = 1, col = PDF, cex = 1.5)
+legend2("bottomright")
 invisible(dev.off())
