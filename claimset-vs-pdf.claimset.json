@@ -557,6 +557,12 @@
      "reference": "B8",
      "self": false,
      "note": "The closest work found proposes a machine-readable standard for a paper's claims; it reports no comparison of how models answer questions about a paper given such a record and given its PDF."
+    },
+    {
+     "type": "addresses",
+     "reference": "B10",
+     "self": false,
+     "note": "Finds that the same content formatted as plain text, Markdown, JSON or YAML changes the accuracy of GPT models, larger models less; this study compares a paper's PDF with its claimset's reading view, attached in hosted chat apps, on questions about the paper."
     }
    ]
   },
@@ -610,7 +616,21 @@
      "rationale": "One estimate from the planned decision model, its interval wide because the apps score near the ceiling with the PDF (C5); the direction is the same with either judge alone and without web use (C8, C10)."
     }
    ],
-   "provenance": "author_stated"
+   "provenance": "author_stated",
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B9",
+     "self": false,
+     "note": "Finds that models answer worse when the relevant information sits in the middle of a long context; a claimset changes where and in what form a paper's results sit in the context."
+    },
+    {
+     "type": "addresses",
+     "reference": "B11",
+     "self": false,
+     "note": "Finds that how a table is serialised changes how well models answer questions about it; a claimset gives a paper's results as tables of its own."
+    }
+   ]
   },
   {
    "id": "C3",
@@ -674,7 +694,15 @@
     },
     "supported": "t2 < -2.258",
     "not_supported": "t2 > 2.258"
-   }
+   },
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B14",
+     "self": false,
+     "note": "Surveys hallucination, content not supported by the source or by facts; this study counts answers invented to questions that the attached paper does not answer."
+    }
+   ]
   },
   {
    "id": "C4",
@@ -738,7 +766,15 @@
     },
     "supported": "t3 < -2.258",
     "not_supported": "t3 > 2.258"
-   }
+   },
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B15",
+     "self": false,
+     "note": "Finds that model summaries of scientific texts state results more broadly than the texts; this study counts answers that overstate a result's scope, with the paper or its claimset attached."
+    }
+   ]
   },
   {
    "id": "C5",
@@ -785,7 +821,21 @@
      "rationale": "A direct mean of 1200 graded answers on fixed questions; the grades agree only moderately with the supervisor's (C20, L7), which could move the mean by a few hundredths."
     }
    ],
-   "provenance": "author_stated"
+   "provenance": "author_stated",
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B13",
+     "self": false,
+     "note": "Questions on research papers answered from the full text, on which the models of 2021 fell short of humans by at least 27 F1 points; here hosted chat apps given the PDF answer almost all questions correctly."
+    },
+    {
+     "type": "addresses",
+     "reference": "B12",
+     "self": false,
+     "note": "A benchmark of document reading systems given raw files, such as PDFs, with questions; this study grades hosted chat apps on questions written from five papers' own claims."
+    }
+   ]
   },
   {
    "id": "C6",
@@ -832,7 +882,15 @@
      "rationale": "Both judges flagged no PDF answer; a judge's miss would be needed in both to hide one."
     }
    ],
-   "provenance": "author_stated"
+   "provenance": "author_stated",
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B14",
+     "self": false,
+     "note": "Surveys hallucination in language models; with the PDF attached, no app invented an answer to a question the paper does not answer."
+    }
+   ]
   },
   {
    "id": "C7",
@@ -879,7 +937,15 @@
      "rationale": "A direct rate over 200 answers and two judges; the judges' agreement with the supervisor on the overreach flag is moderate (L7)."
     }
    ],
-   "provenance": "author_stated"
+   "provenance": "author_stated",
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B15",
+     "self": false,
+     "note": "Finds overgeneralisation in 26 to 73% of summaries for several models; in this study's answers to scope questions with the PDF attached, overreach is rare, a different task from summarising."
+    }
+   ]
   },
   {
    "id": "C8",
@@ -4743,6 +4809,41 @@
   {
    "id": "B8",
    "target": "10.5281/zenodo.19210037",
+   "id_type": "doi"
+  },
+  {
+   "id": "B9",
+   "target": "10.1162/tacl_a_00638",
+   "id_type": "doi"
+  },
+  {
+   "id": "B10",
+   "target": "10.48550/arxiv.2411.10541",
+   "id_type": "doi"
+  },
+  {
+   "id": "B11",
+   "target": "10.1145/3616855.3635752",
+   "id_type": "doi"
+  },
+  {
+   "id": "B12",
+   "target": "10.18653/v1/2025.knowledgenlp-1.29",
+   "id_type": "doi"
+  },
+  {
+   "id": "B13",
+   "target": "10.18653/v1/2021.naacl-main.365",
+   "id_type": "doi"
+  },
+  {
+   "id": "B14",
+   "target": "10.1145/3703155",
+   "id_type": "doi"
+  },
+  {
+   "id": "B15",
+   "target": "10.1098/rsos.241776",
    "id_type": "doi"
   }
  ],

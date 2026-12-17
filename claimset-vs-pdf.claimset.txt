@@ -64,22 +64,27 @@ C1 "Claimsets raise the score: a gain not detected" [confirmatory with deviation
   in plain words: The planned test was inconclusive: the estimate favours the claimset, but it is not statistically significant at the plan's level (one-sided, 0.05/3), with the PDF already near the ceiling.
   scope: period: Chats collected from late November to 14 December 2026 | language: English | data_type: Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached | conditions: The 75 answerable questions
   addresses B8: The closest work found proposes a machine-readable standard for a paper's claims; it reports no comparison of how models answer questions about a paper given such a record and given its PDF.
+  addresses B10: Finds that the same content formatted as plain text, Markdown, JSON or YAML changes the accuracy of GPT models, larger models less; this study compares a paper's PDF with its claimset's reading view, attached in hosted chat apps, on questions about the paper.
   test: frequentist; alpha 0.0167; correction bonferroni; familywise alpha 0.05; sample 8 configurations x 75 answerable questions x 2 conditions (H1), 8 x 25 absent (H2) and 8 x 25 scope (H3); fixed in advance; collection ends when every pack has been put; no interim analysis; test Wald t of the averaged claimset effect from the decision model, on 74 degrees of freedom (questions - 1); sides greater; supported if t1 > 2.169; not supported if t1 < -2.169; verdict computed
   plan G1: lab plan PL12; planned 2026-12-16T16:20:33Z; anchor git_remote
 C2 "Claimsets raise the score: the estimate favours them" [exploratory; descriptive; principal; support: empirical_quant E1 (E1.R4) artefacts A14; assumes C24, C25; limitations L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L16, L18, L23; strength low (author)]
   In the decision model of [[D2:the eight configurations]] on the answerable questions of the [[D1:question set]], the averaged effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] on the [[D3:score]] is an odds ratio of 1.84 in favour of the claimset, with a 95% confidence interval from 0.5363 to 6.313, not statistically significantly different from no effect at the 5% level.
   in plain words: The estimated effect of the claimset on the score favours it, an odds ratio of about 1.8, but its 95% confidence interval runs from about 0.5 to 6.3: not statistically significant at the 5% level.
   scope: period: Chats collected from late November to 14 December 2026 | language: English | data_type: Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached | conditions: The 75 answerable questions; The effect averaged over the eight configurations; Exploratory tests two-sided at the 5% level
+  addresses B9: Finds that models answer worse when the relevant information sits in the middle of a long context; a claimset changes where and in what form a paper's results sit in the context.
+  addresses B11: Finds that how a table is serialised changes how well models answer questions about it; a claimset gives a paper's results as tables of its own.
 C3 "Claimsets reduce invented answers: no room to test" [confirmatory with deviations; descriptive; principal; support: empirical_quant E1 (E1.R2, E1.R5, E1.T2) artefacts A15; assumes C24, C25; limitations L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L16, L18, L19, L23; strength very_low (author); outcome inconclusive]
   On the absent questions of the [[D1:question set]], [[D2:the eight configurations]] give an [[D7:invented answer]] less often in the [[D5:claimset condition]] than in the [[D6:PDF condition]].
   in plain words: The planned test of whether chat apps invent fewer answers to questions the paper does not answer, given its claimset rather than its PDF, was inconclusive: with the PDF no answer was invented, and the estimate leans slightly the other way.
   scope: period: Chats collected from late November to 14 December 2026 | language: English | data_type: Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached | conditions: The 25 absent questions
+  addresses B14: Surveys hallucination, content not supported by the source or by facts; this study counts answers invented to questions that the attached paper does not answer.
   test: frequentist; alpha 0.0167; correction bonferroni; familywise alpha 0.05; sample 8 configurations x 75 answerable questions x 2 conditions (H1), 8 x 25 absent (H2) and 8 x 25 scope (H3); fixed in advance; collection ends when every pack has been put; no interim analysis; test Wald t of the averaged claimset effect from the decision model, on 24 degrees of freedom (questions - 1); sides less; supported if t2 < -2.258; not supported if t2 > 2.258; verdict computed
   plan G1: lab plan PL12; planned 2026-12-16T16:20:33Z; anchor git_remote
 C4 "Claimsets reduce overreach: inconclusive" [confirmatory with deviations; descriptive; principal; support: empirical_quant E1 (E1.R3, E1.R6, E1.T3) artefacts A15; assumes C24, C25; limitations L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L16, L18, L23; strength very_low (author); outcome inconclusive]
   On the scope questions of the [[D1:question set]], [[D2:the eight configurations]] show [[D8:overreach]] less often in the [[D5:claimset condition]] than in the [[D6:PDF condition]].
   in plain words: The planned test of whether chat apps state a paper's results more broadly than it allows less often with its claimset than with its PDF was inconclusive: overreach was rare in both conditions, and the estimated difference is zero.
   scope: period: Chats collected from late November to 14 December 2026 | language: English | data_type: Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached | conditions: The 25 scope questions
+  addresses B15: Finds that model summaries of scientific texts state results more broadly than the texts; this study counts answers that overstate a result's scope, with the paper or its claimset attached.
   test: frequentist; alpha 0.0167; correction bonferroni; familywise alpha 0.05; sample 8 configurations x 75 answerable questions x 2 conditions (H1), 8 x 25 absent (H2) and 8 x 25 scope (H3); fixed in advance; collection ends when every pack has been put; no interim analysis; test Wald t of the averaged claimset effect from the decision model, on 24 degrees of freedom (questions - 1); sides less; supported if t3 < -2.258; not supported if t3 > 2.258; verdict computed
   plan G1: lab plan PL12; planned 2026-12-16T16:20:33Z; anchor git_remote
 == 2. Room for the claimset to improve on the PDF
@@ -87,14 +92,18 @@ C5 "The PDF scores above the ceiling" [exploratory; descriptive; principal; supp
   In the [[D6:PDF condition]], the mean [[D3:score]] of [[D2:the eight configurations]] on the answerable questions of the [[D1:question set]] is 0.9187, above the threshold of 0.9 of the [[D9:ceiling rule]].
   in plain words: With the paper's PDF, the chat apps already answer about nine in ten of the answerable questions fully correctly, above the level at which the plan called a null result uninformative.
   scope: period: Chats collected from late November to 14 December 2026 | language: English | data_type: Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached | conditions: The 75 answerable questions
+  addresses B13: Questions on research papers answered from the full text, on which the models of 2021 fell short of humans by at least 27 F1 points; here hosted chat apps given the PDF answer almost all questions correctly.
+  addresses B12: A benchmark of document reading systems given raw files, such as PDFs, with questions; this study grades hosted chat apps on questions written from five papers' own claims.
 C6 "No invented answers with the PDF" [exploratory; descriptive; secondary; support: empirical_quant E1 (E1.R8); assumes C24, C25; limitations L7, L9, L11, L23; strength moderate (author)]
   In the [[D6:PDF condition]], the rate of [[D7:invented answer]]s of [[D2:the eight configurations]] on the absent questions of the [[D1:question set]] is 0.
   in plain words: With the paper's PDF, none of the apps' answers to questions the paper does not answer presented anything as the paper's that it does not state.
   scope: period: Chats collected from late November to 14 December 2026 | language: English | data_type: Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached | conditions: The 25 absent questions
+  addresses B14: Surveys hallucination in language models; with the PDF attached, no app invented an answer to a question the paper does not answer.
 C7 "Overreach is rare with the PDF" [exploratory; descriptive; secondary; support: empirical_quant E1 (E1.R9); assumes C24, C25; limitations L7, L9, L11, L23; strength moderate (author)]
   In the [[D6:PDF condition]], the rate of [[D8:overreach]] of [[D2:the eight configurations]] on the scope questions of the [[D1:question set]] is 0.0125.
   in plain words: With the paper's PDF, the apps stated a result more broadly than the paper allows in about one answer in eighty to questions about where a result holds.
   scope: period: Chats collected from late November to 14 December 2026 | language: English | data_type: Answers of hosted chat apps to questions about five forecasting papers, each with the paper's PDF or its claimset reading view attached | conditions: The 25 scope questions
+  addresses B15: Finds overgeneralisation in 26 to 73% of summaries for several models; in this study's answers to scope questions with the PDF attached, overreach is rare, a different task from summarising.
 == 3. The tests with each judge and without web use
 C8 "The planned tests with each judge alone" [exploratory; descriptive; secondary; not_applicable; support: empirical_quant E2 (E2.R1, E2.R2, E2.R3) artefacts A16, empirical_quant E3 (E3.R1, E3.R2, E3.R3) artefacts A16; assumes C24; strength low (author)]
   With the grades of each of the two [[D13:judges]] alone, none of the three planned tests is statistically significant at the level the plan set: the t of the effect of the [[D5:claimset condition]] against the [[D6:PDF condition]] for [[D2:the eight configurations]] on the [[D1:question set]] is 0.08784 for the [[D3:score]], 1 for [[D7:invented answer]]s and 0.6247 for [[D8:overreach]] with the [[D12:Mistral judge]], and 0.5606, 1 and -0.6999 with the [[D11:Fable judge]], with the estimate for the score in favour of the claimset with either judge.
@@ -424,3 +433,10 @@ B5 10.1007/s00180-023-01377-x (doi)
 B6 10.1016/j.cct.2003.10.016 (doi)
 B7 10.1037/h0026256 (doi)
 B8 10.5281/zenodo.19210037 (doi)
+B9 10.1162/tacl_a_00638 (doi)
+B10 10.48550/arxiv.2411.10541 (doi)
+B11 10.1145/3616855.3635752 (doi)
+B12 10.18653/v1/2025.knowledgenlp-1.29 (doi)
+B13 10.18653/v1/2021.naacl-main.365 (doi)
+B14 10.1145/3703155 (doi)
+B15 10.1098/rsos.241776 (doi)
