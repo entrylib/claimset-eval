@@ -1,10 +1,10 @@
-# claimset-vs-pdf: the claimset's figures, drawn from the recorded results of runs RN47 (planned analysis), RN60
+# claimset-vs-pdf: the claimset's figures, drawn from the recorded results of runs RN47 (planned analysis), RN48, RN52 and RN50 (its checks), RN60
 # (exploration of the score effect) and RN62 (question type, answer length).
 #
 #   Rscript figures.R RUNS_DIR [OUT_DIR]
 #
 # OUT_DIR defaults to $CLAIMSET_RUN_DIR, the directory of the lab run that draws them.
-# Writes score-by-configuration.png, effect-by-configuration.png, effect-by-paper.png, score-by-question-type.png
+# Writes averaged-effect.png, score-by-configuration.png, effect-by-configuration.png, effect-by-paper.png, score-by-question-type.png
 # and answer-length.png. Base graphics; jsonlite reads the results' conditions.
 suppressMessages(library(jsonlite))
 args <- commandArgs(TRUE)
@@ -111,4 +111,22 @@ plot(d, y, xlim = range(d - h, d + h, 0), ylim = c(0.5, length(y) + 0.5), yaxt =
 axis(2, y, c(NAMES, "All configurations"), tick = FALSE)
 abline(v = 0, lty = 3)
 segments(d - h, y, d + h, y, col = CS)
+invisible(dev.off())
+
+# 6. The averaged claimset effect, in the planned analysis and in its checks
+OR <- "odds ratio of the averaged claimset effect, decision model"
+rows <- lapply(c("RN47", "RN48", "RN52", "RN50"), function(run) pick(results(run), OR, hypothesis = "H10"))
+est <- sapply(rows, value); lim <- t(sapply(rows, ci))
+png1("averaged-effect.png", h = 3.2, left = 13)
+y <- rev(seq_along(rows))
+plot(est, y, log = "x", xlim = range(lim, 1), ylim = c(0.2, length(y) + 0.5), yaxt = "n", pch = 19,
+     col = c(CS, rep("grey45", 3)), cex = c(1.4, 1, 1, 1),
+     xlab = "Odds ratio, claimset against PDF, with 95% confidence interval (log scale)",
+     ylab = "", main = "Averaged claimset effect on the score")
+axis(2, y, c("Both judges (planned analysis)", "Mistral judge alone", "Fable judge alone", "Without web use"),
+     tick = FALSE)
+abline(v = 1, lty = 3)
+segments(lim[, 1], y, lim[, 2], y, col = c(CS, rep("grey45", 3)), lwd = c(2, 1, 1, 1))
+mtext("favours the PDF", side = 1, line = -1.2, at = 0.93, adj = 1, cex = 0.75)
+mtext("favours the claimset", side = 1, line = -1.2, at = 1.07, adj = 0, cex = 0.75)
 invisible(dev.off())
