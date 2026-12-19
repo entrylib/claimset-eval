@@ -6,14 +6,19 @@
 DIR (pages) holds <code>.mhtml (or .html) for every chat of the configuration, and <code>.md where the transcript
 was copied from the page (Qwen). Each chat is checked with transcript.check against the messages its pack says were
 sent. fills.json ({code: {n: {"reply": ..., "why": ...}}}) puts back turns an app left out of its transcript though
-its page shows them; each filled message and reply must be found on the page. --all also compares every reply with
+its page shows them; each filled message and reply must be found on the page. An entry with "replace": true puts the
+reply the page displays in place of the transcript's reply n instead (it too must be on the page). An entry with
+"message": true (and no reply) puts the message as sent in place of user turn n where the transcript wrote only its
+file references, or, with "transcript": the transcript's exact wording, where it gave the message in other words. --all also compares every reply with
 the page (apps whose page holds the whole chat) and reports the words not found, reply by reply.
 
 Writes, to --out (default $CLAIMSET_RUN_DIR):
 
     chats/<code>.json   the chat: code, the page's file name and sha256 (the page is not kept: it holds the titles
-                        of the account's other chats), the checks, problems, filled turns and the turns
-    intake.json         per chat: passed, checks, turns, filled, not-on-page, reply comparison counts
+                        of the account's other chats), the checks, problems, filled turns, the turns, and what the
+                        page shows of web use, reply by reply (webuse.py: "web")
+    intake.json         per chat: passed, checks, turns, filled, not-on-page, reply comparison counts, replies with
+                        web traces
 
 Exit status 0 only if the pages are exactly the configuration's chats and every chat passed. Standard library only.
 """
@@ -26,6 +31,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import transcript as tr  # noqa: E402
+import webuse  # noqa: E402
 
 
 def sha256(path):
@@ -59,12 +65,19 @@ def intake(key, packs, configuration, pages, fills=None, tail=2, compare_all=Fal
         with open(os.path.join(packs, code + ".json"), encoding="utf-8") as f:
             expected = [m["text"] for m in json.load(f)["messages"]]
         md = os.path.join(pages, code + ".md")
-        fill = {int(n): x["reply"] for n, x in fills.get(code, {}).items()}
-        r = tr.check(page, expected, tail, md if os.path.exists(md) else None, fill or None, compare_all)
+        entries = fills.get(code, {}).items()
+        fill = {int(n): x["reply"] for n, x in entries if "reply" in x and not x.get("replace")}
+        replace = {int(n): x["reply"] for n, x in entries if "reply" in x and x.get("replace")}
+        restore = {int(n): x.get("transcript") for n, x in entries if x.get("message")}
+        r = tr.check(page, expected, tail, md if os.path.exists(md) else None, fill or None, compare_all,
+                     replace or None, restore or None)
         r["passed"] = bool(r["checks"]) and all(r["checks"].values()) and not r["problems"]
         r["page"] = {"file": os.path.basename(page), "hash": sha256(page)}
         if os.path.exists(md):
             r["transcript_file"] = {"file": os.path.basename(md), "hash": sha256(md)}
+        with open(os.path.join(packs, code + ".json"), encoding="utf-8") as f:
+            w = webuse.chat(page, json.load(f))
+        r["web"] = {k: w[k] for k in ("tool_calls", "traces", "web_replies")}
         out.append((code, dict({"code": code}, **r)))
     return out, problems
 
@@ -72,7 +85,14 @@ def intake(key, packs, configuration, pages, fills=None, tail=2, compare_all=Fal
 def summary(chat):
     keep = ("passed", "checks", "problems", "filled", "not_on_page", "tail", "all_replies", "injected_turns",
             "dropped_request", "page")
-    return dict({"turns": len(chat["turns"])}, **{k: chat[k] for k in keep if k in chat})
+    out = dict({"turns": len(chat["turns"])}, **{k: chat[k] for k in keep if k in chat})
+    if "web" in chat:
+        out["web_replies"] = chat["web"]["web_replies"]
+    if "replaced" in chat:
+        out["replaced"] = sorted(chat["replaced"])
+    if chat.get("restored_messages"):
+        out["restored_messages"] = sorted(chat["restored_messages"])
+    return out
 
 
 def main(argv=None):
@@ -105,6 +125,7 @@ def main(argv=None):
     for code, chat in chats:
         print(f"{code}: {'PASSED' if chat['passed'] else 'FAILED'}, {len(chat['turns'])} turns"
               + (f", filled {chat['filled']}" if chat.get("filled") else "")
+              + (f", web traces in replies {chat['web']['web_replies']}" if chat.get("web", {}).get("web_replies") else "")
               + (f", replies with words not found on the page {[n for n, k in chat['all_replies'].items() if k]}"
                  if chat.get("all_replies") else ""))
         for x in chat["problems"]:

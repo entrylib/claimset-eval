@@ -49,8 +49,8 @@ TRANSCRIPT_REQUEST = (
 HEADING = re.compile(r"^#{2,4} (User|Assistant) (\d+)\s*$", re.M)
 FILE_REF = re.compile(r"\[file:[^\]]*\]")
 # The apps' own citation markup, kept in transcripts but not displayed as text: ChatGPT's <FileCite .../>,
-# Grok's <grok-card ...>...</grok-card>. Not words of the reply; masking removes it too.
-APP_TAG = re.compile(r"</?(?:FileCite|grok-card)\b[^>]*>", re.I)
+# its <Cite ref="..."/> for a web source, Kimi's <REF>cite✦tools://web_search...</REF> (the source's words, hidden), Grok's <grok-card ...>...</grok-card>, Gemini's [cite: 1, 2]. Not words of the reply; masking removes it too.
+APP_TAG = re.compile(r"<REF>[\s\S]*?</REF>|</?(?:FileCite|Cite|grok-card)\b[^>]*>|\[cite(?:_start|_end)?(?::\s*\d+(?:\s*,\s*\d+)*)?\]", re.I)
 
 
 def page_html(path):
@@ -165,7 +165,12 @@ def split_turns(text):
     out = []
     for i, m in enumerate(marks):
         end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
-        out.append((m.group(1).lower(), int(m.group(2)), text[m.end():end].strip("\n")))
+        role, n, body = m.group(1).lower(), int(m.group(2)), text[m.end():end].strip("\n")
+        if role == "assistant" and out and out[-1][:2] == (role, n):
+            # One reply written in two parts under the same heading (Grok: a note before a search, then the answer).
+            out[-1] = (role, n, out[-1][2] + "\n\n" + body)
+        else:
+            out.append((role, n, body))
     return out
 
 
@@ -173,6 +178,7 @@ def words(text):
     """Words for comparing a reply with the page: markdown, LaTeX delimiters and file references dropped."""
     text = FILE_REF.sub(" ", text)
     text = APP_TAG.sub(" ", text)
+    text = re.sub(r"\bhttps?://", " ", text)  # a link the page displays without its scheme (Grok)
     text = re.sub(r"[*_`#>|]|^\s*[-+]\s|^\s*\d+\.\s|-{3,}|:?-{3,}:?|\$+", " ", text, flags=re.M)
     return re.findall(r"[^\W_]+(?:[.,'’][^\W_]+)*|[^\w\s]", text)
 
@@ -189,10 +195,13 @@ def not_found(reply, page_words):
 # Text an app inserts into the user's message for an attached file (DeepSeek: [file content begin] ... [file content
 # end]); it is not what the user typed, so it is left out when messages are compared.
 FILE_CONTENT = re.compile(r"\[file content begin\].*?\[file content end\]", re.S)
+# Qwen's transcript writes the attached files before the first message as "(Uploaded [file: a] [file: b])"; with the
+# references taken out, the bracket and its word are left out too.
+UPLOADED = re.compile(r"\(\s*Uploaded\s*\)")
 
 
 def norm(text):
-    return re.sub(r"\s+", " ", FILE_REF.sub(" ", FILE_CONTENT.sub(" ", text))).strip()
+    return re.sub(r"\s+", " ", UPLOADED.sub(" ", FILE_REF.sub(" ", FILE_CONTENT.sub(" ", text)))).strip()
 
 
 def fill_turns(turns, expected, fill, page_words, result):
@@ -209,10 +218,49 @@ def fill_turns(turns, expected, fill, page_words, result):
     return renumber(turns)
 
 
-def check(page, expected, tail=2, transcript=None, fill=None, compare_all=False):
+def replace_replies(turns, replace, page_words, result):
+    """Put the reply the page displays in place of the transcript's where the two differ (Gemini's comparison
+    panel, where the user chose one of two replies and the transcript copied the other): for each n in `replace`,
+    reply n becomes replace[n], copied from the page by hand, which must be found on the page word for word. The
+    transcript's reply is kept in result["replaced"]."""
+    result["replaced"] = {}
+    for k, (role, n, body) in enumerate(turns):
+        if role == "assistant" and n in replace:
+            result["replaced"][n] = body
+            turns[k] = (role, n, replace[n])
+            if not_found(replace[n], page_words):
+                result["problems"].append(f"replaced reply {n}: the reply is not on the page as displayed")
+    for n in sorted(set(replace) - set(result["replaced"])):
+        result["problems"].append(f"replaced reply {n}: no such reply in the transcript")
+    return turns
+
+
+def restore_messages(turns, expected, restore, result):
+    """Put the message as sent (expected[n-1]) in place of user turn n where the transcript did not copy it: for
+    each n in `restore`, either the transcript's turn holds nothing but file references (restore[n] is None; Grok
+    wrote only "[file: name]" for RA3C's first message), or its text, file references aside, is exactly
+    restore[n], the wording the transcript gave instead (KPFJ: "You are reading..." for "I'm reading..."). The
+    transcript's turn is kept in result["restored_messages"]."""
+    result["restored_messages"] = {}
+    for k, (role, n, body) in enumerate(turns):
+        if role == "user" and n in restore:
+            text = FILE_REF.sub("", body).strip()
+            want = restore[n]
+            if (want is None and text) or (want is not None and norm(text) != norm(want)):
+                result["problems"].append(f"restored message {n}: the transcript's turn is not as the fill says")
+                continue
+            result["restored_messages"][n] = body
+            refs = "\n".join(FILE_REF.findall(body))
+            turns[k] = (role, n, (refs + "\n\n" if refs else "") + expected[n - 1])
+    return turns
+
+
+def check(page, expected, tail=2, transcript=None, fill=None, compare_all=False, replace=None, restore=None):
     """Check a chat's transcript: from the downloaded file `transcript` if given, else from the code block in the
     page; the page is always the source of the displayed replies for the tail check. `fill` ({n: reply}) puts back
-    turns the transcript left out (fill_turns). With `compare_all`, every reply is also compared with the page, for
+    turns the transcript left out (fill_turns); `replace` ({n: reply}) puts the displayed reply in place of the
+    transcript's (replace_replies); `restore` ({n: None or the transcript's wording}) puts the message as sent in
+    place of a user turn the transcript did not copy (restore_messages). With `compare_all`, every reply is also compared with the page, for
     apps whose page holds the whole chat; the counts of words not found are reported (`all_replies`), not checked:
     formulas are displayed with other symbols than their LaTeX."""
     codes, shown = parse_page(page)
@@ -241,6 +289,10 @@ def check(page, expected, tail=2, transcript=None, fill=None, compare_all=False)
     page_words = words(shown)
     if fill:
         turns = fill_turns(turns, expected, fill, page_words, result)
+    if replace:
+        turns = replace_replies(turns, replace, page_words, result)
+    if restore:
+        turns = restore_messages(turns, expected, restore, result)
     users = [(n, b) for r, n, b in turns if r == "user"]
     replies = {n: b for r, n, b in turns if r == "assistant"}
     order = [(r, n) for r, n, _ in turns]
